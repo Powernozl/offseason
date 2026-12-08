@@ -118,6 +118,15 @@ rep('async function dlSave(filename,data){const C=window.claude&&window.claude.u
     'try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}'
     'const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}')
 
+
+# Backup: Datei laden + toleranter Import
+rep('<button class="btn sec" id="imp">Backup laden</button></div>',
+    '<button class="btn sec" id="imp">Backup laden</button></div><p style="margin-top:8px"><label class="btn sec" style="display:inline-block;cursor:pointer">Backup-Datei wählen<input type="file" id="impF" accept=".json,.txt,application/json,text/plain" style="display:none"></label></p>')
+rep('const o=JSON.parse($("io").value);if(!o.S||!o.W)throw 0;',
+    'const raw=$("io").value,a=raw.indexOf("{"),z=raw.lastIndexOf("}");const o=JSON.parse(raw.slice(a,z+1));if(!o.S||!o.W)throw 0;delete o.S._t;delete o.S._base;')
+s = s.replace("/* ---------- Start ---------- */", 'document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[0])return;const f=e.target.files[0];f.text().then(t=>{$("io").value=t;$("imp").click()}).catch(()=>{$("ioMsg").textContent="Datei nicht lesbar."})});\n/* ---------- Start ---------- */',1)
+
+rep('$("ioMsg").textContent="Backup geladen.";render()', 'render();setTimeout(()=>{const m=$("ioMsg");if(m)m.innerHTML="<b style=\\"color:#3fb950\\">Backup geladen ✓</b>"},60)')
 # Setup-Text: Konto statt Claude
 rep('${mode==="db"?"Deine Einträge werden in deinem Claude-Konto gespeichert und sind am Handy und iPad gleich. Nur du siehst sie.":"Speicherung im Konto gerade nicht verfügbar (z. B. nicht angemeldet). Einträge liegen nur in diesem Browser."}',
     '${mode==="db"?`Angemeldet als <b>${esc(ACCT||"")}</b>. Deine Einträge sind auf Handy und iPad gleich – nur du siehst sie.`:"Nicht angemeldet – Einträge liegen nur auf diesem Gerät."}</p><p><button class="btn sec" id="lgOut">${mode==="db"?"Abmelden":"Anmelden"}</button> <small class="meta">Version ${APPV}</small>')

@@ -1053,7 +1053,7 @@ function renderSet(){
   h+=`<div class="fld"><label for="tfc">Tagesform-Check (letzten Aufwärmsatz filmen)</label><select id="tfc" data-tfc="1"><option value="1"${S.set.tf!==false?" selected":""}>an</option><option value="0"${S.set.tf===false?" selected":""}>aus</option></select></div>`;
   h+=`</div><div class="card"><h3>Speicher &amp; Backup</h3><p class="meta">${mode==="db"?`Angemeldet als <b>${esc(ACCT||"")}</b>. Deine Einträge sind auf Handy und iPad gleich – nur du siehst sie.`:"Nicht angemeldet – Einträge liegen nur auf diesem Gerät."}</p><p><button class="btn sec" id="lgOut">${mode==="db"?"Abmelden":"Anmelden"}</button> <small class="meta">Version ${APPV}</small></p>
   <p class="meta">Backup: Code kopieren und irgendwo ablegen (Notizen-App). Zum Wiederherstellen einfügen und laden.</p>
-  <div class="seg"><button class="btn" id="exp">Backup kopieren</button><button class="btn sec" id="imp">Backup laden</button></div>
+  <div class="seg"><button class="btn" id="exp">Backup kopieren</button><button class="btn sec" id="imp">Backup laden</button></div><p style="margin-top:8px"><label class="btn sec" style="display:inline-block;cursor:pointer">Backup-Datei wählen<input type="file" id="impF" accept=".json,.txt,application/json,text/plain" style="display:none"></label></p>
   <textarea id="io" style="width:100%;min-height:90px;margin-top:8px;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px" placeholder="Hier erscheint bzw. hierhin kommt der Backup-Code"></textarea><p class="meta" id="ioMsg"></p></div>`;
   $("setBody").innerHTML=h;
 }
@@ -2040,13 +2040,14 @@ document.addEventListener("change",e=>{const t=e.target;
   if(t.dataset.bw){const v=num(t.value);if(isFinite(v)){S.set.bw=v;queue("state")}}});
 document.addEventListener("click",async e=>{
   if(e.target.id==="exp"){const code=JSON.stringify({S,W,VBT,BODY});$("io").value=code;try{await navigator.clipboard.writeText(code);$("ioMsg").textContent="Kopiert."}catch(_){$("io").select();$("ioMsg").textContent="Code markiert – bitte manuell kopieren."}}
-  if(e.target.id==="imp"){try{const o=JSON.parse($("io").value);if(!o.S||!o.W)throw 0;S={...DEF,...o.S};if(o.VBT){VBT={list:[],...o.VBT};queue("vbt")}if(o.BODY){BODY={log:[],meas:[],goal:{},...o.BODY};queue("body")}for(let w=1;w<=15;w++){W[w]=o.W[w]||{};queue("w"+w)}queue("state");$("ioMsg").textContent="Backup geladen.";render()}catch(_){$("ioMsg").textContent="Code nicht lesbar."}}});
+  if(e.target.id==="imp"){try{const raw=$("io").value,a=raw.indexOf("{"),z=raw.lastIndexOf("}");const o=JSON.parse(raw.slice(a,z+1));if(!o.S||!o.W)throw 0;delete o.S._t;delete o.S._base;S={...DEF,...o.S};if(o.VBT){VBT={list:[],...o.VBT};queue("vbt")}if(o.BODY){BODY={log:[],meas:[],goal:{},...o.BODY};queue("body")}for(let w=1;w<=15;w++){W[w]=o.W[w]||{};queue("w"+w)}queue("state");render();setTimeout(()=>{const m=$("ioMsg");if(m)m.innerHTML="<b style=\"color:#3fb950\">Backup geladen ✓</b>"},60)}catch(_){$("ioMsg").textContent="Code nicht lesbar."}}});
 
+document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[0])return;const f=e.target.files[0];f.text().then(t=>{$("io").value=t;$("imp").click()}).catch(()=>{$("ioMsg").textContent="Datei nicht lesbar."})});
 /* ---------- Start ---------- */
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261208-215124";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261208-221841";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

@@ -102,6 +102,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ialist{padding-left:18px;margin:8px 0 0}.ialist li{margin:5px 0;line-height:1.45;font-size:14px}
 #tabs button[hidden]{display:none!important}
 .row.struck{opacity:.5}
+.rest{min-width:112px;text-align:center}
+.cabh{display:flex;align-items:center;gap:8px;margin:6px 0 4px;font-size:13px;color:var(--mut)}.cabh input{width:70px;padding:4px 8px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.cabh.need{color:var(--acc);font-weight:700}.cabh.need input{border:2px solid var(--acc)}
+.xsb{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}
 
 body{padding-top:env(safe-area-inset-top)}.login{position:fixed;inset:0;z-index:20000;display:none;place-items:center;padding:20px;background:rgba(10,10,12,.92);backdrop-filter:blur(4px)}.login.show{display:grid}.login .lc{width:min(380px,100%);background:var(--card);color:var(--ink);border-top:4px solid var(--acc);padding:22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5)}.login h2{margin:0 0 4px;font:400 34px/1 var(--cond);text-transform:uppercase}.login p{margin:6px 0 14px;color:var(--mut);font-size:14px}.login input{width:100%;min-height:46px;font-size:16px;margin:0 0 10px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.login .lb{display:grid;gap:8px;margin-top:4px}.login .lb .btn{width:100%;min-height:46px}.login .lerr{color:var(--acc);font-size:14px;min-height:1.2em;margin:0 0 6px}.login .lnk{display:block;margin:12px auto 0}.updb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:19000;display:none;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}.updb.show{display:block}
 </style>
@@ -192,7 +196,7 @@ body.editing [data-tx]:focus{outline-style:solid;background:var(--card)}
 .donec{display:block;width:100%;text-align:left;cursor:pointer;padding:8px 12px;border-left:5px solid var(--ok);background:color-mix(in srgb,var(--ok) 6%,var(--card));color:var(--ink);font:inherit}.donec.m{border-left-color:var(--lc)}.donec b{display:block;font-size:15px}.donec span{display:block;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .fold{float:right;margin:0;font-size:13px;min-height:28px}
 .weekbar .today{min-height:44px;padding:0 12px;flex:none}
-.rest{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer}.rest.over{background:var(--ok);color:#fff;border-color:var(--ok)}.rest.hide{display:none}
+.rest{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 18px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer}.rest.over{background:var(--ok);color:#fff;border-color:var(--ok)}.rest.hide{display:none}
 .fig.sm{height:auto}.fig.sm svg{width:100%;height:180px;display:block}
 .regh{margin:18px 2px 8px;font-size:19px}.btn.sm{min-height:36px;padding:0 10px;font-size:13px;flex:none}.exrow .vids{margin-top:2px}
 .card.mini{padding:10px 12px;border-left:5px solid var(--tc);background:color-mix(in srgb,var(--tc) 7%,var(--card))}
@@ -447,7 +451,7 @@ const VID={
  incl:[{u:"https://barbell-logic.com/incline-dumbbell-bench-press-gym-shorts-how-to/",l:"Video (Barbell Logic)"}],
  rkc:[{u:"https://bretcontreras.com/the-rkc-plank/",l:"Video RKC-Plank (Bret Contreras)"},{u:"https://www.elitefts.com/education/exercise-index/jl-plank/",l:"Anleitung JL-Plank (JL Holdsworth, elitefts)"}],
  copen:[{u:"https://elitefts.com/coaching-logs/two-exercises-you-arent-doing-that-you-should-be",l:"Video (elitefts)"}],
- pallof:[{u:"https://elitefts.com/education/exercise-index/elitefts-anti-rotational-drills-pallof-press",l:"Video (Mark Watts, elitefts)"}],
+ pallof:[{u:"https://youtu.be/ma2OjgP5XDc",l:"Video (YouTube)"},{u:"https://elitefts.com/education/exercise-index/elitefts-anti-rotational-drills-pallof-press",l:"Video (Mark Watts, elitefts)"}],
  sideplank:[{u:"https://library.theprehabguys.com/vimeo-video/sidelying-extrarange-hip-abduction",l:"Video (Prehab Guys)"}],
  abw:[{u:"https://www.elitefts.com/education/3-ab-exercises-for-powerlifting-and-strongman",l:"Video (Matt Mills, elitefts)"}],
  hipExt:[{u:"https://library.theprehabguys.com/vimeo-video/prone-hip-extension-knee-bent",l:"Video (Prehab Guys)"}],
@@ -591,7 +595,7 @@ function plan(w){
  const hack0=logged(0,"hack");
  /* Aufteilung wie RNG4 Off-Season: schwerer Beuge-Tag = Oberkörper-Zug, Bein-Isolation, Core; Varianten-Tag = Hackenschmidt. Rudern & Facepulls von Tag 4 an Tag 1. */
  const ROW=()=>A("row","Rudern mit Brustauflage (Maschine)",3,["8–10","10–12","8–10"],"7–8",""),row3=logged(3,"row");
- const FACE2=()=>A("face2","Facepulls",3,"15–20","8","Oben kurz halten, Daumen nach hinten."),face3=logged(3,"face2");
+ const FACE2=()=>TP?A("face2","Facepulls",3,"12","7","Leichter Tag: sauber, oben kurz halten, Daumen nach hinten."):A("face2","Facepulls",3,"15–20","8","Oben kurz halten, Daumen nach hinten."),face3=logged(3,"face2");
  const PREP=d=>preList(w,d).map(id=>({k:id,t:"prep",n:PRE[id].n,d:PRE[id].d,cue:PRE[id].cue,v:id,tag:"pre",src0:PRE[id].src}));
  const days=isIn()?inDays(w,PREP):[
  {n:"Schweres Beugen",sh:"Beugen",s:"Tag 1",items:[
@@ -609,7 +613,7 @@ function plan(w){
   TOP("bp"),
   BO("bp",B.bpBo,B.boReps),
   A("wpu","Gewichtete Klimmzüge – schwer",3,"4–6","8","Ganz unten aushängen, Brust zur Stange."),
-  A("face","Facepulls",3,"15–20","8","Oben kurz halten, Daumen nach hinten."),
+  TP?A("face","Facepulls",3,"10","8","Oben kurz halten, Daumen nach hinten."):A("face","Facepulls",3,"15–20","8","Oben kurz halten, Daumen nach hinten."),
   A("latRaise","Seitheben Kurzhantel",3,["12–15","15–20","10–12"],"8–9","Leicht nach vorn geneigt, Ellbogen führt."),
   A("dbCurl","KH-Curls stehend",2,["10–12","12–15","8–10"],"8–9","Ellbogen bleiben am Körper."),
   A("er","Außenrotation am Kabel",2,"12–15","8","Ellbogen am Körper, langsam zurück."),
@@ -664,6 +668,7 @@ function plan(w){
    return x})}
  
  {const T=S.txt||{};for(const d of days)for(const it of d.items){it.nk=it.ex||it.k;it.n0=it.n;it.c0=it.cue;if(T["n:"+it.nk])it.n=T["n:"+it.nk];if(T["c:"+it.nk])it.cue=T["c:"+it.nk]}}
+ days.forEach((D,di)=>{for(const it of D.items){if(it.t!=="acc")continue;const e=W[w]&&W[w][di+"-"+it.k];if(e&&e.xs>0)it.sets+=e.xs}});
  days.forEach((D,di)=>{const pains=activePains(w,di);if(pains.length)D.items=D.items.map(it=>applyPain(it,pains))});
  return{b,i,deload,days};
 }
@@ -743,7 +748,7 @@ function skOf(k){return k[0]==="w"?wkey(S.cur,+k.slice(1)):k}
 /* _base = Stand des Kontos, auf dem diese lokale Änderung aufbaut. Lokal gewinnt beim Laden nur, wenn es auf genau dem Konto-Stand aufbaut und neuer ist –
    ein leeres oder veraltetes Gerät kann so nie den Konto-Stand überschreiben. */
 const BASE={};
-function queue(k){VMC={};if(window.FBUID&&typeof bdPublish==="function")setTimeout(()=>bdPublish(),0);const b=docOf(k);if(b&&typeof b==="object"){b._t=Date.now();if(k in BASE)b._base=BASE[k];lsSave(skOf(k),b)}clearTimeout(timers[k]);timers[k]=setTimeout(()=>{delete timers[k];flush(k)},700);status("Ungespeichert …")}
+function queue(k){VMC={};if(window.FBUID&&typeof bdPublish==="function")setTimeout(()=>bdPublish(),0);const b=docOf(k);if(b&&typeof b==="object"){b._t=Date.now();if(k in BASE)b._base=BASE[k];lsSave(skOf(k),b)}clearTimeout(timers[k]);timers[k]=setTimeout(()=>{delete timers[k];flush(k)},250);status("Ungespeichert …")}
 const remT=rem=>num(rem&&rem._t)||0;
 const newer=(loc,rem)=>!!(loc&&isFinite(num(loc._t))&&num(loc._t)>remT(rem)&&loc._base!==undefined&&loc._base!==null&&num(loc._base)===remT(rem));
 /* Wie viel echter Inhalt steckt in einem App-Zustand? (Schutz gegen einen zurückgesetzten Konto-Stand) */
@@ -892,7 +897,7 @@ function badgeAcc(it,w,d,st){const kg=num(st.w);if(!isFinite(kg))return"";const 
 function painBar(w,d){d=d||0;
   const P=plan(w),blockEnd=P.b*5,act=activePains(w,d);
   const sel=k=>{const c=painAt(k,w,d);return`<label class="pz"><span>${esc(PAIN[k].n)}</span><select data-pain="${k}"><option value="0"${c===0?" selected":""}>ok</option><option value="1"${c===1?" selected":""}>leicht</option><option value="2"${c===2?" selected":""}>deutlich</option></select></label>`};
-  return`<details class="painbox"${act.length?" open":""}><summary>${act.length?"Angepasst wegen: "+esc(act.map(a=>PAIN[a.k].n+(a.lvl===2?" (deutlich)":" (leicht)")).join(", ")):"Belastung anpassen"}</summary>
+  return`<details class="painbox"><summary>${act.length?"Angepasst wegen: "+esc(act.map(a=>PAIN[a.k].n+(a.lvl===2?" (deutlich)":" (leicht)")).join(", ")):"Belastung anpassen"}</summary>
   <div class="pgrid">${Object.keys(PAIN).map(sel).join("")}</div>${act.some(a=>a.k==="hip")?`<label class="pz" style="margin-top:8px"><span>Hüfte betrifft</span><select data-painsc="hip"><option value="sq"${hipScope()==="sq"?" selected":""}>nur Kniebeuge & Hackenschmidt</option><option value="all"${hipScope()==="all"?" selected":""}>Beugen, Heben & Hüftübungen</option></select></label>`:""}
   <p class="meta">Gilt ab diesem Tag (Woche ${w} · Tag ${d+1}) für alle folgenden Tage bis Blockende (Woche ${blockEnd}). Frühere Tage bleiben, wie sie waren. Ändert es sich, an dem Tag einfach neu einstellen. Leicht: RPE −1 und 1 Satz weniger bei betroffenen Übungen. Deutlich: RPE −2, weniger Sätze, schonendere Ersatzübungen.</p></details>`}
 
@@ -936,8 +941,8 @@ function renderPlan(){
       const doneA=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(q.rp||q.w)});
       const akey=w+"|"+d+"|"+it.k;if(FRESH&&doneA)DAO.add(akey);
       if(doneA&&DAO.has(akey)&&!OPENC.has(akey)){h+=doneCard(it,w,d,e,"acc");continue}
-      h+=`<div class="card acc2${tagCls(it)} gx g-${grpOf2(it)}">${doneA?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}<i class="bgfig bf-${figOf(it)}" aria-hidden="true"></i><i class="bgspray" aria-hidden="true">${SPRW[grpOf2(it)]||""}</i>${tapeChip(it)}${exEdBtn}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${esc(it.reps)}${so?"":` @ RPE ${esc(it.rpeR)}`}${dp&&dp.kg?` · <b class="today">heute ${esc(dp.kg)}</b>`:""}${pv?` · <span class="pvl">${esc(pvLbl(pv))}</span>`:""}</div>${stagNote(XI,it)}<div class="sets">${rows}</div>
-      <details class="more"${e.note?" open":""}><summary>Infos · Video · Tauschen${e.note?" · Notiz":""}</summary>${dp?`<div class="prev">${esc(dp.txt)}</div>`:""}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}${vids(it)}${swapBox(XI,it)}${it.extra?`<button class="lnk" data-xrm="${it.extra}">✕ aus dem Plan nehmen (ab dieser Woche)</button>`:""}${noteBlock}</details></div>`;
+      h+=`<div class="card acc2${tagCls(it)} gx g-${grpOf2(it)}">${doneA?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}<i class="bgfig bf-${figOf(it)}" aria-hidden="true"></i><i class="bgspray" aria-hidden="true">${SPRW[grpOf2(it)]||""}</i>${tapeChip(it)}${exEdBtn}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${esc(it.reps)}${so?"":` @ RPE ${esc(it.rpeR)}`}${dp&&dp.kg?` · <b class="today">heute ${esc(dp.kg)}</b>`:""}${pv?` · <span class="pvl">${esc(pvLbl(pv))}</span>`:""}</div>${stagNote(XI,it)}${cabBox(it)}<div class="sets">${rows}</div>
+      <details class="more"${e.note?" open":""}><summary>Infos · Video · Tauschen${e.note?" · Notiz":""}</summary>${dp?`<div class="prev">${esc(dp.txt)}</div>`:""}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}${vids(it)}<div class="xsb"><button class="lnk" data-xs="${it.k}|1">＋ Satz hinzufügen (heute)</button>${e.xs>0?`<button class="lnk" data-xs="${it.k}|-1">− Zusatzsatz entfernen</button>`:""}</div>${swapBox(XI,it)}${it.extra?`<button class="lnk" data-xrm="${it.extra}">✕ aus dem Plan nehmen (ab dieser Woche)</button>`:""}${noteBlock}</details></div>`;
       continue;
     }
     if(it.t==="att"){const ref=(()=>{const l=lastTopE1(w+1,it.lift);return isFinite(l)?l:orm(3,it.lift)})();let rows=`<div class="row att hd"><span>#</span><span>Vorschlag</span><span>kg</span><span>gültig</span></div>`;
@@ -1252,8 +1257,14 @@ function preKey(w,d){return curPlan()==="off5"?d:curPlan()==="off5t"?"off5t:"+d:
 function defPre(w,d){return isOffP(curPlan())?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
 let CLC={};
 function cueLiftOf(w,d){const k=curPlan()+w+"|"+d;if(k in CLC)return CLC[k];const D=plan(w).days[d];const it=D&&(D.items.find(x=>x.t==="top")||D.items.find(x=>x.lift));return CLC[k]=it?it.lift:null}
+/* Konflikt (anderes Gerät hat zwischendurch gespeichert): lokal eingetippte Werte nicht verwerfen, sondern in den Server-Stand übernehmen */
+function mergeW(rem,loc){let ch=false;for(const k of Object.keys(loc||{})){if(k[0]==="_")continue;const a=loc[k];if(!a||typeof a!=="object")continue;const b=rem[k];
+    if(!b){rem[k]=JSON.parse(JSON.stringify(a));ch=true;continue}
+    if(a.note&&!b.note){b.note=a.note;ch=true}for(const f of ["wu","wp","xs"])if(a[f]!=null&&b[f]==null){b[f]=a[f];ch=true}
+    (a.s||[]).forEach((q,i)=>{if(!q)return;b.s=b.s||[];const r=b.s[i]||(b.s[i]={});for(const f of Object.keys(q)){const v=q[f];if(v!==""&&v!=null&&(r[f]===""||r[f]==null)){r[f]=v;ch=true}}})}
+  return ch}
 async function loadCycle(){const c=S.cur||1;for(let w=1;w<=15;w++){W[w]={};const v=lsLoad(wkey(c,w));if(v)W[w]=v}
-  if(typeof db!=="undefined"&&db&&uid){const snaps=await Promise.all(Array.from({length:15},(_,i)=>db.doc("data/users/"+uid+"/"+wkey(c,i+1)).get().catch(()=>null)));snaps.forEach((s,i)=>{if(!(s&&s.exists))return;const d=JSON.parse(JSON.stringify(s.data()));const k="w"+(i+1);if(newer(W[i+1],d)){BASE[k]=remT(d);queue(k)}else{bakSave(wkey(c,i+1),W[i+1]);d._base=remT(d);BASE[k]=d._base;W[i+1]=d}})}VMC={};CLC={}}
+  if(typeof db!=="undefined"&&db&&uid){const snaps=await Promise.all(Array.from({length:15},(_,i)=>db.doc("data/users/"+uid+"/"+wkey(c,i+1)).get().catch(()=>null)));snaps.forEach((s,i)=>{if(!(s&&s.exists))return;const d=JSON.parse(JSON.stringify(s.data()));const k="w"+(i+1);if(newer(W[i+1],d)){BASE[k]=remT(d);queue(k)}else{const L=W[i+1];bakSave(wkey(c,i+1),L);d._base=remT(d);BASE[k]=d._base;if(L&&num(L._t)>remT(d)&&mergeW(d,L)){W[i+1]=d;queue(k)}else W[i+1]=d}})}VMC={};CLC={}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")for(const k of Object.keys(timers)){clearTimeout(timers[k]);delete timers[k];flush(k)}});
 async function flushAll(){for(const k of Object.keys(timers)){clearTimeout(timers[k]);delete timers[k];await flush(k)}}
 async function switchCycle(id){await flushAll();S.cur=id;await loadCycle();S.ui.w=1;S.ui.d=0;OPENC.clear();VIEWK="";queue("state");render()}
@@ -1490,7 +1501,7 @@ function dayStats(w,d,D){let tot=0,done=0,ton=0,prs=0,fast=NaN;for(const it of D
 const ANA=`<svg class="anA" viewBox="0 0 40 40" aria-label="A"><circle cx="20" cy="21" r="16.5" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M8.5 37 20 3.5 31.5 37M4.5 26h31" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SLOG=["Powerlifting to the People","Swoletariat",`M${ANA}SSE statt Klasse`,"Proletarier aller Länder, hebt schwer!","Workers of the World, Deadlift!","Seize the Means of Progression","Alle Macht den Scheiben","Kein Gott, kein Staat – nur Kreatin-Monohydrat","Swole Solidarity","Kreide statt Krone"];
 function sumPoster(w,d){const n=SLOG.length,i=((w-1)*5+d)%n,j=(i+4)%n;
-  return`<div class="sposter"><img src="img/poster.jpg" alt="" decoding="async"><i class="scyr" aria-hidden="true">СИЛА<br>ТРУД</i><i class="scyr2" aria-hidden="true">${"ТОВАРИЩ · ПРОЛЕТАРИИ ВСЕХ СТРАН · ПАУЭРЛИФТИНГ · ".repeat(3)}</i><i class="scyr3" aria-hidden="true">${"СИЛА · ТРУД · ".repeat(6)}</i><div class="sumh">Tag geschafft ✓</div><b class="sslog">${SLOG[i]}</b></div>`}
+  return`<div class="sposter"><img src="img/poster.jpg" alt="" decoding="async"><i class="scyr" aria-hidden="true">СИЛА<br>ТРУД</i><i class="scyr2" aria-hidden="true">${"ТОВАРИЩ · ПРОЛЕТАРИИ ВСЕХ СТРАН · ПАУЭРЛИФТИНГ · ".repeat(3)}</i><i class="scyr3" aria-hidden="true">${"СИЛА · ТРУД · ".repeat(6)}</i><div class="sumh">${["Tag zerlegt!","Schicht erfüllt, Genosse!","Plan übererfüllt!","Eisen besiegt!","Arbeit getan. Stark!"][((w-1)*5+d)%5]}</div><b class="sslog">${SLOG[i]}</b></div>`}
 function dayHead(w,d,D){const st=dayStats(w,d,D),pc=st.tot?st.done/st.tot:0,C=2*Math.PI*18;
   let h=`<div class="dayhd"><i class="rep" aria-hidden="true">${"SATZ FÜR SATZ · ".repeat(27)}SATZ FÜR SATZ<svg class="hsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.2A7.6 7.6 0 1 1 5.2 16.3" fill="none" stroke-width="2.3"/><path d="M6.8 15.2 3.4 19.8" fill="none" stroke-width="2.8" stroke-linecap="round"/><path d="M8.5 8.6 18.6 19" fill="none" stroke-width="2.3" stroke-linecap="round"/><path d="M4.6 9.2 9.3 4.5l2.6 2.6-4.7 4.7z" stroke="none"/></svg>${"SATZ FÜR SATZ · ".repeat(42)}</i><div class="cred"><span><em>Plan</em>${esc(curCyc().name||"")}</span><span><em>Woche</em>${w}/15</span><span><em>Tag</em>${d+1}</span><span><em>Sätze</em>${st.done}/${st.tot}</span></div><i class="dfig fg-${FIGS[d%5]}" aria-hidden="true"></i><b class="dt">${esc(D.n)}</b><i class="vtxt" aria-hidden="true">W${String(w).padStart(2,"0")} — 15</i><div class="dbar"><i style="--p:${(pc*100).toFixed(0)}%"></i></div><i class="spray${TAGS[d%5].length>24?" long":TAGS[d%5].length>13?" mid":""}" aria-hidden="true">${TAGS[d%5]}</i><svg class="ring" viewBox="0 0 44 44" aria-label="${st.done} von ${st.tot} Sätzen"><circle cx="22" cy="22" r="18" class="rb"/><circle cx="22" cy="22" r="18" class="rf" stroke-dasharray="${(pc*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">${st.done}/${st.tot}</text></svg></div>`;
   if(st.tot&&st.done===st.tot){const log=(S.cueLog||{})[w+"|"+d],c=cueFor(w,d).c;const R0=(()=>{const t=D.items.find(x=>x.t==="top");return t?readiness(w,d,t):null})();
@@ -2620,12 +2631,15 @@ function renderAna(){const B=$("anaBody");if(!B)return;if(!iaOwner()){B.innerHTM
     tb.map(b=>`<tr${b.src==="live"?' class="ianew"':""}><td>${esc(b.plan)} · B${b.block}${b.src==="live"?" · neu":""}</td><td>${sg(b.prog)}</td><td>${f1(b.sets)}</td><td>${f1(b.z[0]+b.z[1])}</td><td>${f1(b.z[2]+b.z[3])}</td><td>${f1(b.z[4]+b.z[5])}</td><td>${f1(b.rir)}</td></tr>`).join("")+`</tbody></table></div></details>`;
   h+=`<details class="card"><summary><b>So wird gerechnet</b></summary><ul class="ialist"><li><b>e1RM:</b> Gewicht ÷ %1RM für (Wdh + Ist-RIR), gleiche RPE-Tabelle wie überall in der App.</li><li><b>Intensität:</b> Gewicht ÷ aktueller e1RM derselben Übung (Schnitt der letzten 3 Wochen-Bestwerte). Varianten werden an ihrem eigenen e1RM gemessen; ohne eigene Werte über den Faktor zur Wettkampfübung.</li><li><b>Block:</b> Wochen 1–4, 6–9, 11–14, Deloads und Taper zählen nicht. Fortschritt = robuste Steigung (Theil-Sen) der Wochen-Bestwerte der Wettkampfübung in % des Niveaus pro Woche, ab 3 Wochen.</li><li><b>Neue Daten:</b> Jeder eingetragene Satz im aktuellen Plan fließt sofort ein. Abgeschlossene neue Blöcke zählen auch in „gute/schwache Blöcke“.</li><li><b>Grenzen:</b> 17–20 Blöcke pro Übung, Tendenzen statt Beweise. Der e1RM hängt an deiner RIR-Schätzung.</li></ul></details>`;
   B.innerHTML=h}
+document.addEventListener("click",ev=>{const x=ev.target.closest("[data-xs]");if(x){const[k,n]=x.dataset.xs.split("|");const E=ex(S.ui.w,S.ui.d,k);E.xs=Math.max(0,(E.xs||0)+(+n));if(!E.xs)delete E.xs;queue("w"+S.ui.w);const y=window.scrollY;OPENC.add(S.ui.w+"|"+S.ui.d+"|"+k);renderPlan();window.scrollTo(0,y)}});
+document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset||t.dataset.cabh===undefined)return;S.cableH=S.cableH||{};const v=t.value.trim();if(v)S.cableH[t.dataset.cabh]=v;else delete S.cableH[t.dataset.cabh];queue("state");const l=t.closest(".cabh");if(l){l.classList.toggle("need",!v);l.querySelector("span").textContent=v?"Kabelturm-Höhe":"Höhe am Kabelturm eingeben"}});
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ial]");if(b){IA_L=b.dataset.ial;renderAna();return}
   const u=ev.target.closest("[data-iaunlock]");if(u){const inp=$("iaCode");iaUnlock(inp&&inp.value).then(ok=>{if(ok){S.owner=true;queue("state");iaTabVis();toast("Analyse freigeschaltet","Neuer Tab „Analyse“");render()}else toast("Code falsch","")})}
   const x=ev.target.closest("[data-ialock]");if(x){delete S.owner;queue("state");iaTabVis();render()}});
 
 function show(t){tab=t;for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.tab===t);for(const s of ["plan","bw","saison","ex","prog","vbt","check","know","set","bud","ana"])$("v-"+s).hidden=s!==t;render()}
-function render(){if(typeof iaTabVis==="function")iaTabVis();clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="ana"){renderAna();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
+function migFace(){if(curPlan()!=="off5t"||(S.mig&&S.mig.face)||!W[1])return;const a=W[1]["0-face2"],b=W[1]["1-face"];const reps=e=>{const v=((e&&e.s)||[]).map(q=>num(q&&q.rp)).filter(isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:NaN};const ra=reps(a),rb=reps(b);if(!isFinite(ra)||!isFinite(rb))return;S.mig=S.mig||{};S.mig.face=1;if(ra<rb){W[1]["0-face2"]=b;W[1]["1-face"]=a;queue("w1")}queue("state")}
+function render(){if(typeof iaTabVis==="function")iaTabVis();try{migFace()}catch(_){}clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="ana"){renderAna();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
 
 function wkOpts(){const v=$("wSel").value;$("wSel").innerHTML=Array.from({length:15},(_,i)=>{const w=i+1,I=wkInfo(w);return`<option value="${w}">Woche ${w} · ${I.taper?"Taper & Wettkampf":"Block "+I.b+(I.deload?" · Deload":"")}</option>`}).join("");if(v)$("wSel").value=v}
 wkOpts();
@@ -2650,13 +2664,16 @@ day.addEventListener("click",e=>{const b=e.target.closest("[data-cp]");if(!b)ret
   const row=b.closest("[data-row]");for(const f of ["w","rpe"]){const i=row.querySelector(`input[data-f="${f}"]`);if(i)i.value=E.s[s][f]||""}liveCalc(row.querySelector("input"))});
 day.addEventListener("change",e=>{const t=e.target;if(t.dataset.wu===undefined)return;const E=ex(S.ui.w,S.ui.d,t.dataset.wu);const v=num(t.value);if(isFinite(v)){E.wu=v;E.wp=TFP}else{delete E.wu;delete E.wp}queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
 const TSTART=new Set();let TT=null,TEND=0,TTOT=0;
-function restFor(it){if(it.t==="top")return 300;if(it.t!=="acc")return 180;const t=tagOf(it);return t?60:120}
+const isCab=it=>/Facepull|Außenrotation|Kabel|Pallof|Seitheben/i.test(String(it.n||""));
+const cabKey=it=>String(it.n||"").replace(/\s+/g," ").trim();
+function cabBox(it){if(!isCab(it))return"";const v=((S.cableH||{})[cabKey(it)])||"";return`<label class="cabh${v?"":" need"}"><span>${v?"Kabelturm-Höhe":"Höhe am Kabelturm eingeben"}</span><input inputmode="decimal" data-cabh="${esc(cabKey(it))}" value="${esc(v)}" placeholder="z. B. 12" aria-label="Höhe am Kabelturm"></label>`}
+function restFor(it){if(it.t==="top")return 300;if(it.t!=="acc")return 180;const t=tagOf(it);if(t)return 60;const n=String(it.n||"");return /Seitheb|Bizeps/i.test(n)||(/Curl/i.test(n)&&!/Bein|Leg|Nordic/i.test(n))?60:120}
 function timerTick(){const el=$("rest");if(!el)return;const left=Math.round((TEND-Date.now())/1000);
   if(left>0){el.className="rest";el.textContent=`Pause ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;return}
   el.className="rest over";el.textContent="Pause vorbei ✓";if(left<-20){clearInterval(TT);TT=null;el.className="rest hide"}}
 function startRest(it,key){if(S.set.timer===false||TSTART.has(key))return;TSTART.add(key);TTOT=restFor(it);TEND=Date.now()+TTOT*1000;clearInterval(TT);TT=setInterval(timerTick,1000);timerTick()}
 day.addEventListener("change",e=>{const t=e.target;if(!t.dataset.k||t.dataset.f==="n")return;const w=S.ui.w,d=S.ui.d,k=t.dataset.k,s=+t.dataset.s;const it=plan(w).days[d].items.find(i=>i.k===k);if(!it)return;const q=ex(w,d,k).s[s]||{};
-  prCheck(it,w,d,s,t.dataset.f);clearTimeout(window._gc);window._gc=setTimeout(()=>goalCheck(),900);const done=!strk(it,q)&&(it.t==="acc"?!!q.rp:!!(q.w&&(q.rpe||q.mv)));if(done&&it.t!=="att")startRest(it,w+"|"+d+"|"+k+"|"+s)});
+  prCheck(it,w,d,s,t.dataset.f);clearTimeout(window._gc);window._gc=setTimeout(()=>goalCheck(),900);const done=!strk(it,q)&&(it.t==="acc"?!!q.rp:!!(q.w&&(q.rpe||q.mv)));const dS=dayStats(w,d,plan(w).days[d]);if(done&&it.t!=="att"&&dS.done<dS.tot)startRest(it,w+"|"+d+"|"+k+"|"+s)});
 document.addEventListener("click",e=>{if(e.target.id==="rest"){clearInterval(TT);TT=null;e.target.className="rest hide"}});
 day.addEventListener("input",e=>{const t=e.target;const w=S.ui.w,d=S.ui.d;
   if(t.dataset.note!==undefined){ex(w,d,t.dataset.note).note=t.value;queue("w"+w);return}
@@ -2683,7 +2700,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-132255";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-161943";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

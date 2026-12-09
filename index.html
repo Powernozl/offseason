@@ -963,6 +963,16 @@ function badgeMain(it,w,d,s,v){if(!isFinite(v))return"";const b=bestE1Before(it,
 function badgeAcc(it,w,d,st){const kg=num(st.w);if(!isFinite(kg))return"";const p=prevAcc(w,d,it);if(!p)return"";const ks=p.s.map(x=>num(x&&x.w)).filter(isFinite);if(!ks.length)return"";const m=Math.max(...ks);return kg>m?`<span class="up">+${fmt(kg-m)} kg ggü. ${pvLbl(p)}</span>`:""}
 
 /* ---------- Render: Training ---------- */
+function auHint(){if(!(typeof isSv==="function"&&isSv())||S.auHint)return"";
+  return`<div class="card auHint"><button class="lnk" data-auhx="1" aria-label="Hinweis schließen" style="float:right">✕</button><h3>Neu: deine Analyse</h3>
+  <p>Im Tab <b>„Analyse“</b> kannst du deine alten Pläne auswerten lassen – wie bei Noah: Bei welcher Satzzahl und welcher Intensität bist du am stärksten geworden?</p>
+  <ol class="ialist"><li>Alte Pläne als <b>Excel</b> (RNG-Format mit Blättern „Woche 1“ …) aufs Handy oder Tablet laden.</li>
+  <li>Analyse → <b>„Excel-Pläne hinzufügen“</b> → Dateien wählen (mehrere auf einmal geht).</li>
+  <li>Pläne mit ▲▼ <b>von alt nach neu</b> sortieren, Namen bei Bedarf ändern.</li>
+  <li>Die App rechnet sofort: e1RM-Verlauf, deine guten vs. schwachen Blöcke, Intensitätsbereiche, Varianten und deine persönlichen Learnings. Wichtig ist, dass in den Excel-Plänen Gewicht und Ist-RIR eingetragen sind.</li>
+  <li>Ab jetzt rechnen deine Trainingstage aus der App automatisch mit.</li></ol>
+  <div class="seg"><button class="btn" data-auhgo="1">Zur Analyse</button></div></div>`}
+document.addEventListener("click",ev=>{const x=ev.target.closest("[data-auhx],[data-auhgo]");if(!x)return;S.auHint=1;queue("state");if(x.dataset.auhgo)show("ana");else renderPlan()});
 function painBar(w,d){d=d||0;
   const P=plan(w),blockEnd=P.b*5,act=activePains(w,d);
   const sel=k=>{const c=painAt(k,w,d);return`<label class="pz"><span>${esc(PAIN[k].n)}</span><select data-pain="${k}"><option value="0"${c===0?" selected":""}>ok</option><option value="1"${c===1?" selected":""}>leicht</option><option value="2"${c===2?" selected":""}>deutlich</option></select></label>`};
@@ -982,7 +992,7 @@ function renderPlan(){
   $("days").innerHTML=P.days.map((dd,ix)=>{const done=dd.items.some(it=>{const e=peek(w,ix,it.k);return e&&e.s&&e.s.some(s=>s&&(s.w||s.d))});return`<button data-day="${ix}" aria-pressed="${ix===d}" class="${done?"done":""}"><b>${dd.s.replace("Tag ","T")}</b><span>${esc(dd.sh||dd.n)}</span></button>`}).join("");
   const D=P.days[d];
   const todays={},todaysBo={};
-  ACH=null;let h=dayHead(w,d,D)+painBar(w,d)+cueBox(w,d),preHead=0,doneW=[];const XI=exIndex();
+  ACH=null;let h=auHint()+dayHead(w,d,D)+painBar(w,d)+cueBox(w,d),preHead=0,doneW=[];const XI=exIndex();
   const preIt=D.items.filter(x=>x.t==="prep"),preDone=preIt.filter(x=>{const q=peek(w,d,x.k);return q&&q.s&&q.s[0]&&q.s[0].d}).length,wk=w+"|"+d,wOpen=WARM.has(wk)?WARM.get(wk):preDone<preIt.length;
   let gridOpen=0;{const vk=w+"|"+d;FRESH=VIEWK!==vk;if(FRESH){VIEWK=vk;DAO=new Set()}}
   for(const it of D.items){
@@ -2110,7 +2120,7 @@ function bdScene(b,kw){const R=bdEval(b,kw),me=bdMe(),[a,c]=b.p,A=bdProf(a),C=bd
   let m=$("bdM");if(!m){m=document.createElement("div");m.id="bdM";m.className="bdM";document.body.appendChild(m)}
   const side=(P,u)=>`<div class="bdSd ${win===u?"bdWin":lose===u?"bdLose":""}">${win===u?`<i class="bdCrown">♛</i>`:""}<div class="bdPic">${bdAv(P,"big")}${lose===u?`<b class="bdMog">MOGGED</b>`:""}</div><b class="bdNm">${esc(P.name||"?")}</b><span class="bdPts">${u===a?R.wa:R.wc}</span></div>`;
   const head=win?(win===me?"Du hast gewonnen":lose===me?"Du wurdest gemogged":"Battle entschieden"):"Unentschieden";
-  m.innerHTML=`<div class="bdIn"><button class="nb bdX" id="bdX" aria-label="Schließen">✕</button><small class="bdKw">Battle · ${bdKwLbl(kw)}</small><h2 class="bdH">${head}</h2>
+  m.innerHTML=`<div class="bdIn"><button class="nb bdX" id="bdX" aria-label="Schließen">✕</button><small class="bdKw">Battle${b.ti?" · "+esc(b.ti):""} · ${bdKwLbl(kw)}</small><h2 class="bdH">${head}</h2>
     <div class="bdVs">${side(A,a)}<b class="bdV">VS</b>${side(C,c)}</div>
     <table class="bdT"><tbody>${R.rows.map(r=>`<tr><td class="${r.win===a?"w":""}">${bdFmt(r.ct,r.x)}</td><th>${esc(bdCatLbl(r.ct))}</th><td class="${r.win===c?"w":""}">${bdFmt(r.ct,r.y)}</td></tr>`).join("")}</tbody></table>
     <p class="bdSum">${win?`<b>${esc(bdProf(win).name)}</b> holt ${Math.max(R.wa,R.wc)}:${Math.min(R.wa,R.wc)} Kategorien.`:`${R.wa}:${R.wc} – niemand mogged diese Woche.`}${R.rows.some(r=>r.x==null||r.y==null)?" (– = keine Daten mit Datum in dieser Woche)":""}</p></div>`;
@@ -2128,11 +2138,11 @@ function renderBud(){const B=$("budBody");if(!B)return;
   if(BD.reqs.length)h+=`<div class="card"><h3>Anfragen</h3>${BD.reqs.map(r=>`<div class="bdReq">${bdAv(r)}<b>${esc(r.name||"?")}</b><button class="btn" data-bdacc="${r.uid}">Annehmen</button><button class="btn sec" data-bddec="${r.uid}">Ablehnen</button></div>`).join("")}</div>`;
   const inc=BD.battles.filter(b=>b.st==="pending"&&b.to===me),act=BD.battles.filter(b=>b.st==="active"||(b.st==="pending"&&b.from===me)),done=BD.battles.filter(b=>b.st==="done").slice(0,6);
   if(inc.length||act.length||done.length){h+=`<div class="card"><h3>Battles</h3>`;
-    for(const b of inc){const o=bdProf(b.from);h+=`<div class="bdBt"><div class="bdBtH">${bdAv(o)}<b>${esc(o.name)} fordert dich heraus</b></div><p class="meta">${b.cats.map(c=>esc(bdCatLbl(c))).join(" · ")} · ${b.weeks} ${b.weeks>1?"Wochen":"Woche"} ab ${bdKwLbl(b.kw0)}</p><div class="seg"><button class="btn" data-bdbt="acc|${b.id}">Annehmen ⚔</button><button class="btn sec" data-bdbt="dec|${b.id}">Ablehnen</button></div></div>`}
+    for(const b of inc){const o=bdProf(b.from);h+=`<div class="bdBt"><div class="bdBtH">${bdAv(o)}<b>${esc(o.name)} fordert dich heraus${b.ti?" · "+esc(b.ti):""}</b></div><p class="meta">${b.cats.map(c=>esc(bdCatLbl(c))).join(" · ")} · ${b.weeks} ${b.weeks>1?"Wochen":"Woche"} ab ${bdKwLbl(b.kw0)}</p><div class="seg"><button class="btn" data-bdbt="acc|${b.id}">Annehmen ⚔</button><button class="btn sec" data-bdbt="dec|${b.id}">Ablehnen</button></div></div>`}
     for(const b of act.concat(done)){const o=bdProf(b.p.find(x=>x!==me));const run=b.st==="active"&&kw>=b.kw0&&kw<bdKwAdd(b.kw0,b.weeks);
       let live="";if(run){const R=bdEval(b,kw);live=`<table class="bdT sm"><tbody>${R.rows.map(r=>`<tr><td class="${r.win===b.p[0]?"w":""}">${bdFmt(r.ct,r.x)}</td><th>${esc(bdCatLbl(r.ct))}</th><td class="${r.win===b.p[1]?"w":""}">${bdFmt(r.ct,r.y)}</td></tr>`).join("")}</tbody></table><p class="meta">Zwischenstand ${bdKwLbl(kw)} – links ${esc(bdProf(b.p[0]).name)}, rechts ${esc(bdProf(b.p[1]).name)}. Abgerechnet wird montags.</p>`}
       const fin=[];for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>=kw)break;fin.push(k)}
-      h+=`<div class="bdBt"><div class="bdBtH">${bdAv(o)}<b>vs. ${esc(o.name)}</b><span class="meta">${b.st==="pending"?"wartet auf Annahme":b.st==="done"?"beendet":run?"läuft":"startet "+bdKwLbl(b.kw0)}</span></div>${live}${fin.length?`<div class="seg">${fin.map(k=>`<button class="btn sec" data-bdsc="${b.id}|${k}">Auswertung ${bdKwLbl(k)}</button>`).join("")}</div>`:""}</div>`}
+      h+=`<div class="bdBt"><div class="bdBtH">${bdAv(o)}<b>vs. ${esc(o.name)}${b.ti?`<small class="meta" style="display:block">${esc(b.ti)}</small>`:""}</b><span class="meta">${b.st==="pending"?"wartet auf Annahme":b.st==="done"?"beendet":run?"läuft":"startet "+bdKwLbl(b.kw0)}</span></div>${live}${fin.length>1||b.weeks>1&&fin.length?(()=>{let x=0,y=0;for(const k of fin){const w=bdEval(b,k).win;if(w===b.p[0])x++;else if(w===b.p[1])y++}return`<p class="meta"><b>Gesamtstand nach ${fin.length} von ${b.weeks} Wochen: ${esc(bdProf(b.p[0]).name)} ${x} : ${y} ${esc(bdProf(b.p[1]).name)}</b> (gewonnene Wochen)</p>`})():""}${fin.length?`<div class="seg">${fin.map(k=>`<button class="btn sec" data-bdsc="${b.id}|${k}">Auswertung ${bdKwLbl(k)}</button>`).join("")}</div>`:""}</div>`}
     h+=`</div>`}
   h+=`<div class="card"><h3>Deine Gymbuddies</h3>${BD.friends.length?"":`<p class="meta">Noch niemand – schick deinen Code oder gib einen Code ein.</p>`}<div class="bdFr">${BD.friends.map(f=>{const s=f.stats||{},W=BD.wk[f.uid+"|"+kw];return`<div class="bdF"><div class="bdFH">${bdAv(f,"mid")}<div><b>${esc(f.name||"?")}</b><span class="meta">${s.cls?"Klasse "+esc(s.cls)+" kg":""}${s.plan?" · "+esc(s.plan):""}</span></div></div>
     <div class="bdFS"><div><b>${s.tot?fmt(s.tot):"–"}</b><small>Total kg</small></div><div><b>${s.dots?fmt(s.dots):"–"}</b><small>Dots</small></div><div><b>${s.bw?fmt(s.bw):"–"}</b><small>kg Körpergew.</small></div></div>
@@ -2140,10 +2150,15 @@ function renderBud(){const B=$("budBody");if(!B)return;
     <div class="seg"><button class="btn" data-bdch="${f.uid}">⚔ Herausfordern</button><button class="lnk" data-bdrm="${f.uid}">entfernen</button></div>${BD.ch===f.uid?bdChForm(f):""}</div>`}).join("")}</div></div>`;
   B.innerHTML=h}
 function bdChForm(f){const ex=[...new Set(slotsNow(S.ui.w).map(o=>o.it.ex).filter(x=>POOL[x]&&!POOL[x].secOnly))];const kw=bdKw();
-  return`<div class="bdCh"><p class="meta">Kategorien wählen (beliebig viele). Ausgewertet wird jede Woche montags, beide sehen das Ergebnis.</p>
+  const cd=S.comp&&S.comp.date&&S.comp.date>=today()?S.comp.date:"";
+  return`<div class="bdCh"><div class="fld"><label for="bdTi">Titel (optional)</label><input id="bdTi" maxlength="40" placeholder="z. B. Bis zur LM · Diese Woche"></div>
+   <label class="bdCk bdAllCk"><input type="checkbox" id="bdAll"> <b>Alles auswählen</b> <small>alle Kategorien, „Steigerung“ und „VBT“ jeweils für Kniebeuge, Bank und Kreuzheben</small></label>
+   <p class="meta">Oder einzeln wählen (beliebig viele). Ausgewertet wird jede Woche montags, beide sehen das Ergebnis.</p>
    ${Object.keys(BD_CAT).map(c=>`<label class="bdCk"><input type="checkbox" data-bdc="${c}"${["sets","prs"].includes(c)?" checked":""}> <b>${BD_CAT[c]}</b> <small>${BD_CATD[c]}</small>${c==="pct"?`<select id="bdPctK"><option value="sq">Kniebeuge</option><option value="bp">Bankdrücken</option><option value="dl">Kreuzheben</option>${ex.map(x=>`<option value="x:${x}">${esc(exName(x))}</option>`).join("")}</select>`:c==="vbt"?`<select id="bdVbtK"><option value="sq">Kniebeuge</option><option value="bp">Bankdrücken</option><option value="dl">Kreuzheben</option></select>`:""}</label>`).join("")}
-   <div class="vaF"><label>Dauer<select id="bdWk"><option value="1">1 Woche</option><option value="2">2 Wochen</option><option value="4" selected>4 Wochen</option><option value="8">8 Wochen</option></select></label><label>Start<select id="bdSt"><option value="${kw}">diese Woche (${bdKwLbl(kw)})</option><option value="${bdKwAdd(kw,1)}">nächste Woche (${bdKwLbl(bdKwAdd(kw,1))})</option></select></label></div>
+   <div class="vaF"><label>Dauer<select id="bdWk"><option value="1">1 Woche</option><option value="2">2 Wochen</option><option value="4" selected>4 Wochen</option><option value="8">8 Wochen</option><option value="date">bis Datum …</option></select></label><label id="bdDtL" hidden>Bis (z. B. Wettkampf)<input type="date" id="bdDt" value="${cd}"></label><label>Start<select id="bdSt"><option value="${kw}">diese Woche (${bdKwLbl(kw)})</option><option value="${bdKwAdd(kw,1)}">nächste Woche (${bdKwLbl(bdKwAdd(kw,1))})</option></select></label></div>
    <p class="meta">Bei „Steigerung in %“ zählt die Übung bei beiden – wer sie nicht im Plan hat, bekommt keinen Wert.</p><button class="btn" data-bdsend="${f.uid}">Herausforderung schicken</button></div>`}
+document.addEventListener("change",ev=>{const t=ev.target;if(t.id==="bdWk"){const L=$("bdDtL");if(L)L.hidden=t.value!=="date"}
+  if(t.id==="bdAll"){for(const x of document.querySelectorAll("[data-bdc]")){x.checked=t.checked;x.disabled=t.checked}for(const id of ["bdPctK","bdVbtK"]){const e=$(id);if(e){e.disabled=t.checked;e.style.display=t.checked?"none":""}}}});
 /* Profilbild: quadratisch zuschneiden, klein speichern */
 function bdImgFile(file){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);S.prof=S.prof||{};S.prof.img=c.toDataURL("image/jpeg",.8);queue("state");bdPublish(true);renderBud()};im.src=r.result};r.readAsDataURL(file)}
 document.addEventListener("change",e=>{if(e.target.id==="bdImg"&&e.target.files[0])bdImgFile(e.target.files[0])});
@@ -2160,8 +2175,13 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.c
   const dc=t.closest("[data-bddec]");if(dc){await fs.doc("friends/"+me+"/req/"+dc.dataset.bddec).delete();await bdLoad(true);return}
   const rm=t.closest("[data-bdrm]");if(rm){if(!confirm("Gymbuddy entfernen?"))return;const u=rm.dataset.bdrm;await fs.doc("friends/"+me+"/list/"+u).delete();try{await fs.doc("friends/"+u+"/list/"+me).delete()}catch(_){}await bdLoad(true);return}
   const ch=t.closest("[data-bdch]");if(ch){BD.ch=BD.ch===ch.dataset.bdch?null:ch.dataset.bdch;renderBud();return}
-  const sd=t.closest("[data-bdsend]");if(sd){const to=sd.dataset.bdsend,cats=[...document.querySelectorAll("[data-bdc]:checked")].map(x=>{const c=x.dataset.bdc;return c==="pct"?{c,k:$("bdPctK").value}:c==="vbt"?{c,k:$("bdVbtK").value}:{c}});if(!cats.length){toast("Mindestens eine Kategorie","");return}
-    await fs.collection("battles").add({from:me,to,p:[me,to],cats,weeks:+$("bdWk").value,kw0:$("bdSt").value,st:"pending",t:Date.now()});BD.ch=null;bdPublish(true);await bdLoad(true);toast("Herausforderung geschickt ⚔","");return}
+  const sd=t.closest("[data-bdsend]");if(sd){const to=sd.dataset.bdsend;let cats;
+    if($("bdAll")&&$("bdAll").checked)cats=[{c:"sets"},{c:"prs"},{c:"dots"},{c:"goal"},...["sq","bp","dl"].map(k=>({c:"pct",k})),...["sq","bp","dl"].map(k=>({c:"vbt",k}))];
+    else cats=[...document.querySelectorAll("[data-bdc]:checked")].map(x=>{const c=x.dataset.bdc;return c==="pct"?{c,k:$("bdPctK").value}:c==="vbt"?{c,k:$("bdVbtK").value}:{c}});if(!cats.length){toast("Mindestens eine Kategorie","");return}
+    const kw0=$("bdSt").value;let weeks=+$("bdWk").value;
+    if($("bdWk").value==="date"){const dv=$("bdDt").value;if(!dv){toast("Bitte ein Datum wählen","");return}const end=bdKw(new Date(dv+"T12:00:00"));if(end<kw0){toast("Datum liegt vor dem Start","");return}weeks=1;while(bdKwAdd(kw0,weeks-1)<end&&weeks<60)weeks++}
+    const ti=($("bdTi")&&$("bdTi").value.trim())||"";
+    await fs.collection("battles").add({from:me,to,p:[me,to],cats,weeks,kw0,st:"pending",t:Date.now(),...(ti?{ti}:{})});BD.ch=null;bdPublish(true);await bdLoad(true);toast("Herausforderung geschickt ⚔","");return}
   const bt=t.closest("[data-bdbt]");if(bt){const[a,id]=bt.dataset.bdbt.split("|");const b=BD.battles.find(x=>x.id===id);if(!b)return;if(a==="acc"){let kw0=b.kw0;if(kw0<bdKw())kw0=bdKw();await fs.doc("battles/"+id).update({st:"active",kw0});bdPublish(true)}else await fs.doc("battles/"+id).update({st:"declined"});await bdLoad(true);return}
   const sc=t.closest("[data-bdsc]");if(sc){const[id,k]=sc.dataset.bdsc.split("|");const b=BD.battles.find(x=>x.id===id);if(b)bdScene(b,k);return}
   }catch(x){console.warn(x);toast("Ging gerade nicht",x&&x.code==="permission-denied"?"Datenbank-Regeln fehlen noch":"Verbindung prüfen")}});
@@ -2918,7 +2938,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-194451";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-195445";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

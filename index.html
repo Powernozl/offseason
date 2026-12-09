@@ -200,6 +200,11 @@ body.mdOn{overflow:hidden}
 .lmB{position:relative;height:16px;border-radius:4px;background:var(--soft);overflow:visible}.lz{position:absolute;top:0;bottom:0}.lz.mv{background:transparent}.lz.mm{background:color-mix(in srgb,#888 30%,transparent)}.lz.me{background:color-mix(in srgb,#d9a23a 45%,transparent)}.lz.ma{background:color-mix(in srgb,#3e9b62 60%,transparent)}.lz.mr{background:color-mix(in srgb,#e07a2e 45%,transparent)}.lz.ov{background:color-mix(in srgb,#c8262c 30%,transparent)}
 .lmP,.lmD{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--fg);box-shadow:0 0 0 1.5px var(--bg)}.lmD{background:var(--acc);top:3px;bottom:3px;width:8px;margin-left:-4px;border-radius:50%}.lmP.st,.lmD.st{position:static;display:inline-block;height:12px}.lmD.st{width:8px;height:8px}
 .mWarn{font-size:13.5px;padding:8px 10px;border-left:3px solid #d9a23a;background:color-mix(in srgb,#d9a23a 10%,transparent);margin:8px 0}.musMore summary{font-weight:700;cursor:pointer;padding:6px 0}
+.wsiSeg{display:flex;gap:0;margin:8px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.wsiSeg button{flex:1;min-height:40px;border:0;background:var(--soft);color:var(--fg);font-weight:600;font-size:13.5px;padding:0 6px}.wsiSeg button+button{border-left:1px solid var(--line)}.wsiSeg button.on{background:var(--acc);color:#fff}
+.wsiBig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}.wsiBig div{background:var(--soft);border-radius:10px;padding:8px 10px}.wsiBig small{display:block;font-size:12px;color:var(--mut)}.wsiBig b{display:block;font:400 40px/1.05 var(--cond)}.wsiBig span{font-size:12.5px;color:var(--mut)}
+.wsiSvg{width:100%;height:auto;display:block;margin-top:6px}.wsiLeg{margin-top:2px}
+.wsiNx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}.wsiNx div{border:1px solid var(--line);border-radius:8px;padding:6px}.wsiNx small{display:block;font-size:11.5px;color:var(--mut)}.wsiNx b{display:block;font-size:14px}.wsiNx em{font-style:normal;font-size:12px;color:var(--acc)}
+.wsiH{margin:14px 0 4px;font:400 18px var(--cond);text-transform:uppercase}.wsiMs div{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.wsiMs em{font-style:normal;font-size:12.5px;color:var(--mut);min-width:64px;text-align:right}.wsiMs .ok span{color:#3e9b62;font-weight:600}
 .musH{display:flex;justify-content:space-between;align-items:center;gap:8px}.musH{flex-wrap:wrap}.musH h3{margin:0}.musNav{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .musL{display:grid;gap:6px;margin:10px 0}.musR{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13.5px}.musR i{position:relative;height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.musR s{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.musR s.pl{background:color-mix(in srgb,var(--acc) 28%,transparent)}.musR s.dn{background:var(--acc)}.musR em{font-style:normal;font-weight:700;text-align:right}.musR em small{font-weight:400;color:var(--mut)}
 
@@ -1602,7 +1607,7 @@ function renderSaison(){const c=curCyc(),comp=S.comp||{},cd=pDate(comp.date),now
     <p>In-Season-Start (15 Wochen, Wettkampf in Woche 15): <b>${fDate(st)}</b>${stD>0?` – in ${stD} Tagen`:stD===0?" – heute":` – vor ${-stD} Tagen`}</p>`;
     if(!isIn())h+=`<div class="seg"><button class="btn" data-newin="in5|${today()>=fISO(st)?today():fISO(st)}">In-Season 5 Tage anlegen</button><button class="btn sec" data-newin="in4|${today()>=fISO(st)?today():fISO(st)}">In-Season 4 Tage anlegen</button></div><p class="meta">Der aktuelle Plan wird dabei archiviert.</p>`}
   h+=`</details>`;
-  const wH=h;h=subNav([["sec-total","Total"],["sec-ziele","Ziele"],["sec-norm","Norm & Rang"],["sec-lrec","Rekorde"],["sec-meets","Wettkämpfe"],["sec-cal","Kalender"],["sec-wk","Nächster WK"],["sec-vp","Versuche"]])+tH+zH+nH+lrecBox(SEX(),normCls())+meetsCard()+calBox()+wH+mdCard()+vpBox();
+  const wH=h;h=subNav([["sec-total","Total"],["sec-ziele","Ziele"],["sec-wsi","Wo stehe ich"],["sec-norm","Norm & Rang"],["sec-lrec","Rekorde"],["sec-meets","Wettkämpfe"],["sec-cal","Kalender"],["sec-wk","Nächster WK"],["sec-vp","Versuche"]])+tH+zH+wsiCard()+nH+lrecBox(SEX(),normCls())+meetsCard()+calBox()+wH+mdCard()+vpBox();
   $("saisonBody").innerHTML=h;renderPlans();setTimeout(rankCheck,350)}
 function renderPlans(){const el=$("plansBody");if(!el)return;const c=curCyc(),now=new Date();now.setHours(0,0,0,0);let h="";const st=pDate(c.start),nowW=st?Math.floor((now-st)/6048e5)+1:null;
   h+=`<div class="card"><h3>Aktueller Plan</h3><div class="fld"><label for="pN">Name</label><input id="pN" data-cyc="name" value="${esc(c.name||"")}"></div><div class="fld"><label>Typ</label><span>${esc(PT[c.plan||"off5"].n)}</span></div><div class="fld"><label for="pS">Start (Montag Woche 1)</label><input id="pS" type="date" data-cyc="start" value="${esc(c.start||"")}"></div>
@@ -2473,6 +2478,47 @@ function musCard(){const w=MUSW||S.ui.w||1,{R,un}=musWeek(w),DR=musDirect(w),ks=
    <div class="musL">${ks.map(k=>{const r=R[k];return`<div class="musR"><span>${MUSN[k]}</span><i><s class="pl" style="width:${r.p/mx*100}%"></s><s class="dn" style="width:${r.d/mx*100}%"></s></i><em>${f1(r.d)}<small> / ${f1(r.p)}</small></em></div>`}).join("")||`<p class="meta">Keine Sätze in dieser Woche.</p>`}</div>
    <p class="meta">Dunkel = erledigt, hell = geplant. Hier zählt jeder Satz für den Hauptmuskel 1 und für Mithelfer 0,5 (Kniebeuge: Quadrizeps und Gesäß je 1, Adduktoren und unterer Rücken je 0,5). Aufwärmen/Prehab zählt nicht.${un.length?" Ohne Zuordnung: "+esc(un.slice(0,4).join(", "))+(un.length>4?" …":"")+".":""}</p></details></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-musw]");if(!b)return;const P=curPlan&&PT[curPlan()],max=15;MUSW=Math.min(max,Math.max(1,(MUSW||S.ui.w||1)+ +b.dataset.musw));const el=$("musBody");if(el)el.innerHTML=musCard()});
+/* ---------- Wo stehe ich? (OpenIPF-Ranglisten, wöchentlich per GitHub-Job aktualisiert) ---------- */
+let OPLS=null,OPLS_L=0;
+function oplsLoad(){if(OPLS||OPLS_L)return;OPLS_L=1;fetch("data/opl.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{OPLS=j||{};if(tab==="saison"){const el=$("wsiBody");if(el)el.innerHTML=wsiInner()}}).catch(()=>{OPLS={}})}
+function wsiRank(G,v){let above=0,n=0;for(const[x,c]of G){n+=c;if(x>v+1e-9)above+=c}return{r:above+1,n,top:n?(above+1)/n*100:NaN}}
+function wsiAt(G,pct){const n=G.reduce((a,b)=>a+b[1],0),k=Math.max(1,Math.ceil(n*pct/100));let s=0;for(const[x,c]of G){s+=c;if(s>=k)return x}return NaN}
+function wsiMine(){const bw=num(S.set.bw);let tot=NaN,dots=NaN;for(const m of(S.meets||[])){if(!isIPF(m))continue;const c=meetCalc(m);if(isFinite(c.tot)&&!(c.tot<=tot))tot=c.tot;if(isFinite(c.dots)&&!(c.dots<=dots))dots=c.dots}
+  const E=bestAll(),et=["sq","bp","dl"].every(l=>isFinite(E[l]))?r05(E.sq+E.bp+E.dl):NaN,ed=isFinite(et)&&isFinite(bw)?dotsOf(et,bw):NaN;return{tot,dots,et,ed}}
+const fmtN=n=>Number(n).toLocaleString("de-DE");
+function wsiInner(){const W=S.wsi||{},sc=W.sc||"bvdk",mt=W.mt||"cls",pd=W.pd||"a",sex=SEX(),cls=normCls(),SX=sex==="w"?"F":"M";
+  if(!OPLS){oplsLoad();return`<p class="meta">Lade Ranglisten …</p>`}
+  if(!OPLS.g)return`<p class="meta">Die Ranglisten-Daten sind hier nicht verfügbar. In der installierten App (powernozl.github.io/offseason) werden sie wöchentlich aktualisiert.</p>`;
+  const key=`${SX}|${sc}|${mt==="cls"?cls:"all"}|${pd}`,G=OPLS.g[key]||[],M=wsiMine(),v=mt==="cls"?M.tot:M.dots,ve=mt==="cls"?M.et:M.ed,u=mt==="cls"?"kg":"DOTS",cl=cls.includes("+")?"+"+cls.replace("+",""):"−"+cls;
+  const seg=(k,opts)=>`<div class="wsiSeg">${opts.map(([val,lab])=>`<button class="${(W[k]||opts[0][0])===val?"on":""}" data-wsi="${k}|${val}">${lab}</button>`).join("")}</div>`;
+  let h=seg("sc",[["bvdk","BVDK"],["ipf","IPF weltweit"]])+seg("mt",[["cls",cl+" kg · Total"],["all",(sex==="w"?"alle Frauen":"alle Männer")+" · DOTS"]])+seg("pd",[["a","alle Jahre"],["y","letzte 12 Monate"]]);
+  if(!G.length)return h+`<p class="meta">Keine Daten für diese Auswahl.</p>`;
+  const R=isFinite(v)?wsiRank(G,v):null,RE=isFinite(ve)?wsiRank(G,ve):null,N=G.reduce((a,b)=>a+b[1],0);
+  h+=`<div class="wsiBig"><div><small>Dein Platz</small><b>${R?fmtN(R.r)+".":"–"}</b><span>von ${fmtN(N)} Hebern</span></div><div><small>Das sind die besten</small><b>${R?(R.top<1?fmt(Math.round(R.top*10)/10):fmt(Math.round(R.top*10)/10))+" %":"–"}</b><span>${R?"mit "+fmt(v)+" "+u:"noch kein IPF-Wettkampf eingetragen"}</span></div></div>`;
+  /* Histogramm */
+  const step=mt==="cls"?25:10,hiV=G[0][0],loV=wsiAt(G,99.5),bins=new Map();for(const[x,c]of G){if(x<loV)continue;const b=Math.floor(x/step)*step;bins.set(b,(bins.get(b)||0)+c)}
+  const B0=Math.floor(loV/step)*step,B1=Math.floor(hiV/step)*step,nb=Math.round((B1-B0)/step)+1,mx=Math.max(...bins.values()),Wd=340,Hg=150,pl=6,pr=6,bw=(Wd-pl-pr)/nb,X=x=>pl+(x-B0)/(B1+step-B0)*(Wd-pl-pr);
+  let svg=`<svg class="wsiSvg" viewBox="0 0 ${Wd} ${Hg+34}" role="img" aria-label="Verteilung">`;
+  for(let i=0;i<nb;i++){const b=B0+i*step,c=bins.get(b)||0,hh=c/mx*(Hg-14);const mine=isFinite(v)&&v>=b&&v<b+step;svg+=`<rect x="${(pl+i*bw+.5).toFixed(1)}" y="${(Hg-hh).toFixed(1)}" width="${Math.max(1,bw-1).toFixed(1)}" height="${hh.toFixed(1)}" fill="${mine?"var(--acc)":isFinite(v)&&b>=v?"#c9bfae":"#6b655c"}"/>`}
+  for(const p of[10,5,1]){const t=wsiAt(G,p);if(!isFinite(t))continue;const x=X(t);svg+=`<line x1="${x}" x2="${x}" y1="6" y2="${Hg}" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="${x}" y="${p===1?14:p===5?26:38}" font-size="10" fill="var(--mut)" text-anchor="${p===10||x>Wd-40?"end":"start"}" dx="${p===10||x>Wd-40?-3:3}">Top ${p} %</text>`}
+  if(isFinite(ve)&&ve>=B0){const x=X(ve);svg+=`<line x1="${x}" x2="${x}" y1="0" y2="${Hg}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 3"/>`}
+  if(isFinite(v)&&v>=B0){const x=X(v);svg+=`<line x1="${x}" x2="${x}" y1="0" y2="${Hg+4}" stroke="var(--acc)" stroke-width="3"/><text x="${x}" y="${Hg+16}" font-size="11" font-weight="700" fill="var(--acc)" text-anchor="middle">Du</text>`}
+  const tk=[];const ts=step*(nb>30?8:4);for(let t=Math.ceil(B0/ts)*ts;t<=B1+step;t+=ts)tk.push(t);svg+=tk.map(t=>`<text x="${X(t)}" y="${Hg+30}" font-size="10" fill="var(--mut)" text-anchor="middle">${fmt(t)}</text>`).join("")+`</svg>`;
+  h+=svg+`<p class="meta wsiLeg">Balken = Anzahl Heber je ${step} ${u}, hell = vor dir. Durchgezogen: dein bestes IPF-Ergebnis${isFinite(ve)?`, gestrichelt: dein Trainings-e1RM (${fmt(ve)} ${u}${RE?" → Platz "+fmtN(RE.r)+", Top "+fmt(Math.round(RE.top*10)/10)+" %":""})`:""}. Die schwächsten 0,5 % sind ausgeblendet.</p>`;
+  /* Nächste Schwellen */
+  const nx=[[50,"Top 50 %"],[25,"Top 25 %"],[10,"Top 10 %"],[5,"Top 5 %"],[1,"Top 1 %"],[0,"Platz 1"]].map(([p,l])=>({l,t:p?wsiAt(G,p):G[0][0]})).filter(x=>isFinite(x.t)&&(!isFinite(v)||x.t>v));
+  if(nx.length)h+=`<div class="wsiNx">${nx.slice(0,4).map(x=>`<div><small>${x.l}</small><b>ab ${fmt(x.t)} ${u}</b>${isFinite(v)?`<em>noch ${fmt(Math.round((x.t-v)*10)/10)}</em>`:""}</div>`).join("")}</div>`;
+  /* BVDK-Meilensteine (nur Klasse/Total) */
+  if(mt==="cls"){const n=NORM[sex][cls],D=(OPLS.dm||{})[SX+"|"+cls],LA=((LREC[sex]||{}).Aktive||{}).c||{},lr=(LA[cls]||{}).tot,ms=[];
+    if(isFinite(n))ms.push(["DM-Norm (Aktive Classic)",n]);
+    if(D&&D.t.length){if(D.t[7])ms.push([`Top 8 bei der letzten DM (${D.date.slice(0,4)})`,D.t[7]]);if(D.t[2])ms.push([`DM-Podest (${D.date.slice(0,4)}: Platz 3)`,D.t[2]]);ms.push([`Deutscher Meister ${D.date.slice(0,4)}`,D.t[0]])}
+    if(lr&&isFinite(lr[0]))ms.push(["Landesrekord Schleswig-Holstein",lr[0]]);
+    ms.sort((a,b)=>a[1]-b[1]);
+    if(ms.length)h+=`<h4 class="wsiH">BVDK-Meilensteine ${cl} kg</h4><div class="wsiMs">${ms.map(([l,t])=>{const ok=isFinite(M.tot)&&M.tot>=t;return`<div class="${ok?"ok":""}"><span>${ok?"✓ ":""}${esc(l)}</span><b>${fmt(t)} kg</b><em>${ok?"geschafft":isFinite(M.tot)?"noch "+fmt(Math.round((t-M.tot)*10)/10):""}</em></div>`}).join("")}</div>`}
+  h+=`<p class="meta">Quelle: OpenPowerlifting, nur IPF-Verbände, Classic, je Heber das beste Ergebnis, ohne Disqualifikationen. Datenstand ${OPLS.date?fDate(pDate(OPLS.date)):"?"}, wird montags automatisch aktualisiert. Platz bezieht sich auf alle, die je in dieser Auswahl angetreten sind – nicht nur aktive Heber (dafür „letzte 12 Monate“).</p>`;
+  return h}
+function wsiCard(){return`<details class="card fx wsiC" id="sec-wsi" data-fs="wsi"${foldO("wsi",true)?" open":""}><summary><h3>Wo stehe ich?</h3><small>${OPLS&&OPLS.g?"Platz & Prozent":"OpenPowerlifting"}</small></summary><div id="wsiBody">${wsiInner()}</div></details>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wsi]");if(!b)return;const[k,v]=b.dataset.wsi.split("|");S.wsi=S.wsi||{};S.wsi[k]=v;queue("state");const el=$("wsiBody");if(el)el.innerHTML=wsiInner()});
 /* Oberfläche */
 function renderBud(){const B=$("budBody");if(!B)return;BD.unread=0;{const tb=document.querySelector('#tabs button[data-tab="bud"]');if(tb)delete tb.dataset.badge}
   if(!bdOn()){B.innerHTML=`<div class="card"><h3>Gymbuddies</h3><p>Freunde, Profile und Battles gibt es in der installierten App mit Konto (<b>powernozl.github.io/offseason</b>). Hier in der Claude-Version gibt es kein gemeinsames Konto.</p></div>`;return}
@@ -3316,7 +3362,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-234812";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-004520";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

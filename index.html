@@ -551,8 +551,9 @@ const PRE={
 const DEFPRE=[["hipExt","hipAir","legIso"],["bandIR","floorSlide","hipExt","hipAir","erBand","scapPU"],["bandIR","floorSlide","hipExt","hipAir"],["bandIR","floorSlide","hipExt","hipAir","legIso"],["hipExt","hipAir"]];
 function preList(w,d){const L=((S.pre||{})[preKey(w,d)])||[];let ids=defPre(w,d);for(const e of L)if(e.w<=w)ids=e.ids;return ids.filter(i=>PRE[i])}
 function setPre(d,ids){const w=S.ui.w,K=preKey(w,d);S.pre=S.pre||{};const L=(S.pre[K]||[]).filter(e=>e.w<w);L.push({w,ids});S.pre[K]=L;queue("state")}
-function curEx(w,slot){const L=((S.swap||{})[slot])||[];let ex=null;for(const e of L)if(e.w<=w)ex=e.ex;return ex}
-function setSwap(slot,ex){const w=S.ui.w;S.swap=S.swap||{};const L=(S.swap[slot]||[]).filter(e=>e.w<w);L.push({w,ex});S.swap[slot]=L;queue("state")}
+const swKey=slot=>curPlan()==="off5t"?"off5t:"+slot:slot;
+function curEx(w,slot){const L=((S.swap||{})[swKey(slot)])||[];let ex=null;for(const e of L)if(e.w<=w)ex=e.ex;return ex}
+function setSwap(slot,ex){const w=S.ui.w,K=swKey(slot);S.swap=S.swap||{};const L=(S.swap[K]||[]).filter(e=>e.w<w);L.push({w,ex});S.swap[K]=L;queue("state")}
 const isBW=it=>!!(POOL[it.ex]&&POOL[it.ex].bw);
 /* Leistung je Übung über alle Wochen */
 function exIndex(){const I={};
@@ -677,6 +678,7 @@ function applyPain(it,pains){
   let x={...it};
   for(const p of pains){const D=PAIN[p.k];const sk=x.pk||x.slot||x.k;const hit=(x.lift&&D.lifts.includes(x.lift))||D.acc.includes(sk)||(D.swap[sk]);
     if(!hit||x.t==="prep"||x.t==="att")continue;
+    const pex=(S.painEx||{})[p.k]||[];if(pex.length&&((x.lift&&pex.includes(x.lift)&&!D.acc.includes(sk)&&!D.swap[sk])||(pex.includes("dl")&&sk==="iDlVol")))continue;
     x.pain=(x.pain?x.pain+", ":"")+D.n+(p.lvl===2?" (deutlich)":" (leicht)");
     if(x.t==="top"||x.t==="bo"||x.t==="var"){x.rir=Math.min(5,x.rir+(p.lvl===2?2:1));if(x.t!=="top"&&(p.lvl===2||x.t==="var"))x.sets=Math.max(1,x.sets-1)}
     if(x.t==="acc"){x.sets=Math.max(1,x.sets-1);if(p.lvl===2)x.rpeR="6–7"}
@@ -884,7 +886,7 @@ function painBar(w){
   const P=plan(w),blockEnd=P.b*5,act=activePains(w);
   const sel=k=>{const c=(S.pain&&S.pain[k]&&w>=S.pain[k].from&&w<=S.pain[k].to)?S.pain[k].lvl:0;return`<label class="pz"><span>${esc(PAIN[k].n)}</span><select data-pain="${k}"><option value="0"${c===0?" selected":""}>ok</option><option value="1"${c===1?" selected":""}>leicht</option><option value="2"${c===2?" selected":""}>deutlich</option></select></label>`};
   return`<details class="painbox"${act.length?" open":""}><summary>${act.length?"Angepasst wegen: "+esc(act.map(a=>PAIN[a.k].n+(a.lvl===2?" (deutlich)":" (leicht)")).join(", ")):"Belastung anpassen"}</summary>
-  <div class="pgrid">${Object.keys(PAIN).map(sel).join("")}</div>
+  <div class="pgrid">${Object.keys(PAIN).map(sel).join("")}</div>${act.some(a=>a.k==="hip")?`<label class="pz" style="margin-top:8px"><span>Hüfte: Kreuzheben</span><select data-painex="hip|dl"><option value="1"${((S.painEx||{}).hip||[]).includes("dl")?"":" selected"}>mit anpassen</option><option value="0"${((S.painEx||{}).hip||[]).includes("dl")?" selected":""}>nicht betroffen</option></select></label>`:""}
   <p class="meta">Gilt ab Woche ${w} bis Blockende (Woche ${blockEnd}). Leicht: RPE −1 und 1 Satz weniger bei betroffenen Übungen. Deutlich: RPE −2, weniger Sätze, schonendere Ersatzübungen.</p></details>`}
 
 function stagNote(I,it){if(!it.ex)return"";const st=exStat(I,it.ex);if(st.maxed)return`<div class="stag">Als ausgereizt markiert – Zeit zu wechseln?</div>`;return st.stag?`<div class="stag">Seit 3 Einheiten keine Steigerung – ausgereizt? Zeit zu wechseln.</div>`:""}
@@ -1196,10 +1198,11 @@ function defPreIn(pt,w,d){const D=DEFPRE;if(w===15)return[D[3],D[2],D[0]][d]||[]
 const IN_VG={sqT:"sqP",bpT:"dbench",dlT:"sumoP",bpV:"bpP"};
 const BIG_GOAL={lift:"bp",mult:2,n:"Bank: doppeltes Körpergewicht"};
 /* ---------- Pläne & Zyklen ---------- */
-const PT={off5:{n:"Off-Season · 5 Tage"},in5:{n:"In-Season · 5 Tage"},in4:{n:"In-Season · 4 Tage"}};
+const PT={off5:{n:"Off-Season · 5 Tage"},off5t:{n:"Off-Season · Testplan (Learnings)"},in5:{n:"In-Season · 5 Tage"},in4:{n:"In-Season · 4 Tage"}};
 const curCyc=()=>{const C=S.cycles||[];return C.find(c=>c.id===(S.cur||1))||{id:1,plan:"off5",name:"Off-Season"}};
 const curPlan=()=>curCyc().plan||"off5";
-const isIn=()=>curPlan()!=="off5";
+const isOffP=p=>p==="off5"||p==="off5t";
+const isIn=()=>!isOffP(curPlan());
 const INBLOCK={1:{n:"Block 1 · Volumen",d:"Volumen sammeln, Technik-Varianten, Singles locker."},2:{n:"Block 2 · Intensivierung",d:"Singles werden schwerer, Volumen bleibt."},3:{n:"Block 3 · Peaking",d:"Singles bis RPE 9+, Volumen sinkt – Wettkampfgefühl aufbauen."},4:{n:"Taper · Wettkampfwoche",d:"Wenig Volumen, frisch werden – am Ende wartet der Wettkampf."}};
 const wkey=(c,w)=>(c||1)===1?"w"+w:"c"+c+"w"+w;
 const INMAIN={"Kniebeuge (Comp Stil)":["sq","comp"],"COMP SQUAT":["sq","comp"],"Bankdrücken (Comp Stil)":["bp","comp"],"COMP BENCH":["bp","comp"],"KREUZHEBEN (CONV)":["dl","comp"],"COMP DEADLIFT":["dl","comp"],"Kniebeuge (Technik Variation)":["sq","tech"],"Bankdrücken (Technik Variation)":["bp","tech"],"Kreuzheben (Technik Variation)":["dl","tech"],"Bankdrücken (Volumen Variante)":["bp","volv"]};
@@ -1233,8 +1236,8 @@ function inName(lifts,roles){const V={sq:"Beugen",bp:"Drücken",dl:"Heben"},T={s
   const by=r=>lifts.filter(l=>roles[l]===r),C=by("comp"),Te=by("tech"),Vo=by("volv"),P=[];
   if(C.length)P.push("Schweres "+C.map(l=>V[l]).join(" & "));if(Te.length)P.push(Te.length>1?Te.map(l=>T[l]+"-").join(" & ").replace(/-$/,"")+"-Technik":T[Te[0]]+"-Technik");if(Vo.length)P.push(Vo.map(l=>T[l]).join("/")+"-Volumen");
   const f=lifts[0];return{n:P.join(" · "),sh:V[f]+(lifts.length>1?" +":"")}}
-function preKey(w,d){return curPlan()==="off5"?d:curPlan()+":"+(w===15?"t":"")+d}
-function defPre(w,d){return curPlan()==="off5"?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
+function preKey(w,d){return curPlan()==="off5"?d:curPlan()==="off5t"?"off5t:"+d:curPlan()+":"+(w===15?"t":"")+d}
+function defPre(w,d){return isOffP(curPlan())?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
 let CLC={};
 function cueLiftOf(w,d){const k=curPlan()+w+"|"+d;if(k in CLC)return CLC[k];const D=plan(w).days[d];const it=D&&(D.items.find(x=>x.t==="top")||D.items.find(x=>x.lift));return CLC[k]=it?it.lift:null}
 async function loadCycle(){const c=S.cur||1;for(let w=1;w<=15;w++){W[w]={};const v=lsLoad(wkey(c,w));if(v)W[w]=v}
@@ -1371,14 +1374,26 @@ function renderPlans(){const el=$("plansBody");if(!el)return;const c=curCyc(),no
    ${st?`<p class="meta">${nowW>=1&&nowW<=15?"Laut Kalender bist du in Woche "+nowW+".":nowW<1?"Startet in "+Math.round((st-now)/864e5)+" Tagen.":"Plan-Zeitraum ist vorbei."} Woche 15 endet am ${fDate(addDays(st,15*7-1))}.</p>`:""}
    <h4 class="sub">Wochen</h4>${weekDots()}<p class="meta">Gefüllt = Woche trainiert, Rahmen = laut Kalender jetzt, gestrichelt = Deload.</p>
    <h4 class="sub">Export</h4><div class="seg"><button class="btn sec" data-exp="xlsx">Excel</button><button class="btn sec" data-exp="pdf">PDF-Zusammenfassung</button></div><button class="btn sec" data-expcsv="1" style="width:100%;margin-top:6px">Tabelle kopieren (für Excel/Numbers)</button><p class="meta" id="expMsg"></p></div>`;
-  h+=`<div class="card"><h3>Neuen Plan starten</h3><div class="fld"><label for="nT">Plan</label><select id="nT">${Object.keys(PT).map(k=>`<option value="${k}"${NEWC&&NEWC.t===k?" selected":""}>${esc(PT[k].n)}</option>`).join("")}</select></div><div class="fld"><label for="nS">Start</label><input id="nS" type="date" value="${NEWC?esc(NEWC.s):today()}"></div><div class="fld"><label for="nN">Name</label><input id="nN" placeholder="z. B. In-Season LM 2027" value="${NEWC?esc(NEWC.n):""}"></div>
+  if(iaOwner()&&curPlan()==="off5"&&!(S.cycles||[]).some(x=>x.plan==="off5t"))h+=`<div class="card"><h3>Testplan anlegen</h3><p class="meta">Legt eine exakte Kopie dieses Plans als neuen Plan an – inklusive aller schon eingetragenen Trainingstage, Übungswechsel, Extras und Aufwärmen. Der aktuelle Plan bleibt unter „Alle Pläne“ gespeichert und lässt sich jederzeit wieder öffnen. Änderungen nach den Learnings kommen danach nur in den Testplan.</p><button class="btn" id="tpGo">${TPC?"Wirklich anlegen? Nochmal tippen":"Testplan anlegen"}</button></div>`;
+  h+=`<div class="card"><h3>Neuen Plan starten</h3><div class="fld"><label for="nT">Plan</label><select id="nT">${Object.keys(PT).filter(k=>k!=="off5t").map(k=>`<option value="${k}"${NEWC&&NEWC.t===k?" selected":""}>${esc(PT[k].n)}</option>`).join("")}</select></div><div class="fld"><label for="nS">Start</label><input id="nS" type="date" value="${NEWC?esc(NEWC.s):today()}"></div><div class="fld"><label for="nN">Name</label><input id="nN" placeholder="z. B. In-Season LM 2027" value="${NEWC?esc(NEWC.n):""}"></div>
    <button class="btn" id="nGo">${NEWC?"Wirklich? Aktueller Plan wird archiviert – nochmal tippen":"Plan starten"}</button></div>`;
   const C=(S.cycles&&S.cycles.length?S.cycles:[c]).slice().reverse();
   h+=`<div class="card"><h3>Alle Pläne</h3>${C.map(x=>`<div class="prow"><div><b>${esc(x.name||PT[x.plan].n)}</b><div class="meta">${esc(PT[x.plan||"off5"].n)}${x.start?" · ab "+fDate(pDate(x.start)):""}${x.end?" · bis "+fDate(pDate(x.end)):""}</div></div>${x.id===(S.cur||1)?`<span class="src0">aktiv</span>`:`<button class="btn sec sm" data-open="${x.id}">Öffnen</button>`}</div>`).join("")}<p class="meta">Öffnen wechselt die Ansicht – Export geht immer für den gerade geöffneten Plan.</p></div>`;
   el.innerHTML=h}
-let NEWC=false;
+let NEWC=false,TPC=false;
+async function mkTestPlan(){await flushAll();const old=curCyc(),cp={};
+  for(let w=1;w<=15;w++){const src=W[w]||{};const o={};for(const k of Object.keys(src)){if(k[0]==="_")continue;const e=src[k];if(e&&typeof e==="object"&&((e.s||[]).some(q=>q&&Object.keys(q).some(f=>q[f]!==""&&q[f]!==false&&q[f]!=null))||e.note))o[k]=JSON.parse(JSON.stringify(e))}if(Object.keys(o).length)cp[w]=o}
+  for(let w=1;w<=15;w++)if(cp[w])queue("w"+w);await flushAll();
+  S.extra=S.extra||[];let id=S.extra.reduce((a,e)=>Math.max(a,e.id),0);const xm={};for(const e of S.extra.filter(e=>(e.plan||"off5")==="off5")){xm[e.id]=++id;S.extra.push({...e,id,plan:"off5t"})}
+  for(const w in cp){const o={};for(const k of Object.keys(cp[w])){const m=k.match(/^(\d+)-x(\d+)(~.*)?$/);o[m&&xm[m[2]]?m[1]+"-x"+xm[m[2]]+(m[3]||""):k]=cp[w][k]}cp[w]=o}
+  S.pre=S.pre||{};for(let d=0;d<5;d++)if(S.pre[d])S.pre["off5t:"+d]=JSON.parse(JSON.stringify(S.pre[d]));
+  S.swap=S.swap||{};for(const k of Object.keys(S.swap))if(!k.includes(":"))S.swap["off5t:"+k]=JSON.parse(JSON.stringify(S.swap[k]));
+  await newCycle("off5t",old.start||fISO(mondayOf(new Date())),"Testplan nach Learnings");
+  for(const w in cp){W[w]=W[w]||{};Object.assign(W[w],cp[w]);queue("w"+w)}
+  queue("state");await flushAll()}
 const fISO=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-document.addEventListener("click",async e=>{const t=e.target.closest("#gAdd,[data-gdel],[data-newin],#nGo,[data-open],[data-exp]");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest("#gAdd,[data-gdel],[data-newin],#nGo,#tpGo,[data-open],[data-exp]");if(!t)return;
+  if(t.id==="tpGo"){if(!TPC){TPC=true;renderSaison();return}TPC=false;await mkTestPlan();show("plan");toast("Testplan angelegt","Alter Plan liegt unter Mission → Alle Pläne");return}
   if(t.id==="gAdd"){const kg=num($("gK").value),l=$("gL").value;if(!isFinite(kg))return;S.goals=S.goals||[];const rc=$("gR").value,mx=$("gM").value==="x"&&l!=="dots",G={id:Date.now(),lift:l,kg,n:$("gN").value.trim()||(rc?lnOf(l):mx?lnOf(l)+" "+fmt(kg)+" × KG":lnOf(l)+" "+fmt(kg)+" "+UN(l))};if(mx){G.mult=kg;delete G.kg}if(rc)G.rec=rc;S.goals.push(G);queue("state");renderSaison();return}
   if(t.dataset.gdel){S.goals=(S.goals||[]).filter(g=>String(g.id)!==t.dataset.gdel);queue("state");renderSaison();return}
   if(t.dataset.newin){const[p,s]=t.dataset.newin.split("|");await newCycle(p,s,PT[p].n+((S.comp||{}).name?" · "+S.comp.name:""));show("plan");return}
@@ -2639,6 +2654,7 @@ day.addEventListener("change",e=>{const t=e.target;if(t.dataset.prep){const E=ex
   if(t.dataset.k&&t.dataset.f!=="n"&&/Top$/.test(t.dataset.k)){const a=document.activeElement,id=a&&a.dataset?[a.dataset.k,a.dataset.s,a.dataset.f]:null;renderPlan();if(id&&id[0]){const n=day.querySelector(`input[data-k="${id[0]}"][data-s="${id[1]}"][data-f="${id[2]}"]`);if(n)n.focus()}}});
 
 document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.painex){const[k,l]=t.dataset.painex.split("|");S.painEx=S.painEx||{};const L=(S.painEx[k]||[]).filter(x=>x!==l);if(t.value==="0")L.push(l);S.painEx[k]=L;VMC={};queue("state");renderPlan();return}
   if(t.dataset.pain){const k=t.dataset.pain,lvl=+t.value,w=S.ui.w,end=wkInfo(w).b*5;S.pain=S.pain||{};if(lvl>0)S.pain[k]={lvl,from:w,to:end};else if(S.pain[k]){if(S.pain[k].from<w)S.pain[k].to=w-1;else delete S.pain[k]}VMC={};queue("state");renderPlan();return}
   if(t.dataset.fb){const[b,qi]=t.dataset.fb.split("|");S.fb[b]=S.fb[b]||{q:[]};S.fb[b].q[+qi]=t.value;queue("state");renderCheck()}
   if(t.dataset.orm){const[b,l]=t.dataset.orm.split("|");S.set.orm[b]=S.set.orm[b]||{};const v=num(t.value);if(isFinite(v))S.set.orm[b][l]=v;else delete S.set.orm[b][l];queue("state")}
@@ -2655,7 +2671,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-111540";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-122049";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

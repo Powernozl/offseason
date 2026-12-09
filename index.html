@@ -673,12 +673,13 @@ const PAIN={
  back:{n:"Unterer Rücken",lifts:["dl","sq"],acc:["tbar","row","rkc","hip"],swap:{conv:{n:"45°-Hyperextension (Gesäß-Fokus)",acc:true},tbar:{n:"Kabelrudern einarmig (sitzend)"}}}
 };
 {const A={hip:["iGlute","iSqVol","iAbd","iDlVol"],knee:["iSqVol","iQuad"],shoulder:["iShoulder","iVpull","iChest","iTri","iFace","iFace2"],back:["iRow1","iRow3","iDlVol","iGlute"]};for(const k in A)if(PAIN[k])PAIN[k].acc.push(...A[k])}
+const hipScope=()=>{const v=(S.painScope||{}).hip;return v||(((S.painEx||{}).hip||[]).includes("dl")||(typeof iaOwner==="function"&&iaOwner())?"sq":"all")};
 function activePains(w){const P=S.pain||{};return Object.keys(P).filter(k=>P[k]&&P[k].lvl>0&&w>=P[k].from&&w<=P[k].to).map(k=>({k,lvl:P[k].lvl}))}
 function applyPain(it,pains){
   let x={...it};
   for(const p of pains){const D=PAIN[p.k];const sk=x.pk||x.slot||x.k;const hit=(x.lift&&D.lifts.includes(x.lift))||D.acc.includes(sk)||(D.swap[sk]);
     if(!hit||x.t==="prep"||x.t==="att")continue;
-    const pex=(S.painEx||{})[p.k]||[];if(pex.length&&((x.lift&&pex.includes(x.lift)&&!D.acc.includes(sk)&&!D.swap[sk])||(pex.includes("dl")&&sk==="iDlVol")))continue;
+    if(p.k==="hip"&&hipScope()==="sq"&&!(x.lift==="sq"||["hack","iSqVol"].includes(sk)))continue;
     x.pain=(x.pain?x.pain+", ":"")+D.n+(p.lvl===2?" (deutlich)":" (leicht)");
     if(x.t==="top"||x.t==="bo"||x.t==="var"){x.rir=Math.min(5,x.rir+(p.lvl===2?2:1));if(x.t!=="top"&&(p.lvl===2||x.t==="var"))x.sets=Math.max(1,x.sets-1)}
     if(x.t==="acc"){x.sets=Math.max(1,x.sets-1);if(p.lvl===2)x.rpeR="6–7"}
@@ -886,7 +887,7 @@ function painBar(w){
   const P=plan(w),blockEnd=P.b*5,act=activePains(w);
   const sel=k=>{const c=(S.pain&&S.pain[k]&&w>=S.pain[k].from&&w<=S.pain[k].to)?S.pain[k].lvl:0;return`<label class="pz"><span>${esc(PAIN[k].n)}</span><select data-pain="${k}"><option value="0"${c===0?" selected":""}>ok</option><option value="1"${c===1?" selected":""}>leicht</option><option value="2"${c===2?" selected":""}>deutlich</option></select></label>`};
   return`<details class="painbox"${act.length?" open":""}><summary>${act.length?"Angepasst wegen: "+esc(act.map(a=>PAIN[a.k].n+(a.lvl===2?" (deutlich)":" (leicht)")).join(", ")):"Belastung anpassen"}</summary>
-  <div class="pgrid">${Object.keys(PAIN).map(sel).join("")}</div>${act.some(a=>a.k==="hip")?`<label class="pz" style="margin-top:8px"><span>Hüfte: Kreuzheben</span><select data-painex="hip|dl"><option value="1"${((S.painEx||{}).hip||[]).includes("dl")?"":" selected"}>mit anpassen</option><option value="0"${((S.painEx||{}).hip||[]).includes("dl")?" selected":""}>nicht betroffen</option></select></label>`:""}
+  <div class="pgrid">${Object.keys(PAIN).map(sel).join("")}</div>${act.some(a=>a.k==="hip")?`<label class="pz" style="margin-top:8px"><span>Hüfte betrifft</span><select data-painsc="hip"><option value="sq"${hipScope()==="sq"?" selected":""}>nur Kniebeuge & Hackenschmidt</option><option value="all"${hipScope()==="all"?" selected":""}>Beugen, Heben & Hüftübungen</option></select></label>`:""}
   <p class="meta">Gilt ab Woche ${w} bis Blockende (Woche ${blockEnd}). Leicht: RPE −1 und 1 Satz weniger bei betroffenen Übungen. Deutlich: RPE −2, weniger Sätze, schonendere Ersatzübungen.</p></details>`}
 
 function stagNote(I,it){if(!it.ex)return"";const st=exStat(I,it.ex);if(st.maxed)return`<div class="stag">Als ausgereizt markiert – Zeit zu wechseln?</div>`;return st.stag?`<div class="stag">Seit 3 Einheiten keine Steigerung – ausgereizt? Zeit zu wechseln.</div>`:""}
@@ -2654,7 +2655,7 @@ day.addEventListener("change",e=>{const t=e.target;if(t.dataset.prep){const E=ex
   if(t.dataset.k&&t.dataset.f!=="n"&&/Top$/.test(t.dataset.k)){const a=document.activeElement,id=a&&a.dataset?[a.dataset.k,a.dataset.s,a.dataset.f]:null;renderPlan();if(id&&id[0]){const n=day.querySelector(`input[data-k="${id[0]}"][data-s="${id[1]}"][data-f="${id[2]}"]`);if(n)n.focus()}}});
 
 document.addEventListener("change",e=>{const t=e.target;
-  if(t.dataset.painex){const[k,l]=t.dataset.painex.split("|");S.painEx=S.painEx||{};const L=(S.painEx[k]||[]).filter(x=>x!==l);if(t.value==="0")L.push(l);S.painEx[k]=L;VMC={};queue("state");renderPlan();return}
+  if(t.dataset.painsc){S.painScope=S.painScope||{};S.painScope[t.dataset.painsc]=t.value;VMC={};queue("state");renderPlan();return}
   if(t.dataset.pain){const k=t.dataset.pain,lvl=+t.value,w=S.ui.w,end=wkInfo(w).b*5;S.pain=S.pain||{};if(lvl>0)S.pain[k]={lvl,from:w,to:end};else if(S.pain[k]){if(S.pain[k].from<w)S.pain[k].to=w-1;else delete S.pain[k]}VMC={};queue("state");renderPlan();return}
   if(t.dataset.fb){const[b,qi]=t.dataset.fb.split("|");S.fb[b]=S.fb[b]||{q:[]};S.fb[b].q[+qi]=t.value;queue("state");renderCheck()}
   if(t.dataset.orm){const[b,l]=t.dataset.orm.split("|");S.set.orm[b]=S.set.orm[b]||{};const v=num(t.value);if(isFinite(v))S.set.orm[b][l]=v;else delete S.set.orm[b][l];queue("state")}
@@ -2671,7 +2672,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-122049";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-123002";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

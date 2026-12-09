@@ -1211,8 +1211,8 @@ function renderSet(){
 function renderKnow(){
   const L=k=>SRC[k].u?`<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a>`:esc(SRC[k].t),used=new Set();
   let h=`<h2>Quellen</h2><p class="meta">Nach Thema sortiert – jeweils mit dem, wofür die Quelle in der App steckt. Ausführliche Erklärungen stehen im Chat.</p>`;
-  const G=SRCG.map(([n,d,ks])=>[n,d,ks.filter(k=>SRC[k]&&!(NOME&&k==="me"))]);G.forEach(g=>g[2].forEach(k=>used.add(k)));
-  const rest=Object.keys(SRC).filter(k=>!used.has(k)&&!(NOME&&k==="me"));if(rest.length)G.splice(G.length-1,0,["Weitere","Einzelne Cues und Hinweise in den Übungen",rest]);
+  const G=SRCG.map(([n,d,ks])=>[n,d,ks.filter(k=>SRC[k]&&!((NOME||isSv())&&k==="me"))]);G.forEach(g=>g[2].forEach(k=>used.add(k)));
+  const rest=Object.keys(SRC).filter(k=>!used.has(k)&&!((NOME||isSv())&&k==="me"));if(rest.length)G.splice(G.length-1,0,["Weitere","Einzelne Cues und Hinweise in den Übungen",rest]);
   for(const[n,d,ks]of G){if(!ks.length)continue;h+=`<details class="card srcg"><summary><h3>${esc(n)}</h3><small>${ks.length}</small></summary>${d?`<p class="meta">Wofür: ${esc(d)}</p>`:""}<ol>${ks.map(k=>`<li>${L(k)}</li>`).join("")}</ol></details>`}
   $("v-know").innerHTML=h+`<h2>Rechnung</h2><p class="meta">Spanne = Ziel ±2,5 kg. Ziel = 1RM × % aus der RPE-Tabelle (Wdh + (10 − RPE)). e1RM = Gewicht ÷ % mit deiner Ist-RPE. Backoffs rechnen mit dem e1RM des heutigen Top-Singles. Tagesform-Check: letzter Aufwärmsatz bei ${TFP} % des Block-1RM, verglichen mit deinem Schnitt der letzten 6 Messungen.</p>`;
 }
@@ -2764,7 +2764,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-193308";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-193322";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

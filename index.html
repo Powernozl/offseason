@@ -126,12 +126,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .knImg.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:28%;background:linear-gradient(var(--bg),transparent);z-index:1}
 .knOrn{position:absolute;width:22px;height:22px;z-index:7;color:var(--ac)}.knOrn.tl{left:12px;top:calc(12px + env(safe-area-inset-top))}.knOrn.tr{display:none}
 .knX{position:absolute;z-index:10;right:6px;top:calc(4px + env(safe-area-inset-top));background:none;border:0;color:var(--fg);font-size:22px;padding:6px;opacity:.75}
-.knNm{position:relative;z-index:4;font:400 52px/1 Pir,serif;margin:0}
+.knNm{position:relative;z-index:4;font:400 52px/1.05 Pir,serif;margin:0 14px;overflow-wrap:anywhere}
 .knSub{position:relative;z-index:4;font:700 12px Poppins,Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);margin:4px 0 0}
 .knTx{position:relative;z-index:4;font:500 14px/1.5 Poppins,Inter,sans-serif;margin:14px 28px 0}
 .knRows{position:relative;z-index:4;margin:16px 24px 0;font:500 13px Poppins,Inter,sans-serif}
 .knRows div{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--ac) 35%,transparent);padding:4px 0}
 .knRows div span:first-child{text-align:left}.knRows div span:last-child{text-align:right}.knRows em{font:400 17px Pir,serif;font-style:normal;color:var(--ac)}
+.xoffc summary{cursor:pointer;font-weight:600}.xoffr .lnk{white-space:nowrap}.xoffr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 .knRows .w{font-weight:700;color:var(--ac)}
 .knBtns{position:relative;z-index:4;display:flex;gap:10px;margin:22px 26px 0}
 .knB{flex:1;font:700 12px Poppins,Inter,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;padding:14px 8px!important;border:1.5px solid currentColor!important;background:transparent!important;color:var(--fg)!important;border-radius:0!important;cursor:pointer}
@@ -144,14 +145,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .knP.mog .knImg{margin:14px 20px 0;height:min(84vw,360px);border:2px solid #17110f}
 .knP.mog .knWho{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;margin:14px 26px 0;text-align:left}
 .knP.mog .knWho small{display:block;font:700 11px Poppins,Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8c1a1f}
-.knP.mog .knWho b{font:400 58px/1 Pir,serif}.knP.mog .knWho i{font:400 76px/1 Pir,serif;font-style:normal}
+.knP.mog .knWho b{font:400 58px/1.05 Pir,serif;overflow-wrap:anywhere}.knP.mog .knWho>div{min-width:0;flex:1}.knP.mog .knWho i{flex:none;margin-left:10px}.knP.mog .knWho i{font:400 76px/1 Pir,serif;font-style:normal}
 .knP.cha .knImg,.knP.feh .knImg{height:min(118vw,560px);margin-bottom:calc(min(118vw,560px)*-.3)}
 .knP.cha .knK,.knP.feh .knK{position:absolute;left:0;right:0;top:0;padding:calc(28px + env(safe-area-inset-top)) 0 16px;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 80%,transparent) 70%,transparent);text-shadow:0 2px 6px #000}
 .knP.cha .knT{color:var(--ac);text-shadow:0 6px 30px rgba(0,0,0,.7)}.knP.cha .knNm{color:#ece4d6;margin-top:8px}
 .knP.mon{--bg:#d8431f;--fg:#0b0909;--ac:#0b0909}.knP.mon .knT{color:#0b0909;padding-top:calc(16px + env(safe-area-inset-top));height:auto}.knP.mon .knT>span{margin-bottom:calc(var(--fs)*.52)}
 .knP.mon .knImg{height:min(92vw,420px);margin-top:6px}.knP.mon .knNm{margin-top:14px;font-size:46px}.knP.mon .knSet{position:relative;z-index:4;font:700 18px/1.4 Poppins,Inter,sans-serif;margin:12px 24px 0}
 .knP.feh{--bg:#2a0507;--fg:#ece4d6;--ac:#f0973a}.knP.feh .knT{color:#ece4d6;text-shadow:0 8px 30px #000}
-.knP.feh .knVs{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;margin:10px 22px 0}.knP.feh .knVs b{font:400 46px/1 Pir,serif}.knP.feh .knVs i{font:400 28px Pir,serif;font-style:normal;color:var(--ac)}
+.knP.feh .knVs{position:relative;z-index:4;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 16px 0}.knP.feh .knVs b{font:400 46px/1.05 Pir,serif;overflow-wrap:anywhere;min-width:0}.knP.feh .knVs b:first-child{text-align:right}.knP.feh .knVs b:last-child{text-align:left}.knP.feh .knVs i{font:400 28px Pir,serif;font-style:normal;color:var(--ac)}
 .knP.feh .knTx{color:#e7cdb5}.knP.feh .knTx strong{display:block;font:700 11px Poppins,Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--ac)}
 /* Chronik-Karte */
 .card.knC{padding:0!important;overflow:hidden;background:#0a0807!important;color:#e9d9bf!important;border:0!important;position:relative}
@@ -788,6 +789,7 @@ function plan(w){
  
  {const T=S.txt||{};for(const d of days)for(const it of d.items){it.nk=it.ex||it.k;it.n0=it.n;it.c0=it.cue;if(T["n:"+it.nk])it.n=T["n:"+it.nk];if(T["c:"+it.nk])it.cue=T["c:"+it.nk]}}
  days.forEach((D,di)=>{for(const it of D.items){if(it.t!=="acc")continue;const e=W[w]&&W[w][di+"-"+it.k];if(e&&e.xs>0)it.sets+=e.xs}});
+ {const H=(S.hide||{})[curPlan()]||{};days.forEach((D,di)=>{const off=[];D.items=D.items.filter(it=>{if(it.t==="prep")return true;const e=W[w]&&W[w][di+"-"+it.k],from=H[di+"-"+it.k];const day=!!(e&&e.off),perm=isFinite(from)&&w>=from;if(day||perm){off.push({k:it.k,n:it.n,day,from:perm?from:null});return false}return true});if(off.length)D.off=off})}
  days.forEach((D,di)=>{const pains=activePains(w,di);if(pains.length)D.items=D.items.map(it=>applyPain(it,pains))});
  return{b,i,deload,days};
 }
@@ -987,7 +989,7 @@ function vbtPoints(g,cls){const pts=[];const ok=r=>!cls||cls==="all"||(cls==="1"
 let VMC={};function vbtModel(g,cls="all"){const k=g+"|"+cls;if(VMC[k])return VMC[k];return VMC[k]=vbtModel0(g,cls)}
 function vbtModel0(g,cls){const p=vbtPoints(g,cls),n=p.length;if(n<6)return{n};const mx=p.reduce((a,c)=>a+c.mv,0)/n,my=p.reduce((a,c)=>a+c.rpe,0)/n;let sxy=0,sxx=0,syy=0;for(const c of p){sxy+=(c.mv-mx)*(c.rpe-my);sxx+=(c.mv-mx)**2;syy+=(c.rpe-my)**2}if(sxx<1e-6)return{n};const b=sxy/sxx,a=my-b*mx;let se=0;for(const c of p)se+=(c.rpe-(a+b*c.mv))**2;const r2=syy>0?1-se/syy:0;return{n,a,b,r2,err:Math.sqrt(se/Math.max(1,n-2))}}
 /* Singles und Mehr-Wdh-Sätze getrennt – bei dir verhalten sie sich deutlich verschieden */
-function vbtPick(g,reps){const m=vbtModel(g,reps>1?"m":"1");return m.b&&m.r2>=.2?m:null}
+function vbtPick(g,reps){const m=vbtModel(g,reps>1?"m":"1");return m.b&&m.b<=-2&&m.r2>=.2?m:null}
 const vbtPredict=(g,mv,reps=1)=>{const m=vbtPick(g,reps);if(!m||!isFinite(mv))return NaN;return Math.max(5,Math.min(10,m.a+m.b*mv))};
 
 /* ---------- Verlauf / PRs ---------- */
@@ -1079,7 +1081,7 @@ function renderPlan(){
       const akey=w+"|"+d+"|"+it.k;if(FRESH&&doneA)DAO.add(akey);
       if(doneA&&DAO.has(akey)&&!OPENC.has(akey)){h+=doneCard(it,w,d,e,"acc");continue}
       h+=`<div class="card acc2${tagCls(it)} gx g-${grpOf2(it)}">${doneA?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}<i class="bgfig bf-${figOf(it)}" aria-hidden="true"></i><i class="bgspray" aria-hidden="true">${SPRW[grpOf2(it)]||""}</i>${tapeChip(it)}${exEdBtn}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${esc(it.reps)}${so?"":` @ RPE ${esc(it.rpeR)}`}${dp&&dp.kg?` · <b class="today">heute ${esc(dp.kg)}</b>`:""}${pv?` · <span class="pvl">${esc(pvLbl(pv))}</span>`:""}</div>${stagNote(XI,it)}${cabBox(it)}<div class="sets">${rows}</div>
-      <details class="more"${e.note?" open":""}><summary>Infos · Video · Tauschen${e.note?" · Notiz":""}</summary>${dp?`<div class="prev">${esc(dp.txt)}</div>`:""}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}${vids(it)}<div class="xsb"><button class="lnk" data-xs="${it.k}|1">＋ Satz hinzufügen (heute)</button>${e.xs>0?`<button class="lnk" data-xs="${it.k}|-1">− Zusatzsatz entfernen</button>`:""}</div>${swapBox(XI,it)}${it.extra?`<button class="lnk" data-xrm="${it.extra}">✕ aus dem Plan nehmen (ab dieser Woche)</button>`:""}${noteBlock}</details></div>`;
+      <details class="more"${e.note?" open":""}><summary>Infos · Video · Tauschen${e.note?" · Notiz":""}</summary>${dp?`<div class="prev">${esc(dp.txt)}</div>`:""}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}${vids(it)}<div class="xsb"><button class="lnk" data-xs="${it.k}|1">＋ Satz hinzufügen (heute)</button>${e.xs>0?`<button class="lnk" data-xs="${it.k}|-1">− Zusatzsatz entfernen</button>`:""}</div>${swapBox(XI,it)}${it.extra?`<button class="lnk" data-xrm="${it.extra}">✕ aus dem Plan nehmen (ab dieser Woche)</button>`:`<div class="xsb"><button class="lnk" data-xoff="${it.k}|d">✕ heute streichen</button><button class="lnk" data-xoff="${it.k}|p">✕ ab dieser Woche aus dem Plan</button></div>`}${noteBlock}</details></div>`;
       continue;
     }
     if(it.t==="att"){const ref=(()=>{const l=lastTopE1(w+1,it.lift);return isFinite(l)?l:orm(3,it.lift)})();let rows=`<div class="row att hd"><span>#</span><span>Vorschlag</span><span>kg</span><span>gültig</span></div>`;
@@ -1118,6 +1120,7 @@ function renderPlan(){
   P.days.forEach(dd=>dd.items.forEach(it=>{if(it.lift)cnt[it.lift]+=it.sets;if(it.k==="hack")cnt.sq+=it.sets;if(it.k==="incl")cnt.bp+=it.sets;if(it.k==="hip")cnt.dl+=it.sets*.5;if(/^curl/.test(it.k))cnt.ham+=it.sets}));
   h+=`<p class="vol">Wochenvolumen (Sätze): Kniebeuge <b>${fmt(cnt.sq)}</b> (inkl. Hackenschmidt) · Bank <b>${fmt(cnt.bp)}</b> (inkl. Schrägbank) · Kreuzheben <b>${fmt(cnt.dl)}</b> · Beinbeuger <b>${fmt(cnt.ham)}</b>. Letzter Block: 11 / 14 / 11.</p>`;
   if(gridOpen)h+=`</div>${doneW.length?`<details class="wdone"><summary>✓ ${doneW.length} erledigt · zurückholen</summary>${doneW.map(x=>`<button class="wback" data-unprep="${x.k}">↩ ${esc(x.n)}</button>`).join("")}</details>`:""}${preDone===preIt.length?`<p class="meta wall">Aufwärmen komplett ✓</p>`:""}</div>`;
+  if(D.off&&D.off.length)h+=`<details class="card xoffc"><summary>✕ ${D.off.length} ${D.off.length===1?"Übung":"Übungen"} gestrichen · zurückholen</summary>${D.off.map(x=>`<div class="xoffr"><span>${esc(x.n)}<small class="meta"> · ${x.from?"ab Woche "+x.from:"nur heute"}</small></span><button class="lnk" data-xon="${x.k}|${x.from?"p":"d"}">↩ zurückholen</button></div>`).join("")}</details>`;
   $("day").innerHTML=h;
 }
 function liveCalc(t){/* Zeile aktualisieren ohne Fokusverlust */
@@ -1179,7 +1182,12 @@ function renderProg(){renderPlans();
 /* ---------- Render: VBT ---------- */
 function renderVBT(){
   const groups=Object.keys(VNAME);
-  let h=`<div class="card vaCard"><h3>Video auswerten</h3><p class="meta">Satz-Video laden – die App verfolgt die Hantelscheibe, zählt die Wiederholungen und misst die Geschwindigkeit jeder Wdh. Bei Kniebeugen prüft sie zusätzlich die Tiefe.</p><button class="btn" data-vaopen="1">🎥 Video wählen</button></div>`+vaEvalHTML()+`<div class="card"><h3>RPE ↔ Geschwindigkeit</h3><p class="meta">Pro Übung entsteht aus deinen Paaren (mittlere Geschwindigkeit der <b>letzten Wdh</b> + deine RPE) eine eigene Linie. Ab 6 Paaren zeigt der Plan beim Eintragen der m/s die durchschnittliche RPE dafür. Deine eigene RPE kannst du trotzdem eintragen – sie hat Vorrang.</p></div>
+  const vHow=`<details class="card"${isSv()&&!S.vbtHowSeen?" open":""}><summary><b>So misst die App dich (VBT richtig eintragen)</b></summary>
+   <p>Die App lernt <b>nur aus deinen eigenen Sätzen</b>: aus allem, was du im Training bei M/S und RPE einträgst, und aus deinen Importen hier. Daraus entsteht pro Übung deine Kurve „Geschwindigkeit → RPE“. Fremde Daten sind nicht drin.</p>
+   <p><b>Was ins Feld M/S gehört:</b> die <b>mittlere Geschwindigkeit (Mean Velocity) der letzten Wdh</b> des Satzes. In deiner VBT-App: Satz öffnen → Tabelle „Repetitions“ → Spalte VEL → <b>letzte Zeile</b>. Nicht die erste Wdh, nicht die schnellste, nicht den Peak.</p>
+   <p><b>Dazu immer die RPE eintragen</b>, die du gefühlt hast – wenigstens bei den ersten ~10 Sätzen pro Übung. Nur mit beiden Werten kann die Kurve entstehen. Ist eine Kurve noch unsicher oder unplausibel (unten in der Tabelle „Kurve brauchbar?“), zeigt die App keine Prognose und keinen „ggü. erwartet“-Wert.</p>
+   <p class="meta">Wenn früher mal Werte von der ersten Wdh drin sind: die Sätze im Training korrigieren (M/S der letzten Wdh) oder hier unten bei den Importen löschen.</p></details>`;
+  let h=vHow+`<div class="card vaCard"><h3>Video auswerten</h3><p class="meta">Satz-Video laden – die App verfolgt die Hantelscheibe, zählt die Wiederholungen und misst die Geschwindigkeit jeder Wdh. Bei Kniebeugen prüft sie zusätzlich die Tiefe.</p><button class="btn" data-vaopen="1">🎥 Video wählen</button></div>`+vaEvalHTML()+`<div class="card"><h3>RPE ↔ Geschwindigkeit</h3><p class="meta">Pro Übung entsteht aus deinen Paaren (mittlere Geschwindigkeit der <b>letzten Wdh</b> + deine RPE) eine eigene Linie. Ab 6 Paaren zeigt der Plan beim Eintragen der m/s die durchschnittliche RPE dafür. Deine eigene RPE kannst du trotzdem eintragen – sie hat Vorrang.</p></div>
   <div class="card"><h3>Qwik-Export laden</h3><p class="meta">JSON-Export aus Qwik VBT auswählen. Übernommen werden Sätze mit RPE; als Geschwindigkeit zählt die mittlere Geschwindigkeit der letzten Wdh. Schon importierte Sätze werden nicht doppelt übernommen.</p>
    <input type="file" id="qfile" style="font-size:16px;max-width:100%">
    <div id="qmap"></div><p class="meta" id="qmsg"></p></div>
@@ -1195,9 +1203,9 @@ function renderVBT(){
   for(const g of groups){
     const p=vbtPoints(g);if(!p.length&&!(VBT.list||[]).some(e=>e.g===g))continue;
     const f2=x=>x.toFixed(2).replace(".",",");
-    const line=(lab,m)=>`<tr><td>${lab}</td><td>${m.n}</td><td>${m.b?fmt(Math.round(m.r2*100)/100):"–"}</td><td>${m.b?"±"+fmt(Math.round(m.err*10)/10):"–"}</td><td>${m.b&&m.r2>=.2?"ja":m.n<6?"zu wenig":"nein"}</td></tr>`;
+    const line=(lab,m)=>`<tr><td>${lab}</td><td>${m.n}</td><td>${m.b?fmt(Math.round(m.r2*100)/100):"–"}</td><td>${m.b?"±"+fmt(Math.round(m.err*10)/10):"–"}</td><td>${m.b&&m.b<=-2&&m.r2>=.2?"ja":m.n<6?"zu wenig":m.b>-2?"nein – Kurve unplausibel":"nein"}</td></tr>`;
     const m1=vbtModel(g,"1"),mm=vbtModel(g,"m");
-    const tab=(m,cls,cap)=>{if(!m.b||m.r2<.2)return"";const xs=vbtPoints(g,cls).map(q=>q.mv),mn=Math.min(...xs)-.05,mx=Math.max(...xs)+.05;const rows=[6,6.5,7,7.5,8,8.5,9,9.5,10].map(r=>{const mv=(r-m.a)/m.b;return isFinite(mv)&&mv>=mn&&mv<=mx?`<tr><td>RPE ${fmt(r)}</td><td>${f2(mv)} m/s</td></tr>`:""}).join("");return rows?`<p class="meta" style="margin:8px 0 0"><b>${cap}</b>: RPE → Geschwindigkeit letzte Wdh</p><table class="vt"><tbody>${rows}</tbody></table>`:""};
+    const tab=(m,cls,cap)=>{if(!m.b||m.b>-2||m.r2<.2)return"";const xs=vbtPoints(g,cls).map(q=>q.mv),mn=Math.min(...xs)-.05,mx=Math.max(...xs)+.05;const rows=[6,6.5,7,7.5,8,8.5,9,9.5,10].map(r=>{const mv=(r-m.a)/m.b;return isFinite(mv)&&mv>=mn&&mv<=mx?`<tr><td>RPE ${fmt(r)}</td><td>${f2(mv)} m/s</td></tr>`:""}).join("");return rows?`<p class="meta" style="margin:8px 0 0"><b>${cap}</b>: RPE → Geschwindigkeit letzte Wdh</p><table class="vt"><tbody>${rows}</tbody></table>`:""};
     const body=`<table class="vt"><thead><tr><td>Modell</td><td>Paare</td><td>R²</td><td>Abw.</td><td>genutzt</td></tr></thead><tbody>${line("Singles",m1)}${line("Mehr-Wdh",mm)}</tbody></table>
       <div class="vfig fig" data-g="${g}"><svg role="img" aria-label="Geschwindigkeit gegen RPE"></svg></div><p class="meta">Blau = Singles, grau = Mehr-Wdh-Sätze. Der Plan schätzt nur, wenn R² ≥ 0,2.</p>${tab(m1,"1","Singles")}${tab(mm,"m","Mehr-Wdh-Sätze")}`;
     const own=(VBT.list||[]).filter(e=>e.g===g);
@@ -2199,6 +2207,8 @@ const bdAv=(p,cls)=>p&&p.img?`<img class="bdAv ${cls||""}" src="${esc(p.img)}" a
 /* ---------- Ritter-Plakate ---------- */
 const KN_CROSS=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C23 8 23 12 21.5 16L24 18.5C28 17 32 17 38 20C32 23 28 23 24 21.5L21.5 24C23 28 23 32 20 38C17 32 17 28 18.5 24L16 21.5C12 23 8 23 2 20C8 17 12 17 16 18.5L18.5 16C17 12 17 8 20 2Z" fill="currentColor"/></svg>`;
 const KN_FL=`<svg class="knFl" width="130" height="34" viewBox="0 0 200 60" aria-hidden="true"><path d="M100 6C106 16 112 18 120 14C114 22 116 30 126 32C116 34 110 40 108 52C104 42 100 40 100 40C100 40 96 42 92 52C90 40 84 34 74 32C84 30 86 22 80 14C88 18 94 16 100 6Z" fill="currentColor"/><path d="M4 50L70 50M130 50L196 50" stroke="currentColor" stroke-width="1.5"/></svg>`;
+const knNs=(n,max,avail)=>{const L=Math.max(...String(n||"?").split(/\s+/).map(x=>x.length),Math.ceil(String(n||"?").length/2));const W=Math.min(window.innerWidth||390,440);return Math.max(20,Math.min(max,Math.floor(W*avail/(L*0.5))))};
+const knN=(n,max,avail)=>`<b style="font-size:${knNs(n,max,avail)}px">${esc(n||"?")}</b>`;
 const knT=(t,fs)=>`<b class="knT" style="--fs:${fs}px"><span>${t}</span></b>`;
 const knFs=(t,max)=>Math.max(52,Math.min(max,Math.floor(Math.min(window.innerWidth||390,440)*0.93/(t.length*0.5))));
 const knOrn=()=>`<i class="knOrn tl">${KN_CROSS}</i><i class="knOrn tr">${KN_CROSS}</i>`;
@@ -2213,27 +2223,27 @@ function bdScene(b,kw){const R=bdEval(b,kw),me=bdMe(),[a,c]=b.p,A=bdProf(a),C=bd
   let h;
   if(lose===me){const L=KN_MOG[(+kw.split("-W")[1])%KN_MOG.length];
     h=`<div class="knP mog">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button>${knT("GEMOGGED",knFs("GEMOGGED",100))}<div class="knImg" style="background-image:url(img/kn_mog.jpg)"></div>
-     <div class="knWho"><div><small>verliert ${bdKwLbl(kw)}</small><b>${esc(bdProf(me).name||"Du")}</b></div><i>${lo}:${hi}</i></div><p class="knTx">${L}</p>${knRows(R,a,c)}${legend}
+     <div class="knWho"><div><small>verliert ${bdKwLbl(kw)}</small>${knN(bdProf(me).name||"Du",58,.6)}</div><i>${lo}:${hi}</i></div><p class="knTx">${L}</p>${knRows(R,a,c)}${legend}
      <div class="knBtns"><button class="knB f" data-knrev="${opp}">Revanche ⚔</button><button class="knB" id="bdX2">Schließen</button></div></div>`}
   else if(win){const W=bdProf(win);
     h=`<div class="knP cha">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button><div class="knImg fd" style="background-image:url(img/kn_cha.jpg)"></div><p class="knK">${kick}</p>
-     ${knAvH(W)}${knT("CHAMPION",knFs("CHAMPION",100))}<p class="knNm">${esc(W.name||"?")}</p><p class="knSub">gewinnt die Woche · ${hi} : ${lo}</p>${knRows(R,a,c)}${legend}
+     ${knAvH(W)}${knT("CHAMPION",knFs("CHAMPION",100))}<p class="knNm" style="font-size:${knNs(W.name,52,.85)}px">${esc(W.name||"?")}</p><p class="knSub">gewinnt die Woche · ${hi} : ${lo}</p>${knRows(R,a,c)}${legend}
      <div class="knBtns"><button class="knB f" id="bdX2">${win===me?"Ehre":"Schließen"}</button></div></div>`}
   else{h=`<div class="knP feh">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button><div class="knImg fd" style="background-image:url(img/kn_feh.jpg)"></div><p class="knK">${kick}</p>
-     ${knT("PATT",110)}<div class="knVs"><b>${esc(A.name||"?")}</b><i>${R.wa} : ${R.wc}</i><b>${esc(C.name||"?")}</b></div><p class="knTx">Niemand mogged diese Woche. Die Fehde geht weiter.</p>${knRows(R,a,c)}
+     ${knT("PATT",110)}<div class="knVs">${knN(A.name,46,.34)}<i>${R.wa} : ${R.wc}</i>${knN(C.name,46,.34)}</div><p class="knTx">Niemand mogged diese Woche. Die Fehde geht weiter.</p>${knRows(R,a,c)}
      <div class="knBtns"><button class="knB f" id="bdX2">Schließen</button></div></div>`}
   knShow(h);S.btSeen=S.btSeen||{};if(!S.btSeen[b.id+"|"+kw]){S.btSeen[b.id+"|"+kw]=1;queue("state")}}
 function knFehde(b){const me=bdMe(),F=bdProf(b.from);const end=b.end?String(b.end).split("-").reverse().join("."):"";
   knShow(`<div class="knP feh">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button><div class="knImg fd" style="background-image:url(img/kn_feh.jpg)"></div><p class="knK">Herausforderung</p>
-   ${knT("FEHDE",knFs("FEHDE",120))}<div class="knVs"><b>${esc(F.name||"?")}</b><i>wider</i><b>${esc(bdProf(me).name||"Dich")}</b></div>
-   <p class="knTx"><strong>${b.ti?"„"+esc(b.ti)+"“ · ":""}${end?"bis "+end:b.weeks+" "+(b.weeks>1?"Wochen":"Woche")}</strong>${b.cats.length} Kategorien · Wochenwertung ab ${bdKwLbl(b.kw0)}<br>Wer mehr Wochen holt, trägt den Titel.</p>
+   ${knT("FEHDE",knFs("FEHDE",120))}<div class="knVs">${knN(F.name,46,.36)}<i>wider</i>${knN(bdProf(me).name||"Dich",46,.36)}</div>
+   <p class="knTx"><strong>${b.ti?"„"+esc(b.ti)+"“ · ":""}${end?"bis "+end:b.weeks+" "+(b.weeks>1?"Wochen":"Woche")}</strong>${b.cats.length} ${b.cats.length===1?"Kategorie":"Kategorien"} · Wochenwertung ab ${bdKwLbl(b.kw0)}<br>Wer mehr Wochen holt, trägt den Titel.</p>
    <div class="knBtns"><button class="knB f" data-bdbt="acc|${b.id}">Annehmen ⚔</button><button class="knB" data-bdbt="dec|${b.id}">Ablehnen</button></div></div>`);
   S.knFeh=S.knFeh||{};if(!S.knFeh[b.id]){S.knFeh[b.id]=1;queue("state")}}
 function knSplit(txt){const t=String(txt||"");const m=t.match(/^[^:!]*[:!]\s*(.*)$/);return m?m[1]:t}
 function knMonster(e){const t=String(e.txt||"").replace(/^Monster-Einheit!\s*/,"");const[desc,set]=t.split(" – ");const d=new Date(e.t);
   const when=(fISO(d)===fISO(new Date())?"heute":d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"}))+", "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
   knShow(`<div class="knP mon"><i class="knOrn tl" style="color:#0b0909">${KN_CROSS}</i><i class="knOrn tr" style="color:#0b0909">${KN_CROSS}</i><button class="knX" id="bdX" aria-label="Schließen">✕</button>${knT("MONSTER",knFs("MONSTER",110))}
-   <div class="knImg" style="background-image:url(img/kn_mon.jpg)"></div><p class="knNm">Einheit</p><p class="knSub">${esc(e.name||"Buddy")} · ${when}</p>
+   <div class="knImg" style="background-image:url(img/kn_mon.jpg)"></div><p class="knNm">Einheit</p><p class="knSub" style="overflow-wrap:anywhere;margin:4px 16px 0">${esc(e.name||"Buddy")} · ${when}</p>
    <p class="knSet">${set?esc(set)+"<br>":""}<span style="font:500 13px Poppins,Inter,sans-serif">${esc(desc||"")}</span></p><div class="knBtns"><button class="knB f" id="bdX2">Respekt 🔥</button></div></div>`)}
 function knQueue(){if($("bdM")&&!$("bdM").hidden)return true;S.knMon=S.knMon||{};
   const m=(evFeed()||[]).filter(e=>e.type==="day"&&!S.knMon[e.uid+"|"+e.key+"|"+e.t]&&Date.now()-e.t<3*864e5).sort((a,b)=>a.t-b.t)[0];
@@ -3014,6 +3024,11 @@ function renderAna(){const B=$("anaBody");if(!B)return;if(!iaVis()){B.innerHTML=
     tb.map(b=>`<tr${b.src==="live"?' class="ianew"':""}><td>${esc(b.plan)} · B${b.block}${b.src==="live"?" · neu":""}</td><td>${sg(b.prog)}</td><td>${f1(b.sets)}</td><td>${f1(b.z[0]+b.z[1])}</td><td>${f1(b.z[2]+b.z[3])}</td><td>${f1(b.z[4]+b.z[5])}</td><td>${f1(b.rir)}</td></tr>`).join("")+`</tbody></table></div></details>`;
   h+=`<details class="card"><summary><b>So wird gerechnet</b></summary><ul class="ialist"><li><b>e1RM:</b> Gewicht ÷ %1RM für (Wdh + Ist-RIR), gleiche RPE-Tabelle wie überall in der App.</li><li><b>Intensität:</b> Gewicht ÷ aktueller e1RM derselben Übung (Schnitt der letzten 3 Wochen-Bestwerte). Varianten werden an ihrem eigenen e1RM gemessen; ohne eigene Werte über den Faktor zur Wettkampfübung.</li><li><b>Block:</b> Wochen 1–4, 6–9, 11–14, Deloads und Taper zählen nicht. Fortschritt = robuste Steigung (Theil-Sen) der Wochen-Bestwerte der Wettkampfübung in % des Niveaus pro Woche, ab 3 Wochen.</li><li><b>Neue Daten:</b> Jeder eingetragene Satz im aktuellen Plan fließt sofort ein. Abgeschlossene neue Blöcke zählen auch in „gute/schwache Blöcke“.</li><li><b>Grenzen:</b> 17–20 Blöcke pro Übung, Tendenzen statt Beweise. Der e1RM hängt an deiner RIR-Schätzung.</li></ul></details>`;
   B.innerHTML=h}
+document.addEventListener("click",ev=>{const x=ev.target.closest&&ev.target.closest("[data-xoff],[data-xon]");if(!x)return;const on=!!x.dataset.xon;const[k,m]=(x.dataset.xoff||x.dataset.xon).split("|");const w=S.ui.w,d=S.ui.d,key=d+"-"+k,P=curPlan();
+  if(!on){const it=(plan(w).days[d]||{items:[]}).items.find(i=>i.k===k);const nm=it?it.n:"Übung";if(!confirm(m==="p"?`„${nm}“ ab Woche ${w} aus dem Plan nehmen? Du kannst sie unten am Tag jederzeit zurückholen.`:`„${nm}“ heute streichen?`))return;
+    if(m==="p"){S.hide=S.hide||{};S.hide[P]=S.hide[P]||{};S.hide[P][key]=w;queue("state")}else{ex(w,d,k).off=1;queue("w"+w)}toast(m==="p"?"Aus dem Plan genommen":"Heute gestrichen",nm)}
+  else{if(m==="p"){const H=(S.hide||{})[P]||{};delete H[key];queue("state")}const e=peek(w,d,k);if(e&&e.off){delete e.off;queue("w"+w)}}
+  const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
 document.addEventListener("click",ev=>{const x=ev.target.closest("[data-xs]");if(x){const[k,n]=x.dataset.xs.split("|");const E=ex(S.ui.w,S.ui.d,k);E.xs=Math.max(0,(E.xs||0)+(+n));if(!E.xs)delete E.xs;queue("w"+S.ui.w);const y=window.scrollY;OPENC.add(S.ui.w+"|"+S.ui.d+"|"+k);renderPlan();window.scrollTo(0,y)}});
 document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset||t.dataset.cabh===undefined)return;S.cableH=S.cableH||{};const v=t.value.trim();if(v)S.cableH[t.dataset.cabh]=v;else delete S.cableH[t.dataset.cabh];queue("state");const l=t.closest(".cabh");if(l){l.classList.toggle("need",!v);l.querySelector("span").textContent=v?"Kabelturm-Höhe":"Höhe am Kabelturm eingeben"}});
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ial]");if(b){IA_L=b.dataset.ial;renderAna();return}
@@ -3083,7 +3098,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-210416";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-211843";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

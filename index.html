@@ -101,6 +101,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .iabars{display:grid;gap:6px;margin-top:8px}.iabr{display:grid;grid-template-columns:70px 1fr;gap:2px 8px;align-items:center;font-size:12px}.iabr>span{grid-row:span 2;color:var(--mut)}.iabr>div{display:flex;align-items:center;gap:6px;height:11px}.iabr i{display:block;height:100%;border-radius:2px;min-width:1px}.iabr em{font-style:normal;color:var(--mut);font-size:11px}
 .ialist{padding-left:18px;margin:8px 0 0}.ialist li{margin:5px 0;line-height:1.45;font-size:14px}
 #tabs button[hidden]{display:none!important}
+.row.struck{opacity:.5}
 
 body{padding-top:env(safe-area-inset-top)}.login{position:fixed;inset:0;z-index:20000;display:none;place-items:center;padding:20px;background:rgba(10,10,12,.92);backdrop-filter:blur(4px)}.login.show{display:grid}.login .lc{width:min(380px,100%);background:var(--card);color:var(--ink);border-top:4px solid var(--acc);padding:22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5)}.login h2{margin:0 0 4px;font:400 34px/1 var(--cond);text-transform:uppercase}.login p{margin:6px 0 14px;color:var(--mut);font-size:14px}.login input{width:100%;min-height:46px;font-size:16px;margin:0 0 10px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.login .lb{display:grid;gap:8px;margin-top:4px}.login .lb .btn{width:100%;min-height:46px}.login .lerr{color:var(--acc);font-size:14px;min-height:1.2em;margin:0 0 6px}.login .lnk{display:block;margin:12px auto 0}.updb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:19000;display:none;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}.updb.show{display:block}
 </style>
@@ -420,6 +421,7 @@ const PCT=[0,100,95.5,92.2,89.2,86.3,83.7,81.1,78.6,76.2,73.9,70.7,68,65.3,62.6]
 const pct=n=>{n=Math.max(1,n);if(n>=14)return Math.max(.4,(62.6-(n-14)*2.6)/100);const lo=Math.floor(n),hi=Math.ceil(n);return(PCT[lo]+(PCT[hi]-PCT[lo])*(n-lo))/100};
 const r25=x=>Math.round(x/2.5)*2.5;
 const r05=x=>Math.round(x*2)/2;
+const strk=(it,q)=>!!q&&it&&it.t!=="att"&&String(q.w??"").trim().replace(",",".").replace(/^0+(\.0+)?$/,"Z")==="Z"&&(it.t!=="acc"||!q.rp);
 const num=v=>{if(v===undefined||v===null||v==="")return NaN;return parseFloat(String(v).replace(",","."))};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=x=>isFinite(x)?(Math.round(x*10)/10).toLocaleString("de-DE"):"–";
@@ -660,9 +662,9 @@ function plan(w){
      if(x.t==="acc"){x.sets=Math.max(1,x.sets-1);x.rpeR="6–7"}
    }
    return x})}
- const pains=activePains(w);
+ 
  {const T=S.txt||{};for(const d of days)for(const it of d.items){it.nk=it.ex||it.k;it.n0=it.n;it.c0=it.cue;if(T["n:"+it.nk])it.n=T["n:"+it.nk];if(T["c:"+it.nk])it.cue=T["c:"+it.nk]}}
- if(pains.length)for(const d of days){d.items=d.items.map(it=>applyPain(it,pains))}
+ days.forEach((D,di)=>{const pains=activePains(w,di);if(pains.length)D.items=D.items.map(it=>applyPain(it,pains))});
  return{b,i,deload,days};
 }
 /* ---------- Belastung anpassen: sofort für den Rest des Blocks ---------- */
@@ -674,7 +676,10 @@ const PAIN={
 };
 {const A={hip:["iGlute","iSqVol","iAbd","iDlVol"],knee:["iSqVol","iQuad"],shoulder:["iShoulder","iVpull","iChest","iTri","iFace","iFace2"],back:["iRow1","iRow3","iDlVol","iGlute"]};for(const k in A)if(PAIN[k])PAIN[k].acc.push(...A[k])}
 const hipScope=()=>{const v=(S.painScope||{}).hip;return v||(((S.painEx||{}).hip||[]).includes("dl")||(typeof iaOwner==="function"&&iaOwner())?"sq":"all")};
-function activePains(w){const P=S.pain||{};return Object.keys(P).filter(k=>P[k]&&P[k].lvl>0&&w>=P[k].from&&w<=P[k].to).map(k=>({k,lvl:P[k].lvl}))}
+function painList(k){const L=(S.painL||{})[k];if(L)return L;const o=(S.pain||{})[k];return o&&o.lvl>0?[{w:o.from,d:0,lvl:o.lvl,to:o.to}]:[]}
+function painAt(k,w,d){let e=null;for(const x of painList(k))if(x.w*10+x.d<=w*10+d)e=x;return e&&e.lvl>0&&w<=e.to?e.lvl:0}
+function activePains(w,d){return Object.keys(PAIN).map(k=>({k,lvl:painAt(k,w,d||0)})).filter(p=>p.lvl>0)}
+function setPain(k,w,d,lvl){S.painL=S.painL||{};const L=painList(k).filter(x=>x.w*10+x.d<w*10+d);L.push({w,d,lvl,to:wkInfo(w).b*5});S.painL[k]=L;if(S.pain)delete S.pain[k]}
 function applyPain(it,pains){
   let x={...it};
   for(const p of pains){const D=PAIN[p.k];const sk=x.pk||x.slot||x.k;const hit=(x.lift&&D.lifts.includes(x.lift))||D.acc.includes(sk)||(D.swap[sk]);
@@ -883,12 +888,12 @@ function badgeMain(it,w,d,s,v){if(!isFinite(v))return"";const b=bestE1Before(it,
 function badgeAcc(it,w,d,st){const kg=num(st.w);if(!isFinite(kg))return"";const p=prevAcc(w,d,it);if(!p)return"";const ks=p.s.map(x=>num(x&&x.w)).filter(isFinite);if(!ks.length)return"";const m=Math.max(...ks);return kg>m?`<span class="up">+${fmt(kg-m)} kg ggü. ${pvLbl(p)}</span>`:""}
 
 /* ---------- Render: Training ---------- */
-function painBar(w){
-  const P=plan(w),blockEnd=P.b*5,act=activePains(w);
-  const sel=k=>{const c=(S.pain&&S.pain[k]&&w>=S.pain[k].from&&w<=S.pain[k].to)?S.pain[k].lvl:0;return`<label class="pz"><span>${esc(PAIN[k].n)}</span><select data-pain="${k}"><option value="0"${c===0?" selected":""}>ok</option><option value="1"${c===1?" selected":""}>leicht</option><option value="2"${c===2?" selected":""}>deutlich</option></select></label>`};
+function painBar(w,d){d=d||0;
+  const P=plan(w),blockEnd=P.b*5,act=activePains(w,d);
+  const sel=k=>{const c=painAt(k,w,d);return`<label class="pz"><span>${esc(PAIN[k].n)}</span><select data-pain="${k}"><option value="0"${c===0?" selected":""}>ok</option><option value="1"${c===1?" selected":""}>leicht</option><option value="2"${c===2?" selected":""}>deutlich</option></select></label>`};
   return`<details class="painbox"${act.length?" open":""}><summary>${act.length?"Angepasst wegen: "+esc(act.map(a=>PAIN[a.k].n+(a.lvl===2?" (deutlich)":" (leicht)")).join(", ")):"Belastung anpassen"}</summary>
   <div class="pgrid">${Object.keys(PAIN).map(sel).join("")}</div>${act.some(a=>a.k==="hip")?`<label class="pz" style="margin-top:8px"><span>Hüfte betrifft</span><select data-painsc="hip"><option value="sq"${hipScope()==="sq"?" selected":""}>nur Kniebeuge & Hackenschmidt</option><option value="all"${hipScope()==="all"?" selected":""}>Beugen, Heben & Hüftübungen</option></select></label>`:""}
-  <p class="meta">Gilt ab Woche ${w} bis Blockende (Woche ${blockEnd}). Leicht: RPE −1 und 1 Satz weniger bei betroffenen Übungen. Deutlich: RPE −2, weniger Sätze, schonendere Ersatzübungen.</p></details>`}
+  <p class="meta">Gilt ab diesem Tag (Woche ${w} · Tag ${d+1}) für alle folgenden Tage bis Blockende (Woche ${blockEnd}). Frühere Tage bleiben, wie sie waren. Ändert es sich, an dem Tag einfach neu einstellen. Leicht: RPE −1 und 1 Satz weniger bei betroffenen Übungen. Deutlich: RPE −2, weniger Sätze, schonendere Ersatzübungen.</p></details>`}
 
 function stagNote(I,it){if(!it.ex)return"";const st=exStat(I,it.ex);if(st.maxed)return`<div class="stag">Als ausgereizt markiert – Zeit zu wechseln?</div>`;return st.stag?`<div class="stag">Seit 3 Einheiten keine Steigerung – ausgereizt? Zeit zu wechseln.</div>`:""}
 function swapBox(I,it){if(!it.slot||!POOL[it.ex0])return"";const cat=POOL[it.ex0].cat;const opts=Object.keys(POOL).filter(k=>POOL[k].cat===cat);
@@ -902,7 +907,7 @@ function renderPlan(){
   $("days").innerHTML=P.days.map((dd,ix)=>{const done=dd.items.some(it=>{const e=peek(w,ix,it.k);return e&&e.s&&e.s.some(s=>s&&(s.w||s.d))});return`<button data-day="${ix}" aria-pressed="${ix===d}" class="${done?"done":""}"><b>${dd.s.replace("Tag ","T")}</b><span>${esc(dd.sh||dd.n)}</span></button>`}).join("");
   const D=P.days[d];
   const todays={};
-  ACH=null;let h=dayHead(w,d,D)+painBar(w)+cueBox(w,d),preHead=0,doneW=[];const XI=exIndex();
+  ACH=null;let h=dayHead(w,d,D)+painBar(w,d)+cueBox(w,d),preHead=0,doneW=[];const XI=exIndex();
   const preIt=D.items.filter(x=>x.t==="prep"),preDone=preIt.filter(x=>{const q=peek(w,d,x.k);return q&&q.s&&q.s[0]&&q.s[0].d}).length,wk=w+"|"+d,wOpen=WARM.has(wk)?WARM.get(wk):preDone<preIt.length;
   let gridOpen=0;{const vk=w+"|"+d;FRESH=VIEWK!==vk;if(FRESH){VIEWK=vk;DAO=new Set()}}
   for(const it of D.items){
@@ -925,7 +930,7 @@ function renderPlan(){
       const so=secOnly(it);
       let rows=`<div class="row acc hd"><span>#</span><span>${pv?"W"+pv.w:"vorher"}</span><span>${so?"":"kg"}</span><span>${so?"Sek":"Wdh"}</span><span>${so?"":"RPE"}</span><span></span><span></span></div>`;
       for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const ps=pv&&pv.s[s];
-        rows+=`<div class="row acc${st.rp?" filled":""}${accUp(st,ps)?" rup":""}" data-row="${it.k}|${s}" data-pw="${ps?esc(ps.w||""):""}" data-prp="${ps?esc(ps.rp||""):""}"><span class="lbl">${s+1}</span><span class="pvc">${pvCell(ps,so)}</span>${so?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):(isBW(it)?"+kg":"kg")}" aria-label="Satz ${s+1} kg">`}<input inputmode="numeric" data-k="${it.k}" data-s="${s}" data-f="rp" value="${esc(st.rp)}" placeholder="${ps&&ps.rp?esc(ps.rp):(/ s/.test(String(it.reps))?"Sek":"Wdh")}" aria-label="Satz ${s+1} ${so?"Sekunden":"Wiederholungen"}">${so?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="@${esc(String(it.rpeR).split("–").pop())}" aria-label="Satz ${s+1} RPE">`}${!so&&ps&&(ps.w||ps.rpe)?`<button class="cp" data-cp="${it.k}|${s}" aria-label="Satz ${s+1} übernehmen: ${esc(ps.w||"")} kg @ ${esc(ps.rpe||"")}">↺</button>`:"<span></span>"}<button class="nb${st.n?" has":""}" data-tn="${it.k}|${s}" aria-label="Satznotiz">✎</button><span class="bd wide">${badgeAcc(it,w,d,st)}</span>${setNote(s,st,"Notiz zu Satz "+(s+1))}</div>`}
+        rows+=`<div class="row acc${st.rp||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}${accUp(st,ps)?" rup":""}" data-row="${it.k}|${s}" data-pw="${ps?esc(ps.w||""):""}" data-prp="${ps?esc(ps.rp||""):""}"><span class="lbl">${s+1}</span><span class="pvc">${pvCell(ps,so)}</span>${so?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):(isBW(it)?"+kg":"kg")}" aria-label="Satz ${s+1} kg">`}<input inputmode="numeric" data-k="${it.k}" data-s="${s}" data-f="rp" value="${esc(st.rp)}" placeholder="${ps&&ps.rp?esc(ps.rp):(/ s/.test(String(it.reps))?"Sek":"Wdh")}" aria-label="Satz ${s+1} ${so?"Sekunden":"Wiederholungen"}">${so?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="@${esc(String(it.rpeR).split("–").pop())}" aria-label="Satz ${s+1} RPE">`}${!so&&ps&&(ps.w||ps.rpe)?`<button class="cp" data-cp="${it.k}|${s}" aria-label="Satz ${s+1} übernehmen: ${esc(ps.w||"")} kg @ ${esc(ps.rpe||"")}">↺</button>`:"<span></span>"}<button class="nb${st.n?" has":""}" data-tn="${it.k}|${s}" aria-label="Satznotiz">✎</button><span class="bd wide">${badgeAcc(it,w,d,st)}</span>${setNote(s,st,"Notiz zu Satz "+(s+1))}</div>`}
       const dp=it.prog==="dp"?dpInfo(w,d,it):null;
       const doneA=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(q.rp||q.w)});
       const akey=w+"|"+d+"|"+it.k;if(FRESH&&doneA)DAO.add(akey);
@@ -950,14 +955,14 @@ function renderPlan(){
     let best=NaN;
     for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const v=setE1(st,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=best))best=v;const ps=pv&&pv.s[s];
       const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;
-      rows+=`<div class="row${st.w&&(st.rpe||st.mv)?" filled":""}" data-row="${it.k}|${s}"><span class="lbl">${s+1}</span><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):"kg"}" aria-label="Satz ${s+1} kg"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="${isFinite(pr)?"≈"+fmt(pr):"@"+rpe(it.rir)}" aria-label="Satz ${s+1} RPE"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="mv" value="${esc(st.mv)}" placeholder="${(()=>{const x=expMv(it,isFinite(num(st.rpe))?num(st.rpe):rpe(it.rir));return isFinite(x)?"~"+f2(x):"m/s"})()}" aria-label="Satz ${s+1} Geschwindigkeit letzte Wdh"><div class="e1">${isFinite(v)?fmt(r05(v)):"–"}<small>${isFinite(pr)&&!st.rpe?"VBT ≈ RPE "+fmt(pr):"kg"}</small></div><button class="nb${st.n?" has":""}" data-tn="${it.k}|${s}" aria-label="Satznotiz">✎</button><span class="bd wide">${badgeMain(it,w,d,s,v)}${badgeMv(it,w,d,s,st)}</span>${setNote(s,st,"Wie hat sich der Satz angefühlt? Spannung, Bar Path, Cue …")}</div>`}
+      rows+=`<div class="row${st.w&&(st.rpe||st.mv)||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}" data-row="${it.k}|${s}"><span class="lbl">${s+1}</span><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):"kg"}" aria-label="Satz ${s+1} kg"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="${isFinite(pr)?"≈"+fmt(pr):"@"+rpe(it.rir)}" aria-label="Satz ${s+1} RPE"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="mv" value="${esc(st.mv)}" placeholder="${(()=>{const x=expMv(it,isFinite(num(st.rpe))?num(st.rpe):rpe(it.rir));return isFinite(x)?"~"+f2(x):"m/s"})()}" aria-label="Satz ${s+1} Geschwindigkeit letzte Wdh"><div class="e1">${isFinite(v)?fmt(r05(v)):"–"}<small>${isFinite(pr)&&!st.rpe?"VBT ≈ RPE "+fmt(pr):"kg"}</small></div><button class="nb${st.n?" has":""}" data-tn="${it.k}|${s}" aria-label="Satznotiz">✎</button><span class="bd wide">${badgeMain(it,w,d,s,v)}${badgeMv(it,w,d,s,st)}</span>${setNote(s,st,"Wie hat sich der Satz angefühlt? Spannung, Bar Path, Cue …")}</div>`}
     if(it.t==="top"&&isFinite(best))todays[it.lift]=best;
     const tcq=it.t==="top"&&!P.deload?cueFor(w,d).c:null;/* Top-Satz: Cue des Tages statt Wochentext */
     const ck=it.t==="top"?(tcq?"cue:"+tcq.id:"c:"+it.k+":d"):"c:"+it.nk,c0=it.t==="top"?(tcq?tcq.t:"Deload: locker bleiben, nur Technik."):(it.c0||"");
     const cue=it.t==="top"?((S.txt||{})[ck]||c0):it.cue||"";
     const src=it.t==="top"?TOPSRC[it.lift]:it.src;
     const pvTxt=pv?`<div class="prev">Woche ${pv.w}: <b>${pv.s.filter(s=>s&&s.w).map(s=>esc(s.w+" kg"+(s.rpe?" @"+s.rpe:"")+(s.mv?" · "+s.mv+" m/s":""))).join(" · ")}</b></div>`:"";
-    const doneM=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&q.w&&(q.rpe||q.mv)});const ckey=w+"|"+d+"|"+it.k;if(FRESH&&doneM)DAO.add(ckey);
+    const doneM=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(strk(it,q)||(q.w&&(q.rpe||q.mv)))});const ckey=w+"|"+d+"|"+it.k;if(FRESH&&doneM)DAO.add(ckey);
     if(doneM&&DAO.has(ckey)&&!OPENC.has(ckey)){h+=doneCard(it,w,d,e,"main");continue}
     h+=`<div class="card main${it.t==="top"?" topc":""}" style="--lc:${LIFT[it.lift].c}">${exEdBtn}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${doneM?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}${painTag}<div class="meta">${it.sets} × ${it.reps} @ RPE ${rpe(it.rir)} · ${esc(baseTxt)}</div>${cue||EDIT?`<div class="cue">${TX(ck,cue,c0)}</div>`:""}${wuH}${targetBox(target)}${pvTxt}${g?`<button class="lnk vaBtn" data-va="${w}|${d}|${it.k}|${g}">🎥 Satz-Video auswerten</button>`:""}<div class="sets">${rows}</div><details class="more"${e.note?" open":""}><summary>Video${e.note?" · Notiz":" & Notiz"}</summary>${vids(it)}${noteBlock}</details></div>`;
   }
@@ -969,7 +974,7 @@ function renderPlan(){
 }
 function liveCalc(t){/* Zeile aktualisieren ohne Fokusverlust */
   const row=t.closest("[data-row]");if(!row)return;const[k,sx]=row.dataset.row.split("|");const s=+sx,w=S.ui.w,d=S.ui.d;
-  const it=plan(w).days[d].items.find(i=>i.k===k);if(!it||it.t==="att")return;const st=ex(w,d,k).s[s]||{};row.classList.toggle("filled",it.t==="acc"?!!st.rp:!!(st.w&&(st.rpe||st.mv)));
+  const it=plan(w).days[d].items.find(i=>i.k===k);if(!it||it.t==="att")return;const st=ex(w,d,k).s[s]||{};row.classList.toggle("filled",strk(it,st)||(it.t==="acc"?!!st.rp:!!(st.w&&(st.rpe||st.mv))));row.classList.toggle("struck",strk(it,st));
   if(it.t==="acc"){row.querySelector(".bd").innerHTML=badgeAcc(it,w,d,st);row.classList.toggle("rup",accUp(st,{w:row.dataset.pw,rp:row.dataset.prp}));return}
   const v=setE1(st,it.reps,it.rir,it.k);const g=vgroup(k.replace(/Alt$/,""));const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;
   row.querySelector(".e1").innerHTML=(isFinite(v)?fmt(r05(v)):"–")+`<small>${isFinite(pr)&&!st.rpe?"VBT ≈ RPE "+fmt(pr):"kg"}</small>`;
@@ -1472,7 +1477,7 @@ async function prSave(){if(!PRCUR)return;const P=PRCUR,W=1080,H=1350,c=document.
   const blob=await new Promise(r=>c.toBlob(r,"image/png"));const data=new Uint8Array(await blob.arrayBuffer());
   try{await dlSave("PR "+(P.ln||"")+" "+P.kg+" kg "+P.dt.replace(/\./g,"-")+".png",data);toast("Gespeichert","Bild liegt in deinen Downloads")}catch(e){toast("Speichern geht hier nicht","Mach einfach einen Screenshot – das Plakat bleibt offen")}}
 /* ---------- Tageskopf & Tagesabschluss ---------- */
-function dayStats(w,d,D){let tot=0,done=0,ton=0,prs=0,fast=NaN;for(const it of D.items){if(it.t==="prep")continue;const e=peek(w,d,it.k);for(let s=0;s<it.sets;s++){tot++;const q=e&&e.s&&e.s[s];if(!q)continue;const ok=it.t==="acc"?!!q.rp:!!q.w;if(ok)done++;
+function dayStats(w,d,D){let tot=0,done=0,ton=0,prs=0,fast=NaN;for(const it of D.items){if(it.t==="prep")continue;const e=peek(w,d,it.k);for(let s=0;s<it.sets;s++){tot++;const q=e&&e.s&&e.s[s];if(!q)continue;const ok=strk(it,q)||(it.t==="acc"?!!q.rp:!!q.w);if(ok)done++;if(strk(it,q))continue;
   const kg=num(q.w),reps=it.t==="acc"?num(q.rp):it.reps;if(isFinite(kg)&&isFinite(reps))ton+=kg*reps;const mv=num(q.mv);if(isFinite(mv)&&!(mv<=fast))fast=mv;
   if(it.t==="top"||it.t==="bo"||it.t==="var"){const v=setE1(q,it.reps,it.rir,it.k),b=bestE1Before(it,w,d,s);if(isFinite(v)&&isFinite(b)&&v>b+.01)prs++}}}return{tot,done,ton,prs,fast}}
 /* Endkarte: Poster, kyrillische Wörter im Hintergrund, Spruch im Edding-Stil */
@@ -1860,7 +1865,7 @@ function rvSnapGoals(key){S.goalSnap=S.goalSnap||{};if(S.goalSnap[key])return;co
 function rvBanner(w){if(!rvWeekDone(w))return"";rvSnapGoals("w"+w);const blk=w%5===0;
   return`<div class="rvBn"><button class="btn rvB" data-rv="w|${w}">📜 Wochenrückblick einsehen</button>${blk?`<button class="btn rvB rvBk" data-rv="b|${rvBlockOf(w)}">★ Blockrückblick ${rvBlockOf(w)}</button>`:""}</div>`}
 /* Daten sammeln */
-function rvSets(wa,wb){const out=[];for(let w=wa;w<=wb;w++){const P=plan(w);P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=peek(w,d,it.k);if(!e||!e.s)return;e.s.slice(0,it.sets).forEach((q,s)=>{if(q&&(q.w||q.rp||q.ok))out.push({w,d,it,q,s})})}))}return out}
+function rvSets(wa,wb){const out=[];for(let w=wa;w<=wb;w++){const P=plan(w);P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=peek(w,d,it.k);if(!e||!e.s)return;e.s.slice(0,it.sets).forEach((q,s)=>{if(q&&(q.w||q.rp||q.ok)&&!strk(it,q))out.push({w,d,it,q,s})})}))}return out}
 function rvE1(wa,wb){const m={};for(const x of rvSets(wa,wb)){const it=x.it;if(!(it.t==="top"||it.t==="bo")||!RV_L.includes(it.lift))continue;const v=setE1(x.q,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=(m[it.lift]??-1)))m[it.lift]=v}return m}
 const rvSc=(q,so)=>{const kg=num(q&&q.w),r=num(q&&q.rp);return so?r:isFinite(kg)?kg*(1+(isFinite(r)?r:0)/30):r};
 function rvAcc(wa,wb){const cur={},prev={};const all=rvSets(1,wb);for(const x of all){const it=x.it;if(it.t!=="acc"||!it.ex)continue;const so=secOnly(it),v=rvSc(x.q,so);if(!isFinite(v))continue;const T=x.w>=wa?cur:prev;const o=T[it.ex];if(!o||v>o.v)T[it.ex]={v,q:x.q,so,n:exName(it.ex)}}
@@ -1939,7 +1944,7 @@ const bdKwLbl=kw=>"KW "+(+kw.split("-W")[1]);
 /* Wochenwerte aus den eigenen Daten (nur Sätze mit Datum) */
 function bdWeekStats(kw){const s0=fISO(bdKwStart(kw)),s1=fISO(addDays(bdKwStart(kw),7));const cur={},prev={},e1all={sq:NaN,bp:NaN,dl:NaN},vb={};let sets=0;
   const put=(T,k,v)=>{if(isFinite(v)&&!(v<=(T[k]??-1)))T[k]=v};
-  const rows=[];for(let w=1;w<=15;w++){const P=plan(w);P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=peek(w,d,it.k);if(!e||!e.s)return;e.s.slice(0,it.sets).forEach(q=>{if(!q)return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1":!!q.w;if(!ok)return;rows.push({it,q,dt:q.dt||""})})}))}
+  const rows=[];for(let w=1;w<=15;w++){const P=plan(w);P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=peek(w,d,it.k);if(!e||!e.s)return;e.s.slice(0,it.sets).forEach(q=>{if(!q||strk(it,q))return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1":!!q.w;if(!ok)return;rows.push({it,q,dt:q.dt||""})})}))}
   for(const r of rows){const it=r.it,q=r.q,inW=r.dt>=s0&&r.dt<s1,bef=!r.dt||r.dt<s0;if(!inW&&!bef)continue;if(inW)sets++;
     let k=null,v=NaN;if((it.t==="top"||it.t==="bo")&&RV_L.includes(it.lift)){k=it.lift;v=setE1(q,it.reps,it.rir,it.k);put(e1all,it.lift,v)}else if(it.t==="acc"&&it.ex){k="x:"+it.ex;v=rvSc(q,secOnly(it))}
     if(k)put(inW?cur:prev,k,v);
@@ -2645,7 +2650,7 @@ function timerTick(){const el=$("rest");if(!el)return;const left=Math.round((TEN
   el.className="rest over";el.textContent="Pause vorbei ✓";if(left<-20){clearInterval(TT);TT=null;el.className="rest hide"}}
 function startRest(it,key){if(S.set.timer===false||TSTART.has(key))return;TSTART.add(key);TTOT=restFor(it);TEND=Date.now()+TTOT*1000;clearInterval(TT);TT=setInterval(timerTick,1000);timerTick()}
 day.addEventListener("change",e=>{const t=e.target;if(!t.dataset.k||t.dataset.f==="n")return;const w=S.ui.w,d=S.ui.d,k=t.dataset.k,s=+t.dataset.s;const it=plan(w).days[d].items.find(i=>i.k===k);if(!it)return;const q=ex(w,d,k).s[s]||{};
-  prCheck(it,w,d,s,t.dataset.f);clearTimeout(window._gc);window._gc=setTimeout(()=>goalCheck(),900);const done=it.t==="acc"?!!q.rp:!!(q.w&&(q.rpe||q.mv));if(done&&it.t!=="att")startRest(it,w+"|"+d+"|"+k+"|"+s)});
+  prCheck(it,w,d,s,t.dataset.f);clearTimeout(window._gc);window._gc=setTimeout(()=>goalCheck(),900);const done=!strk(it,q)&&(it.t==="acc"?!!q.rp:!!(q.w&&(q.rpe||q.mv)));if(done&&it.t!=="att")startRest(it,w+"|"+d+"|"+k+"|"+s)});
 document.addEventListener("click",e=>{if(e.target.id==="rest"){clearInterval(TT);TT=null;e.target.className="rest hide"}});
 day.addEventListener("input",e=>{const t=e.target;const w=S.ui.w,d=S.ui.d;
   if(t.dataset.note!==undefined){ex(w,d,t.dataset.note).note=t.value;queue("w"+w);return}
@@ -2656,7 +2661,7 @@ day.addEventListener("change",e=>{const t=e.target;if(t.dataset.prep){const E=ex
 
 document.addEventListener("change",e=>{const t=e.target;
   if(t.dataset.painsc){S.painScope=S.painScope||{};S.painScope[t.dataset.painsc]=t.value;VMC={};queue("state");renderPlan();return}
-  if(t.dataset.pain){const k=t.dataset.pain,lvl=+t.value,w=S.ui.w,end=wkInfo(w).b*5;S.pain=S.pain||{};if(lvl>0)S.pain[k]={lvl,from:w,to:end};else if(S.pain[k]){if(S.pain[k].from<w)S.pain[k].to=w-1;else delete S.pain[k]}VMC={};queue("state");renderPlan();return}
+  if(t.dataset.pain){setPain(t.dataset.pain,S.ui.w,S.ui.d||0,+t.value);VMC={};queue("state");renderPlan();return}
   if(t.dataset.fb){const[b,qi]=t.dataset.fb.split("|");S.fb[b]=S.fb[b]||{q:[]};S.fb[b].q[+qi]=t.value;queue("state");renderCheck()}
   if(t.dataset.orm){const[b,l]=t.dataset.orm.split("|");S.set.orm[b]=S.set.orm[b]||{};const v=num(t.value);if(isFinite(v))S.set.orm[b][l]=v;else delete S.set.orm[b][l];queue("state")}
   if(t.dataset.vol){const[b,l]=t.dataset.vol.split("|");S.set.vol[b]=S.set.vol[b]||{};S.set.vol[b][l]=+t.value;queue("state")}
@@ -2672,7 +2677,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-123002";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-125732";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

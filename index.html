@@ -442,6 +442,7 @@ const wkInfo=w=>{if(isIn()){const b=w<=5?1:w<=10?2:3;return{b,i:(w-1)%5,deload:w
 const pickR=(arr,b)=>Array.isArray(arr)?arr[b-1]:arr;
 const rpe=rir=>10-rir;
 const VID={
+ larsen:[{u:"https://youtube.com/shorts/zw8-efDsLTM",l:"Video (Pascal, RNG4)"}],
  sqP:[{u:"https://barbell-logic.com/gym-shorts-paused-squat/",l:"Video Pause-Kniebeuge (Barbell Logic)"}],
  floorSlide:[{u:"https://youtu.be/Rc2_3UVaSXc",l:"Bankdrück-Warmup (Pascal Su)"}],
  bpTop:[{u:"https://barbell-logic.com/how-to-use-leg-drive-for-bench-press/",l:"Video Leg Drive (Barbell Logic)"}],
@@ -479,6 +480,13 @@ const VID={
 const CAT={vpull:"Vertikaler Zug",hpull:"Horizontaler Zug",vpush:"Schulterdrücken (vertikal)",latd:"Seitliche Schulter",rear:"Hintere Schulter & Schulterblatt",rc:"Rotatorenmanschette",hpush:"Brust & Schrägbank",tri:"Trizeps",bi:"Bizeps",quad:"Quadrizeps – Verbund",quadIso:"Quadrizeps – Isolation",ham:"Beinbeuger",hinge:"Hinge (hintere Kette)",glute:"Gesäß",add:"Adduktoren",abd:"Abduktoren",coreExt:"Core – Anti-Extension",coreLat:"Core – Anti-Seitneigung",coreRot:"Core – Anti-Rotation"};
 const CATG={"vpull": "Lat und oberer Rücken – Stabilität beim Bank und Kreuzheben.", "hpull": "Oberer Rücken – Schulterblätter halten beim Bank, aufrecht bleiben beim Beugen.", "vpush": "Vordere Schulter – unterstützt das Bankdrücken.", "latd": "Seitliche Schulter – Muskelaufbau bei wenig Gelenkbelastung.", "rear": "Hintere Schulter und Schulterblatt – Ausgleich zum vielen Drücken.", "rc": "Rotatorenmanschette – hält die Schulter stabil.", "hpush": "Brust und vordere Schulter – zusätzliches Bankvolumen.", "tri": "Trizeps – Lockout beim Bankdrücken.", "bi": "Bizeps – Muskelaufbau, unterstützt Rudern und Klimmzüge.", "quad": "Quadrizeps – mehr Kraft aus dem Loch.", "quadIso": "Quadrizeps gezielt, ohne Rücken und Hüfte zu belasten.", "ham": "Beinbeuger – hintere Kette, Kniestabilität.", "hinge": "Hintere Kette – Rücken und Gesäß fürs Kreuzheben.", "glute": "Gesäß – Hüftstreckung und Lockout beim Kreuzheben.", "add": "Adduktoren – Sumo-Startposition und Hüfte.", "abd": "Abduktoren – Hüftstabilität, Knie bleiben draußen.", "coreExt": "Rumpf gegen Hohlkreuz – Bracing unter der Stange.", "coreLat": "Rumpf gegen Seitneigung.", "coreRot": "Rumpf gegen Verdrehung."};
 const POOL={
+ altRow:{n:"Alternierendes Rudern",cat:"hpull",src:"RNG4",cue:"Abwechselnd ziehen, Rumpf bleibt ruhig."},
+ pendlay:{n:"Pendlay Rows",cat:"hpull",src:"RNG4",cue:"Explosiv hoch, kontrolliert ablassen – Rücken bleibt fest."},
+ ohp:{n:"Schulterdrücken (Langhantel)",cat:"vpush",src:"RNG4",cue:"Po und Bauch fest, Stange nah am Gesicht vorbei."},
+ eccCurl:{n:"Exzentrische Curls",cat:"bi",src:"RNG4",cue:"3–4 s ablassen."},
+ legextSlow:{n:"Beinstrecker (langsame Exzentrik)",cat:"quadIso",src:"RNG4",cue:"Lehn dich zurück, 3 s ablassen."},
+ antiExt:{n:"Anti-Extension Plank",cat:"coreExt",src:"RNG4",reps:"30–40 s",prog:null,cue:"Becken leicht einrollen, Rippen runter."},
+ cableCrunch:{n:"Kabel-Crunches",cat:"coreExt",reps:"8–10",cue:"Rippen Richtung Becken einrollen."},
  wpu:{n:"Gewichtete Klimmzüge",cat:"vpull",bw:1,cue:"Ganz unten aushängen, Brust zur Stange."},
  chin:{n:"Gewichtete Chin-ups (Untergriff)",cat:"vpull",bw:1,cue:"Ellbogen nach unten-hinten ziehen, kein Kipping."},
  latMid:{n:"Latzug Mid-Grip",cat:"vpull",src:"RNG4",cue:"Brust raus, Stange zur oberen Brust."},
@@ -537,6 +545,7 @@ const POOL={
 /* ---------- Aufwärmen & Prehab ---------- */
 const REG={hip:"Hüfte",knee:"Knie & Sprunggelenk",sh:"Schulter",trunk:"Rumpf & Atmung"};
 const PRE={
+ superhero:{g:"Hüftbeuger öffnen, Beine aktivieren – Primer für Conventional (RNG4).",n:"Superhero Split Squat",d:"1×8 pro Seite",reg:"hip",src:"RNG4",cue:"Hinteres Knie sanft absetzen, Becken nach vorn schieben."},
  hipExt:{g:"Gesäß in der Hüftstreckung ansteuern – Physio-Übung für deine Hüfte.",n:"Hüftstreckung in Bauchlage (Knie gebeugt)",d:"2×10 pro Seite",reg:"hip",src:"Physio",cue:"Ferse Richtung Decke, Becken bleibt am Boden – kein Hohlkreuz."},
  hipAir:{g:"Hüftkontrolle und Rotation auf einem Bein – Physio-Übung.",n:"Hip Airplane",d:"2×5 pro Seite",reg:"hip",src:"Physio",cue:"Langsam aufdrehen, Standbein bleibt stabil. Anfangs an der Wand festhalten."},
  shrimp:{g:"Einbeinige Kraft und Balance vor dem Beugen (RNG4-Primer).",n:"Shrimp Squat",d:"2×5 pro Seite",reg:"hip",src:"RNG4",cue:"Langsam runter, hinteres Knie sanft ablegen. Anfangs mit Halt."},
@@ -556,6 +565,7 @@ const PRE={
  postExp:{g:"In den Rücken atmen – Rumpfspannung vorbereiten (RNG4).",n:"Posterior Expansion (Atmung)",d:"2×5 Atemzüge",reg:"trunk",src:"RNG4",cue:"In den Rücken atmen, lange ausatmen."},
  deadbugW:{g:"Rumpfspannung aktivieren, ohne den Rücken zu ermüden.",n:"Dead Bug (Aufwärmen)",d:"2×6 pro Seite",reg:"trunk",cue:"Langsam, Rücken bleibt am Boden."}
 };
+const DEFPRE_SV=[["shrimp"],["kbArm","postExp"],["soleus","quadCross","kbArm","postExp"],["kbArm","shrimp"],["soleus","quadCross","gluteSt"]];
 const DEFPRE=[["hipExt","hipAir","legIso"],["bandIR","floorSlide","hipExt","hipAir","erBand","scapPU"],["bandIR","floorSlide","hipExt","hipAir"],["bandIR","floorSlide","hipExt","hipAir","legIso"],["hipExt","hipAir"]];
 function preList(w,d){const L=((S.pre||{})[preKey(w,d)])||[];let ids=defPre(w,d);for(const e of L)if(e.w<=w)ids=e.ids;return ids.filter(i=>PRE[i])}
 function setPre(d,ids){const w=S.ui.w,K=preKey(w,d);S.pre=S.pre||{};const L=(S.pre[K]||[]).filter(e=>e.w<w);L.push({w,ids});S.pre[K]=L;queue("state")}
@@ -599,7 +609,47 @@ function plan(w){
  const ROW=()=>A("row","Rudern mit Brustauflage (Maschine)",3,["8–10","10–12","8–10"],"7–8",""),row3=logged(3,"row");
  const FACE2=()=>TP?A("face2","Facepulls",3,"12","7","Leichter Tag: sauber, oben kurz halten, Daumen nach hinten."):A("face2","Facepulls",3,"15–20","8","Oben kurz halten, Daumen nach hinten."),face3=logged(3,"face2");
  const PREP=d=>preList(w,d).map(id=>({k:id,t:"prep",n:PRE[id].n,d:PRE[id].d,cue:PRE[id].cue,v:id,tag:"pre",src0:PRE[id].src}));
- const days=isIn()?inDays(w,PREP):[
+ const SVD=()=>[
+ {n:"Schweres Beugen",sh:"Beugen",s:"Tag 1",items:[
+  ...PREP(0),
+  TOP("sq"),
+  BO("sq",B.sqBo,B.boReps),
+  A("pendlay","Pendlay Rows",3,"8–10","7–8","Explosiv hoch, kontrolliert ablassen – Rücken bleibt fest.",[]),
+  A("dbCurl","KH-Curls stehend",3,"8–10","8–9","Ellbogen bleiben am Körper."),
+  A("legextSlow","Beinstrecker (langsame Exzentrik)",3,"8–10","7–8","Lehn dich zurück und lass langsam ab – so bekommt auch der Rectus Femoris einiges ab!"),
+  A("antiExt","Anti-Extension Plank",3,"30–40 s","8","Becken leicht einrollen, Rippen runter.",[],{prog:null})]},
+ {n:"Schweres Drücken",sh:"Drücken",s:"Tag 2",items:[
+  ...PREP(1),
+  TOP("bp"),
+  BO("bp",B.bpBo+1,B.boReps),
+  A("ohp","Schulterdrücken",3,"8–10","8","Po und Bauch fest, Stange nah am Gesicht vorbei."),
+  A("latMid","Latzug Mid-Grip",5,"8–10","8","Brust raus, Stange zur oberen Brust."),
+  A("antiLat","Anti-Lateral-Flexion Plank",3,"20 s/Seite","8","Becken bleibt oben, nichts kippt.",[],{prog:null})]},
+ {n:"Pause-Heben & Larsen",sh:"Pause",s:"Tag 3",items:[
+  ...PREP(2),
+  V("dlP","dl","Pause-Kreuzheben (2 s Pause)",.9,2,5,"Pause knapp unter dem Knie, Spannung halten – dann durchziehen.",[],"dl"),
+  A("sldl","Stiff Legged Deadlift",2,"8","7–8","Fester Torso, Fokus auf Glutes!",[],{flex:"dl"}),
+  V("larsen","bp","Larsen Press (Fersen am Boden)",.9,3,R([6,6,5]),"Füße bleiben am Boden, aber ohne Leg Drive – Oberkörper muss allein stabil bleiben.",[],"bp"),
+  A("altRow","Alternierendes Rudern",3,"8–10","7","Abwechselnd ziehen, Rumpf bleibt ruhig."),
+  A("eccCurl","Exzentrische Curls",3,"8–10","8–9","3–4 s ablassen.")]},
+ {n:"Pins: Beugen & Drücken",sh:"Pins",s:"Tag 4",items:[
+  ...PREP(3),
+  V("pinBp","bp","Pin-Bankdrücken (2 s auf den Pins)",.9,4,3,"Halte dich an die Gewichte aus der Spanne! Auf den Pins kurz lösen, dann explosiv drücken.",[],"bp"),
+  V("pinSq","sq","Pin-Squat (2 s auf den Pins)",.9,2,5,"Pins knapp unter Parallel, Spannung auf den Pins halten.",[],"sq"),
+  A("hack","Hackenschmidt",2,"8","7–8","Ordentlich rein in die Beine!",[],{flex:"sq"}),
+  A("hip","Hip Thrust",2,"8–10","8","Oben 1 s halten, Rippen unten."),
+  A("fly","Butterfly",3,"8–10","8–9","Weit öffnen, Schultern bleiben hinten.")]},
+ {n:"Schweres Heben",sh:"Heben",s:"Tag 5",items:[
+  ...PREP(4),
+  TOP("dl"),
+  BO("dl",3,B.boReps),
+  A("row","Rudern mit Brustauflage",3,"8–10","8","Brust bleibt am Polster, hinten kurz halten."),
+  A("skull","Skullcrusher",3,"8–10","8","Stange hinter die Stirn, Ellbogen bleiben eng."),
+  A("cableCrunch","Core / Abs (z. B. Kabel-Crunches)",3,"8–10","8","Rippen Richtung Becken einrollen, nicht aus der Hüfte ziehen."),
+  A("antiRot","Anti-Rotation Plank/Holds",2,"10/Seite","8","Hüfte bleibt parallel zum Boden.",[],{prog:null})]}
+ ];
+ LIFT.dl.n=isSv()?"Kreuzheben":"Kreuzheben (Sumo)";BLOCK[1].d=isSv()?"Pause-Squats, Leg Drive, saubere Technik.":"Pause-Squats, Leg Drive, neue Sleeves.";PAIN=isSv()?PAIN_SV:PAIN_N;
+ const days=isIn()?inDays(w,PREP):isSv()?SVD():[
  {n:"Schweres Beugen",sh:"Beugen",s:"Tag 1",items:[
   ...PREP(0),
   ...(TP?[BO("sq",B.sqBo,b===3?4:B.boReps),TOPL("sq")]:[TOP("sq"),BO("sq",B.sqBo,B.boReps)]),
@@ -658,7 +708,7 @@ function plan(w){
    const L=days[e.d].items,ci=L.findIndex(x=>x.t==="acc"&&TAG[x.k]==="core");if(!core&&ci>=0)L.splice(ci,0,it);else L.push(it)}
  for(const d of days){d.items=d.items.map(it=>{
    const x={...it};
-   if(x.t==="acc"){x.slot=x.k;x.ex0=x.ex0||x.k.replace(/2$/,"");const cx=curEx(w,x.slot);x.ex=cx&&POOL[cx]?cx:x.ex0;x.v=x.ex;
+   if(x.t==="acc"){x.slot=x.k;{const sa=(S.setsAdj||{})[x.k];if(sa)x.sets=Math.max(1,x.sets+sa)}x.ex0=x.ex0||x.k.replace(/2$/,"");const cx=curEx(w,x.slot);x.ex=cx&&POOL[cx]?cx:x.ex0;x.v=x.ex;
      if(x.ex!==x.ex0){const p=POOL[x.ex];x.k=x.slot+"~"+x.ex;x.n=p.n;x.cue=p.cue||"";if(p.reps)x.reps=p.reps;else if(POOL[x.ex0]&&POOL[x.ex0].reps)x.reps=["8–10","10–12","8–10"];x.prog=("prog" in p)?p.prog:"dp"}}
    x.reps=pickR(x.reps,b);
    if(x.flex)x.sets=Math.max(1,x.sets+(vol[x.flex]||0));
@@ -675,13 +725,21 @@ function plan(w){
  return{b,i,deload,days};
 }
 /* ---------- Belastung anpassen: sofort für den Rest des Blocks ---------- */
-const PAIN={
+const PAIN_N={
  hip:{n:"Hüfte",lifts:["sq","dl"],acc:["hip","add","copen","hack","abd","abd2"],swap:{sqP:{n:"Box-Squat auf Parallelhöhe (2 s auf der Box)",f:.75},copen:{n:"Seitstütz (ohne Bein-Hebel)"}}},
  knee:{n:"Knie",lifts:["sq"],acc:["hack","legext","legext2","copen"],swap:{sqP:{n:"Tempo-Pause-Kniebeuge ganz leicht (3 s runter, 2 s Pause)",f:.6},hack:{n:"Beinpresse (schmerzfreier Bewegungsumfang)"},legext:{n:"Leg Extension isometrisch (3×30 s halten)"},legext2:{n:"Leg Extension isometrisch (3×30 s halten)"}}},
  shoulder:{n:"Schulter",lifts:["bp"],acc:["incl","wpu","wpu2","tri","face","latRaise","latRaise2"],swap:{dbench:{n:"Kurzhantel-Bankdrücken (neutraler Griff)",f:.6},incl:{n:"Brustpresse Maschine (neutraler Griff)"},wpu:{n:"Latzug (neutraler Griff)"},wpu2:{n:"Latzug (neutraler Griff)"}}},
  back:{n:"Unterer Rücken",lifts:["dl","sq"],acc:["tbar","row","rkc","hip"],swap:{conv:{n:"45°-Hyperextension (Gesäß-Fokus)",acc:true},tbar:{n:"Kabelrudern einarmig (sitzend)"}}}
 };
-{const A={hip:["iGlute","iSqVol","iAbd","iDlVol"],knee:["iSqVol","iQuad"],shoulder:["iShoulder","iVpull","iChest","iTri","iFace","iFace2"],back:["iRow1","iRow3","iDlVol","iGlute"]};for(const k in A)if(PAIN[k])PAIN[k].acc.push(...A[k])}
+{const A={hip:["iGlute","iSqVol","iAbd","iDlVol"],knee:["iSqVol","iQuad"],shoulder:["iShoulder","iVpull","iChest","iTri","iFace","iFace2"],back:["iRow1","iRow3","iDlVol","iGlute"]};for(const k in A)if(PAIN_N[k])PAIN_N[k].acc.push(...A[k])}
+const PAIN_SV={
+ hip:{n:"Hüfte",lifts:["sq","dl"],acc:["hip","hack","sldl"],swap:{pinSq:{n:"Box-Squat auf Parallelhöhe (2 s auf der Box)",f:.75}}},
+ knee:{n:"Knie",lifts:["sq"],acc:["hack","legextSlow"],swap:{pinSq:{n:"Tempo-Pause-Kniebeuge ganz leicht (3 s runter, 2 s Pause)",f:.6},hack:{n:"Beinpresse (schmerzfreier Bewegungsumfang)"},legextSlow:{n:"Leg Extension isometrisch (3×30 s halten)"}}},
+ shoulder:{n:"Schulter",lifts:["bp"],acc:["ohp","latMid","skull","fly"],swap:{larsen:{n:"Kurzhantel-Bankdrücken (neutraler Griff)",f:.6},ohp:{n:"Landmine Press einarmig"},skull:{n:"Trizeps-Pushdown (Seil)"}}},
+ back:{n:"Unterer Rücken",lifts:["dl","sq"],acc:["pendlay","sldl","row","antiExt"],swap:{pendlay:{n:"Rudern mit Brustauflage"},sldl:{n:"45°-Hyperextension (Gesäß-Fokus)"},dlP:{n:"45°-Hyperextension (Gesäß-Fokus)",acc:true}}}
+};
+{const A={hip:["iGlute","iSqVol","iAbd","iDlVol"],knee:["iSqVol","iQuad"],shoulder:["iShoulder","iVpull","iChest","iTri","iFace","iFace2"],back:["iRow1","iRow3","iDlVol","iGlute"]};for(const k in A)if(PAIN_SV[k])PAIN_SV[k].acc.push(...A[k])}
+let PAIN=PAIN_N;
 const hipScope=()=>{const v=(S.painScope||{}).hip;return v||(((S.painEx||{}).hip||[]).includes("dl")||(typeof iaOwner==="function"&&iaOwner())?"sq":"all")};
 function painList(k){const L=(S.painL||{})[k];if(L)return L;const o=(S.pain||{})[k];return o&&o.lvl>0?[{w:o.from,d:0,lvl:o.lvl,to:o.to}]:[]}
 function painAt(k,w,d){let e=null;for(const x of painList(k))if(x.w*10+x.d<=w*10+d)e=x;return e&&e.lvl>0&&w<=e.to?e.lvl:0}
@@ -710,7 +768,7 @@ const CUES={
  bp:[{id:"bp0",t:"Nacken in die Bank drücken",by:"Jonah Wiendeck · dein Cue"},{id:"bp1",t:"Augen unter die Stange",by:"Avi Silverberg"},{id:"bp2",t:"Hoch auf die Trapezmuskeln",by:"Avi Silverberg"},{id:"bp3",t:"Schultern nach hinten fallen lassen",by:"Avi Silverberg"},{id:"bp4",t:"Den Boden wegdrücken",by:"Avi Silverberg"},{id:"bp5",t:"Fersen runter, Richtung Trapez schieben",by:"Swede Burns"},{id:"bp6",t:"Leg Drive steigern: beim Ausheben halb, auf der Brust voll",by:"Eric Spoto"}],
  dl:[{id:"dl0",t:"Den Boden wegdrücken",by:"Avi Silverberg · dein Cue"},{id:"dl1",t:"Den Boden auseinanderdrücken",by:"Julia Anto"},{id:"dl2",t:"Füße verwurzeln",by:"elitefts"},{id:"dl3",t:"In die Stange keilen und alles zusammendrücken",by:"elitefts"},{id:"dl4",t:"Slack aus der Stange ziehen",by:"Avi Silverberg"},{id:"dl5",t:"Geduldig vom Boden",by:"Avi Silverberg"},{id:"dl6",t:"Leiste nah an die Stange",by:"Stefi Cohen"},{id:"dl7",t:"Hüfte und Brust gleichzeitig hoch",by:"Stefi Cohen"}]
 };
-const TAG={iFace:"pre",iFace2:"pre",iAbd:"pre",iAntiExt:"core",iAntiLat:"core",iAntiRot:"core",iCore:"core",er:"pre",face:"pre",face2:"pre",abd:"pre",abd2:"pre",rkc:"core",pallof:"core",copen:"core",abw:"core",sideplank:"core"};
+const TAG={antiExt:"core",antiLat:"core",antiRot:"core",cableCrunch:"core",iFace:"pre",iFace2:"pre",iAbd:"pre",iAntiExt:"core",iAntiLat:"core",iAntiRot:"core",iCore:"core",er:"pre",face:"pre",face2:"pre",abd:"pre",abd2:"pre",rkc:"core",pallof:"core",copen:"core",abw:"core",sideplank:"core"};
 const tagOf=it=>it.tag||TAG[(it.slot||it.k).replace(/Alt$/,"")]||(it.extra&&POOL[it.ex]&&/^core/.test(POOL[it.ex].cat)?"core":"");
 const tagCls=it=>{const t=tagOf(it);return t?` mini ${t}`:""};
 const tagChip=it=>{const t=tagOf(it);return t?`<span class="chip">${t==="pre"?"Prehab":"Core"}</span>`:""};
@@ -1217,10 +1275,14 @@ function defPreIn(pt,w,d){const D=DEFPRE;if(w===15)return[D[3],D[2],D[0]][d]||[]
 const IN_VG={sqT:"sqP",bpT:"dbench",dlT:"sumoP",bpV:"bpP"};
 const BIG_GOAL={lift:"bp",mult:2,n:"Bank: doppeltes Körpergewicht"};
 /* ---------- Pläne & Zyklen ---------- */
-const PT={off5:{n:"Off-Season · 5 Tage"},off5t:{n:"Off-Season · Testplan (Learnings)"},in5:{n:"In-Season · 5 Tage"},in4:{n:"In-Season · 4 Tage"}};
+const PT={off5:{n:"Off-Season · 5 Tage"},off5t:{n:"Off-Season · Testplan (Learnings)"},sv5:{n:"Off-Season · Svea"},in5:{n:"In-Season · 5 Tage"},in4:{n:"In-Season · 4 Tage"}};
+/* Backup aus Sveas App: ihren Plan zuordnen */
+function svMap(o){const keys=Object.values(o.W||{}).flatMap(x=>Object.keys(x||{}));const sv=o.src==="sv"||keys.some(k=>/^\d-(pinBp|pinSq|dlP|larsen|pendlay|legextSlow|antiExt|eccCurl)(~|$)/.test(k));if(!sv)return false;
+  const S0=o.S;if(!Array.isArray(S0.cycles)||!S0.cycles.length)S0.cycles=[{id:S0.cur||1,plan:"sv5",name:"Off-Season"}];else S0.cycles.forEach(c=>{if(!c.plan||c.plan==="off5")c.plan="sv5"});
+  (S0.extra||[]).forEach(e=>{if(!e.plan||e.plan==="off5")e.plan="sv5"});o.BODY=o.BODY||{};if(!o.BODY.sex)o.BODY.sex="w";return true}
 const curCyc=()=>{const C=S.cycles||[];return C.find(c=>c.id===(S.cur||1))||{id:1,plan:"off5",name:"Off-Season"}};
 const curPlan=()=>curCyc().plan||"off5";
-const isOffP=p=>p==="off5"||p==="off5t";
+const isOffP=p=>p==="off5"||p==="off5t"||p==="sv5";const isSv=()=>curPlan()==="sv5";
 const isIn=()=>!isOffP(curPlan());
 const INBLOCK={1:{n:"Block 1 · Volumen",d:"Volumen sammeln, Technik-Varianten, Singles locker."},2:{n:"Block 2 · Intensivierung",d:"Singles werden schwerer, Volumen bleibt."},3:{n:"Block 3 · Peaking",d:"Singles bis RPE 9+, Volumen sinkt – Wettkampfgefühl aufbauen."},4:{n:"Taper · Wettkampfwoche",d:"Wenig Volumen, frisch werden – am Ende wartet der Wettkampf."}};
 const wkey=(c,w)=>(c||1)===1?"w"+w:"c"+c+"w"+w;
@@ -1255,8 +1317,8 @@ function inName(lifts,roles){const V={sq:"Beugen",bp:"Drücken",dl:"Heben"},T={s
   const by=r=>lifts.filter(l=>roles[l]===r),C=by("comp"),Te=by("tech"),Vo=by("volv"),P=[];
   if(C.length)P.push("Schweres "+C.map(l=>V[l]).join(" & "));if(Te.length)P.push(Te.length>1?Te.map(l=>T[l]+"-").join(" & ").replace(/-$/,"")+"-Technik":T[Te[0]]+"-Technik");if(Vo.length)P.push(Vo.map(l=>T[l]).join("/")+"-Volumen");
   const f=lifts[0];return{n:P.join(" · "),sh:V[f]+(lifts.length>1?" +":"")}}
-function preKey(w,d){return curPlan()==="off5"?d:curPlan()==="off5t"?"off5t:"+d:curPlan()+":"+(w===15?"t":"")+d}
-function defPre(w,d){return isOffP(curPlan())?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
+function preKey(w,d){return curPlan()==="off5"||curPlan()==="sv5"?d:curPlan()==="off5t"?"off5t:"+d:curPlan()+":"+(w===15?"t":"")+d}
+function defPre(w,d){return isSv()?(DEFPRE_SV[d]||[]):isOffP(curPlan())?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
 let CLC={};
 function cueLiftOf(w,d){const k=curPlan()+w+"|"+d;if(k in CLC)return CLC[k];const D=plan(w).days[d];const it=D&&(D.items.find(x=>x.t==="top")||D.items.find(x=>x.lift));return CLC[k]=it?it.lift:null}
 /* Konflikt (anderes Gerät hat zwischendurch gespeichert): lokal eingetippte Werte nicht verwerfen, sondern in den Server-Stand übernehmen */
@@ -1400,7 +1462,7 @@ function renderPlans(){const el=$("plansBody");if(!el)return;const c=curCyc(),no
    <h4 class="sub">Wochen</h4>${weekDots()}<p class="meta">Gefüllt = Woche trainiert, Rahmen = laut Kalender jetzt, gestrichelt = Deload.</p>
    <h4 class="sub">Export</h4><div class="seg"><button class="btn sec" data-exp="xlsx">Excel</button><button class="btn sec" data-exp="pdf">PDF-Zusammenfassung</button></div><button class="btn sec" data-expcsv="1" style="width:100%;margin-top:6px">Tabelle kopieren (für Excel/Numbers)</button><p class="meta" id="expMsg"></p></div>`;
   if(iaOwner()&&curPlan()==="off5"&&!(S.cycles||[]).some(x=>x.plan==="off5t"))h+=`<div class="card"><h3>Testplan anlegen</h3><p class="meta">Legt eine exakte Kopie dieses Plans als neuen Plan an – inklusive aller schon eingetragenen Trainingstage, Übungswechsel, Extras und Aufwärmen. Der aktuelle Plan bleibt unter „Alle Pläne“ gespeichert und lässt sich jederzeit wieder öffnen. Änderungen nach den Learnings kommen danach nur in den Testplan.</p><button class="btn" id="tpGo">${TPC?"Wirklich anlegen? Nochmal tippen":"Testplan anlegen"}</button></div>`;
-  h+=`<div class="card"><h3>Neuen Plan starten</h3><div class="fld"><label for="nT">Plan</label><select id="nT">${Object.keys(PT).filter(k=>k!=="off5t").map(k=>`<option value="${k}"${NEWC&&NEWC.t===k?" selected":""}>${esc(PT[k].n)}</option>`).join("")}</select></div><div class="fld"><label for="nS">Start</label><input id="nS" type="date" value="${NEWC?esc(NEWC.s):today()}"></div><div class="fld"><label for="nN">Name</label><input id="nN" placeholder="z. B. In-Season LM 2027" value="${NEWC?esc(NEWC.n):""}"></div>
+  h+=`<div class="card"><h3>Neuen Plan starten</h3><div class="fld"><label for="nT">Plan</label><select id="nT">${Object.keys(PT).filter(k=>k!=="off5t"&&(k!=="sv5"||(S.cycles||[]).some(c=>c.plan==="sv5")||isSv())&&!(k==="off5"&&isSv())).map(k=>`<option value="${k}"${NEWC&&NEWC.t===k?" selected":""}>${esc(PT[k].n)}</option>`).join("")}</select></div><div class="fld"><label for="nS">Start</label><input id="nS" type="date" value="${NEWC?esc(NEWC.s):today()}"></div><div class="fld"><label for="nN">Name</label><input id="nN" placeholder="z. B. In-Season LM 2027" value="${NEWC?esc(NEWC.n):""}"></div>
    <button class="btn" id="nGo">${NEWC?"Wirklich? Aktueller Plan wird archiviert – nochmal tippen":"Plan starten"}</button></div>`;
   const C=(S.cycles&&S.cycles.length?S.cycles:[c]).slice().reverse();
   h+=`<div class="card"><h3>Alle Pläne</h3>${C.map(x=>`<div class="prow"><div><b>${esc(x.name||PT[x.plan].n)}</b><div class="meta">${esc(PT[x.plan||"off5"].n)}${x.start?" · ab "+fDate(pDate(x.start)):""}${x.end?" · bis "+fDate(pDate(x.end)):""}</div></div>${x.id===(S.cur||1)?`<span class="src0">aktiv</span>`:`<button class="btn sec sm" data-open="${x.id}">Öffnen</button>`}</div>`).join("")}<p class="meta">Öffnen wechselt die Ansicht – Export geht immer für den gerade geöffneten Plan.</p></div>`;
@@ -2695,14 +2757,14 @@ document.addEventListener("change",e=>{const t=e.target;
   if(t.dataset.bw){const v=num(t.value);if(isFinite(v)){S.set.bw=v;queue("state")}}});
 document.addEventListener("click",async e=>{
   if(e.target.id==="exp"){const code=JSON.stringify({S,W,VBT,BODY});$("io").value=code;try{await navigator.clipboard.writeText(code);$("ioMsg").textContent="Kopiert."}catch(_){$("io").select();$("ioMsg").textContent="Code markiert – bitte manuell kopieren."}}
-  if(e.target.id==="imp"){try{const raw=$("io").value,a=raw.indexOf("{"),z=raw.lastIndexOf("}");const o=JSON.parse(raw.slice(a,z+1));if(!o.S||!o.W)throw 0;delete o.S._t;delete o.S._base;S={...DEF,...o.S};if(o.VBT){VBT={list:[],...o.VBT};queue("vbt")}if(o.BODY){BODY={log:[],meas:[],goal:{},...o.BODY};queue("body")}for(let w=1;w<=15;w++){W[w]=o.W[w]||{};queue("w"+w)}queue("state");render();setTimeout(()=>{const m=$("ioMsg");if(m)m.innerHTML="<b style=\"color:#3fb950\">Backup geladen ✓</b>"},60)}catch(_){$("ioMsg").textContent="Code nicht lesbar."}}});
+  if(e.target.id==="imp"){try{const raw=$("io").value,a=raw.indexOf("{"),z=raw.lastIndexOf("}");const o=JSON.parse(raw.slice(a,z+1));if(!o.S||!o.W)throw 0;delete o.S._t;delete o.S._base;svMap(o);S={...DEF,...o.S};if(o.VBT){VBT={list:[],...o.VBT};queue("vbt")}if(o.BODY){BODY={log:[],meas:[],goal:{},...o.BODY};queue("body")}for(let w=1;w<=15;w++){W[w]=o.W[w]||{};queue("w"+w)}queue("state");render();setTimeout(()=>{const m=$("ioMsg");if(m)m.innerHTML="<b style=\"color:#3fb950\">Backup geladen ✓</b>"},60)}catch(_){$("ioMsg").textContent="Code nicht lesbar."}}});
 
 document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[0])return;const f=e.target.files[0];f.text().then(t=>{$("io").value=t;$("imp").click()}).catch(()=>{$("ioMsg").textContent="Datei nicht lesbar."})});
 /* ---------- Start ---------- */
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-164245";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-193308";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

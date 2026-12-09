@@ -36,6 +36,23 @@ button,input,select,textarea{font:inherit;color:inherit}
 #gM{}
 :root{--lift:light-dark(#2c6e68,#4f9e94)}
 .dpbusy{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:dpspin .8s linear infinite}@keyframes dpspin{to{transform:rotate(360deg)}}
+.vaM{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);overflow:auto;-webkit-overflow-scrolling:touch}.vaM[hidden]{display:none}
+.vaIn{max-width:720px;margin:0 auto;background:var(--bg);min-height:100%;padding:calc(10px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom))}
+.vaHd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:18px}
+.vaF{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.vaF label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);flex:1 1 90px}.vaF label:first-child{flex-basis:100%}.vaF input,.vaF select{font-size:16px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.vaTip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}.vaTip ul{margin:4px 0 0;padding-left:18px}
+.vaPick{display:inline-block;cursor:pointer;margin-top:4px}.vaStep{margin:6px 0 8px}
+.vaCv{position:relative;width:100%;display:flex;justify-content:center;background:#000;border-radius:10px;overflow:hidden}.vaCv canvas{display:block;touch-action:manipulation}
+.vaSl{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:13px;color:var(--mut)}.vaSl input{flex:1}
+.vaSum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}.vaSum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}.vaSum small{display:block;font-size:11px;color:var(--mut)}.vaSum b{font-size:20px}
+.vaNote{background:color-mix(in srgb,var(--gold) 16%,transparent);border-left:3px solid var(--gold);padding:6px 10px;border-radius:6px;font-size:14px}
+.vaFig svg{width:100%;display:block}.vaT td{padding:5px 6px}.vaOff td{opacity:.4;text-decoration:line-through}.vaOff td:last-child{text-decoration:none;opacity:1}
+.vaD{font-weight:700}.vaD.ok{color:var(--ok)}.vaD.bad{color:var(--acc)}.vaD.mid{color:var(--mut)}
+.vaRe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.vaRe input{width:52px;font-size:16px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-align:center}
+.vaSave{margin-top:12px}.vaBtn{display:block;margin:6px 0 2px;font-size:14px}
+.vaChips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.vaChip{font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.vaChip.on{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 18%,transparent);font-weight:700}
+.vaCmp{display:grid;gap:6px;margin:6px 0}.vaCmp>div{border-left:4px solid var(--cc);padding:4px 10px;background:var(--card);border-radius:6px;font-size:14px}.vaUp{color:var(--ok)}.vaDn{color:var(--acc)}
+.vaReps{display:block;color:var(--mut);font-size:11px}.vaList summary{cursor:pointer;margin-top:10px}
 
 body{padding-top:env(safe-area-inset-top)}.login{position:fixed;inset:0;z-index:20000;display:none;place-items:center;padding:20px;background:rgba(10,10,12,.92);backdrop-filter:blur(4px)}.login.show{display:grid}.login .lc{width:min(380px,100%);background:var(--card);color:var(--ink);border-top:4px solid var(--acc);padding:22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5)}.login h2{margin:0 0 4px;font:400 34px/1 var(--cond);text-transform:uppercase}.login p{margin:6px 0 14px;color:var(--mut);font-size:14px}.login input{width:100%;min-height:46px;font-size:16px;margin:0 0 10px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.login .lb{display:grid;gap:8px;margin-top:4px}.login .lb .btn{width:100%;min-height:46px}.login .lerr{color:var(--acc);font-size:14px;min-height:1.2em;margin:0 0 6px}.login .lnk{display:block;margin:12px auto 0}.updb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:19000;display:none;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}.updb.show{display:block}
 </style>
@@ -773,7 +790,7 @@ const vgroup=k=>{if(isIn()&&/^dl(Bo|Pre|Bo1)$/.test(k))return"dl";const m=k.matc
 let VBT={list:[]};
 function vbtPoints(g,cls){const pts=[];const ok=r=>!cls||cls==="all"||(cls==="1"?r===1:r>1);
   for(let w=1;w<=15;w++){const P=plan(w);P.days.forEach((dd,di)=>dd.items.forEach(it=>{if(vgroup(it.k.replace(/Alt$/,""))!==g)return;const e=peek(w,di,it.k);if(!e)return;for(const st of e.s||[]){if(!st)continue;const mv=num(st.mv),r=num(st.rpe),rp=isFinite(num(st.rp))?num(st.rp):it.reps;if(isFinite(mv)&&isFinite(r)&&ok(rp))pts.push({mv,rpe:r,rp,src:"Plan W"+w})}}))}
-  for(const e of VBT.list||[]){const rp=isFinite(num(e.rp))?num(e.rp):1;if(e.g===g&&isFinite(num(e.mv))&&isFinite(num(e.rpe))&&ok(rp))pts.push({mv:num(e.mv),rpe:num(e.rpe),rp,src:"Import"})}
+  for(const e of VBT.list||[]){if(e.inPlan)continue;const rp=isFinite(num(e.rp))?num(e.rp):1;if(e.g===g&&isFinite(num(e.mv))&&isFinite(num(e.rpe))&&ok(rp))pts.push({mv:num(e.mv),rpe:num(e.rpe),rp,src:"Import"})}
   return pts}
 let VMC={};function vbtModel(g,cls="all"){const k=g+"|"+cls;if(VMC[k])return VMC[k];return VMC[k]=vbtModel0(g,cls)}
 function vbtModel0(g,cls){const p=vbtPoints(g,cls),n=p.length;if(n<6)return{n};const mx=p.reduce((a,c)=>a+c.mv,0)/n,my=p.reduce((a,c)=>a+c.rpe,0)/n;let sxy=0,sxx=0,syy=0;for(const c of p){sxy+=(c.mv-mx)*(c.rpe-my);sxx+=(c.mv-mx)**2;syy+=(c.rpe-my)**2}if(sxx<1e-6)return{n};const b=sxy/sxx,a=my-b*mx;let se=0;for(const c of p)se+=(c.rpe-(a+b*c.mv))**2;const r2=syy>0?1-se/syy:0;return{n,a,b,r2,err:Math.sqrt(se/Math.max(1,n-2))}}
@@ -887,7 +904,7 @@ function renderPlan(){
     const pvTxt=pv?`<div class="prev">Woche ${pv.w}: <b>${pv.s.filter(s=>s&&s.w).map(s=>esc(s.w+" kg"+(s.rpe?" @"+s.rpe:"")+(s.mv?" · "+s.mv+" m/s":""))).join(" · ")}</b></div>`:"";
     const doneM=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&q.w&&(q.rpe||q.mv)});const ckey=w+"|"+d+"|"+it.k;if(FRESH&&doneM)DAO.add(ckey);
     if(doneM&&DAO.has(ckey)&&!OPENC.has(ckey)){h+=doneCard(it,w,d,e,"main");continue}
-    h+=`<div class="card main${it.t==="top"?" topc":""}" style="--lc:${LIFT[it.lift].c}">${doneM?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}${exEdBtn}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${it.reps} @ RPE ${rpe(it.rir)} · ${esc(baseTxt)}</div>${cue||EDIT?`<div class="cue">${TX(ck,cue,c0)}</div>`:""}${wuH}${targetBox(target)}${pvTxt}<div class="sets">${rows}</div><details class="more"${e.note?" open":""}><summary>Video${e.note?" · Notiz":" & Notiz"}</summary>${vids(it)}${noteBlock}</details></div>`;
+    h+=`<div class="card main${it.t==="top"?" topc":""}" style="--lc:${LIFT[it.lift].c}">${doneM?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}${exEdBtn}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${it.reps} @ RPE ${rpe(it.rir)} · ${esc(baseTxt)}</div>${cue||EDIT?`<div class="cue">${TX(ck,cue,c0)}</div>`:""}${wuH}${targetBox(target)}${pvTxt}${g?`<button class="lnk vaBtn" data-va="${w}|${d}|${it.k}|${g}">🎥 Satz-Video auswerten</button>`:""}<div class="sets">${rows}</div><details class="more"${e.note?" open":""}><summary>Video${e.note?" · Notiz":" & Notiz"}</summary>${vids(it)}${noteBlock}</details></div>`;
   }
   const cnt={sq:0,bp:0,dl:0,ham:0};
   P.days.forEach(dd=>dd.items.forEach(it=>{if(it.lift)cnt[it.lift]+=it.sets;if(it.k==="hack")cnt.sq+=it.sets;if(it.k==="incl")cnt.bp+=it.sets;if(it.k==="hip")cnt.dl+=it.sets*.5;if(/^curl/.test(it.k))cnt.ham+=it.sets}));
@@ -954,7 +971,7 @@ function renderProg(){renderPlans();
 /* ---------- Render: VBT ---------- */
 function renderVBT(){
   const groups=Object.keys(VNAME);
-  let h=`<div class="card"><h3>RPE ↔ Geschwindigkeit</h3><p class="meta">Pro Übung entsteht aus deinen Paaren (mittlere Geschwindigkeit der <b>letzten Wdh</b> + deine RPE) eine eigene Linie. Ab 6 Paaren zeigt der Plan beim Eintragen der m/s die durchschnittliche RPE dafür. Deine eigene RPE kannst du trotzdem eintragen – sie hat Vorrang.</p></div>
+  let h=`<div class="card vaCard"><h3>Video auswerten</h3><p class="meta">Satz-Video laden – die App verfolgt die Hantelscheibe, zählt die Wiederholungen und misst die Geschwindigkeit jeder Wdh. Bei Kniebeugen prüft sie zusätzlich die Tiefe.</p><button class="btn" data-vaopen="1">🎥 Video wählen</button></div>`+vaEvalHTML()+`<div class="card"><h3>RPE ↔ Geschwindigkeit</h3><p class="meta">Pro Übung entsteht aus deinen Paaren (mittlere Geschwindigkeit der <b>letzten Wdh</b> + deine RPE) eine eigene Linie. Ab 6 Paaren zeigt der Plan beim Eintragen der m/s die durchschnittliche RPE dafür. Deine eigene RPE kannst du trotzdem eintragen – sie hat Vorrang.</p></div>
   <div class="card"><h3>Qwik-Export laden</h3><p class="meta">JSON-Export aus Qwik VBT auswählen. Übernommen werden Sätze mit RPE; als Geschwindigkeit zählt die mittlere Geschwindigkeit der letzten Wdh. Schon importierte Sätze werden nicht doppelt übernommen.</p>
    <input type="file" id="qfile" style="font-size:16px;max-width:100%">
    <div id="qmap"></div><p class="meta" id="qmsg"></p></div>
@@ -978,7 +995,7 @@ function renderVBT(){
     const own=(VBT.list||[]).filter(e=>e.g===g);
     h+=`<div class="card"><h3>${esc(VNAME[g])}</h3>${body}${own.length?`<details><summary class="meta" style="cursor:pointer">Übertragene Sätze (${own.length})</summary><div class="vlist">${own.map(e=>`<div><span>${esc(e.dt||"")} · ${esc(e.kg)} kg × ${esc(e.rp)} · ${esc(e.mv)} m/s · RPE ${esc(e.rpe)}</span><button class="nb" data-vdel="${esc(e.id)}" aria-label="Löschen">×</button></div>`).join("")}</div></details>`:""}</div>`;
   }
-  $("vbtBody").innerHTML=h;
+  $("vbtBody").innerHTML=h;vaEvalFill();
   for(const f of document.querySelectorAll(".vfig")){const g=f.dataset.g,sv=f.querySelector("svg");const pts=vbtPoints(g);if(!pts.length)continue;
     const Wd=sv.clientWidth||320,H=sv.clientHeight||220,pad={l:36,r:10,t:10,b:28};
     const xs=pts.map(p=>p.mv),lo=Math.max(0,Math.min(...xs)-.05),hi=Math.max(...xs)+.05;
@@ -1525,6 +1542,232 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-dpn]
   if(a==="save"){if(!DP.img||!DP.H||!DP.K){toast("Noch nicht fertig","Erst beide Punkte setzen");return}const im=DP.img,c=document.createElement("canvas");c.width=im.width;c.height=im.height+Math.round(im.width*.12);const x=c.getContext("2d");x.fillStyle="#0b0b0b";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);dpOverlay(x,1,im.width,0);const E=dpEval(),fs=Math.round(im.width*.05);x.fillStyle=E.st==="ok"?"#4f9e94":E.st==="mid"?"#b9b4aa":"#e0362c";x.font=`${fs}px Anton,Oswald,Impact,sans-serif`;x.textAlign="left";x.fillText((E.st==="ok"?"GÜLTIG":E.st==="mid"?"GRENZFALL":"ZU HOCH")+"  "+(E.ang>0?"+":"−")+fmt(Math.abs(Math.round(E.ang*10)/10))+"°",fs*.5,im.height+fs*1.5);x.fillStyle="#86827b";x.font=`${Math.round(fs*.45)}px Inter,sans-serif`;x.textAlign="right";x.fillText(new Date().toLocaleDateString("de-DE"),im.width-fs*.5,im.height+fs*1.5);
     const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));try{await dlSave("Tiefe "+new Date().toLocaleDateString("de-DE").replace(/\./g,"-")+".jpg",new Uint8Array(await blob.arrayBuffer()));toast("Gespeichert","Bild liegt in deinen Downloads")}catch(_){toast("Speichern geht hier nicht","Mach einen Screenshot – die Linie bleibt stehen")}}});
 window.addEventListener("resize",()=>{if(DP.img&&$("dpC"))dpDraw()});
+/* ---------- Video-Auswertung: Hantelgeschwindigkeit aus Video + Tiefe-Check (statt Qwik) ---------- */
+const VA_SQ=new Set(["sq","sqP","tpSq"]);
+const VA_ROM=g=>/^(bp|bpP|dbench|tempoBp|larsen)$/.test(g)?.1:/^(dl|conv|sumoP)$/.test(g)?.14:.2;
+let VA=null;Object.defineProperty(window,"__VA",{get:()=>VA});
+const vaF2=x=>isFinite(x)?x.toFixed(2).replace(".",","):"–";
+function vaOpen(o){o=o||{};if(VA&&VA.url)try{URL.revokeObjectURL(VA.url)}catch(_){}
+  VA={g:o.g||"sq",kg:o.kg||"",rpe:o.rpe||"",n:o.n||"",dt:fISO(new Date()),D:num((S.set||{}).plateD)||45,tgt:o.tgt||null,step:"file",reps:[],off:new Set()};
+  let m=$("vaM");if(!m){m=document.createElement("div");m.id="vaM";m.className="vaM";m.innerHTML=`<div class="vaIn"><div class="vaHd"><b>Video auswerten</b><button class="nb" id="vaX" aria-label="Schließen">✕</button></div><div id="vaBody"></div></div>`;document.body.appendChild(m)}
+  m.hidden=false;document.documentElement.style.overflow="hidden";vaDraw()}
+function vaClose(){const m=$("vaM");if(m)m.hidden=true;document.documentElement.style.overflow="";if(VA){VA.stop=true;if(VA.vid){try{VA.vid.pause()}catch(_){}}if(VA.url)try{URL.revokeObjectURL(VA.url)}catch(_){}}VA=null}
+function vaTgtTxt(){const t=VA.tgt;if(!t)return"";const it=plan(t.w).days[t.d].items.find(i=>i.k===t.k);return it?`Woche ${t.w} · Tag ${t.d+1} · ${esc(it.n)}`:""}
+function vaHead(){const gs=Object.keys(VNAME);
+  return`<div class="vaF"><label>Übung<select id="vaG">${gs.map(g=>`<option value="${g}"${g===VA.g?" selected":""}>${esc(VNAME[g])}</option>`).join("")}</select></label>
+   <label>kg<input id="vaKg" inputmode="decimal" value="${esc(VA.kg)}"></label><label>Wdh gemacht<input id="vaN" inputmode="numeric" value="${esc(VA.n)}" placeholder="optional"></label><label>RPE<input id="vaRpe" inputmode="decimal" value="${esc(VA.rpe)}"></label>
+   <label>Scheibe Ø cm<select id="vaD">${[45,40,35,30,25,20].map(d=>`<option value="${d}"${d===VA.D?" selected":""}>${d}${d===45?" (Wettkampf)":""}</option>`).join("")}</select></label></div>`}
+function vaDraw(){const B=$("vaBody");if(!B||!VA)return;let h="";
+  if(VA.tgt)h+=`<p class="meta">Für <b>${vaTgtTxt()}</b></p>`;
+  if(VA.step==="file"){
+    h+=vaHead()+`<div class="vaTip"><b>So filmen</b><ul><li>Handy fest hinstellen, <b>seitlich</b> und etwa auf Höhe der Hantel, 2–4 m weg.</li><li>Die äußere Scheibe muss die ganze Zeit <b>komplett</b> im Bild sein.</li><li>Wenn möglich mit <b>60 Bildern/s</b> filmen – das macht die Werte genauer.</li><li>Für den Tiefe-Check bei Kniebeugen Hüfte und Knie sichtbar lassen.</li></ul></div>
+    <label class="btn vaPick">Video wählen<input type="file" id="vaFile" accept="video/*" style="display:none"></label><p class="meta" id="vaMsg"></p>`}
+  else if(VA.step==="mark"){
+    h+=`<p class="vaStep"><b>${VA.c?"2/2":"1/2"}</b> ${VA.c?"Tippe auf den <b>äußeren Rand</b> derselben Scheibe.":"Tippe auf die <b>Mitte der Hantelscheibe</b> (Hantelende)."}</p>
+    <div class="vaCv"><canvas id="vaC"></canvas></div>
+    <label class="vaSl">Startbild <input type="range" id="vaT0" min="0" max="${Math.max(0,VA.dur-.2).toFixed(2)}" step="0.05" value="${VA.t0.toFixed(2)}"><span>${VA.t0.toFixed(1).replace(".",",")} s</span></label>
+    <p class="meta">Schieb auf ein Bild kurz vor der ersten Wiederholung, auf dem die Scheibe gut zu sehen ist.</p>
+    <div class="seg"><button class="btn sec" data-vaa="remark">Neu setzen</button><button class="btn" data-vaa="run"${VA.c&&VA.r?"":" disabled"}>Auswerten</button></div>`}
+  else if(VA.step==="run"){h+=`<p class="vaStep"><span class="dpbusy"></span> <span id="vaProg">Verfolge die Hantel …</span></p><div class="vaCv"><canvas id="vaC"></canvas></div><p class="meta">Das Video läuft dafür einmal langsam durch. Bildschirm bitte anlassen.</p><div class="seg"><button class="btn sec" data-vaa="cancel">Abbrechen</button></div>`}
+  else if(VA.step==="res"){h+=vaResHTML()}
+  B.innerHTML=h;
+  if(VA.step==="mark"||VA.step==="run")vaShow();
+  if(VA.step==="res")vaResFig()}
+/* Video laden */
+async function vaLoad(file){const msg=t=>{const m=$("vaMsg");if(m)m.textContent=t};
+  vaGrab();msg("Lade Video …");VA.url=URL.createObjectURL(file);
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.src=VA.url;
+  v.style.cssText="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none";document.body.appendChild(v);VA.vid=v;
+  try{await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=()=>rej(new Error("Format"));setTimeout(()=>rej(new Error("Zeit")),15000)});
+    if(!v.videoWidth)await new Promise(r=>{v.onloadeddata=r;setTimeout(r,3000)});
+    VA.vw=v.videoWidth;VA.vh=v.videoHeight;VA.dur=isFinite(v.duration)?v.duration:0;if(!VA.vw||!VA.dur)throw new Error("leer");
+    VA.t0=Math.min(.1,VA.dur/2);await vaSeek(VA.t0);VA.step="mark";VA.c=null;VA.r=null;vaDraw()}
+  catch(e){msg("Das Video lässt sich hier nicht öffnen ("+e.message+"). Probier ein anderes Video oder filme mit der normalen Kamera-App.")}}
+function vaSeek(t){const v=VA.vid;return new Promise(r=>{let done=false;const f=()=>{if(done)return;done=true;v.removeEventListener("seeked",f);r()};v.addEventListener("seeked",f);v.currentTime=Math.max(0,Math.min(t,VA.dur-.02));setTimeout(f,2500)})}
+function vaShow(){const C=$("vaC");if(!C||!VA.vid)return;const W=Math.min(C.parentElement.clientWidth||340,640),k=W/VA.vw,H=VA.vh*k;const dpr=window.devicePixelRatio||1;
+  C.style.width=W+"px";C.style.height=H+"px";C.width=W*dpr;C.height=H*dpr;const x=C.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.drawImage(VA.vid,0,0,W,H);VA.k=k;
+  if(VA.c){x.strokeStyle="#f2c14e";x.lineWidth=2;x.beginPath();x.arc(VA.c.x*k,VA.c.y*k,(VA.r||6/k)*k,0,7);x.stroke();x.beginPath();x.arc(VA.c.x*k,VA.c.y*k,3,0,7);x.fillStyle="#f2c14e";x.fill()}
+  if(VA.step==="run"&&VA.trk&&VA.trk.length>1){x.strokeStyle="#4fb3a9";x.lineWidth=2;x.beginPath();VA.trk.forEach((p,i)=>i?x.lineTo(p.x*k,p.y*k):x.moveTo(p.x*k,p.y*k));x.stroke()}}
+/* Graustufen-Bild in kleiner Auflösung (Scheiben-Radius ≈ 34 px) */
+function vaGray(s){const v=VA.vid,w=Math.max(8,Math.round(VA.vw*s)),h=Math.max(8,Math.round(VA.vh*s));let c=VA.cv;if(!c||c.width!==w||c.height!==h){c=VA.cv=document.createElement("canvas");c.width=w;c.height=h;VA.cx=c.getContext("2d",{willReadFrequently:true})}
+  VA.cx.drawImage(v,0,0,w,h);const d=VA.cx.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0,j=0;j<g.length;i+=4,j++)g[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];return{g,w,h}}
+function vaTmpl(img,cx,cy,rs){const offs=[],val=[];const R=Math.round(rs);for(let dy=-R;dy<=R;dy+=2)for(let dx=-R;dx<=R;dx+=2){if(dx*dx+dy*dy>rs*rs)continue;offs.push([dx,dy]);val.push(vaPix(img,cx+dx,cy+dy))}
+  const n=val.length,m=val.reduce((a,b)=>a+b,0)/n;let ss=0;const z=new Float32Array(n);for(let i=0;i<n;i++){z[i]=val[i]-m;ss+=z[i]*z[i]}return{offs,z,sd:Math.sqrt(ss)||1}}
+function vaPix(img,x,y){x=Math.round(x);y=Math.round(y);if(x<0)x=0;if(y<0)y=0;if(x>=img.w)x=img.w-1;if(y>=img.h)y=img.h-1;return img.g[y*img.w+x]}
+function vaNCC(img,T,cx,cy){const o=T.offs,n=o.length;let s=0,s2=0,sp=0;const xi=Math.round(cx),yi=Math.round(cy);
+  if(xi-40<0||yi-40<0||xi+40>=img.w||yi+40>=img.h){for(let i=0;i<n;i++){const p=vaPix(img,xi+o[i][0],yi+o[i][1]);s+=p;s2+=p*p;sp+=p*T.z[i]}}
+  else{const g=img.g,w=img.w;for(let i=0;i<n;i++){const p=g[(yi+o[i][1])*w+xi+o[i][0]];s+=p;s2+=p*p;sp+=p*T.z[i]}}
+  const v=s2-s*s/n;return v>1e-6?sp/(Math.sqrt(v)*T.sd):0}
+function vaFind(img,T,px,py,R,st){let best=-2,bx=px,by=py;for(let dy=-R;dy<=R;dy+=st)for(let dx=-R;dx<=R;dx+=st){const c=vaNCC(img,T,px+dx,py+dy);if(c>best){best=c;bx=px+dx;by=py+dy}}
+  if(st>1){const r2=st;const x0=bx,y0=by;for(let dy=-r2;dy<=r2;dy++)for(let dx=-r2;dx<=r2;dx++){const c=vaNCC(img,T,x0+dx,y0+dy);if(c>best){best=c;bx=x0+dx;by=y0+dy}}}
+  /* Subpixel per Parabel */
+  const f=(dx,dy)=>vaNCC(img,T,bx+dx,by+dy),cl=f(-1,0),cr=f(1,0),cu=f(0,-1),cd=f(0,1);const sx=(cl-cr)/(2*(cl-2*best+cr)),sy=(cu-cd)/(2*(cu-2*best+cd));
+  return{x:bx+(isFinite(sx)&&Math.abs(sx)<1?sx:0),y:by+(isFinite(sy)&&Math.abs(sy)<1?sy:0),c:best}}
+/* Hantel verfolgen: Video läuft langsam durch, jedes gelieferte Bild wird ausgewertet (echte Zeitstempel) */
+async function vaRun(){VA.step="run";VA.trk=[];VA.stop=false;vaDraw();const v=VA.vid,s=Math.min(1,34/VA.r),rs=VA.r*s;
+  await vaSeek(VA.t0);let img=vaGray(s);const T0=vaTmpl(img,VA.c.x*s,VA.c.y*s,rs*.97);let Tp=T0;
+  let px=VA.c.x*s,py=VA.c.y*s,vx=0,vy=0,lt=VA.t0,lost=0;VA.trk.push({t:VA.t0,x:VA.c.x,y:VA.c.y,c:1});
+  const step=(t)=>{if(t<=lt+1e-4)return;img=vaGray(s);const dt=t-lt,ex=px+vx*dt,ey=py+vy*dt,R=Math.round(Math.min(rs*1.2,8+Math.hypot(vx,vy)*dt*.8+rs*.25));
+    let f=vaFind(img,T0,ex,ey,R,2);if(f.c<.6){const f2=vaFind(img,Tp,ex,ey,R,2);if(f2.c>f.c)f=f2}
+    if(f.c<.45){const f3=vaFind(img,T0,px,py,Math.round(rs*2.2),3);if(f3.c>f.c)f=f3}
+    if(f.c>=.45){vx=.6*(f.x-px)/dt+.4*vx;vy=.6*(f.y-py)/dt+.4*vy;px=f.x;py=f.y;VA.trk.push({t,x:px/s,y:py/s,c:f.c});if(f.c>.75)Tp=vaTmpl(img,px,py,rs*.97);lost=0}else lost++;
+    lt=t;const P=$("vaProg");if(P)P.textContent=`Verfolge die Hantel … ${Math.min(99,Math.round((t-VA.t0)/(VA.dur-VA.t0)*100))} %${lost>3?" · Scheibe gerade nicht gefunden":""}`;
+    if(VA.trk.length%3===0)vaShow()};
+  try{if("requestVideoFrameCallback" in HTMLVideoElement.prototype){
+      await new Promise((res)=>{let fin=false;const end=()=>{if(fin)return;fin=true;v.pause();res()};v.onended=end;
+        const cb=(now,meta)=>{if(VA.stop)return end();step(meta.mediaTime);if(meta.mediaTime>=VA.dur-.03)return end();v.requestVideoFrameCallback(cb)};
+        v.requestVideoFrameCallback(cb);v.playbackRate=VA.dur>60?.5:VA.dur>30?.35:.25;const p=v.play();if(p&&p.catch)p.catch(()=>end());
+        const wd=setInterval(()=>{if(fin)return clearInterval(wd);if(v.ended||VA.stop)end()},500)})}
+    else{const fps=60;for(let t=VA.t0+1/fps;t<VA.dur&&!VA.stop;t+=1/fps){await vaSeek(t);step(v.currentTime)}}}
+  catch(e){console.warn(e)}
+  if(!VA||VA.stop)return;
+  if(VA.trk.length<8){VA.step="mark";vaDraw();toast("Scheibe nicht verfolgbar","Mitte und Rand genauer setzen oder Startbild ändern");return}
+  vaSignal();vaDetect(num(VA.n));VA.step="res";vaDraw();if(VA_SQ.has(VA.g))vaDepth()}
+/* Signal: gleichmäßig 100 Hz, geglättet, Höhe in m (nach oben positiv) */
+function vaSignal(){const P=VA.trk,mpp=(VA.D/200)/VA.r,dt=.01,t0=P[0].t,t1=P[P.length-1].t,n=Math.floor((t1-t0)/dt)+1;
+  const h=new Float64Array(n),x=new Float64Array(n);let j=0;for(let i=0;i<n;i++){const t=t0+i*dt;while(j<P.length-2&&P[j+1].t<t)j++;const a=P[j],b=P[j+1]||a,u=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):0;h[i]=-(a.y+(b.y-a.y)*u-P[0].y)*mpp;x[i]=(a.x+(b.x-a.x)*u-P[0].x)*mpp}
+  const sm=(A,sg)=>{const k=Math.ceil(sg*3),w=[];for(let i=-k;i<=k;i++)w.push(Math.exp(-i*i/(2*sg*sg)));const o=new Float64Array(A.length);for(let i=0;i<A.length;i++){let s=0,ws=0;for(let q=-k;q<=k;q++){const ii=i+q;if(ii<0||ii>=A.length)continue;s+=A[ii]*w[q+k];ws+=w[q+k]}o[i]=s/ws}return o};
+  const fps=P.length/(t1-t0||1),sg=fps>45?3:4;const hs=sm(h,sg),xs=sm(x,sg),vel=new Float64Array(n);for(let i=1;i<n-1;i++)vel[i]=(hs[i+1]-hs[i-1])/(2*dt);
+  /* Start/Ende der Konzentrik: 30 ms geglättet, Schwelle 0,05 m/s (an Testvideos mit bekannter Geschwindigkeit abgestimmt) */
+  const h2=sm(h,3),v2=new Float64Array(n);for(let i=1;i<n-1;i++)v2[i]=(h2[i+1]-h2[i-1])/(2*dt);
+  VA.sig={t0,dt,h:hs,x:xs,v:vel,h2,v2,fps}}
+/* Wiederholungen: Tief→Hoch-Wechsel mit Mindestweg; Konzentrik von Bewegungsbeginn bis Bewegungsende */
+function vaFindReps(minRom){const{h,v,dt}=VA.sig,n=h.length,piv=[];const del=Math.min(.04,minRom*.5);let mode=0,ext=0,imax=0,imin=0;
+  for(let i=1;i<n;i++){if(mode===0){if(h[i]>h[imax])imax=i;if(h[i]<h[imin])imin=i;if(h[imax]-h[i]>del){piv.push({i:imax,t:"H"});mode=-1;ext=i}else if(h[i]-h[imin]>del){piv.push({i:imin,t:"L"});mode=1;ext=i}continue}
+    if(mode===1){if(h[i]>=h[ext])ext=i;else if(h[ext]-h[i]>del){piv.push({i:ext,t:"H"});mode=-1;ext=i}}
+    else{if(h[i]<=h[ext])ext=i;else if(h[i]-h[ext]>del){piv.push({i:ext,t:"L"});mode=1;ext=i}}}
+  if(mode!==0)piv.push({i:ext,t:mode===1?"H":"L"});
+  const reps=[];for(let k=0;k<piv.length-1;k++){const a=piv[k],b=piv[k+1];if(a.t!=="L"||b.t!=="H")continue;const rise=h[b.i]-h[a.i];if(rise<minRom)continue;
+    let pk=a.i;for(let i=a.i;i<=b.i;i++)if(v[i]>v[pk])pk=i;const{h2,v2}=VA.sig;let s=pk;while(s>a.i&&v2[s]>.05)s--;
+    let e=pk;const top=h[a.i]+.9*rise;while(e<b.i&&!(h2[e]>=top&&v2[e]<=.05))e++;
+    const rom=h2[e]-h2[s],dur=(e-s)*dt;if(dur<=0)continue;reps.push({s,e,lo:a.i,pk,mv:rom/dur,pv:v[pk],rom,t:VA.sig.t0+a.i*dt})}
+  return reps}
+function vaDetect(N){const base=VA_ROM(VA.g);let reps=vaFindReps(base);VA.note="";
+  if(N>0&&reps.length!==N){let got=reps;for(const f of[.75,.55,.4,.3]){const r=vaFindReps(base*f);got=r;if(r.length>=N)break}
+    if(got.length>N){const keep=new Set([...got].sort((a,b)=>b.rom-a.rom).slice(0,N));got=got.filter(r=>keep.has(r))}
+    VA.note=got.length===N?(reps.length<N?`Auf ${N} Wdh geprüft – ${N-reps.length} zusätzlich gefunden (genauer hinschauen).`:`Auf ${N} Wdh geprüft – ${reps.length-N} Bewegung(en) aussortiert.`):`Nur ${got.length} von ${N} Wdh im Video gefunden. War die Scheibe die ganze Zeit sichtbar?`;reps=got}
+  VA.reps=reps;VA.off=new Set()}
+function vaOn(){return VA.reps.filter((_,i)=>!VA.off.has(i))}
+/* Tiefe: tiefster Punkt jeder Kniebeuge → MediaPipe → Hüftfalte vs. Knie-Oberkante */
+async function vaDepth(){const reps=VA.reps;if(!reps.length)return;VA.dbusy=true;vaDraw();
+  try{const lm=await mpLoad(t=>{const e=$("vaDm");if(e)e.textContent=t});
+    for(const r of reps){if(!VA||VA.stop)return;const t=VA.sig.t0+r.lo*VA.sig.dt;await vaSeek(t);const m=Math.min(1,1280/Math.max(VA.vw,VA.vh)),c=document.createElement("canvas");c.width=Math.round(VA.vw*m);c.height=Math.round(VA.vh*m);c.getContext("2d").drawImage(VA.vid,0,0,c.width,c.height);
+      const e=$("vaDm");if(e)e.textContent=`Tiefe-Check Wdh ${reps.indexOf(r)+1} …`;await new Promise(q=>setTimeout(q,20));
+      const res=lm.detect(c),R=dpPose(res,c.width,c.height);try{(res.segmentationMasks||[]).forEach(k=>k.close())}catch(_){}
+      if(!R){r.d="?";continue}const dy=R.H.y-R.K.y,dx=Math.abs(R.K.x-R.H.x)||1,ang=Math.atan2(dy,dx)*180/Math.PI;r.d=Math.abs(ang)<1.5?"mid":dy>0?"ok":"bad";r.ang=ang;r.low=R.info.low;
+      r.img=c;r.H=R.H;r.K=R.K;r.pose=R.pose;r.info=R.info}}
+  catch(e){console.warn(e);toast("Tiefe-Check ging nicht","Geschwindigkeit ist trotzdem ausgewertet")}
+  if(!VA)return;VA.dbusy=false;vaDraw()}
+const VA_D={ok:["Gültig","ok"],mid:["Grenzfall","mid"],bad:["Zu hoch","bad"],"?":["nicht erkannt","mid"]};
+function vaResHTML(){const on=vaOn(),R=VA.reps,sq=VA_SQ.has(VA.g);const first=on[0],last=on[on.length-1];
+  const loss=on.length>1?(1-last.mv/first.mv)*100:NaN;
+  let h=`<div class="vaSum"><div><small>Wdh</small><b>${on.length}</b></div><div><small>letzte Wdh</small><b>${last?vaF2(last.mv):"–"}</b><small>m/s</small></div><div><small>schnellste</small><b>${on.length?vaF2(Math.max(...on.map(r=>r.mv))):"–"}</b><small>m/s</small></div><div><small>Geschw.-Verlust</small><b>${isFinite(loss)?Math.round(loss)+" %":"–"}</b></div></div>`;
+  if(VA.note)h+=`<p class="vaNote">${esc(VA.note)}</p>`;
+  h+=`<div class="vaFig" id="vaFig"><svg></svg></div><p class="meta">Linie = Hantelhöhe. Farbige Abschnitte = gezählte Wiederholungen (Aufwärtsbewegung).</p>`;
+  h+=`<table class="vt vaT"><thead><tr><td>Wdh</td><td>m/s</td><td>Spitze</td><td>Weg</td>${sq?"<td>Tiefe</td>":""}<td></td></tr></thead><tbody>${R.map((r,i)=>{const off=VA.off.has(i),k=R.slice(0,i).filter((_,j)=>!VA.off.has(j)).length+1,D=r.d?VA_D[r.d]:null;
+    return`<tr class="${off?"vaOff":""}"><td>${off?"–":k}</td><td><b>${vaF2(r.mv)}</b></td><td>${vaF2(r.pv)}</td><td>${Math.round(r.rom*100)} cm</td>${sq?`<td>${D?`<button class="lnk vaD ${D[1]}" data-vadp="${i}">${D[0]}${r.low?" ?":""}</button>`:VA.dbusy?"…":"–"}</td>`:""}<td><button class="nb" data-vaoff="${i}" aria-label="${off?"Wieder zählen":"Nicht zählen"}">${off?"↺":"×"}</button></td></tr>`}).join("")}</tbody></table>`;
+  if(sq)h+=`<p class="meta" id="vaDm">${VA.dbusy?"Tiefe-Check läuft …":R.some(r=>r.d)?"Tiefe: Tippe auf ein Ergebnis, um das Bild im Tiefe-Messer zu prüfen.":""}</p>`;
+  h+=`<div class="vaRe"><label>Ich habe <input id="vaN2" inputmode="numeric" value="${esc(VA.n||on.length)}"> Wdh gemacht</label><button class="btn sec" data-vaa="recheck">Neu prüfen</button></div>`;
+  const tg=VA.tgt;let tsel="";if(tg){const it=plan(tg.w).days[tg.d].items.find(i=>i.k===tg.k);if(it)tsel=`<label>Eintragen in<select id="vaSet"><option value="">nur VBT-Liste</option>${[...Array(it.sets).keys()].map(s=>`<option value="${s}"${s===(tg.s||0)?" selected":""}>Satz ${s+1}</option>`).join("")}</select></label>`}
+  h+=`<div class="card vaSave"><h3>Speichern</h3>${vaHead()}<div class="vaF"><label>Datum<input type="date" id="vaDt" value="${esc(VA.dt)}"></label>${tsel}</div>
+    <p class="meta">Gespeichert wird die mittlere Geschwindigkeit jeder Wdh. Für RPE-Modell und Plan zählt wie bisher die <b>letzte</b> Wdh.</p>
+    <div class="seg"><button class="btn" data-vaa="save"${on.length?"":" disabled"}>Speichern</button><button class="btn sec" data-vaa="again">Anderes Video</button></div></div>`;
+  return h}
+function vaResFig(){const f=$("vaFig");if(!f||!VA.sig)return;const sv=f.querySelector("svg"),W=sv.clientWidth||340,H=170,p={l:34,r:8,t:8,b:22};sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.style.height=H+"px";
+  const{h,dt}=VA.sig,n=h.length;let lo=Infinity,hi=-Infinity;for(const y of h){if(y<lo)lo=y;if(y>hi)hi=y}const span=Math.max(.1,hi-lo);
+  const X=i=>p.l+i/(n-1)*(W-p.l-p.r),Y=y=>p.t+(hi-y)/span*(H-p.t-p.b);let o="";
+  for(let c=Math.ceil(lo*10)/10;c<=hi;c+=.1)o+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(c)}" y2="${Y(c)}" stroke="var(--line)"/><text x="${p.l-4}" y="${Y(c)+4}" font-size="10" text-anchor="end" fill="var(--mut)">${Math.round((c-lo)*100)}</text>`;
+  VA.reps.forEach((r,i)=>{if(VA.off.has(i))return;o+=`<rect x="${X(r.s)}" y="${p.t}" width="${Math.max(2,X(r.e)-X(r.s))}" height="${H-p.t-p.b}" fill="var(--bp)" opacity=".18"/><text x="${(X(r.s)+X(r.e))/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--ink)">${vaF2(r.mv)}</text>`});
+  const st=Math.max(1,Math.floor(n/400));let d="";for(let i=0;i<n;i+=st)d+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(h[i]).toFixed(1);o+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
+  o+=`<text x="${p.l}" y="${H-6}" font-size="10" fill="var(--mut)">cm · ${(n*dt).toFixed(1).replace(".",",")} s</text>`;sv.innerHTML=o}
+function vaGrab(){const q=id=>$(id);if(!VA)return;if(q("vaG"))VA.g=q("vaG").value;if(q("vaKg"))VA.kg=q("vaKg").value.trim();if(q("vaN"))VA.n=q("vaN").value.trim();if(q("vaRpe"))VA.rpe=q("vaRpe").value.trim();if(q("vaD"))VA.D=num(q("vaD").value)||45;if(q("vaDt"))VA.dt=q("vaDt").value||VA.dt}
+function vaSave(){vaGrab();const on=vaOn();if(!on.length)return;const last=on[on.length-1],sel=$("vaSet"),si=sel&&sel.value!==""?+sel.value:null;
+  if(num(VA.D)!==num((S.set||{}).plateD)){S.set.plateD=VA.D;queue("state")}
+  const rec={id:"v"+Date.now().toString(36),g:VA.g,kg:String(VA.kg),rp:String(on.length),mv:last.mv.toFixed(2),rpe:String(VA.rpe),dt:VA.dt,src:"vid",
+    reps:on.map(r=>{const o={mv:+r.mv.toFixed(3),pv:+r.pv.toFixed(2),rom:Math.round(r.rom*100)};if(r.d&&r.d!=="?")o.d=r.d;return o})};
+  if(si!=null&&VA.tgt){const t=VA.tgt,E=ex(t.w,t.d,t.k);E.s[si]=E.s[si]||{};const q=E.s[si];q.mv=last.mv.toFixed(2);if(!q.w&&VA.kg)q.w=String(VA.kg);if(!q.rpe&&VA.rpe)q.rpe=String(VA.rpe);if(!q.dt)q.dt=VA.dt;queue("w"+t.w);rec.inPlan=t.w+"|"+t.d+"|"+t.k+"|"+si}
+  VBT.list=VBT.list||[];VBT.list.push(rec);queue("vbt");VMC={};
+  toast("Gespeichert",`${on.length} Wdh · letzte ${vaF2(last.mv)} m/s${rec.inPlan?" · im Plan eingetragen":""}`);vaClose();render()}
+document.addEventListener("change",e=>{if(!VA)return;const t=e.target;
+  if(t.id==="vaFile"&&t.files[0]){vaLoad(t.files[0]);return}
+  if(t.id==="vaG"){VA.g=t.value;return}
+  if(t.id==="vaD"){VA.D=num(t.value)||45;return}});
+document.addEventListener("input",async e=>{if(!VA||e.target.id!=="vaT0")return;VA.t0=num(e.target.value);const sp=e.target.nextElementSibling;if(sp)sp.textContent=VA.t0.toFixed(1).replace(".",",")+" s";
+  clearTimeout(VA._sk);VA._sk=setTimeout(async()=>{await vaSeek(VA.t0);VA.c=null;VA.r=null;const st=document.querySelector(".vaStep");if(st)st.innerHTML=`<b>1/2</b> Tippe auf die <b>Mitte der Hantelscheibe</b> (Hantelende).`;const rb=document.querySelector('[data-vaa="run"]');if(rb)rb.disabled=true;vaShow()},120)});
+document.addEventListener("click",e=>{const t=e.target;
+  const vb=t.closest("[data-va]");if(vb){const[w,d,k,g]=vb.dataset.va.split("|");const E=peek(+w,+d,k)||{s:[]};const it=plan(+w).days[+d].items.find(i=>i.k===k);let si=0;if(it){for(let s=0;s<it.sets;s++){const q=(E.s||[])[s];if(!q||!q.mv){si=s;break}}}const q=(E.s||[])[si]||{};
+    vaOpen({g,kg:q.w||"",rpe:q.rpe||"",n:it?String(it.reps):"",tgt:{w:+w,d:+d,k,s:si}});return}
+  if(t.closest("[data-vaopen]")){vaOpen({});return}
+  if(!VA)return;
+  if(t.id==="vaX"||t.id==="vaM"){vaClose();return}
+  if(t.id==="vaC"&&VA.step==="mark"){const b=t.getBoundingClientRect(),p={x:(e.clientX-b.left)/VA.k,y:(e.clientY-b.top)/VA.k};
+    if(!VA.c||VA.r){VA.c=p;VA.r=null}else{const r=Math.hypot(p.x-VA.c.x,p.y-VA.c.y);if(r<8/VA.k){toast("Zu nah an der Mitte","Tippe auf den äußeren Rand der Scheibe");return}VA.r=r}
+    vaGrab();vaDraw();return}
+  const a=t.closest("[data-vaa]");if(a){const x=a.dataset.vaa;vaGrab();
+    if(x==="remark"){VA.c=null;VA.r=null;vaDraw()}
+    else if(x==="run"){if(VA.c&&VA.r)vaRun()}
+    else if(x==="cancel"){VA.stop=true;try{VA.vid.pause()}catch(_){}VA.step="mark";setTimeout(()=>{if(VA){VA.stop=false;vaDraw()}},300)}
+    else if(x==="recheck"){const n=num(($("vaN2")||{}).value);if(n>0){VA.n=String(n);vaDetect(n);vaDraw();if(VA_SQ.has(VA.g))vaDepth()}}
+    else if(x==="save")vaSave();
+    else if(x==="again"){const v=VA.vid;if(v)v.remove();VA.step="file";VA.reps=[];VA.sig=null;vaDraw()}
+    return}
+  const o=t.closest("[data-vaoff]");if(o){const i=+o.dataset.vaoff;VA.off.has(i)?VA.off.delete(i):VA.off.add(i);vaDraw();return}
+  const dp=t.closest("[data-vadp]");if(dp){const r=VA.reps[+dp.dataset.vadp];if(!r||!r.img)return;const im=new Image();im.onload=()=>{vaClose();S.ui.exv="depth";queue("state");show("ex");setTimeout(()=>{DP.img=im;DP.H=r.H;DP.K=r.K;DP.pose=r.pose;DP.auto=r.info;DP.mode="edit";try{const m=Math.min(1,1400/Math.max(im.width,im.height)),w=Math.round(im.width*m),h=Math.round(im.height*m),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data,L=new Uint8ClampedArray(w*h);for(let i=0,j=0;j<L.length;i+=4,j++)L[j]=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000;DP.lum=L;DP.lw=w;DP.lh=h;DP.lm=m}catch(_){}dpDraw();const C=$("dpC");if(C)C.scrollIntoView({block:"center"})},250)};im.src=r.img.toDataURL("image/jpeg",.92);return}});
+
+/* ---------- VBT-Auswertung: Übungen vergleichen, Entwicklung über alle Wochen ---------- */
+function vaAll(){const out=[],today=new Date(),cw=S.ui.w||1;
+  for(let w=1;w<=15;w++){const P=plan(w);P.days.forEach((dd,di)=>dd.items.forEach(it=>{const g=vgroup(it.k.replace(/Alt$/,""));if(!g)return;const e=peek(w,di,it.k);if(!e)return;(e.s||[]).forEach((st,si)=>{if(!st)return;const mv=num(st.mv),kg=num(st.w);if(!isFinite(mv)||!isFinite(kg))return;
+      const dt=st.dt||fISO(addDays(today,-(cw-w)*7));const rec=(VBT.list||[]).find(r=>r.inPlan===w+"|"+di+"|"+it.k+"|"+si);
+      out.push({g,kg,mv,rpe:num(st.rpe),rp:isFinite(num(st.rp))?num(st.rp):it.reps,dt,src:"Plan W"+w,reps:rec&&rec.reps})})}))}
+  for(const e of VBT.list||[]){if(e.inPlan)continue;const mv=num(e.mv),kg=num(e.kg);if(!isFinite(mv)||!isFinite(kg))continue;out.push({g:e.g,kg,mv,rpe:num(e.rpe),rp:isFinite(num(e.rp))?num(e.rp):1,dt:e.dt||"",src:e.src==="vid"?"Video":"Qwik",reps:e.reps,id:e.id})}
+  return out.filter(p=>p.dt).sort((a,b)=>a.dt<b.dt?-1:1)}
+const VA_COL=["var(--sq)","var(--bp)","var(--dl)","var(--gold)","var(--acc)","var(--mut)"];
+function vaLin(P){const n=P.length;if(n<3)return null;const mx=P.reduce((a,p)=>a+p.kg,0)/n,my=P.reduce((a,p)=>a+p.mv,0)/n;let sxy=0,sxx=0;for(const p of P){sxy+=(p.kg-mx)*(p.mv-my);sxx+=(p.kg-mx)**2}if(sxx<1)return null;const b=sxy/sxx;return{b,a:my-b*mx,mx}}
+function vaEvalHTML(){const u=S.ui;const all=vaAll(),have=[...new Set(all.map(p=>p.g))];if(!have.length)return"";
+  let sel=(u.vaG||[]).filter(g=>have.includes(g));if(!sel.length)sel=[have.includes("sq")?"sq":have[0]];
+  const rng=u.vaR||"12",rpf=u.vaRp||"all";
+  return`<div class="card"><h3>Auswertung</h3><p class="meta">Übungen antippen zum Vergleichen. Geschwindigkeit = mittlere Geschwindigkeit der letzten Wdh.</p>
+   <div class="vaChips">${have.map(g=>`<button class="vaChip${sel.includes(g)?" on":""}" data-vag="${g}" style="--cc:${VA_COL[sel.indexOf(g)]||"var(--mut)"}">${esc(VNAME[g])}</button>`).join("")}</div>
+   <div class="vaF"><label>Zeitraum<select id="vaR">${[["6","6 Wochen"],["12","12 Wochen"],["all","alles"]].map(([v,l])=>`<option value="${v}"${rng===v?" selected":""}>${l}</option>`).join("")}</select></label>
+   <label>Wdh pro Satz<select id="vaRp">${[["all","alle"],["1","Singles"],["23","2–3"],["4","4+"]].map(([v,l])=>`<option value="${v}"${rpf===v?" selected":""}>${l}</option>`).join("")}</select></label></div>
+   <div id="vaEv"></div></div>`}
+function vaEvalFill(){const box=$("vaEv");if(!box)return;const u=S.ui,all=vaAll(),have=[...new Set(all.map(p=>p.g))];let sel=(u.vaG||[]).filter(g=>have.includes(g));if(!sel.length)sel=[have.includes("sq")?"sq":have[0]];
+  const rng=u.vaR||"12",rpf=u.vaRp||"all",from=rng==="all"?"":fISO(addDays(new Date(),-7*+rng));
+  const okR=r=>rpf==="all"||(rpf==="1"?r===1:rpf==="23"?r>=2&&r<=3:r>=4);
+  const P=all.filter(p=>sel.includes(p.g)&&p.dt>=from&&okR(p.rp));if(!P.length){box.innerHTML=`<p class="meta">Keine Sätze für diese Auswahl.</p>`;return}
+  const cut=fISO(addDays(new Date(),-28));let h="";
+  /* Kennzahl je Übung: Geschwindigkeit bei gleichem Gewicht jetzt vs. vorher */
+  h+=`<div class="vaCmp">${sel.map((g,ci)=>{const Q=P.filter(p=>p.g===g),A=Q.filter(p=>p.dt<cut),B=Q.filter(p=>p.dt>=cut),L=vaLin(Q);if(!Q.length)return"";
+    let txt="noch zu wenig Daten für einen Vergleich";if(L&&A.length>=2&&B.length>=2){const ra=A.reduce((s,p)=>s+(p.mv-(L.a+L.b*p.kg)),0)/A.length,rb=B.reduce((s,p)=>s+(p.mv-(L.a+L.b*p.kg)),0)/B.length,d=rb-ra,ref=Math.round(L.mx/2.5)*2.5;
+      txt=`Bei ${fmt(ref)} kg letzte 4 Wochen <b>${vaF2(L.a+L.b*ref+rb)} m/s</b>, davor ${vaF2(L.a+L.b*ref+ra)} m/s · <b class="${d>=.01?"vaUp":d<=-.01?"vaDn":""}">${d>=0?"+":"−"}${vaF2(Math.abs(d))}</b>`}
+    return`<div style="--cc:${VA_COL[ci]}"><b>${esc(VNAME[g])}</b> <span class="meta">${Q.length} Sätze</span><br><span>${txt}</span></div>`}).join("")}</div>`;
+  h+=`<p class="meta" style="margin:10px 0 2px"><b>Entwicklung</b> – Wochenschnitt, auf gleiches Gewicht umgerechnet</p><div class="vaFig" id="vaTr"><svg></svg></div>`;
+  h+=`<p class="meta" style="margin:10px 0 2px"><b>Gewicht ↔ Geschwindigkeit</b> – hell = älter, kräftig = letzte 4 Wochen</p><div class="vaFig" id="vaLv"><svg></svg></div>`;
+  const rows=P.slice().reverse().slice(0,80);
+  h+=`<details class="vaList"><summary class="meta">Alle Sätze (${P.length})</summary><table class="vt"><thead><tr><td>Datum</td><td>Übung</td><td>kg × Wdh</td><td>m/s</td><td>RPE</td></tr></thead><tbody>${rows.map(p=>`<tr><td>${esc(p.dt.slice(5).split("-").reverse().join("."))}</td><td>${esc(VNAME[p.g].replace(/ \(.*\)/,""))}</td><td>${fmt(p.kg)} × ${p.rp}</td><td><b>${vaF2(p.mv)}</b>${p.reps&&p.reps.length>1?`<small class="vaReps">${p.reps.map(r=>vaF2(r.mv)).join(" · ")}</small>`:""}</td><td>${isFinite(p.rpe)?fmt(p.rpe):"–"}</td></tr>`).join("")}</tbody></table></details>`;
+  box.innerHTML=h;
+  /* Trend */
+  const tr=$("vaTr").querySelector("svg"),W=tr.clientWidth||320,H=180,pd={l:36,r:10,t:10,b:24};tr.setAttribute("viewBox",`0 0 ${W} ${H}`);tr.style.height=H+"px";
+  const series=sel.map((g,ci)=>{const Q=P.filter(p=>p.g===g),L=vaLin(Q);if(!Q.length)return null;const ref=L?L.mx:0,M={};for(const p of Q){const k=fISO(wkMon(pDate(p.dt)));(M[k]=M[k]||[]).push(L?p.mv+L.b*(ref-p.kg):p.mv)}
+    return{ci,pts:Object.entries(M).sort().map(([k,v])=>({d:pDate(k),v:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}))}}).filter(Boolean);
+  const ds=series.flatMap(s=>s.pts.map(p=>+p.d)),vs=series.flatMap(s=>s.pts.map(p=>p.v));const d0=Math.min(...ds),d1=Math.max(...ds,d0+864e5*7),v0=Math.min(...vs)-.03,v1=Math.max(...vs)+.03;
+  const X=d=>pd.l+(d-d0)/(d1-d0)*(W-pd.l-pd.r),Y=v=>pd.t+(v1-v)/(v1-v0)*(H-pd.t-pd.b);let o="";
+  for(let i=0;i<=4;i++){const v=v0+(v1-v0)*i/4;o+=`<line x1="${pd.l}" x2="${W-pd.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pd.l-4}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="var(--mut)">${vaF2(v)}</text>`}
+  o+=`<text x="${pd.l}" y="${H-6}" font-size="10" fill="var(--mut)">KW ${kwOf(new Date(d0))}</text><text x="${W-pd.r}" y="${H-6}" font-size="10" text-anchor="end" fill="var(--mut)">KW ${kwOf(new Date(d1))}</text>`;
+  for(const s of series){const c=VA_COL[s.ci];o+=`<path d="${s.pts.map((p,i)=>(i?"L":"M")+X(+p.d).toFixed(1)+" "+Y(p.v).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="2.2"/>`+s.pts.map(p=>`<circle cx="${X(+p.d)}" cy="${Y(p.v)}" r="${Math.min(6,2.5+p.n*.6)}" fill="${c}"><title>KW ${kwOf(p.d)}: ${vaF2(p.v)} m/s (${p.n} Sätze)</title></circle>`).join("")}
+  tr.innerHTML=o;
+  /* Gewicht-Geschwindigkeit */
+  const lv=$("vaLv").querySelector("svg"),W2=lv.clientWidth||320;lv.setAttribute("viewBox",`0 0 ${W2} ${H}`);lv.style.height=H+"px";
+  const ks=P.map(p=>p.kg),ms=P.map(p=>p.mv),k0=Math.min(...ks)-5,k1=Math.max(...ks)+5,m0=Math.max(0,Math.min(...ms)-.05),m1=Math.max(...ms)+.05;
+  const X2=k=>pd.l+(k-k0)/(k1-k0)*(W2-pd.l-pd.r),Y2=m=>pd.t+(m1-m)/(m1-m0)*(H-pd.t-pd.b);o="";
+  for(let i=0;i<=4;i++){const m=m0+(m1-m0)*i/4;o+=`<line x1="${pd.l}" x2="${W2-pd.r}" y1="${Y2(m)}" y2="${Y2(m)}" stroke="var(--line)"/><text x="${pd.l-4}" y="${Y2(m)+4}" font-size="10" text-anchor="end" fill="var(--mut)">${vaF2(m)}</text>`}
+  o+=`<text x="${pd.l}" y="${H-6}" font-size="10" fill="var(--mut)">${fmt(Math.round(k0))} kg</text><text x="${W2-pd.r}" y="${H-6}" font-size="10" text-anchor="end" fill="var(--mut)">${fmt(Math.round(k1))} kg</text>`;
+  sel.forEach((g,ci)=>{const c=VA_COL[ci],Q=P.filter(p=>p.g===g);for(const[part,op]of[[Q.filter(p=>p.dt<cut),.3],[Q.filter(p=>p.dt>=cut),.95]]){o+=part.map(p=>`<circle cx="${X2(p.kg)}" cy="${Y2(p.mv)}" r="3.5" fill="${c}" opacity="${op}"><title>${p.dt}: ${fmt(p.kg)} kg × ${p.rp} · ${vaF2(p.mv)} m/s</title></circle>`).join("");const L=vaLin(part);if(L){const a=Math.min(...part.map(p=>p.kg)),b=Math.max(...part.map(p=>p.kg));o+=`<line x1="${X2(a)}" y1="${Y2(L.a+L.b*a)}" x2="${X2(b)}" y2="${Y2(L.a+L.b*b)}" stroke="${c}" stroke-width="2" opacity="${op}"${op<.5?' stroke-dasharray="4 3"':""}/>`}}});
+  lv.innerHTML=o}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-vag]");if(!c)return;const g=c.dataset.vag;let a=(S.ui.vaG||[]).slice();const have=[...new Set(vaAll().map(p=>p.g))];a=a.filter(x=>have.includes(x));if(!a.length)a=[have.includes("sq")?"sq":have[0]];
+  a=a.includes(g)?a.filter(x=>x!==g):[...a,g].slice(-6);if(!a.length)a=[g];S.ui.vaG=a;queue("state");renderVBT()});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="vaR"||t.id==="vaRp"){S.ui[t.id]=t.value;queue("state");vaEvalFill()}});
+
 /* ---------- Körpergewicht ---------- */
 let BODY={log:[],meas:[],goal:{}};
 const CLS={m:[59,66,74,83,93,105,120],w:[47,52,57,63,69,76,84]};
@@ -2025,7 +2268,7 @@ day.addEventListener("change",e=>{const t=e.target;if(!t.dataset.k||t.dataset.f=
 document.addEventListener("click",e=>{if(e.target.id==="rest"){clearInterval(TT);TT=null;e.target.className="rest hide"}});
 day.addEventListener("input",e=>{const t=e.target;const w=S.ui.w,d=S.ui.d;
   if(t.dataset.note!==undefined){ex(w,d,t.dataset.note).note=t.value;queue("w"+w);return}
-  if(t.dataset.k){const E=ex(w,d,t.dataset.k);const s=+t.dataset.s;E.s[s]=E.s[s]||{};E.s[s][t.dataset.f]=t.value;queue("w"+w);if(t.dataset.f!=="n")liveCalc(t)}});
+  if(t.dataset.k){const E=ex(w,d,t.dataset.k);const s=+t.dataset.s;E.s[s]=E.s[s]||{};E.s[s][t.dataset.f]=t.value;if(t.dataset.f!=="n"&&t.value&&!E.s[s].dt)E.s[s].dt=fISO(new Date());queue("w"+w);if(t.dataset.f!=="n")liveCalc(t)}});
 day.addEventListener("toggle",e=>{const t=e.target;if(t.classList&&t.classList.contains("warm"))WARM.set(t.dataset.wk,t.open)},true);
 day.addEventListener("change",e=>{const t=e.target;if(t.dataset.prep){const E=ex(S.ui.w,S.ui.d,t.dataset.prep);E.s[0]={d:t.checked};queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)}
   if(t.dataset.k&&t.dataset.f!=="n"&&/Top$/.test(t.dataset.k)){const a=document.activeElement,id=a&&a.dataset?[a.dataset.k,a.dataset.s,a.dataset.f]:null;renderPlan();if(id&&id[0]){const n=day.querySelector(`input[data-k="${id[0]}"][data-s="${id[1]}"][data-f="${id[2]}"]`);if(n)n.focus()}}});
@@ -2047,7 +2290,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261208-222410";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-022444";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

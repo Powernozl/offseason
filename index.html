@@ -69,6 +69,30 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mzBody{fill:url(#mzBr)}.mzBody path,.mzBody circle{stroke:#2a1808;stroke-width:1.4}.mzB{fill:none;stroke:#f2c14e;stroke-width:2.2;stroke-dasharray:3 2}
 .mzL{list-style:none;margin:0;padding:0}.mzL li{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 0;border-top:1px solid var(--line)}.mzL li:first-child{border-top:0}.mzL span{font-size:12px;color:var(--mut);grid-column:1/3}.mzL b{font:400 24px/1 var(--cond)}.mzL em{font-style:normal;font-weight:800;align-self:end}.mzUp{color:var(--ok)}.mzDn{color:var(--acc)}
 .mzTl{display:flex;align-items:center;gap:10px;margin-top:10px}.mzTl input{flex:1}.mzTl span{font-size:12px;color:var(--mut);white-space:nowrap}
+.bdAv{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line);display:inline-grid;place-items:center;background:var(--soft);font:400 20px var(--cond);color:var(--ink)}.bdAv.mid{width:54px;height:54px}.bdAv.big{width:84px;height:84px;font-size:38px}
+.bdMe{display:flex;gap:14px;align-items:center}.bdMeN{display:block;font:400 30px/1 var(--cond);text-transform:uppercase}.bdCode{margin-top:6px;font-size:14px}.bdCode b{font-family:ui-monospace,monospace;letter-spacing:.12em;font-size:17px;background:var(--soft);padding:2px 6px;border-radius:6px}.bdCode .lnk{display:inline;min-height:0}
+.bdPicIn{display:inline-flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.bdAdd{display:flex;gap:8px}.bdAdd input{flex:1;min-width:0;width:7em;min-height:44px;font-size:18px;text-transform:uppercase;letter-spacing:.15em;font-family:ui-monospace,monospace;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.bdReq,.bdBtH,.bdFH{display:flex;align-items:center;gap:10px;margin:6px 0}.bdReq b{flex:1}.bdBtH .meta{margin-left:auto}
+.bdBt{border-top:1px solid var(--line);padding:8px 0}.bdBt:first-of-type{border-top:0}
+.bdFr{display:grid;gap:10px}.bdF{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;background:var(--soft)}.bdFH b{display:block;font:400 22px/1 var(--cond);text-transform:uppercase}
+.bdFS{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0;text-align:center}.bdFS b{display:block;font:400 22px/1 var(--cond)}.bdFS small{font-size:11px;color:var(--mut)}
+.bdGl{list-style:none;margin:0 0 8px;padding:0}.bdGl li{display:grid;grid-template-columns:1fr 80px auto;gap:8px;align-items:center;font-size:13px;padding:2px 0}.bdGl i{display:block;height:7px;background:var(--line);border-radius:4px;overflow:hidden}.bdGl s{display:block;height:100%;background:var(--acc)}.bdGl em{font-style:normal;color:var(--mut)}
+.bdCh{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.bdCk{display:block;padding:6px 0;font-size:14px}.bdCk small{display:block;color:var(--mut);margin-left:24px}.bdCk select{max-width:calc(100% - 24px);margin:4px 0 0 24px;font-size:15px;padding:4px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.bdT{width:100%;border-collapse:collapse;margin:6px 0}.bdT td,.bdT th{padding:6px 4px;border-top:1px solid rgba(127,127,127,.25);font-size:14px}.bdT th{font-weight:600;text-align:center;font-size:12px;opacity:.8}.bdT td{width:28%;text-align:center;font-variant-numeric:tabular-nums}.bdT td.w{font-weight:800;color:#f2c14e}.bdT.sm td.w{color:var(--ok)}
+.bdM{position:fixed;inset:0;z-index:22;background:radial-gradient(circle at 50% 30%,#3a0d0a,#0b0706 70%);overflow:auto;color:#f3e7cf}.bdM[hidden]{display:none}
+.bdM::before{content:"";position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(178,34,26,.22) 0 8deg,transparent 8deg 16deg);animation:bdSpin 40s linear infinite;pointer-events:none}@keyframes bdSpin{to{transform:rotate(360deg)}}
+.bdIn{position:relative;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 30px;text-align:center}.bdX{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));color:#f3e7cf!important;border-color:#f3e7cf!important;background:transparent!important}
+.bdKw{letter-spacing:.3em;text-transform:uppercase;font:600 12px Oswald,Impact,sans-serif;opacity:.8}.bdH{font:400 clamp(36px,11vw,60px)/1 var(--cond);text-transform:uppercase;margin:4px 0 14px;color:#f2c14e;text-shadow:3px 3px 0 #000}
+.bdVs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}.bdV{font:400 34px var(--cond);color:#b8271c;text-shadow:2px 2px 0 #000}
+.bdSd{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}.bdPic{position:relative}.bdSd .bdAv.big{width:clamp(110px,32vw,160px);height:clamp(110px,32vw,160px);border:4px solid #f3e7cf;font-size:60px}
+.bdWin .bdAv.big{border-color:#f2c14e;box-shadow:0 0 0 4px #000,0 0 40px rgba(242,193,78,.7)}.bdLose .bdAv.big{filter:grayscale(1) contrast(1.2) brightness(.8)}
+.bdCrown{font-style:normal;font-size:46px;line-height:1;color:#f2c14e;text-shadow:2px 2px 0 #000;margin-bottom:-12px;z-index:1}
+.bdMog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-16deg);font:400 clamp(28px,9vw,44px)/1 var(--cond);letter-spacing:.04em;color:#e01f14;border:4px solid #e01f14;padding:2px 8px;background:rgba(0,0,0,.25);text-shadow:0 0 6px rgba(0,0,0,.6);white-space:nowrap}
+.bdNm{font:400 24px var(--cond);text-transform:uppercase}.bdPts{font:400 40px/1 var(--cond);color:#f2c14e}.bdLose .bdPts{color:#f3e7cf;opacity:.6}
+.bdM .bdT{margin-top:16px;background:rgba(0,0,0,.35)}.bdM .bdT th{color:#f3e7cf}.bdSum{font-size:15px;opacity:.9}
+.bdM.go .bdWin{animation:bdUp .7s cubic-bezier(.2,1.4,.4,1) both}.bdM.go .bdMog{animation:bdSlam .45s .9s cubic-bezier(.2,1.6,.4,1) both}.bdM.go .bdLose{animation:bdShake .4s 1.3s both}.bdM.go .bdH{animation:bdUp .5s .2s both}
+@keyframes bdUp{from{opacity:0;transform:translateY(30px) scale(.9)}}@keyframes bdSlam{from{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(3.2)}}@keyframes bdShake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 
 body{padding-top:env(safe-area-inset-top)}.login{position:fixed;inset:0;z-index:20000;display:none;place-items:center;padding:20px;background:rgba(10,10,12,.92);backdrop-filter:blur(4px)}.login.show{display:grid}.login .lc{width:min(380px,100%);background:var(--card);color:var(--ink);border-top:4px solid var(--acc);padding:22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5)}.login h2{margin:0 0 4px;font:400 34px/1 var(--cond);text-transform:uppercase}.login p{margin:6px 0 14px;color:var(--mut);font-size:14px}.login input{width:100%;min-height:46px;font-size:16px;margin:0 0 10px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.login .lb{display:grid;gap:8px;margin-top:4px}.login .lb .btn{width:100%;min-height:46px}.login .lerr{color:var(--acc);font-size:14px;min-height:1.2em;margin:0 0 6px}.login .lnk{display:block;margin:12px auto 0}.updb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:19000;display:none;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}.updb.show{display:block}
 </style>
@@ -95,6 +119,7 @@ main{padding:14px max(4vw,12px) 80px}
     <button data-tab="prog">Verlauf</button>
     <button data-tab="check">Block-Check</button>
     <button data-tab="bw">Gewicht</button>
+    <button data-tab="bud">Buddies</button>
     <button data-tab="set">Setup</button>
     <button data-tab="know">Quellen</button>
   </nav>
@@ -263,6 +288,7 @@ body.editing [data-tx]:focus{outline-style:solid;background:var(--card)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 <section id="v-vbt" hidden><div id="vbtBody"></div></section>
+<section id="v-bud" hidden><div id="budBody"></div></section>
 <section id="v-check" hidden><div id="checkBody"></div></section>
 
 <style>
@@ -699,7 +725,7 @@ function skOf(k){return k[0]==="w"?wkey(S.cur,+k.slice(1)):k}
 /* _base = Stand des Kontos, auf dem diese lokale Änderung aufbaut. Lokal gewinnt beim Laden nur, wenn es auf genau dem Konto-Stand aufbaut und neuer ist –
    ein leeres oder veraltetes Gerät kann so nie den Konto-Stand überschreiben. */
 const BASE={};
-function queue(k){VMC={};const b=docOf(k);if(b&&typeof b==="object"){b._t=Date.now();if(k in BASE)b._base=BASE[k];lsSave(skOf(k),b)}clearTimeout(timers[k]);timers[k]=setTimeout(()=>{delete timers[k];flush(k)},700);status("Ungespeichert …")}
+function queue(k){VMC={};if(window.FBUID&&typeof bdPublish==="function")setTimeout(()=>bdPublish(),0);const b=docOf(k);if(b&&typeof b==="object"){b._t=Date.now();if(k in BASE)b._base=BASE[k];lsSave(skOf(k),b)}clearTimeout(timers[k]);timers[k]=setTimeout(()=>{delete timers[k];flush(k)},700);status("Ungespeichert …")}
 const remT=rem=>num(rem&&rem._t)||0;
 const newer=(loc,rem)=>!!(loc&&isFinite(num(loc._t))&&num(loc._t)>remT(rem)&&loc._base!==undefined&&loc._base!==null&&num(loc._base)===remT(rem));
 /* Wie viel echter Inhalt steckt in einem App-Zustand? (Schutz gegen einen zurückgesetzten Konto-Stand) */
@@ -1872,6 +1898,125 @@ function mzSet(i){const M=mzList();MZI=i;const c=document.querySelector(".mzCard
 document.addEventListener("input",e=>{if(e.target.id==="mzR"){clearInterval(MZT);mzSet(+e.target.value)}});
 document.addEventListener("click",e=>{if(e.target.id!=="mzPlay")return;const M=mzList();clearInterval(MZT);let i=0;mzSet(0);MZT=setInterval(()=>{i++;if(i>=M.length){clearInterval(MZT);MZI=null;return}mzSet(i)},700)});
 
+/* ---------- Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) ---------- */
+const BD={friends:[],reqs:[],battles:[],wk:{},load:0,busy:false,ch:null,open:null};
+const bdOn=()=>!!(window.FSR&&window.FBUID);
+const bdFS=()=>window.FSR,bdMe=()=>window.FBUID;
+const BD_CAT={pct:"Steigerung in %",vbt:"VBT-Duell",sets:"Meiste Sätze",dots:"Dots-Zuwachs",prs:"Meiste PRs",goal:"Ziel-Fortschritt"};
+const BD_CATD={pct:"e1RM bzw. bester Satz einer Übung gegenüber dem bisherigen Bestwert",vbt:"Ø m/s der Sätze bei 70–85 % vom e1RM",sets:"alle eingetragenen Sätze der Woche",dots:"Dots-Plus aus den besten e1RMs gegenüber der Vorwoche",prs:"Übungen mit neuem Bestwert",goal:"Zuwachs im Schnitt aller Ziele (Prozentpunkte)"};
+/* Kalenderwoche */
+function bdKw(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear(),w=Math.ceil(((t-new Date(Date.UTC(y,0,1)))/864e5+1)/7);return y+"-W"+String(w).padStart(2,"0")}
+function bdKwStart(kw){const[y,w]=kw.split("-W").map(Number);const j=new Date(y,0,4),m=wkMon(j);return addDays(m,(w-1)*7)}
+const bdKwAdd=(kw,n)=>bdKw(addDays(bdKwStart(kw),n*7+3));
+const bdKwLbl=kw=>"KW "+(+kw.split("-W")[1]);
+/* Wochenwerte aus den eigenen Daten (nur Sätze mit Datum) */
+function bdWeekStats(kw){const s0=fISO(bdKwStart(kw)),s1=fISO(addDays(bdKwStart(kw),7));const cur={},prev={},e1all={sq:NaN,bp:NaN,dl:NaN},vb={};let sets=0;
+  const put=(T,k,v)=>{if(isFinite(v)&&!(v<=(T[k]??-1)))T[k]=v};
+  const rows=[];for(let w=1;w<=15;w++){const P=plan(w);P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=peek(w,d,it.k);if(!e||!e.s)return;e.s.slice(0,it.sets).forEach(q=>{if(!q)return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1":!!q.w;if(!ok)return;rows.push({it,q,dt:q.dt||""})})}))}
+  for(const r of rows){const it=r.it,q=r.q,inW=r.dt>=s0&&r.dt<s1,bef=!r.dt||r.dt<s0;if(!inW&&!bef)continue;if(inW)sets++;
+    let k=null,v=NaN;if((it.t==="top"||it.t==="bo")&&RV_L.includes(it.lift)){k=it.lift;v=setE1(q,it.reps,it.rir,it.k);put(e1all,it.lift,v)}else if(it.t==="acc"&&it.ex){k="x:"+it.ex;v=rvSc(q,secOnly(it))}
+    if(k)put(inW?cur:prev,k,v);
+    const g=vgroup(String(it.k).replace(/Alt$/,""));if(inW&&g&&RV_L.includes(g)&&isFinite(num(q.mv))&&isFinite(num(q.w)))(vb[g]=vb[g]||[]).push({kg:num(q.w),mv:num(q.mv)})}
+  for(const e of VBT.list||[]){if(e.inPlan||!e.dt||e.dt<s0||e.dt>=s1||!RV_L.includes(e.g))continue;if(isFinite(num(e.mv))&&isFinite(num(e.kg)))(vb[e.g]=vb[e.g]||[]).push({kg:num(e.kg),mv:num(e.mv)})}
+  const pct={};let prs=0;for(const k in cur){if(isFinite(prev[k])&&prev[k]>0){pct[k]=Math.round((cur[k]/prev[k]-1)*1000)/10;if(cur[k]>prev[k]+1e-6)prs++}}
+  const vbt={};for(const g in vb){const m=e1all[g];if(!isFinite(m))continue;const Q=vb[g].filter(p=>p.kg/m>=.7&&p.kg/m<=.85);if(Q.length)vbt[g]=Math.round(Q.reduce((a,p)=>a+p.mv,0)/Q.length*1000)/1000}
+  const tot=RV_L.every(l=>isFinite(e1all[l]))?e1all.sq+e1all.bp+e1all.dl:NaN,bw=num(S.set.bw);const dots=dotsOf(tot,bw);
+  const GV=goalVals(),goal=GV.length?Math.round(GV.reduce((a,v)=>a+v.pc,0)/GV.length*10)/10:null;
+  return{sets,pct,prs,vbt,dots:isFinite(dots)?Math.round(dots*10)/10:null,goal,t:Date.now()}}
+function bdMyStats(){const R=realBest(),V=goalVals().sort((a,b)=>gOrd(a.g)-gOrd(b.g)).slice(0,3).map(v=>({n:v.g.n||lnOf(v.g.lift),pc:Math.round(v.pc)}));const L=bwSorted(),last=L[L.length-1];
+  return{tot:isFinite(R.tot)?R.tot:null,dots:isFinite(R.dots)?Math.round(R.dots*10)/10:null,bw:last?num(last.kg):null,sex:SEX(),cls:(()=>{try{return bwClass(num(last&&last.kg)||num(S.set.bw),SEX()).c}catch(_){return null}})(),plan:(curCyc()||{}).name||"",w:S.ui.w,goals:V}}
+/* veröffentlichen (Profil + Wochenwerte), gedrosselt */
+let BD_PT=null;function bdPublish(now){if(!bdOn()||!S.prof||!S.prof.name||(S.prof.uid&&S.prof.uid!==bdMe()))return;clearTimeout(BD_PT);BD_PT=setTimeout(async()=>{try{const fs=bdFS(),me=bdMe(),kw=bdKw();
+    await fs.doc("profiles/"+me).set({name:S.prof.name,img:S.prof.img||"",code:S.prof.code||"",stats:bdMyStats(),t:Date.now()});
+    await fs.doc("profiles/"+me+"/weeks/"+kw).set(bdWeekStats(kw));
+    const pk=bdKwAdd(kw,-1),p=await fs.doc("profiles/"+me+"/weeks/"+pk).get();if(!p.exists){const st=bdWeekStats(pk);delete st.goal;await fs.doc("profiles/"+me+"/weeks/"+pk).set(st)}}catch(e){console.warn("bdPublish",e)}},now?50:4000)}
+async function bdEnsureCode(){if(!bdOn())return;S.prof=S.prof||{};const fs=bdFS(),me=bdMe();if(S.prof.code){try{const d=await fs.doc("codes/"+S.prof.code).get();if(d.exists&&d.data().uid===me)return}catch(_){} }
+  const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(let i=0;i<6;i++){let c="";for(let j=0;j<6;j++)c+=A[Math.floor(Math.random()*A.length)];try{const d=await fs.doc("codes/"+c).get();if(d.exists)continue;await fs.doc("codes/"+c).set({uid:me});S.prof.code=c;queue("state");return}catch(e){console.warn(e);return}}}
+/* laden */
+async function bdLoad(force){if(!bdOn()||BD.busy)return;if(!force&&Date.now()-BD.load<20000)return;BD.busy=true;const fs=bdFS(),me=bdMe();
+  try{const [fl,rq,bt]=await Promise.all([fs.collection("friends/"+me+"/list").get(),fs.collection("friends/"+me+"/req").get(),fs.collection("battles").where("p","array-contains",me).get()]);
+    const ids=fl.docs.map(d=>d.id);const profs=await Promise.all(ids.map(id=>fs.doc("profiles/"+id).get().then(d=>d.exists?{uid:id,...d.data()}:{uid:id,name:"?"}).catch(()=>({uid:id,name:"?"}))));
+    BD.friends=profs;BD.reqs=rq.docs.map(d=>({uid:d.id,...d.data()}));BD.battles=bt.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));BD.load=Date.now();
+    const kw=bdKw(),need=new Set();for(const b of BD.battles){if(b.st!=="active")continue;for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>kw)break;for(const u of b.p){need.add(u+"|"+k);need.add(u+"|"+bdKwAdd(k,-1))}}}
+    await Promise.all([...need].filter(x=>!BD.wk[x]||x.endsWith(kw)).map(x=>{const[u,k]=x.split("|");return fs.doc("profiles/"+u+"/weeks/"+k).get().then(d=>{BD.wk[x]=d.exists?d.data():{}}).catch(()=>{BD.wk[x]={}})}));
+    for(const b of BD.battles){if(b.st==="active"&&bdKwAdd(b.kw0,b.weeks)<=kw){try{await fs.doc("battles/"+b.id).update({st:"done"});b.st="done"}catch(_){}}}}
+  catch(e){console.warn("bdLoad",e);BD.err=e&&e.code==="permission-denied"?"rules":"net"}
+  BD.busy=false;if(tab==="bud")renderBud();bdAutoScene()}
+/* Auswertung */
+function bdScore(c,u,kw){const W=BD.wk[u+"|"+kw]||{},P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{};
+  if(c.c==="pct")return W.pct&&isFinite(W.pct[c.k])?W.pct[c.k]:null;
+  if(c.c==="vbt")return W.vbt&&isFinite(W.vbt[c.k])?W.vbt[c.k]:null;
+  if(c.c==="sets")return isFinite(W.sets)?W.sets:null;
+  if(c.c==="prs")return isFinite(W.prs)?W.prs:null;
+  if(c.c==="dots")return isFinite(W.dots)&&isFinite(P.dots)?Math.round((W.dots-P.dots)*10)/10:null;
+  if(c.c==="goal")return isFinite(W.goal)&&isFinite(P.goal)?Math.round((W.goal-P.goal)*10)/10:null;return null}
+function bdEval(b,kw){const[a,c]=b.p;let wa=0,wc=0;const rows=b.cats.map(ct=>{const x=bdScore(ct,a,kw),y=bdScore(ct,c,kw);let win=null;if(x!=null||y!=null){const X=x??-Infinity,Y=y??-Infinity;if(X>Y){win=a;wa++}else if(Y>X){win=c;wc++}}return{ct,x,y,win}});
+  return{rows,wa,wc,win:wa>wc?a:wc>wa?c:null}}
+const bdCatLbl=ct=>ct.c==="pct"?`${BD_CAT.pct} · ${ct.k[0]==="x"?exName(ct.k.slice(2)):LN[ct.k]}`:ct.c==="vbt"?`${BD_CAT.vbt} · ${LN[ct.k]}`:BD_CAT[ct.c];
+const bdFmt=(ct,v)=>v==null?"–":ct.c==="pct"?(v>0?"+":"")+fmt(v)+" %":ct.c==="vbt"?vaF2(v)+" m/s":ct.c==="dots"||ct.c==="goal"?(v>0?"+":"")+fmt(v):String(v);
+function bdProf(u){if(u===bdMe())return{uid:u,name:S.prof.name,img:S.prof.img,stats:bdMyStats()};return BD.friends.find(f=>f.uid===u)||{uid:u,name:"?"}}
+const bdAv=(p,cls)=>p&&p.img?`<img class="bdAv ${cls||""}" src="${esc(p.img)}" alt="">`:`<span class="bdAv bdAv0 ${cls||""}">${esc(((p&&p.name)||"?").slice(0,1).toUpperCase())}</span>`;
+/* Ergebnis-Szene – sehen beide */
+function bdScene(b,kw){const R=bdEval(b,kw),me=bdMe(),[a,c]=b.p,A=bdProf(a),C=bdProf(c),win=R.win,lose=win?(win===a?c:a):null;
+  let m=$("bdM");if(!m){m=document.createElement("div");m.id="bdM";m.className="bdM";document.body.appendChild(m)}
+  const side=(P,u)=>`<div class="bdSd ${win===u?"bdWin":lose===u?"bdLose":""}">${win===u?`<i class="bdCrown">♛</i>`:""}<div class="bdPic">${bdAv(P,"big")}${lose===u?`<b class="bdMog">MOGGED</b>`:""}</div><b class="bdNm">${esc(P.name||"?")}</b><span class="bdPts">${u===a?R.wa:R.wc}</span></div>`;
+  const head=win?(win===me?"Du hast gewonnen":lose===me?"Du wurdest gemogged":"Battle entschieden"):"Unentschieden";
+  m.innerHTML=`<div class="bdIn"><button class="nb bdX" id="bdX" aria-label="Schließen">✕</button><small class="bdKw">Battle · ${bdKwLbl(kw)}</small><h2 class="bdH">${head}</h2>
+    <div class="bdVs">${side(A,a)}<b class="bdV">VS</b>${side(C,c)}</div>
+    <table class="bdT"><tbody>${R.rows.map(r=>`<tr><td class="${r.win===a?"w":""}">${bdFmt(r.ct,r.x)}</td><th>${esc(bdCatLbl(r.ct))}</th><td class="${r.win===c?"w":""}">${bdFmt(r.ct,r.y)}</td></tr>`).join("")}</tbody></table>
+    <p class="bdSum">${win?`<b>${esc(bdProf(win).name)}</b> holt ${Math.max(R.wa,R.wc)}:${Math.min(R.wa,R.wc)} Kategorien.`:`${R.wa}:${R.wc} – niemand mogged diese Woche.`}${R.rows.some(r=>r.x==null||r.y==null)?" (– = keine Daten mit Datum in dieser Woche)":""}</p></div>`;
+  m.hidden=false;m.classList.remove("go");void m.offsetWidth;m.classList.add("go");S.btSeen=S.btSeen||{};if(!S.btSeen[b.id+"|"+kw]){S.btSeen[b.id+"|"+kw]=1;queue("state")}}
+function bdAutoScene(){if($("bdM")&&!$("bdM").hidden)return;const kw=bdKw();for(const b of BD.battles){if(b.st!=="active"&&b.st!=="done")continue;for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>=kw)break;if(!(S.btSeen||{})[b.id+"|"+k]){bdScene(b,k);return}}}}
+/* Oberfläche */
+function renderBud(){const B=$("budBody");if(!B)return;
+  if(!bdOn()){B.innerHTML=`<div class="card"><h3>Gymbuddies</h3><p>Freunde, Profile und Battles gibt es in der installierten App mit Konto (<b>powernozl.github.io/offseason</b>). Hier in der Claude-Version gibt es kein gemeinsames Konto.</p></div>`;return}
+  S.prof=S.prof||{};if(S.prof.uid&&S.prof.uid!==bdMe())S.prof={};if(!S.prof.name){B.innerHTML=`<div class="card bdSet"><h3>Dein Profil</h3><p class="meta">So sehen dich deine Gymbuddies.</p><label class="bdPicIn">${bdAv(S.prof,"big")}<input type="file" id="bdImg" accept="image/*" style="display:none"><span class="lnk">Profilbild wählen</span></label><div class="fld"><label for="bdName">Name</label><input id="bdName" maxlength="24" value="${esc(S.prof.name||"")}" placeholder="z. B. Noah"></div><button class="btn" id="bdSave">Profil anlegen</button></div>`;return}
+  bdLoad();const me=bdMe(),my=bdMyStats(),kw=bdKw();let h="";
+  if(BD.err==="rules")h+=`<p class="vaNote">Die Datenbank-Regeln für Freunde fehlen noch – bitte die neuen Regeln in Firebase einfügen.</p>`;
+  h+=`<div class="card bdMe">${`<label class="bdPicIn">${bdAv(S.prof,"big")}<input type="file" id="bdImg" accept="image/*" style="display:none"></label>`}<div><b class="bdMeN">${esc(S.prof.name)}</b><span class="meta">${my.cls?"Klasse "+esc(my.cls)+" kg · ":""}${my.tot?"Total "+fmt(my.tot)+" kg":""}${my.dots?" · "+fmt(my.dots)+" Dots":""}</span>
+    <div class="bdCode">Dein Code <b>${esc(S.prof.code||"…")}</b> <button class="lnk" id="bdShare">teilen</button> · <button class="lnk" id="bdRen">Name ändern</button></div></div></div>`;
+  h+=`<div class="card"><h3>Gymbuddy hinzufügen</h3><div class="bdAdd"><input id="bdCodeIn" maxlength="6" placeholder="CODE" autocapitalize="characters"><button class="btn" id="bdAddB">Anfrage schicken</button></div><p class="meta" id="bdMsg"></p></div>`;
+  if(BD.reqs.length)h+=`<div class="card"><h3>Anfragen</h3>${BD.reqs.map(r=>`<div class="bdReq">${bdAv(r)}<b>${esc(r.name||"?")}</b><button class="btn" data-bdacc="${r.uid}">Annehmen</button><button class="btn sec" data-bddec="${r.uid}">Ablehnen</button></div>`).join("")}</div>`;
+  const inc=BD.battles.filter(b=>b.st==="pending"&&b.to===me),act=BD.battles.filter(b=>b.st==="active"||(b.st==="pending"&&b.from===me)),done=BD.battles.filter(b=>b.st==="done").slice(0,6);
+  if(inc.length||act.length||done.length){h+=`<div class="card"><h3>Battles</h3>`;
+    for(const b of inc){const o=bdProf(b.from);h+=`<div class="bdBt"><div class="bdBtH">${bdAv(o)}<b>${esc(o.name)} fordert dich heraus</b></div><p class="meta">${b.cats.map(c=>esc(bdCatLbl(c))).join(" · ")} · ${b.weeks} ${b.weeks>1?"Wochen":"Woche"} ab ${bdKwLbl(b.kw0)}</p><div class="seg"><button class="btn" data-bdbt="acc|${b.id}">Annehmen ⚔</button><button class="btn sec" data-bdbt="dec|${b.id}">Ablehnen</button></div></div>`}
+    for(const b of act.concat(done)){const o=bdProf(b.p.find(x=>x!==me));const run=b.st==="active"&&kw>=b.kw0&&kw<bdKwAdd(b.kw0,b.weeks);
+      let live="";if(run){const R=bdEval(b,kw);live=`<table class="bdT sm"><tbody>${R.rows.map(r=>`<tr><td class="${r.win===b.p[0]?"w":""}">${bdFmt(r.ct,r.x)}</td><th>${esc(bdCatLbl(r.ct))}</th><td class="${r.win===b.p[1]?"w":""}">${bdFmt(r.ct,r.y)}</td></tr>`).join("")}</tbody></table><p class="meta">Zwischenstand ${bdKwLbl(kw)} – links ${esc(bdProf(b.p[0]).name)}, rechts ${esc(bdProf(b.p[1]).name)}. Abgerechnet wird montags.</p>`}
+      const fin=[];for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>=kw)break;fin.push(k)}
+      h+=`<div class="bdBt"><div class="bdBtH">${bdAv(o)}<b>vs. ${esc(o.name)}</b><span class="meta">${b.st==="pending"?"wartet auf Annahme":b.st==="done"?"beendet":run?"läuft":"startet "+bdKwLbl(b.kw0)}</span></div>${live}${fin.length?`<div class="seg">${fin.map(k=>`<button class="btn sec" data-bdsc="${b.id}|${k}">Auswertung ${bdKwLbl(k)}</button>`).join("")}</div>`:""}</div>`}
+    h+=`</div>`}
+  h+=`<div class="card"><h3>Deine Gymbuddies</h3>${BD.friends.length?"":`<p class="meta">Noch niemand – schick deinen Code oder gib einen Code ein.</p>`}<div class="bdFr">${BD.friends.map(f=>{const s=f.stats||{},W=BD.wk[f.uid+"|"+kw];return`<div class="bdF"><div class="bdFH">${bdAv(f,"mid")}<div><b>${esc(f.name||"?")}</b><span class="meta">${s.cls?"Klasse "+esc(s.cls)+" kg":""}${s.plan?" · "+esc(s.plan):""}</span></div></div>
+    <div class="bdFS"><div><b>${s.tot?fmt(s.tot):"–"}</b><small>Total kg</small></div><div><b>${s.dots?fmt(s.dots):"–"}</b><small>Dots</small></div><div><b>${s.bw?fmt(s.bw):"–"}</b><small>kg Körpergew.</small></div></div>
+    ${(s.goals||[]).length?`<ul class="bdGl">${s.goals.map(g=>`<li><span>${esc(g.n)}</span><i><s style="width:${Math.min(100,g.pc)}%"></s></i><em>${g.pc} %</em></li>`).join("")}</ul>`:""}
+    <div class="seg"><button class="btn" data-bdch="${f.uid}">⚔ Herausfordern</button><button class="lnk" data-bdrm="${f.uid}">entfernen</button></div>${BD.ch===f.uid?bdChForm(f):""}</div>`}).join("")}</div></div>`;
+  B.innerHTML=h}
+function bdChForm(f){const ex=[...new Set(slotsNow(S.ui.w).map(o=>o.it.ex).filter(x=>POOL[x]&&!POOL[x].secOnly))];const kw=bdKw();
+  return`<div class="bdCh"><p class="meta">Kategorien wählen (beliebig viele). Ausgewertet wird jede Woche montags, beide sehen das Ergebnis.</p>
+   ${Object.keys(BD_CAT).map(c=>`<label class="bdCk"><input type="checkbox" data-bdc="${c}"${["sets","prs"].includes(c)?" checked":""}> <b>${BD_CAT[c]}</b> <small>${BD_CATD[c]}</small>${c==="pct"?`<select id="bdPctK"><option value="sq">Kniebeuge</option><option value="bp">Bankdrücken</option><option value="dl">Kreuzheben</option>${ex.map(x=>`<option value="x:${x}">${esc(exName(x))}</option>`).join("")}</select>`:c==="vbt"?`<select id="bdVbtK"><option value="sq">Kniebeuge</option><option value="bp">Bankdrücken</option><option value="dl">Kreuzheben</option></select>`:""}</label>`).join("")}
+   <div class="vaF"><label>Dauer<select id="bdWk"><option value="1">1 Woche</option><option value="2">2 Wochen</option><option value="4" selected>4 Wochen</option><option value="8">8 Wochen</option></select></label><label>Start<select id="bdSt"><option value="${kw}">diese Woche (${bdKwLbl(kw)})</option><option value="${bdKwAdd(kw,1)}">nächste Woche (${bdKwLbl(bdKwAdd(kw,1))})</option></select></label></div>
+   <p class="meta">Bei „Steigerung in %“ zählt die Übung bei beiden – wer sie nicht im Plan hat, bekommt keinen Wert.</p><button class="btn" data-bdsend="${f.uid}">Herausforderung schicken</button></div>`}
+/* Profilbild: quadratisch zuschneiden, klein speichern */
+function bdImgFile(file){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);S.prof=S.prof||{};S.prof.img=c.toDataURL("image/jpeg",.8);queue("state");bdPublish(true);renderBud()};im.src=r.result};r.readAsDataURL(file)}
+document.addEventListener("change",e=>{if(e.target.id==="bdImg"&&e.target.files[0])bdImgFile(e.target.files[0])});
+document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.closest("#v-bud,#bdM"))return;const fs=bdFS(),me=bdMe(),msg=x=>{const m=$("bdMsg");if(m)m.textContent=x};
+  try{
+  if(t.id==="bdX"||t.id==="bdM"){$("bdM").hidden=true;setTimeout(bdAutoScene,400);return}
+  if(t.id==="bdSave"){const n=($("bdName").value||"").trim();if(!n){toast("Name fehlt","");return}S.prof=S.prof||{};S.prof.name=n;S.prof.uid=me;queue("state");await bdEnsureCode();bdPublish(true);renderBud();return}
+  if(t.id==="bdRen"){const n=prompt("Name",S.prof.name||"");if(n&&n.trim()){S.prof.name=n.trim().slice(0,24);queue("state");bdPublish(true);renderBud()}return}
+  if(t.id==="bdShare"){const c=S.prof.code;if(!c)return;const txt=`Werd mein Gymbuddy in der Offseason-App: https://powernozl.github.io/offseason/ – mein Code: ${c}`;try{if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);toast("Kopiert",c)}}catch(_){}return}
+  if(t.id==="bdAddB"){const c=($("bdCodeIn").value||"").trim().toUpperCase();if(c.length!==6){msg("Der Code hat 6 Zeichen.");return}if(c===S.prof.code){msg("Das ist dein eigener Code 😄");return}
+    const d=await fs.doc("codes/"+c).get();if(!d.exists){msg("Diesen Code gibt es nicht.");return}const u=d.data().uid;if(BD.friends.some(f=>f.uid===u)){msg("Ihr seid schon Gymbuddies.");return}
+    await fs.doc("friends/"+u+"/req/"+me).set({name:S.prof.name,img:S.prof.img||"",t:Date.now()});msg("Anfrage geschickt ✓ – sobald sie angenommen ist, erscheint dein Buddy hier.");$("bdCodeIn").value="";return}
+  const ac=t.closest("[data-bdacc]");if(ac){const u=ac.dataset.bdacc;await fs.doc("friends/"+me+"/list/"+u).set({t:Date.now()});await fs.doc("friends/"+u+"/list/"+me).set({t:Date.now()});await fs.doc("friends/"+me+"/req/"+u).delete();bdPublish(true);await bdLoad(true);toast("Neuer Gymbuddy 💪","");return}
+  const dc=t.closest("[data-bddec]");if(dc){await fs.doc("friends/"+me+"/req/"+dc.dataset.bddec).delete();await bdLoad(true);return}
+  const rm=t.closest("[data-bdrm]");if(rm){if(!confirm("Gymbuddy entfernen?"))return;const u=rm.dataset.bdrm;await fs.doc("friends/"+me+"/list/"+u).delete();try{await fs.doc("friends/"+u+"/list/"+me).delete()}catch(_){}await bdLoad(true);return}
+  const ch=t.closest("[data-bdch]");if(ch){BD.ch=BD.ch===ch.dataset.bdch?null:ch.dataset.bdch;renderBud();return}
+  const sd=t.closest("[data-bdsend]");if(sd){const to=sd.dataset.bdsend,cats=[...document.querySelectorAll("[data-bdc]:checked")].map(x=>{const c=x.dataset.bdc;return c==="pct"?{c,k:$("bdPctK").value}:c==="vbt"?{c,k:$("bdVbtK").value}:{c}});if(!cats.length){toast("Mindestens eine Kategorie","");return}
+    await fs.collection("battles").add({from:me,to,p:[me,to],cats,weeks:+$("bdWk").value,kw0:$("bdSt").value,st:"pending",t:Date.now()});BD.ch=null;bdPublish(true);await bdLoad(true);toast("Herausforderung geschickt ⚔","");return}
+  const bt=t.closest("[data-bdbt]");if(bt){const[a,id]=bt.dataset.bdbt.split("|");const b=BD.battles.find(x=>x.id===id);if(!b)return;if(a==="acc"){let kw0=b.kw0;if(kw0<bdKw())kw0=bdKw();await fs.doc("battles/"+id).update({st:"active",kw0});bdPublish(true)}else await fs.doc("battles/"+id).update({st:"declined"});await bdLoad(true);return}
+  const sc=t.closest("[data-bdsc]");if(sc){const[id,k]=sc.dataset.bdsc.split("|");const b=BD.battles.find(x=>x.id===id);if(b)bdScene(b,k);return}
+  }catch(x){console.warn(x);toast("Ging gerade nicht",x&&x.code==="permission-denied"?"Datenbank-Regeln fehlen noch":"Verbindung prüfen")}});
+
 /* ---------- Körpergewicht ---------- */
 let BODY={log:[],meas:[],goal:{}};
 const CLS={m:[59,66,74,83,93,105,120],w:[47,52,57,63,69,76,84]};
@@ -2336,8 +2481,8 @@ document.addEventListener("change",e=>{const t=e.target;const k=t.dataset.mw||t.
   if(t.dataset.mw!==undefined){if(t.value)A.why=t.value;else delete A.why}else{const v=t.value.trim();if(v)A.note=v;else delete A.note}queue("state");setTimeout(reSaison,0)});
 /* ---------- Tabs & Events ---------- */
 let tab="plan";
-function show(t){tab=t;for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.tab===t);for(const s of ["plan","bw","saison","ex","prog","vbt","check","know","set"])$("v-"+s).hidden=s!==t;render()}
-function render(){clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
+function show(t){tab=t;for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.tab===t);for(const s of ["plan","bw","saison","ex","prog","vbt","check","know","set","bud"])$("v-"+s).hidden=s!==t;render()}
+function render(){clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
 
 function wkOpts(){const v=$("wSel").value;$("wSel").innerHTML=Array.from({length:15},(_,i)=>{const w=i+1,I=wkInfo(w);return`<option value="${w}">Woche ${w} · ${I.taper?"Taper & Wettkampf":"Block "+I.b+(I.deload?" · Deload":"")}</option>`}).join("");if(v)$("wSel").value=v}
 wkOpts();
@@ -2394,7 +2539,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-093248";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-100304";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}
@@ -2415,12 +2560,12 @@ document.addEventListener("click",async e=>{const t=e.target.closest("#lgIn,#lgN
   if(!window.firebase||!FBCFG){status("Nur auf diesem Gerät gespeichert");return}
   try{firebase.initializeApp(FBCFG);AUTH=firebase.auth();const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(_){}
     AUTH.onAuthStateChanged(async u=>{
-      if(u){loginShow(false);db=fsWrap(fs);uid=u.uid;ACCT=u.email;mode="db";status("Synchronisiere …");
+      if(u){loginShow(false);db=fsWrap(fs);uid=u.uid;ACCT=u.email;mode="db";window.FSR=fs;window.FBUID=u.uid;status("Synchronisiere …");
         const t=setTimeout(()=>status("Server antwortet nicht – lokal weiter"),10000);await loadRemote();clearTimeout(t);
         /* neues Konto: was auf diesem Gerät liegt, hochladen */
         try{const st=await db.doc("data/users/"+uid+"/state").get();if(!st.exists){queue("state");queue("vbt");queue("body");for(let w=1;w<=15;w++)if(W[w]&&Object.keys(W[w]).length)queue("w"+w)}}catch(_){}
-        status(RESTORED?"Daten von diesem Gerät wiederhergestellt ✓":"Synchronisiert ✓");render()}
-      else{db=null;uid=null;ACCT=null;mode="local";status("Nicht angemeldet – nur auf diesem Gerät");let skip=false;try{skip=!!localStorage.getItem("osl:nologin")}catch(_){}if(!skip)loginShow(true);render()}});
+        status(RESTORED?"Daten von diesem Gerät wiederhergestellt ✓":"Synchronisiert ✓");render();try{if(S.prof&&S.prof.name&&(!S.prof.uid||S.prof.uid===u.uid)){if(!S.prof.uid){S.prof.uid=u.uid;queue("state")}bdEnsureCode().then(()=>bdPublish(true))}bdLoad(true)}catch(_){}}
+      else{db=null;uid=null;ACCT=null;mode="local";window.FSR=null;window.FBUID=null;status("Nicht angemeldet – nur auf diesem Gerät");let skip=false;try{skip=!!localStorage.getItem("osl:nologin")}catch(_){}if(!skip)loginShow(true);render()}});
   }catch(e){console.warn(e);status("Nur auf diesem Gerät gespeichert")}
   document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&db&&!Object.values(busy).some(Boolean)&&!Object.values(timers).some(Boolean)){await loadRemote();render()}});
 })();

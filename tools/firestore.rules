@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function friend(a, b) { return exists(/databases/$(database)/documents/friends/$(a)/list/$(b)); }
+
+    // eigene Trainingsdaten
+    match /data/users/{uid}/{doc} {
+      allow read, write: if signed() && me() == uid;
+    }
+    // Freundescodes: nur gezielt abfragen, nicht auflisten
+    match /codes/{code} {
+      allow get: if signed();
+      allow create: if signed() && request.resource.data.uid == me();
+      allow update, delete: if signed() && resource.data.uid == me();
+    }
+    // Profil + Wochenwerte: lesen dürfen nur man selbst und Freunde
+    match /profiles/{uid} {
+      allow read: if signed() && (me() == uid || friend(uid, me()));
+      allow write: if signed() && me() == uid;
+      match /weeks/{kw} {
+        allow read: if signed() && (me() == uid || friend(uid, me()));
+        allow write: if signed() && me() == uid;
+      }
+    }
+    // Freundschaftsanfragen
+    match /friends/{uid}/req/{from} {
+      allow read: if signed() && (me() == uid || me() == from);
+      allow create, update: if signed() && me() == from && from != uid;
+      allow delete: if signed() && (me() == uid || me() == from);
+    }
+    // Freundesliste: eigene Liste; in die Liste des anderen nur nach dessen Anfrage
+    match /friends/{uid}/list/{other} {
+      allow read: if signed() && (me() == uid || me() == other);
+      allow create: if signed() && uid != other && (me() == uid ||
+        (me() == other && exists(/databases/$(database)/documents/friends/$(other)/req/$(uid))));
+      allow delete: if signed() && (me() == uid || me() == other);
+    }
+    // Battles: nur die beiden Beteiligten
+    match /battles/{id} {
+      allow read: if signed() && me() in resource.data.p;
+      allow create: if signed() && request.resource.data.from == me()
+        && request.resource.data.p == [me(), request.resource.data.to]
+        && friend(me(), request.resource.data.to);
+      allow update: if signed() && me() in resource.data.p && request.resource.data.p == resource.data.p;
+      allow delete: if signed() && me() in resource.data.p;
+    }
+  }
+}

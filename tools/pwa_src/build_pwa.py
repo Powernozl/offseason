@@ -89,12 +89,12 @@ document.addEventListener("click",async e=>{const t=e.target.closest("#lgIn,#lgN
   if(!window.firebase||!FBCFG){status("Nur auf diesem Gerät gespeichert");return}
   try{firebase.initializeApp(FBCFG);AUTH=firebase.auth();const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(_){}
     AUTH.onAuthStateChanged(async u=>{
-      if(u){loginShow(false);db=fsWrap(fs);uid=u.uid;ACCT=u.email;mode="db";status("Synchronisiere …");
+      if(u){loginShow(false);db=fsWrap(fs);uid=u.uid;ACCT=u.email;mode="db";window.FSR=fs;window.FBUID=u.uid;status("Synchronisiere …");
         const t=setTimeout(()=>status("Server antwortet nicht – lokal weiter"),10000);await loadRemote();clearTimeout(t);
         /* neues Konto: was auf diesem Gerät liegt, hochladen */
         try{const st=await db.doc("data/users/"+uid+"/state").get();if(!st.exists){queue("state");queue("vbt");queue("body");for(let w=1;w<=15;w++)if(W[w]&&Object.keys(W[w]).length)queue("w"+w)}}catch(_){}
-        status(RESTORED?"Daten von diesem Gerät wiederhergestellt ✓":"Synchronisiert ✓");render()}
-      else{db=null;uid=null;ACCT=null;mode="local";status("Nicht angemeldet – nur auf diesem Gerät");let skip=false;try{skip=!!localStorage.getItem("osl:nologin")}catch(_){}if(!skip)loginShow(true);render()}});
+        status(RESTORED?"Daten von diesem Gerät wiederhergestellt ✓":"Synchronisiert ✓");render();try{if(S.prof&&S.prof.name&&(!S.prof.uid||S.prof.uid===u.uid)){if(!S.prof.uid){S.prof.uid=u.uid;queue("state")}bdEnsureCode().then(()=>bdPublish(true))}bdLoad(true)}catch(_){}}
+      else{db=null;uid=null;ACCT=null;mode="local";window.FSR=null;window.FBUID=null;status("Nicht angemeldet – nur auf diesem Gerät");let skip=false;try{skip=!!localStorage.getItem("osl:nologin")}catch(_){}if(!skip)loginShow(true);render()}});
   }catch(e){console.warn(e);status("Nur auf diesem Gerät gespeichert")}
   document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&db&&!Object.values(busy).some(Boolean)&&!Object.values(timers).some(Boolean)){await loadRemote();render()}});
 })();

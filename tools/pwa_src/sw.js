@@ -2,7 +2,7 @@
    App-Seite und Wochen-Daten: erst Netz (immer aktuell), sonst Speicher.
    Bilder, Schriften, Firebase-Skripte, Erkennungsmodell: erst Speicher, sonst Netz. */
 const V = "osl-__APPV__";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "data.json", "img/poster.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
+const SHELL = ["./", "index.html", "manifest.webmanifest", "data.json", "img/poster.jpg", "img/poster_week.jpg", "img/poster_block.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"];

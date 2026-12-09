@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vaF{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.vaF label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);flex:1 1 90px}.vaF label:first-child{flex-basis:100%}.vaF input,.vaF select{font-size:16px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .vaTip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}.vaTip ul{margin:4px 0 0;padding-left:18px}
 .vaPick{display:inline-block;cursor:pointer;margin-top:4px}.vaStep{margin:6px 0 8px}
-.vaCv{position:relative;width:100%;display:flex;justify-content:center;background:#000;border-radius:10px;overflow:hidden}.vaCv canvas{display:block;touch-action:manipulation}
+.vaCv{position:relative;width:100%;display:flex;justify-content:center;background:#000;border-radius:10px;overflow:hidden}.vaCv canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 .vaSl{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:13px;color:var(--mut)}.vaSl input{flex:1}
 .vaSum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}.vaSum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}.vaSum small{display:block;font-size:11px;color:var(--mut)}.vaSum b{font-size:20px}
 .vaNote{background:color-mix(in srgb,var(--gold) 16%,transparent);border-left:3px solid var(--gold);padding:6px 10px;border-radius:6px;font-size:14px}
@@ -53,6 +53,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vaChips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.vaChip{font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.vaChip.on{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 18%,transparent);font-weight:700}
 .vaCmp{display:grid;gap:6px;margin:6px 0}.vaCmp>div{border-left:4px solid var(--cc);padding:4px 10px;background:var(--card);border-radius:6px;font-size:14px}.vaUp{color:var(--ok)}.vaDn{color:var(--acc)}
 .vaReps{display:block;color:var(--mut);font-size:11px}.vaList summary{cursor:pointer;margin-top:10px}
+.rvBn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.rvB{flex:1 1 180px;background:#b8271c!important;color:#f3e7cf!important;border:2px solid #111!important;font-family:var(--cond)!important;letter-spacing:.04em;font-size:17px!important;box-shadow:3px 3px 0 #111}.rvBk{background:#141210!important;color:#f2c14e!important;border-color:#f2c14e!important}
+.rvIn{background:#e9dfc9!important;color:#151210}.rvIn .nb{color:#151210!important;background:transparent!important;border:2px solid #151210!important}.rvIn .vaHd b{font-family:var(--cond);letter-spacing:.04em;font-weight:400}
+.rvP{position:relative;margin:0 -14px 12px;height:min(118vw,620px);overflow:hidden;background:#b8271c}.rvP img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.rvP::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,transparent 30%,transparent 62%,rgba(0,0,0,.7) 100%)}
+.rvCy{position:absolute;z-index:1;left:-2%;top:16%;font:700 clamp(60px,19vw,120px)/.9 Oswald,Impact,sans-serif;color:#f3e7cf;opacity:.18;transform:rotate(-8deg);font-style:normal;white-space:nowrap;pointer-events:none}
+.rvT{position:absolute;z-index:2;left:16px;top:14px;color:#f6eedb;text-shadow:0 2px 0 #111}.rvT small{display:block;font:600 13px Oswald,Impact,sans-serif;letter-spacing:.3em;text-transform:uppercase}.rvT b{font:400 clamp(44px,13vw,72px)/1 var(--cond);letter-spacing:.02em;text-transform:uppercase}
+.rvS{position:absolute;z-index:2;left:14px;right:14px;bottom:18px;font:400 clamp(24px,7vw,38px)/1.05 var(--marker);color:#f6eedb;text-shadow:2px 2px 0 #111;transform:rotate(-2deg)}
+.rvSec{background:#f3ead6;border:2px solid #151210;box-shadow:4px 4px 0 #151210;margin:0 2px 14px;padding:10px 14px}.rvSec h4{margin:0 0 6px;font:400 22px/1.1 var(--cond);letter-spacing:.03em;text-transform:uppercase;color:#b8271c}
+.rvSec ul{list-style:none;margin:0;padding:0}.rvSec li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0;border-top:1px dashed rgba(21,18,16,.25);font-size:15px}.rvSec li:first-child{border-top:0}.rvSec li span{text-align:right;font-variant-numeric:tabular-nums}
+.rvSec em{font-style:normal;font-weight:800;color:#1f7a3a}.rvSec small{opacity:.65}.rvM{font-size:12px;opacity:.7;margin:6px 0 0}
+.rvGl li{display:block}.rvG div{display:flex;justify-content:space-between;gap:8px}.rvG i{display:block;position:relative;height:9px;margin-top:4px;background:rgba(21,18,16,.12);border:1px solid #151210}.rvG s{position:absolute;left:0;top:0;bottom:0;background:var(--c)}.rvG u{position:absolute;top:-1px;bottom:-1px;background:#1f7a3a;text-decoration:none}
+.rvCnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.rvCnt b{display:block;font:400 34px/1 var(--cond)}.rvCnt small{font-size:12px;opacity:.75}
+.mzWrap{display:grid;grid-template-columns:minmax(150px,1fr) minmax(130px,1fr);gap:10px;align-items:center}.mzSvg{width:100%;max-height:340px;display:block}
+.mzBody{fill:url(#mzBr)}.mzBody path,.mzBody circle{stroke:#2a1808;stroke-width:1.4}.mzB{fill:none;stroke:#f2c14e;stroke-width:2.2;stroke-dasharray:3 2}
+.mzL{list-style:none;margin:0;padding:0}.mzL li{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 0;border-top:1px solid var(--line)}.mzL li:first-child{border-top:0}.mzL span{font-size:12px;color:var(--mut);grid-column:1/3}.mzL b{font:400 24px/1 var(--cond)}.mzL em{font-style:normal;font-weight:800;align-self:end}.mzUp{color:var(--ok)}.mzDn{color:var(--acc)}
+.mzTl{display:flex;align-items:center;gap:10px;margin-top:10px}.mzTl input{flex:1}.mzTl span{font-size:12px;color:var(--mut);white-space:nowrap}
 
 body{padding-top:env(safe-area-inset-top)}.login{position:fixed;inset:0;z-index:20000;display:none;place-items:center;padding:20px;background:rgba(10,10,12,.92);backdrop-filter:blur(4px)}.login.show{display:grid}.login .lc{width:min(380px,100%);background:var(--card);color:var(--ink);border-top:4px solid var(--acc);padding:22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5)}.login h2{margin:0 0 4px;font:400 34px/1 var(--cond);text-transform:uppercase}.login p{margin:6px 0 14px;color:var(--mut);font-size:14px}.login input{width:100%;min-height:46px;font-size:16px;margin:0 0 10px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.login .lb{display:grid;gap:8px;margin-top:4px}.login .lb .btn{width:100%;min-height:46px}.login .lerr{color:var(--acc);font-size:14px;min-height:1.2em;margin:0 0 6px}.login .lnk{display:block;margin:12px auto 0}.updb{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:19000;display:none;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}.updb.show{display:block}
 </style>
@@ -292,7 +308,7 @@ body.editing [data-tx]:focus{outline-style:solid;background:var(--card)}
 .card.main:not(.cuecard){border-left:0;padding-top:0;overflow:hidden;position:relative}
 .card.main:not(.cuecard)>h3{margin:0 -12px 8px;padding:11px 12px 10px;background:color-mix(in srgb,var(--lc) 82%,#000);color:#fff;font-size:21px;letter-spacing:.02em}
 .card.main:not(.cuecard)>h3 [data-tx]{color:#fff}
-.card.main .fold{position:absolute;right:10px;top:9px;color:#fff;z-index:1}
+.card.main .fold{position:static;float:right;color:var(--mut);margin:-4px 0 6px 10px;font-family:Inter,system-ui,sans-serif;text-transform:none}
 .dayhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 2px 12px}
 .dayhd small{display:block;color:var(--mut);font-size:12.5px}
 .dayhd b{display:block;font-family:"Barlow Condensed",Inter,sans-serif;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
@@ -904,7 +920,7 @@ function renderPlan(){
     const pvTxt=pv?`<div class="prev">Woche ${pv.w}: <b>${pv.s.filter(s=>s&&s.w).map(s=>esc(s.w+" kg"+(s.rpe?" @"+s.rpe:"")+(s.mv?" · "+s.mv+" m/s":""))).join(" · ")}</b></div>`:"";
     const doneM=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&q.w&&(q.rpe||q.mv)});const ckey=w+"|"+d+"|"+it.k;if(FRESH&&doneM)DAO.add(ckey);
     if(doneM&&DAO.has(ckey)&&!OPENC.has(ckey)){h+=doneCard(it,w,d,e,"main");continue}
-    h+=`<div class="card main${it.t==="top"?" topc":""}" style="--lc:${LIFT[it.lift].c}">${doneM?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}${exEdBtn}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${it.reps} @ RPE ${rpe(it.rir)} · ${esc(baseTxt)}</div>${cue||EDIT?`<div class="cue">${TX(ck,cue,c0)}</div>`:""}${wuH}${targetBox(target)}${pvTxt}${g?`<button class="lnk vaBtn" data-va="${w}|${d}|${it.k}|${g}">🎥 Satz-Video auswerten</button>`:""}<div class="sets">${rows}</div><details class="more"${e.note?" open":""}><summary>Video${e.note?" · Notiz":" & Notiz"}</summary>${vids(it)}${noteBlock}</details></div>`;
+    h+=`<div class="card main${it.t==="top"?" topc":""}" style="--lc:${LIFT[it.lift].c}">${exEdBtn}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${doneM?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}${painTag}<div class="meta">${it.sets} × ${it.reps} @ RPE ${rpe(it.rir)} · ${esc(baseTxt)}</div>${cue||EDIT?`<div class="cue">${TX(ck,cue,c0)}</div>`:""}${wuH}${targetBox(target)}${pvTxt}${g?`<button class="lnk vaBtn" data-va="${w}|${d}|${it.k}|${g}">🎥 Satz-Video auswerten</button>`:""}<div class="sets">${rows}</div><details class="more"${e.note?" open":""}><summary>Video${e.note?" · Notiz":" & Notiz"}</summary>${vids(it)}${noteBlock}</details></div>`;
   }
   const cnt={sq:0,bp:0,dl:0,ham:0};
   P.days.forEach(dd=>dd.items.forEach(it=>{if(it.lift)cnt[it.lift]+=it.sets;if(it.k==="hack")cnt.sq+=it.sets;if(it.k==="incl")cnt.bp+=it.sets;if(it.k==="hip")cnt.dl+=it.sets*.5;if(/^curl/.test(it.k))cnt.ham+=it.sets}));
@@ -1416,7 +1432,7 @@ function dayHead(w,d,D){const st=dayStats(w,d,D),pc=st.tot?st.done/st.tot:0,C=2*
   if(st.tot&&st.done===st.tot){const log=(S.cueLog||{})[w+"|"+d],c=cueFor(w,d).c;const R0=(()=>{const t=D.items.find(x=>x.t==="top");return t?readiness(w,d,t):null})();
     let tot="";if(D.items.some(x=>x.t==="att")){const sum={};for(const it of D.items){if(it.t!=="att")continue;const e=peek(w,d,it.k);let m=0;(e&&e.s||[]).forEach(q=>{if(q&&q.ok==="1"&&num(q.w)>m)m=num(q.w)});sum[it.lift]=m}tot=`<div class="sm"><b>${fmt((sum.sq||0)+(sum.bp||0)+(sum.dl||0))} kg</b><small>Total</small></div>`}
     const G0=dayGains(w,d,D);h+=`<div class="sumc spost">${sumPoster(w,d)}<div class="sumg">${tot}<div class="sm"><b>${fmt(Math.round(st.ton/100)/10)} t</b><small>Tonnage</small></div><div class="sm"><b>${st.done}</b><small>Sätze</small></div><div class="sm"><b>${DGN}</b><small>PRs</small></div>${isFinite(st.fast)?`<div class="sm"><b>${f2(st.fast)}</b><small>schnellste m/s</small></div>`:""}${R0&&isFinite(R0.pc)?`<div class="sm"><b>${R0.pc>=0?"+":"−"}${fmt(Math.abs(R0.pc))} %</b><small>Tagesform</small></div>`:""}${log&&log.r?`<div class="sm"><b>${log.r}/5</b><small>${esc(c.t)}</small></div>`:""}</div>${G0}</div>`}
-  return dueBanner()+h}
+  return dueBanner()+rvBanner(w)+h}
 const DEFSEX="m",NOME=false;
 
 /* ---------- Tiefe-Messer (IPF/BVDK-Regel Kniebeuge) ---------- */
@@ -1542,8 +1558,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-dpn]
   if(a==="save"){if(!DP.img||!DP.H||!DP.K){toast("Noch nicht fertig","Erst beide Punkte setzen");return}const im=DP.img,c=document.createElement("canvas");c.width=im.width;c.height=im.height+Math.round(im.width*.12);const x=c.getContext("2d");x.fillStyle="#0b0b0b";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);dpOverlay(x,1,im.width,0);const E=dpEval(),fs=Math.round(im.width*.05);x.fillStyle=E.st==="ok"?"#4f9e94":E.st==="mid"?"#b9b4aa":"#e0362c";x.font=`${fs}px Anton,Oswald,Impact,sans-serif`;x.textAlign="left";x.fillText((E.st==="ok"?"GÜLTIG":E.st==="mid"?"GRENZFALL":"ZU HOCH")+"  "+(E.ang>0?"+":"−")+fmt(Math.abs(Math.round(E.ang*10)/10))+"°",fs*.5,im.height+fs*1.5);x.fillStyle="#86827b";x.font=`${Math.round(fs*.45)}px Inter,sans-serif`;x.textAlign="right";x.fillText(new Date().toLocaleDateString("de-DE"),im.width-fs*.5,im.height+fs*1.5);
     const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));try{await dlSave("Tiefe "+new Date().toLocaleDateString("de-DE").replace(/\./g,"-")+".jpg",new Uint8Array(await blob.arrayBuffer()));toast("Gespeichert","Bild liegt in deinen Downloads")}catch(_){toast("Speichern geht hier nicht","Mach einen Screenshot – die Linie bleibt stehen")}}});
 window.addEventListener("resize",()=>{if(DP.img&&$("dpC"))dpDraw()});
-/* ---------- Video-Auswertung: Hantelgeschwindigkeit aus Video + Tiefe-Check (statt Qwik) ---------- */
-const VA_SQ=new Set(["sq","sqP","tpSq"]);
+/* ---------- Video-Auswertung: Hantelgeschwindigkeit aus Video (Rahmen wie Qwik) + Sticking Point ---------- */
 const VA_ROM=g=>/^(bp|bpP|dbench|tempoBp|larsen)$/.test(g)?.1:/^(dl|conv|sumoP)$/.test(g)?.14:.2;
 let VA=null;Object.defineProperty(window,"__VA",{get:()=>VA});
 const vaF2=x=>isFinite(x)?x.toFixed(2).replace(".",","):"–";
@@ -1551,7 +1566,7 @@ function vaOpen(o){o=o||{};if(VA&&VA.url)try{URL.revokeObjectURL(VA.url)}catch(_
   VA={g:o.g||"sq",kg:o.kg||"",rpe:o.rpe||"",n:o.n||"",dt:fISO(new Date()),D:num((S.set||{}).plateD)||45,tgt:o.tgt||null,step:"file",reps:[],off:new Set()};
   let m=$("vaM");if(!m){m=document.createElement("div");m.id="vaM";m.className="vaM";m.innerHTML=`<div class="vaIn"><div class="vaHd"><b>Video auswerten</b><button class="nb" id="vaX" aria-label="Schließen">✕</button></div><div id="vaBody"></div></div>`;document.body.appendChild(m)}
   m.hidden=false;document.documentElement.style.overflow="hidden";vaDraw()}
-function vaClose(){const m=$("vaM");if(m)m.hidden=true;document.documentElement.style.overflow="";if(VA){VA.stop=true;if(VA.vid){try{VA.vid.pause()}catch(_){}}if(VA.url)try{URL.revokeObjectURL(VA.url)}catch(_){}}VA=null}
+function vaClose(){const m=$("vaM");if(m)m.hidden=true;document.documentElement.style.overflow="";if(VA){VA.stop=true;if(VA.vid){try{VA.vid.pause();VA.vid.remove()}catch(_){}}if(VA.url)try{URL.revokeObjectURL(VA.url)}catch(_){}}VA=null}
 function vaTgtTxt(){const t=VA.tgt;if(!t)return"";const it=plan(t.w).days[t.d].items.find(i=>i.k===t.k);return it?`Woche ${t.w} · Tag ${t.d+1} · ${esc(it.n)}`:""}
 function vaHead(){const gs=Object.keys(VNAME);
   return`<div class="vaF"><label>Übung<select id="vaG">${gs.map(g=>`<option value="${g}"${g===VA.g?" selected":""}>${esc(VNAME[g])}</option>`).join("")}</select></label>
@@ -1560,20 +1575,19 @@ function vaHead(){const gs=Object.keys(VNAME);
 function vaDraw(){const B=$("vaBody");if(!B||!VA)return;let h="";
   if(VA.tgt)h+=`<p class="meta">Für <b>${vaTgtTxt()}</b></p>`;
   if(VA.step==="file"){
-    h+=vaHead()+`<div class="vaTip"><b>So filmen</b><ul><li>Handy fest hinstellen, <b>seitlich</b> und etwa auf Höhe der Hantel, 2–4 m weg.</li><li>Die äußere Scheibe muss die ganze Zeit <b>komplett</b> im Bild sein.</li><li>Wenn möglich mit <b>60 Bildern/s</b> filmen – das macht die Werte genauer.</li><li>Für den Tiefe-Check bei Kniebeugen Hüfte und Knie sichtbar lassen.</li></ul></div>
+    h+=vaHead()+`<div class="vaTip"><b>So filmen</b><ul><li>Handy fest hinstellen, möglichst seitlich. Schräg und mit 0,5× geht auch – gemessen wird über die <b>Höhe</b> der Scheibe, die bleibt bei schräger Sicht gleich.</li><li>Die äußere Scheibe muss die ganze Zeit <b>komplett</b> im Bild sein, möglichst nicht ganz am Bildrand (0,5× verzerrt dort).</li><li>60 Bilder/s machen die Werte genauer, 30 reichen.</li></ul></div>
     <label class="btn vaPick">Video wählen<input type="file" id="vaFile" accept="video/*" style="display:none"></label><p class="meta" id="vaMsg"></p>`}
   else if(VA.step==="mark"){
-    h+=`<p class="vaStep"><b>${VA.c?"2/2":"1/2"}</b> ${VA.c?"Tippe auf den <b>äußeren Rand</b> derselben Scheibe.":"Tippe auf die <b>Mitte der Hantelscheibe</b> (Hantelende)."}</p>
-    <div class="vaCv"><canvas id="vaC"></canvas></div>
-    <label class="vaSl">Startbild <input type="range" id="vaT0" min="0" max="${Math.max(0,VA.dur-.2).toFixed(2)}" step="0.05" value="${VA.t0.toFixed(2)}"><span>${VA.t0.toFixed(1).replace(".",",")} s</span></label>
-    <p class="meta">Schieb auf ein Bild kurz vor der ersten Wiederholung, auf dem die Scheibe gut zu sehen ist.</p>
-    <div class="seg"><button class="btn sec" data-vaa="remark">Neu setzen</button><button class="btn" data-vaa="run"${VA.c&&VA.r?"":" disabled"}>Auswerten</button></div>`}
-  else if(VA.step==="run"){h+=`<p class="vaStep"><span class="dpbusy"></span> <span id="vaProg">Verfolge die Hantel …</span></p><div class="vaCv"><canvas id="vaC"></canvas></div><p class="meta">Das Video läuft dafür einmal langsam durch. Bildschirm bitte anlassen.</p><div class="seg"><button class="btn sec" data-vaa="cancel">Abbrechen</button></div>`}
+    h+=`<p class="vaStep">Schieb die <b>4 Linien</b> an die Außenkanten der <b>äußeren Scheibe</b> – oben, unten, links, rechts. Antippen in der Mitte verschiebt den ganzen Rahmen.</p>
+    <div class="vaCv" id="vaCw"><canvas id="vaC"></canvas></div>
+    <label class="vaSl">Startbild <input type="range" id="vaT0" min="0" max="${Math.max(0,VA.dur-.2).toFixed(2)}" step="0.04" value="${VA.t0.toFixed(2)}"><span>${VA.t0.toFixed(1).replace(".",",")} s</span></label>
+    <p class="meta">Schieb auf ein Bild kurz vor der ersten Wiederholung, auf dem die Scheibe scharf zu sehen ist.</p>
+    <div class="seg"><button class="btn sec" data-vaa="zoom">${VA.zoom?"Zoom aus":"🔍 Zoom auf Scheibe"}</button><button class="btn" data-vaa="run">Auswerten</button></div>`}
+  else if(VA.step==="run"){h+=`<p class="vaStep"><span class="dpbusy"></span> <span id="vaProg">Verfolge die Hantel …</span></p><div class="vaCv"><canvas id="vaC"></canvas></div><div class="seg"><button class="btn sec" data-vaa="cancel">Abbrechen</button></div>`}
   else if(VA.step==="res"){h+=vaResHTML()}
   B.innerHTML=h;
   if(VA.step==="mark"||VA.step==="run")vaShow();
   if(VA.step==="res")vaResFig()}
-/* Video laden */
 async function vaLoad(file){const msg=t=>{const m=$("vaMsg");if(m)m.textContent=t};
   vaGrab();msg("Lade Video …");VA.url=URL.createObjectURL(file);
   const v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.src=VA.url;
@@ -1581,110 +1595,129 @@ async function vaLoad(file){const msg=t=>{const m=$("vaMsg");if(m)m.textContent=
   try{await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=()=>rej(new Error("Format"));setTimeout(()=>rej(new Error("Zeit")),15000)});
     if(!v.videoWidth)await new Promise(r=>{v.onloadeddata=r;setTimeout(r,3000)});
     VA.vw=v.videoWidth;VA.vh=v.videoHeight;VA.dur=isFinite(v.duration)?v.duration:0;if(!VA.vw||!VA.dur)throw new Error("leer");
-    VA.t0=Math.min(.1,VA.dur/2);await vaSeek(VA.t0);VA.step="mark";VA.c=null;VA.r=null;vaDraw()}
+    VA.t0=Math.min(.1,VA.dur/2);await vaSeek(VA.t0);
+    VA.zoom=0;const L=Math.min(VA.vw,VA.vh)*.12;VA.box={x0:VA.vw/2-L,x1:VA.vw/2+L,y0:VA.vh/2-L,y1:VA.vh/2+L};VA.step="mark";vaDraw()}
   catch(e){msg("Das Video lässt sich hier nicht öffnen ("+e.message+"). Probier ein anderes Video oder filme mit der normalen Kamera-App.")}}
 function vaSeek(t){const v=VA.vid;return new Promise(r=>{let done=false;const f=()=>{if(done)return;done=true;v.removeEventListener("seeked",f);r()};v.addEventListener("seeked",f);v.currentTime=Math.max(0,Math.min(t,VA.dur-.02));setTimeout(f,2500)})}
-function vaShow(){const C=$("vaC");if(!C||!VA.vid)return;const W=Math.min(C.parentElement.clientWidth||340,640),k=W/VA.vw,H=VA.vh*k;const dpr=window.devicePixelRatio||1;
-  C.style.width=W+"px";C.style.height=H+"px";C.width=W*dpr;C.height=H*dpr;const x=C.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.drawImage(VA.vid,0,0,W,H);VA.k=k;
-  if(VA.c){x.strokeStyle="#f2c14e";x.lineWidth=2;x.beginPath();x.arc(VA.c.x*k,VA.c.y*k,(VA.r||6/k)*k,0,7);x.stroke();x.beginPath();x.arc(VA.c.x*k,VA.c.y*k,3,0,7);x.fillStyle="#f2c14e";x.fill()}
-  if(VA.step==="run"&&VA.trk&&VA.trk.length>1){x.strokeStyle="#4fb3a9";x.lineWidth=2;x.beginPath();VA.trk.forEach((p,i)=>i?x.lineTo(p.x*k,p.y*k):x.moveTo(p.x*k,p.y*k));x.stroke()}}
-/* Graustufen-Bild in kleiner Auflösung (Scheiben-Radius ≈ 34 px) */
+/* Bild + Rahmen zeichnen; beim Ziehen eine Lupe */
+function vaShow(){const C=$("vaC");if(!C||!VA||!VA.vid)return;const box=C.parentElement,maxH=Math.min(window.innerHeight*.62,760);let W=Math.min(box.clientWidth||340,720),k=W/VA.vw;if(VA.vh*k>maxH){k=maxH/VA.vh;W=VA.vw*k}const H=VA.vh*k,dpr=window.devicePixelRatio||1;
+  if(C.width!==Math.round(W*dpr)||C.height!==Math.round(H*dpr)){C.style.width=W+"px";C.style.height=H+"px";C.width=Math.round(W*dpr);C.height=Math.round(H*dpr)}
+  const x=C.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);const z=VA.step==="mark"&&VA.zoom?VA.zoom:1;let ox=0,oy=0;if(z>1){const vw=VA.vw/z,vh=VA.vh/z;ox=Math.max(0,Math.min(VA.vw-vw,VA.zc.x-vw/2));oy=Math.max(0,Math.min(VA.vh-vh,VA.zc.y-vh/2))}k*=z;VA.k=k;VA.ox=ox;VA.oy=oy;
+  x.drawImage(VA.vid,ox,oy,W/k,H/k,0,0,W,H);
+  if(VA.step==="mark"&&VA.box){const b=VA.box,X0=(b.x0-ox)*k,X1=(b.x1-ox)*k,Y0=(b.y0-oy)*k,Y1=(b.y1-oy)*k;
+    x.fillStyle="rgba(0,0,0,.35)";x.fillRect(0,0,W,Y0);x.fillRect(0,Y1,W,H-Y1);x.fillRect(0,Y0,X0,Y1-Y0);x.fillRect(X1,Y0,W-X1,Y1-Y0);
+    x.strokeStyle="#f2c14e";x.lineWidth=1.5;x.setLineDash([6,4]);x.beginPath();x.moveTo(0,Y0);x.lineTo(W,Y0);x.moveTo(0,Y1);x.lineTo(W,Y1);x.moveTo(X0,0);x.lineTo(X0,H);x.moveTo(X1,0);x.lineTo(X1,H);x.stroke();x.setLineDash([]);
+    x.lineWidth=2.5;x.strokeRect(X0,Y0,X1-X0,Y1-Y0);x.beginPath();x.ellipse((X0+X1)/2,(Y0+Y1)/2,(X1-X0)/2,(Y1-Y0)/2,0,0,7);x.strokeStyle="rgba(242,193,78,.6)";x.lineWidth=1;x.stroke();
+    x.fillStyle="#f2c14e";for(const[hx,hy]of[[(X0+X1)/2,Y0],[(X0+X1)/2,Y1],[X0,(Y0+Y1)/2],[X1,(Y0+Y1)/2]]){x.beginPath();x.arc(hx,hy,7,0,7);x.fill()}
+    if(VA.drag&&VA.drag.p){const p=VA.drag.p,Z=3,S=Math.min(130,W*.38),sx=ox+p.x/k-S/(2*Z*k),sy=oy+p.y/k-S/(2*Z*k),qx=p.x>W/2?8:W-S-8;
+      x.save();x.beginPath();x.rect(qx,8,S,S);x.clip();x.drawImage(VA.vid,sx,sy,S/(Z*k),S/(Z*k),qx,8,S,S);
+      x.strokeStyle="#f2c14e";x.lineWidth=1.5;const mx=v=>qx+(v-sx)*Z*k,my=v=>8+(v-sy)*Z*k;x.beginPath();x.moveTo(qx,my(b.y0));x.lineTo(qx+S,my(b.y0));x.moveTo(qx,my(b.y1));x.lineTo(qx+S,my(b.y1));x.moveTo(mx(b.x0),8);x.lineTo(mx(b.x0),8+S);x.moveTo(mx(b.x1),8);x.lineTo(mx(b.x1),8+S);x.stroke();x.restore();
+      x.strokeStyle="#fff";x.lineWidth=2;x.strokeRect(qx,8,S,S)}}
+  if(VA.step==="run"&&VA.trk&&VA.trk.length>1){x.strokeStyle="#4fb3a9";x.lineWidth=2;x.beginPath();VA.trk.forEach((p,i)=>i?x.lineTo(p.x*k,p.y*k):x.moveTo(p.x*k,p.y*k));x.stroke();const p=VA.trk[VA.trk.length-1];x.strokeStyle="#f2c14e";x.beginPath();x.ellipse(p.x*k,p.y*k,VA.rx*k,VA.ry*k,0,0,7);x.stroke()}}
+/* Rahmen ziehen (Finger oder Maus) */
+function vaPt(e){const C=$("vaC"),r=C.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+document.addEventListener("pointerdown",e=>{if(!VA||VA.step!=="mark"||e.target.id!=="vaC")return;e.preventDefault();const p=vaPt(e),k=VA.k,b=VA.box,X0=(b.x0-VA.ox)*k,X1=(b.x1-VA.ox)*k,Y0=(b.y0-VA.oy)*k,Y1=(b.y1-VA.oy)*k,T=22;
+  const d=[["y0",Math.abs(p.y-Y0)],["y1",Math.abs(p.y-Y1)],["x0",Math.abs(p.x-X0)],["x1",Math.abs(p.x-X1)]].sort((a,b)=>a[1]-b[1])[0];
+  let mode;if(d[1]<T)mode=d[0];else if(p.x>X0&&p.x<X1&&p.y>Y0&&p.y<Y1)mode="move";else{const cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2,dx=VA.ox+p.x/k-cx,dy=VA.oy+p.y/k-cy;b.x0+=dx;b.x1+=dx;b.y0+=dy;b.y1+=dy;mode="move"}
+  VA.drag={mode,last:p,p};try{e.target.setPointerCapture(e.pointerId)}catch(_){}vaShow()},{passive:false});
+document.addEventListener("pointermove",e=>{if(!VA||!VA.drag)return;e.preventDefault();const p=vaPt(e),k=VA.k,b=VA.box,dx=(p.x-VA.drag.last.x)/k,dy=(p.y-VA.drag.last.y)/k,m=VA.drag.mode,min=8/k;
+  if(m==="move"){b.x0+=dx;b.x1+=dx;b.y0+=dy;b.y1+=dy}else if(m==="x0")b.x0=Math.min(b.x0+dx,b.x1-min);else if(m==="x1")b.x1=Math.max(b.x1+dx,b.x0+min);else if(m==="y0")b.y0=Math.min(b.y0+dy,b.y1-min);else if(m==="y1")b.y1=Math.max(b.y1+dy,b.y0+min);
+  VA.drag.last=p;VA.drag.p=m==="move"?null:p;vaShow()},{passive:false});
+document.addEventListener("pointerup",()=>{if(!VA||!VA.drag)return;VA.drag=null;if(!VA.zoom)VA.zc=null;vaShow()});
+document.addEventListener("pointercancel",()=>{if(VA&&VA.drag){VA.drag=null;vaShow()}});
+/* Graustufen in kleiner Auflösung */
 function vaGray(s){const v=VA.vid,w=Math.max(8,Math.round(VA.vw*s)),h=Math.max(8,Math.round(VA.vh*s));let c=VA.cv;if(!c||c.width!==w||c.height!==h){c=VA.cv=document.createElement("canvas");c.width=w;c.height=h;VA.cx=c.getContext("2d",{willReadFrequently:true})}
   VA.cx.drawImage(v,0,0,w,h);const d=VA.cx.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0,j=0;j<g.length;i+=4,j++)g[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];return{g,w,h}}
-function vaTmpl(img,cx,cy,rs){const offs=[],val=[];const R=Math.round(rs);for(let dy=-R;dy<=R;dy+=2)for(let dx=-R;dx<=R;dx+=2){if(dx*dx+dy*dy>rs*rs)continue;offs.push([dx,dy]);val.push(vaPix(img,cx+dx,cy+dy))}
-  const n=val.length,m=val.reduce((a,b)=>a+b,0)/n;let ss=0;const z=new Float32Array(n);for(let i=0;i<n;i++){z[i]=val[i]-m;ss+=z[i]*z[i]}return{offs,z,sd:Math.sqrt(ss)||1}}
 function vaPix(img,x,y){x=Math.round(x);y=Math.round(y);if(x<0)x=0;if(y<0)y=0;if(x>=img.w)x=img.w-1;if(y>=img.h)y=img.h-1;return img.g[y*img.w+x]}
+/* Vorlage: Ellipse der Scheibe (bei schräger Sicht oval) */
+function vaTmpl(img,cx,cy,rx,ry){const offs=[],val=[];const RX=Math.ceil(rx),RY=Math.ceil(ry),st=ry>14?2:1;for(let dy=-RY;dy<=RY;dy+=st)for(let dx=-RX;dx<=RX;dx+=st){if((dx/rx)**2+(dy/ry)**2>.92)continue;offs.push([dx,dy]);val.push(vaPix(img,cx+dx,cy+dy))}
+  const n=val.length,m=val.reduce((a,b)=>a+b,0)/n;let ss=0;const z=new Float32Array(n);for(let i=0;i<n;i++){z[i]=val[i]-m;ss+=z[i]*z[i]}return{offs,z,sd:Math.sqrt(ss)||1,mx:RX+2,my:RY+2}}
 function vaNCC(img,T,cx,cy){const o=T.offs,n=o.length;let s=0,s2=0,sp=0;const xi=Math.round(cx),yi=Math.round(cy);
-  if(xi-40<0||yi-40<0||xi+40>=img.w||yi+40>=img.h){for(let i=0;i<n;i++){const p=vaPix(img,xi+o[i][0],yi+o[i][1]);s+=p;s2+=p*p;sp+=p*T.z[i]}}
+  if(xi-T.mx<0||yi-T.my<0||xi+T.mx>=img.w||yi+T.my>=img.h){for(let i=0;i<n;i++){const p=vaPix(img,xi+o[i][0],yi+o[i][1]);s+=p;s2+=p*p;sp+=p*T.z[i]}}
   else{const g=img.g,w=img.w;for(let i=0;i<n;i++){const p=g[(yi+o[i][1])*w+xi+o[i][0]];s+=p;s2+=p*p;sp+=p*T.z[i]}}
   const v=s2-s*s/n;return v>1e-6?sp/(Math.sqrt(v)*T.sd):0}
-function vaFind(img,T,px,py,R,st){let best=-2,bx=px,by=py;for(let dy=-R;dy<=R;dy+=st)for(let dx=-R;dx<=R;dx+=st){const c=vaNCC(img,T,px+dx,py+dy);if(c>best){best=c;bx=px+dx;by=py+dy}}
-  if(st>1){const r2=st;const x0=bx,y0=by;for(let dy=-r2;dy<=r2;dy++)for(let dx=-r2;dx<=r2;dx++){const c=vaNCC(img,T,x0+dx,y0+dy);if(c>best){best=c;bx=x0+dx;by=y0+dy}}}
-  /* Subpixel per Parabel */
+function vaFind(img,T,px,py,R,st){let best=-2,bx=Math.round(px),by=Math.round(py);const x0=bx,y0=by;for(let dy=-R;dy<=R;dy+=st)for(let dx=-R;dx<=R;dx+=st){const c=vaNCC(img,T,x0+dx,y0+dy);if(c>best){best=c;bx=x0+dx;by=y0+dy}}
+  if(st>1){const cx=bx,cy=by;for(let dy=-st+1;dy<st;dy++)for(let dx=-st+1;dx<st;dx++){if(!dx&&!dy)continue;const c=vaNCC(img,T,cx+dx,cy+dy);if(c>best){best=c;bx=cx+dx;by=cy+dy}}}
   const f=(dx,dy)=>vaNCC(img,T,bx+dx,by+dy),cl=f(-1,0),cr=f(1,0),cu=f(0,-1),cd=f(0,1);const sx=(cl-cr)/(2*(cl-2*best+cr)),sy=(cu-cd)/(2*(cu-2*best+cd));
   return{x:bx+(isFinite(sx)&&Math.abs(sx)<1?sx:0),y:by+(isFinite(sy)&&Math.abs(sy)<1?sy:0),c:best}}
-/* Hantel verfolgen: Video läuft langsam durch, jedes gelieferte Bild wird ausgewertet (echte Zeitstempel) */
-async function vaRun(){VA.step="run";VA.trk=[];VA.stop=false;vaDraw();const v=VA.vid,s=Math.min(1,34/VA.r),rs=VA.r*s;
-  await vaSeek(VA.t0);let img=vaGray(s);const T0=vaTmpl(img,VA.c.x*s,VA.c.y*s,rs*.97);let Tp=T0;
-  let px=VA.c.x*s,py=VA.c.y*s,vx=0,vy=0,lt=VA.t0,lost=0;VA.trk.push({t:VA.t0,x:VA.c.x,y:VA.c.y,c:1});
-  const step=(t)=>{if(t<=lt+1e-4)return;img=vaGray(s);const dt=t-lt,ex=px+vx*dt,ey=py+vy*dt,R=Math.round(Math.min(rs*1.2,8+Math.hypot(vx,vy)*dt*.8+rs*.25));
-    let f=vaFind(img,T0,ex,ey,R,2);if(f.c<.6){const f2=vaFind(img,Tp,ex,ey,R,2);if(f2.c>f.c)f=f2}
-    if(f.c<.45){const f3=vaFind(img,T0,px,py,Math.round(rs*2.2),3);if(f3.c>f.c)f=f3}
-    if(f.c>=.45){vx=.6*(f.x-px)/dt+.4*vx;vy=.6*(f.y-py)/dt+.4*vy;px=f.x;py=f.y;VA.trk.push({t,x:px/s,y:py/s,c:f.c});if(f.c>.75)Tp=vaTmpl(img,px,py,rs*.97);lost=0}else lost++;
-    lt=t;const P=$("vaProg");if(P)P.textContent=`Verfolge die Hantel … ${Math.min(99,Math.round((t-VA.t0)/(VA.dur-VA.t0)*100))} %${lost>3?" · Scheibe gerade nicht gefunden":""}`;
-    if(VA.trk.length%3===0)vaShow()};
+/* Verfolgen: Video läuft in Echtzeit (bei Bedarf langsamer), jedes gelieferte Bild mit echtem Zeitstempel */
+async function vaRun(){const b=VA.box;VA.rx=(b.x1-b.x0)/2;VA.ry=(b.y1-b.y0)/2;VA.mpp=(VA.D/100)/(b.y1-b.y0);
+  if(VA.ry<10){toast("Rahmen zu klein","Die Scheibe muss größer im Bild sein");return}
+  VA.step="run";VA.trk=[];VA.stop=false;vaDraw();const v=VA.vid,s=Math.min(1,18/VA.ry),rx=VA.rx*s,ry=VA.ry*s;
+  await vaSeek(VA.t0);let img=vaGray(s);const cx0=(b.x0+b.x1)/2,cy0=(b.y0+b.y1)/2;const T0=vaTmpl(img,cx0*s,cy0*s,rx,ry);let Tp=T0;
+  let px=cx0*s,py=cy0*s,vx=0,vy=0,lt=VA.t0,lost=0,nf=0;VA.trk.push({t:VA.t0,x:cx0,y:cy0,c:1});VA.lost=0;const t0w=performance.now();
+  const step=(t)=>{if(t<=lt+1e-4)return;img=vaGray(s);nf++;const dt=t-lt,ex=px+vx*dt,ey=py+vy*dt,R=Math.round(Math.min(ry*1.3,4+Math.hypot(vx,vy)*dt*.7+ry*.3));
+    let f=vaFind(img,Tp,ex,ey,R,2);if(f.c<.7){const f2=vaFind(img,T0,ex,ey,R,2);if(f2.c>f.c)f=f2}
+    if(f.c<.5){const f3=vaFind(img,Tp,px,py,Math.round(ry*2.5),3);if(f3.c>f.c)f=f3}
+    if(f.c>=.5){vx=.6*(f.x-px)/dt+.4*vx;vy=.6*(f.y-py)/dt+.4*vy;px=f.x;py=f.y;VA.trk.push({t,x:px/s,y:py/s,c:f.c});if(f.c>.8){const Tn=vaTmpl(img,px,py,rx,ry);for(let i=0;i<Tp.z.length;i++)Tn.z[i]=.5*Tn.z[i]/Tn.sd*T0.sd+.5*Tp.z[i]/Tp.sd*T0.sd;let ss=0;for(const z of Tn.z)ss+=z*z;Tn.sd=Math.sqrt(ss)||1;Tp=Tn}lost=0}else{lost++;VA.lost++}
+    lt=t;if(nf%4===0){const P=$("vaProg");if(P)P.textContent=`Verfolge die Hantel … ${Math.min(99,Math.round((t-VA.t0)/(VA.dur-VA.t0)*100))} %${lost>3?" · Scheibe gerade nicht gefunden":""}`;vaShow()}};
   try{if("requestVideoFrameCallback" in HTMLVideoElement.prototype){
-      await new Promise((res)=>{let fin=false;const end=()=>{if(fin)return;fin=true;v.pause();res()};v.onended=end;
-        const cb=(now,meta)=>{if(VA.stop)return end();step(meta.mediaTime);if(meta.mediaTime>=VA.dur-.03)return end();v.requestVideoFrameCallback(cb)};
-        v.requestVideoFrameCallback(cb);v.playbackRate=VA.dur>60?.5:VA.dur>30?.35:.25;const p=v.play();if(p&&p.catch)p.catch(()=>end());
-        const wd=setInterval(()=>{if(fin)return clearInterval(wd);if(v.ended||VA.stop)end()},500)})}
-    else{const fps=60;for(let t=VA.t0+1/fps;t<VA.dur&&!VA.stop;t+=1/fps){await vaSeek(t);step(v.currentTime)}}}
+      await new Promise((res)=>{let fin=false,rate=1;const end=()=>{if(fin)return;fin=true;v.pause();res()};v.onended=end;
+        const cb=(now,meta)=>{if(VA.stop)return end();step(meta.mediaTime);const el=meta.mediaTime-VA.t0;if(el>.6&&rate>.3&&nf/el<24){rate=rate/2;v.playbackRate=rate}if(meta.mediaTime>=VA.dur-.03)return end();v.requestVideoFrameCallback(cb)};
+        v.requestVideoFrameCallback(cb);v.playbackRate=rate;const p=v.play();if(p&&p.catch)p.catch(()=>end());
+        const wd=setInterval(()=>{if(fin)return clearInterval(wd);if(v.ended||VA.stop)end()},400)})}
+    else{const fps=30;for(let t=VA.t0+1/fps;t<VA.dur&&!VA.stop;t+=1/fps){await vaSeek(t);step(v.currentTime)}}}
   catch(e){console.warn(e)}
-  if(!VA||VA.stop)return;
-  if(VA.trk.length<8){VA.step="mark";vaDraw();toast("Scheibe nicht verfolgbar","Mitte und Rand genauer setzen oder Startbild ändern");return}
-  vaSignal();vaDetect(num(VA.n));VA.step="res";vaDraw();if(VA_SQ.has(VA.g))vaDepth()}
-/* Signal: gleichmäßig 100 Hz, geglättet, Höhe in m (nach oben positiv) */
-function vaSignal(){const P=VA.trk,mpp=(VA.D/200)/VA.r,dt=.01,t0=P[0].t,t1=P[P.length-1].t,n=Math.floor((t1-t0)/dt)+1;
+  if(!VA||VA.stop)return;VA.secs=(performance.now()-t0w)/1000;
+  if(VA.trk.length<8){VA.step="mark";vaDraw();toast("Scheibe nicht verfolgbar","Rahmen genauer an die Scheibe legen oder Startbild ändern");return}
+  vaSignal();vaDetect(num(VA.n));VA.step="res";vaDraw()}
+/* Signal: 100 Hz, geglättet, Höhe in m (nach oben positiv) */
+function vaSignal(){const P=VA.trk,mpp=VA.mpp,dt=.01,t0=P[0].t,t1=P[P.length-1].t,n=Math.floor((t1-t0)/dt)+1;
   const h=new Float64Array(n),x=new Float64Array(n);let j=0;for(let i=0;i<n;i++){const t=t0+i*dt;while(j<P.length-2&&P[j+1].t<t)j++;const a=P[j],b=P[j+1]||a,u=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):0;h[i]=-(a.y+(b.y-a.y)*u-P[0].y)*mpp;x[i]=(a.x+(b.x-a.x)*u-P[0].x)*mpp}
   const sm=(A,sg)=>{const k=Math.ceil(sg*3),w=[];for(let i=-k;i<=k;i++)w.push(Math.exp(-i*i/(2*sg*sg)));const o=new Float64Array(A.length);for(let i=0;i<A.length;i++){let s=0,ws=0;for(let q=-k;q<=k;q++){const ii=i+q;if(ii<0||ii>=A.length)continue;s+=A[ii]*w[q+k];ws+=w[q+k]}o[i]=s/ws}return o};
   const fps=P.length/(t1-t0||1),sg=fps>45?3:4;const hs=sm(h,sg),xs=sm(x,sg),vel=new Float64Array(n);for(let i=1;i<n-1;i++)vel[i]=(hs[i+1]-hs[i-1])/(2*dt);
   /* Start/Ende der Konzentrik: 30 ms geglättet, Schwelle 0,05 m/s (an Testvideos mit bekannter Geschwindigkeit abgestimmt) */
   const h2=sm(h,3),v2=new Float64Array(n);for(let i=1;i<n-1;i++)v2[i]=(h2[i+1]-h2[i-1])/(2*dt);
-  VA.sig={t0,dt,h:hs,x:xs,v:vel,h2,v2,fps}}
-/* Wiederholungen: Tief→Hoch-Wechsel mit Mindestweg; Konzentrik von Bewegungsbeginn bis Bewegungsende */
-function vaFindReps(minRom){const{h,v,dt}=VA.sig,n=h.length,piv=[];const del=Math.min(.04,minRom*.5);let mode=0,ext=0,imax=0,imin=0;
+  const v3=sm(v2,5);
+  VA.sig={t0,dt,h:hs,x:xs,v:vel,h2,v2,v3,fps}}
+/* Wiederholungen + Sticking Point */
+function vaFindReps(minRom){const{h,v,dt,h2,v2,v3}=VA.sig,n=h.length,piv=[];const del=Math.min(.04,minRom*.5);let mode=0,ext=0,imax=0,imin=0;
   for(let i=1;i<n;i++){if(mode===0){if(h[i]>h[imax])imax=i;if(h[i]<h[imin])imin=i;if(h[imax]-h[i]>del){piv.push({i:imax,t:"H"});mode=-1;ext=i}else if(h[i]-h[imin]>del){piv.push({i:imin,t:"L"});mode=1;ext=i}continue}
     if(mode===1){if(h[i]>=h[ext])ext=i;else if(h[ext]-h[i]>del){piv.push({i:ext,t:"H"});mode=-1;ext=i}}
     else{if(h[i]<=h[ext])ext=i;else if(h[i]-h[ext]>del){piv.push({i:ext,t:"L"});mode=1;ext=i}}}
   if(mode!==0)piv.push({i:ext,t:mode===1?"H":"L"});
   const reps=[];for(let k=0;k<piv.length-1;k++){const a=piv[k],b=piv[k+1];if(a.t!=="L"||b.t!=="H")continue;const rise=h[b.i]-h[a.i];if(rise<minRom)continue;
-    let pk=a.i;for(let i=a.i;i<=b.i;i++)if(v[i]>v[pk])pk=i;const{h2,v2}=VA.sig;let s=pk;while(s>a.i&&v2[s]>.05)s--;
+    let pk=a.i;for(let i=a.i;i<=b.i;i++)if(v[i]>v[pk])pk=i;let s=pk;while(s>a.i&&v2[s]>.05)s--;
     let e=pk;const top=h[a.i]+.9*rise;while(e<b.i&&!(h2[e]>=top&&v2[e]<=.05))e++;
-    const rom=h2[e]-h2[s],dur=(e-s)*dt;if(dur<=0)continue;reps.push({s,e,lo:a.i,pk,mv:rom/dur,pv:v[pk],rom,t:VA.sig.t0+a.i*dt})}
+    const rom=h2[e]-h2[s],dur=(e-s)*dt;if(dur<=0)continue;
+    /* Sticking Point: nach dem ersten Geschwindigkeitsgipfel das Minimum, nach dem die Hantel wieder deutlich schneller wird */
+    let st=null;{let p1=-1;for(let i=s+2;i<e-2;i++){if(v3[i]>v3[i-1]&&v3[i]>=v3[i+1]&&v3[i]>.1){p1=i;break}}
+      if(p1>0){let mi=p1;for(let i=p1;i<e;i++){if(v3[i]<v3[mi])mi=i;if(v3[i]-v3[mi]>.05&&mi>p1){const hh=h2[mi]-h2[s];if(hh>.02&&hh<rom-.02)st={i:mi,v:v3[mi],cm:Math.round(hh*100),pct:Math.round(hh/rom*100),drop:v3[p1]-v3[mi]};break}}}}
+    reps.push({s,e,lo:a.i,pk,mv:rom/dur,pv:v[pk],rom,t:VA.sig.t0+a.i*dt,st})}
   return reps}
 function vaDetect(N){const base=VA_ROM(VA.g);let reps=vaFindReps(base);VA.note="";
   if(N>0&&reps.length!==N){let got=reps;for(const f of[.75,.55,.4,.3]){const r=vaFindReps(base*f);got=r;if(r.length>=N)break}
     if(got.length>N){const keep=new Set([...got].sort((a,b)=>b.rom-a.rom).slice(0,N));got=got.filter(r=>keep.has(r))}
     VA.note=got.length===N?(reps.length<N?`Auf ${N} Wdh geprüft – ${N-reps.length} zusätzlich gefunden (genauer hinschauen).`:`Auf ${N} Wdh geprüft – ${reps.length-N} Bewegung(en) aussortiert.`):`Nur ${got.length} von ${N} Wdh im Video gefunden. War die Scheibe die ganze Zeit sichtbar?`;reps=got}
+  if(VA.lost>VA.trk.length*.15)VA.note=(VA.note?VA.note+" ":"")+"Die Scheibe war in vielen Bildern nicht sicher zu finden – Werte mit Vorsicht nehmen.";
   VA.reps=reps;VA.off=new Set()}
 function vaOn(){return VA.reps.filter((_,i)=>!VA.off.has(i))}
-/* Tiefe: tiefster Punkt jeder Kniebeuge → MediaPipe → Hüftfalte vs. Knie-Oberkante */
-async function vaDepth(){const reps=VA.reps;if(!reps.length)return;VA.dbusy=true;vaDraw();
-  try{const lm=await mpLoad(t=>{const e=$("vaDm");if(e)e.textContent=t});
-    for(const r of reps){if(!VA||VA.stop)return;const t=VA.sig.t0+r.lo*VA.sig.dt;await vaSeek(t);const m=Math.min(1,1280/Math.max(VA.vw,VA.vh)),c=document.createElement("canvas");c.width=Math.round(VA.vw*m);c.height=Math.round(VA.vh*m);c.getContext("2d").drawImage(VA.vid,0,0,c.width,c.height);
-      const e=$("vaDm");if(e)e.textContent=`Tiefe-Check Wdh ${reps.indexOf(r)+1} …`;await new Promise(q=>setTimeout(q,20));
-      const res=lm.detect(c),R=dpPose(res,c.width,c.height);try{(res.segmentationMasks||[]).forEach(k=>k.close())}catch(_){}
-      if(!R){r.d="?";continue}const dy=R.H.y-R.K.y,dx=Math.abs(R.K.x-R.H.x)||1,ang=Math.atan2(dy,dx)*180/Math.PI;r.d=Math.abs(ang)<1.5?"mid":dy>0?"ok":"bad";r.ang=ang;r.low=R.info.low;
-      r.img=c;r.H=R.H;r.K=R.K;r.pose=R.pose;r.info=R.info}}
-  catch(e){console.warn(e);toast("Tiefe-Check ging nicht","Geschwindigkeit ist trotzdem ausgewertet")}
-  if(!VA)return;VA.dbusy=false;vaDraw()}
-const VA_D={ok:["Gültig","ok"],mid:["Grenzfall","mid"],bad:["Zu hoch","bad"],"?":["nicht erkannt","mid"]};
-function vaResHTML(){const on=vaOn(),R=VA.reps,sq=VA_SQ.has(VA.g);const first=on[0],last=on[on.length-1];
+function vaResHTML(){const on=vaOn(),R=VA.reps;const first=on[0],last=on[on.length-1];
   const loss=on.length>1?(1-last.mv/first.mv)*100:NaN;
   let h=`<div class="vaSum"><div><small>Wdh</small><b>${on.length}</b></div><div><small>letzte Wdh</small><b>${last?vaF2(last.mv):"–"}</b><small>m/s</small></div><div><small>schnellste</small><b>${on.length?vaF2(Math.max(...on.map(r=>r.mv))):"–"}</b><small>m/s</small></div><div><small>Geschw.-Verlust</small><b>${isFinite(loss)?Math.round(loss)+" %":"–"}</b></div></div>`;
   if(VA.note)h+=`<p class="vaNote">${esc(VA.note)}</p>`;
-  h+=`<div class="vaFig" id="vaFig"><svg></svg></div><p class="meta">Linie = Hantelhöhe. Farbige Abschnitte = gezählte Wiederholungen (Aufwärtsbewegung).</p>`;
-  h+=`<table class="vt vaT"><thead><tr><td>Wdh</td><td>m/s</td><td>Spitze</td><td>Weg</td>${sq?"<td>Tiefe</td>":""}<td></td></tr></thead><tbody>${R.map((r,i)=>{const off=VA.off.has(i),k=R.slice(0,i).filter((_,j)=>!VA.off.has(j)).length+1,D=r.d?VA_D[r.d]:null;
-    return`<tr class="${off?"vaOff":""}"><td>${off?"–":k}</td><td><b>${vaF2(r.mv)}</b></td><td>${vaF2(r.pv)}</td><td>${Math.round(r.rom*100)} cm</td>${sq?`<td>${D?`<button class="lnk vaD ${D[1]}" data-vadp="${i}">${D[0]}${r.low?" ?":""}</button>`:VA.dbusy?"…":"–"}</td>`:""}<td><button class="nb" data-vaoff="${i}" aria-label="${off?"Wieder zählen":"Nicht zählen"}">${off?"↺":"×"}</button></td></tr>`}).join("")}</tbody></table>`;
-  if(sq)h+=`<p class="meta" id="vaDm">${VA.dbusy?"Tiefe-Check läuft …":R.some(r=>r.d)?"Tiefe: Tippe auf ein Ergebnis, um das Bild im Tiefe-Messer zu prüfen.":""}</p>`;
+  h+=`<div class="vaFig" id="vaFig"><svg></svg></div><p class="meta">Linie = Hantelhöhe in cm. Farbige Abschnitte = gezählte Wiederholungen, Punkt = Sticking Point.${VA.secs?` · ausgewertet in ${Math.round(VA.secs)} s`:""}</p>`;
+  h+=`<table class="vt vaT"><thead><tr><td>Wdh</td><td>m/s</td><td>Spitze</td><td>Weg</td><td>Sticking Point</td><td></td></tr></thead><tbody>${R.map((r,i)=>{const off=VA.off.has(i),k=R.slice(0,i).filter((_,j)=>!VA.off.has(j)).length+1;
+    return`<tr class="${off?"vaOff":""}"><td>${off?"–":k}</td><td><b>${vaF2(r.mv)}</b></td><td>${vaF2(r.pv)}</td><td>${Math.round(r.rom*100)} cm</td><td>${r.st?`${r.st.cm} cm <small class="meta">(${r.st.pct} %)</small>`:`<small class="meta">keiner</small>`}</td><td><button class="nb" data-vaoff="${i}" aria-label="${off?"Wieder zählen":"Nicht zählen"}">${off?"↺":"×"}</button></td></tr>`}).join("")}</tbody></table>`;
+  const sts=on.filter(r=>r.st);if(sts.length)h+=`<p class="meta">Sticking Point = Stelle, an der die Hantel nach dem Start wieder langsamer wird, bevor sie erneut beschleunigt (Höhe über dem tiefsten Punkt). Liegt er bei mehreren Wdh an der gleichen Stelle, ist das dein schwacher Bereich.</p>`;
   h+=`<div class="vaRe"><label>Ich habe <input id="vaN2" inputmode="numeric" value="${esc(VA.n||on.length)}"> Wdh gemacht</label><button class="btn sec" data-vaa="recheck">Neu prüfen</button></div>`;
   const tg=VA.tgt;let tsel="";if(tg){const it=plan(tg.w).days[tg.d].items.find(i=>i.k===tg.k);if(it)tsel=`<label>Eintragen in<select id="vaSet"><option value="">nur VBT-Liste</option>${[...Array(it.sets).keys()].map(s=>`<option value="${s}"${s===(tg.s||0)?" selected":""}>Satz ${s+1}</option>`).join("")}</select></label>`}
   h+=`<div class="card vaSave"><h3>Speichern</h3>${vaHead()}<div class="vaF"><label>Datum<input type="date" id="vaDt" value="${esc(VA.dt)}"></label>${tsel}</div>
-    <p class="meta">Gespeichert wird die mittlere Geschwindigkeit jeder Wdh. Für RPE-Modell und Plan zählt wie bisher die <b>letzte</b> Wdh.</p>
+    <p class="meta">Gespeichert wird jede Wdh. Für RPE-Modell und Plan zählt wie bisher die <b>letzte</b> Wdh.</p>
     <div class="seg"><button class="btn" data-vaa="save"${on.length?"":" disabled"}>Speichern</button><button class="btn sec" data-vaa="again">Anderes Video</button></div></div>`;
   return h}
 function vaResFig(){const f=$("vaFig");if(!f||!VA.sig)return;const sv=f.querySelector("svg"),W=sv.clientWidth||340,H=170,p={l:34,r:8,t:8,b:22};sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.style.height=H+"px";
-  const{h,dt}=VA.sig,n=h.length;let lo=Infinity,hi=-Infinity;for(const y of h){if(y<lo)lo=y;if(y>hi)hi=y}const span=Math.max(.1,hi-lo);
+  const{h,dt,h2}=VA.sig,n=h.length;let lo=Infinity,hi=-Infinity;for(const y of h){if(y<lo)lo=y;if(y>hi)hi=y}const span=Math.max(.1,hi-lo);
   const X=i=>p.l+i/(n-1)*(W-p.l-p.r),Y=y=>p.t+(hi-y)/span*(H-p.t-p.b);let o="";
   for(let c=Math.ceil(lo*10)/10;c<=hi;c+=.1)o+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(c)}" y2="${Y(c)}" stroke="var(--line)"/><text x="${p.l-4}" y="${Y(c)+4}" font-size="10" text-anchor="end" fill="var(--mut)">${Math.round((c-lo)*100)}</text>`;
-  VA.reps.forEach((r,i)=>{if(VA.off.has(i))return;o+=`<rect x="${X(r.s)}" y="${p.t}" width="${Math.max(2,X(r.e)-X(r.s))}" height="${H-p.t-p.b}" fill="var(--bp)" opacity=".18"/><text x="${(X(r.s)+X(r.e))/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--ink)">${vaF2(r.mv)}</text>`});
+  VA.reps.forEach((r,i)=>{if(VA.off.has(i))return;o+=`<rect x="${X(r.s)}" y="${p.t}" width="${Math.max(2,X(r.e)-X(r.s))}" height="${H-p.t-p.b}" fill="var(--bp)" opacity=".18"/><text x="${(X(r.s)+X(r.e))/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--ink)">${vaF2(r.mv)}</text>`;if(r.st)o+=`<circle cx="${X(r.st.i)}" cy="${Y(h2[r.st.i])}" r="4" fill="var(--gold)" stroke="#000" stroke-width="1"/>`});
   const st=Math.max(1,Math.floor(n/400));let d="";for(let i=0;i<n;i+=st)d+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(h[i]).toFixed(1);o+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
   o+=`<text x="${p.l}" y="${H-6}" font-size="10" fill="var(--mut)">cm · ${(n*dt).toFixed(1).replace(".",",")} s</text>`;sv.innerHTML=o}
 function vaGrab(){const q=id=>$(id);if(!VA)return;if(q("vaG"))VA.g=q("vaG").value;if(q("vaKg"))VA.kg=q("vaKg").value.trim();if(q("vaN"))VA.n=q("vaN").value.trim();if(q("vaRpe"))VA.rpe=q("vaRpe").value.trim();if(q("vaD"))VA.D=num(q("vaD").value)||45;if(q("vaDt"))VA.dt=q("vaDt").value||VA.dt}
 function vaSave(){vaGrab();const on=vaOn();if(!on.length)return;const last=on[on.length-1],sel=$("vaSet"),si=sel&&sel.value!==""?+sel.value:null;
   if(num(VA.D)!==num((S.set||{}).plateD)){S.set.plateD=VA.D;queue("state")}
   const rec={id:"v"+Date.now().toString(36),g:VA.g,kg:String(VA.kg),rp:String(on.length),mv:last.mv.toFixed(2),rpe:String(VA.rpe),dt:VA.dt,src:"vid",
-    reps:on.map(r=>{const o={mv:+r.mv.toFixed(3),pv:+r.pv.toFixed(2),rom:Math.round(r.rom*100)};if(r.d&&r.d!=="?")o.d=r.d;return o})};
+    reps:on.map(r=>{const o={mv:+r.mv.toFixed(3),pv:+r.pv.toFixed(2),rom:Math.round(r.rom*100)};if(r.st){o.st=r.st.cm;o.stp=r.st.pct}return o})};
   if(si!=null&&VA.tgt){const t=VA.tgt,E=ex(t.w,t.d,t.k);E.s[si]=E.s[si]||{};const q=E.s[si];q.mv=last.mv.toFixed(2);if(!q.w&&VA.kg)q.w=String(VA.kg);if(!q.rpe&&VA.rpe)q.rpe=String(VA.rpe);if(!q.dt)q.dt=VA.dt;queue("w"+t.w);rec.inPlan=t.w+"|"+t.d+"|"+t.k+"|"+si}
   VBT.list=VBT.list||[];VBT.list.push(rec);queue("vbt");VMC={};
   toast("Gespeichert",`${on.length} Wdh · letzte ${vaF2(last.mv)} m/s${rec.inPlan?" · im Plan eingetragen":""}`);vaClose();render()}
@@ -1692,27 +1725,24 @@ document.addEventListener("change",e=>{if(!VA)return;const t=e.target;
   if(t.id==="vaFile"&&t.files[0]){vaLoad(t.files[0]);return}
   if(t.id==="vaG"){VA.g=t.value;return}
   if(t.id==="vaD"){VA.D=num(t.value)||45;return}});
-document.addEventListener("input",async e=>{if(!VA||e.target.id!=="vaT0")return;VA.t0=num(e.target.value);const sp=e.target.nextElementSibling;if(sp)sp.textContent=VA.t0.toFixed(1).replace(".",",")+" s";
-  clearTimeout(VA._sk);VA._sk=setTimeout(async()=>{await vaSeek(VA.t0);VA.c=null;VA.r=null;const st=document.querySelector(".vaStep");if(st)st.innerHTML=`<b>1/2</b> Tippe auf die <b>Mitte der Hantelscheibe</b> (Hantelende).`;const rb=document.querySelector('[data-vaa="run"]');if(rb)rb.disabled=true;vaShow()},120)});
+document.addEventListener("input",e=>{if(!VA||e.target.id!=="vaT0")return;VA.t0=num(e.target.value);const sp=e.target.nextElementSibling;if(sp)sp.textContent=VA.t0.toFixed(1).replace(".",",")+" s";
+  clearTimeout(VA._sk);VA._sk=setTimeout(async()=>{await vaSeek(VA.t0);vaShow()},100)});
+window.addEventListener("resize",()=>{if(VA&&(VA.step==="mark"||VA.step==="run"))vaShow()});
 document.addEventListener("click",e=>{const t=e.target;
   const vb=t.closest("[data-va]");if(vb){const[w,d,k,g]=vb.dataset.va.split("|");const E=peek(+w,+d,k)||{s:[]};const it=plan(+w).days[+d].items.find(i=>i.k===k);let si=0;if(it){for(let s=0;s<it.sets;s++){const q=(E.s||[])[s];if(!q||!q.mv){si=s;break}}}const q=(E.s||[])[si]||{};
     vaOpen({g,kg:q.w||"",rpe:q.rpe||"",n:it?String(it.reps):"",tgt:{w:+w,d:+d,k,s:si}});return}
   if(t.closest("[data-vaopen]")){vaOpen({});return}
   if(!VA)return;
   if(t.id==="vaX"||t.id==="vaM"){vaClose();return}
-  if(t.id==="vaC"&&VA.step==="mark"){const b=t.getBoundingClientRect(),p={x:(e.clientX-b.left)/VA.k,y:(e.clientY-b.top)/VA.k};
-    if(!VA.c||VA.r){VA.c=p;VA.r=null}else{const r=Math.hypot(p.x-VA.c.x,p.y-VA.c.y);if(r<8/VA.k){toast("Zu nah an der Mitte","Tippe auf den äußeren Rand der Scheibe");return}VA.r=r}
-    vaGrab();vaDraw();return}
   const a=t.closest("[data-vaa]");if(a){const x=a.dataset.vaa;vaGrab();
-    if(x==="remark"){VA.c=null;VA.r=null;vaDraw()}
-    else if(x==="run"){if(VA.c&&VA.r)vaRun()}
+    if(x==="zoom"){const b=VA.box;if(VA.zoom)VA.zoom=0;else{VA.zoom=Math.max(1.5,Math.min(6,Math.min(VA.vw,VA.vh)/((b.y1-b.y0)*2.6)));VA.zc={x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2}}vaDraw();return}
+    if(x==="run"){VA.zoom=0;vaRun()}
     else if(x==="cancel"){VA.stop=true;try{VA.vid.pause()}catch(_){}VA.step="mark";setTimeout(()=>{if(VA){VA.stop=false;vaDraw()}},300)}
-    else if(x==="recheck"){const n=num(($("vaN2")||{}).value);if(n>0){VA.n=String(n);vaDetect(n);vaDraw();if(VA_SQ.has(VA.g))vaDepth()}}
+    else if(x==="recheck"){const n=num(($("vaN2")||{}).value);if(n>0){VA.n=String(n);vaDetect(n);vaDraw()}}
     else if(x==="save")vaSave();
     else if(x==="again"){const v=VA.vid;if(v)v.remove();VA.step="file";VA.reps=[];VA.sig=null;vaDraw()}
     return}
-  const o=t.closest("[data-vaoff]");if(o){const i=+o.dataset.vaoff;VA.off.has(i)?VA.off.delete(i):VA.off.add(i);vaDraw();return}
-  const dp=t.closest("[data-vadp]");if(dp){const r=VA.reps[+dp.dataset.vadp];if(!r||!r.img)return;const im=new Image();im.onload=()=>{vaClose();S.ui.exv="depth";queue("state");show("ex");setTimeout(()=>{DP.img=im;DP.H=r.H;DP.K=r.K;DP.pose=r.pose;DP.auto=r.info;DP.mode="edit";try{const m=Math.min(1,1400/Math.max(im.width,im.height)),w=Math.round(im.width*m),h=Math.round(im.height*m),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data,L=new Uint8ClampedArray(w*h);for(let i=0,j=0;j<L.length;i+=4,j++)L[j]=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000;DP.lum=L;DP.lw=w;DP.lh=h;DP.lm=m}catch(_){}dpDraw();const C=$("dpC");if(C)C.scrollIntoView({block:"center"})},250)};im.src=r.img.toDataURL("image/jpeg",.92);return}});
+  const o=t.closest("[data-vaoff]");if(o){const i=+o.dataset.vaoff;VA.off.has(i)?VA.off.delete(i):VA.off.add(i);vaDraw();return}});
 
 /* ---------- VBT-Auswertung: Übungen vergleichen, Entwicklung über alle Wochen ---------- */
 function vaAll(){const out=[],today=new Date(),cw=S.ui.w||1;
@@ -1768,6 +1798,80 @@ document.addEventListener("click",e=>{const c=e.target.closest("[data-vag]");if(
   a=a.includes(g)?a.filter(x=>x!==g):[...a,g].slice(-6);if(!a.length)a=[g];S.ui.vaG=a;queue("state");renderVBT()});
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="vaR"||t.id==="vaRp"){S.ui[t.id]=t.value;queue("state");vaEvalFill()}});
 
+/* ---------- Wochen- & Blockrückblick (nur Steigerungen) ---------- */
+const RV_L=["sq","bp","dl"];
+function rvDayDone(w,d){const D=plan(w).days[d];if(!D)return false;const st=dayStats(w,d,D);return st.tot>0&&st.done>=st.tot*.6}
+const rvWeekDone=w=>rvDayDone(w,4);
+const rvBlockOf=w=>Math.ceil(w/5);
+function rvSnapGoals(key){S.goalSnap=S.goalSnap||{};if(S.goalSnap[key])return;const V=goalVals();S.goalSnap[key]=Object.fromEntries(V.map(v=>[String(v.g.id),Math.round(v.pc*10)/10]));queue("state")}
+function rvBanner(w){if(!rvWeekDone(w))return"";rvSnapGoals("w"+w);const blk=w%5===0;
+  return`<div class="rvBn"><button class="btn rvB" data-rv="w|${w}">📜 Wochenrückblick einsehen</button>${blk?`<button class="btn rvB rvBk" data-rv="b|${rvBlockOf(w)}">★ Blockrückblick ${rvBlockOf(w)}</button>`:""}</div>`}
+/* Daten sammeln */
+function rvSets(wa,wb){const out=[];for(let w=wa;w<=wb;w++){const P=plan(w);P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=peek(w,d,it.k);if(!e||!e.s)return;e.s.slice(0,it.sets).forEach((q,s)=>{if(q&&(q.w||q.rp||q.ok))out.push({w,d,it,q,s})})}))}return out}
+function rvE1(wa,wb){const m={};for(const x of rvSets(wa,wb)){const it=x.it;if(!(it.t==="top"||it.t==="bo")||!RV_L.includes(it.lift))continue;const v=setE1(x.q,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=(m[it.lift]??-1)))m[it.lift]=v}return m}
+const rvSc=(q,so)=>{const kg=num(q&&q.w),r=num(q&&q.rp);return so?r:isFinite(kg)?kg*(1+(isFinite(r)?r:0)/30):r};
+function rvAcc(wa,wb){const cur={},prev={};const all=rvSets(1,wb);for(const x of all){const it=x.it;if(it.t!=="acc"||!it.ex)continue;const so=secOnly(it),v=rvSc(x.q,so);if(!isFinite(v))continue;const T=x.w>=wa?cur:prev;const o=T[it.ex];if(!o||v>o.v)T[it.ex]={v,q:x.q,so,n:exName(it.ex)}}
+  const r=[];for(const id in cur){const c=cur[id],p=prev[id];if(!p)continue;if(c.v>p.v+1e-6)r.push({n:c.n,c,p,pc:(c.v/p.v-1)*100})}return r.sort((a,b)=>b.pc-a.pc)}
+function rvVbt(wa,wb){const G={};for(const x of rvSets(1,wb)){const it=x.it;const g=vgroup(String(it.k).replace(/Alt$/,""));if(!g)continue;const mv=num(x.q.mv),kg=num(x.q.w);if(!isFinite(mv)||!isFinite(kg))continue;(G[g]=G[g]||[]).push({kg,mv,cur:x.w>=wa})}
+  const r=[];for(const g in G){const P=G[g],A=P.filter(p=>!p.cur),B=P.filter(p=>p.cur),L=vaLin(P);if(!L||A.length<2||B.length<1)continue;const res=Q=>Q.reduce((s,p)=>s+(p.mv-(L.a+L.b*p.kg)),0)/Q.length;const d=res(B)-res(A);if(d>=.02){const ref=Math.round(L.mx/2.5)*2.5;r.push({g,d,ref,now:L.a+L.b*ref+res(B)})}}return r.sort((a,b)=>b.d-a.d)}
+function rvCount(wa,wb){const c={sq:0,bp:0,dl:0};for(const x of rvSets(wa,wb)){const l=x.it.lift;if(c[l]==null)continue;if(x.it.t==="att"?x.q.ok==="1":(x.q.w||x.q.rp))c[l]++}return c}
+function rvGoals(key,prevKey,wa,wb){const V=goalVals(),P=(S.goalSnap||{})[prevKey]||null;
+  return V.sort((a,b)=>gOrd(a.g)-gOrd(b.g)).map(v=>{const id=String(v.g.id),p=P&&isFinite(P[id])?P[id]:NaN;const hit=v.g.hit&&rvInRange(v.g.hit,wa,wb);return{v,d:isFinite(p)?v.pc-p:NaN,hit}})}
+function rvInRange(dt,wa,wb){/* Treffer-Datum grob der Woche zuordnen: seit Beginn des Zeitraums */const days=(wb-wa+1)*7;return pDate(dt)>=addDays(new Date(),-days-2)}
+/* Karte */
+const RV_SLOG_W=["Plan übererfüllt!","Die Woche gehört der Arbeiterklasse","Fünf Einheiten, ein Wille","Stahl wird in der Woche geschmiedet","Genossen, die Scheiben warten","Solidarität mit der Hantel"];
+const RV_SLOG_B=["Fünfjahresplan? Fünfwochenplan!","Der Block ist erfüllt – Ehre den Hebern","Vorwärts zum nächsten Block!","Planziel erreicht, Norm im Blick","Kraft dem Volke"];
+function rvHTML(kind,n){const wk=kind==="w",wa=wk?n:(n-1)*5+1,wb=wk?n:n*5;const prevKey=wk?"w"+(n-1):"w"+(wa-1),key=wk?"w"+n:"w"+wb;rvSnapGoals(key);
+  const e1N=rvE1(wa,wb),e1P=rvE1(1,wa-1),acc=rvAcc(wa,wb),vb=rvVbt(wa,wb),cnt=rvCount(wa,wb),gl=rvGoals(key,prevKey,wa,wb);
+  const sl=wk?RV_SLOG_W[n%RV_SLOG_W.length]:RV_SLOG_B[n%RV_SLOG_B.length];
+  let h=`<div class="rvP ${wk?"rvW":"rvK"}"><img src="img/${wk?"poster_week":"poster_block"}.jpg" alt="" decoding="async"><i class="rvCy" aria-hidden="true">${wk?"НЕДЕЛЯ":"ПЯТИЛЕТКА"}</i><div class="rvT"><small>${wk?"Wochenrückblick":"Blockrückblick"}</small><b>${wk?"Woche "+n:"Block "+n}</b></div><b class="rvS">${esc(sl)}</b></div>`;
+  const sec=(t,b)=>b?`<section class="rvSec"><h4>${t}</h4>${b}</section>`:"";
+  const e1=RV_L.filter(l=>isFinite(e1N[l])&&isFinite(e1P[l])&&e1N[l]>e1P[l]+.01).map(l=>`<li><b>${esc(LN[l])}</b><span>${fmt(r05(e1N[l]))} kg <em>+${fmt(r05(e1N[l]-e1P[l]))} kg</em></span></li>`).join("");
+  h+=sec("e1RM-Steigerung",e1?`<ul>${e1}</ul>`:"");
+  const vbl=(wk?vb.slice(0,2):vb).map(r=>`<li><b>${esc(VNAME[r.g])}</b><span>bei ${fmt(r.ref)} kg ${vaF2(r.now)} m/s <em>+${vaF2(r.d)}</em></span></li>`).join("");
+  h+=sec("Schneller geworden (VBT)",vbl?`<ul>${vbl}</ul><p class="rvM">gleiches Gewicht, schnellere Hantel = mehr Kraft</p>`:"");
+  const f=(q,so)=>so?esc(q.rp)+" s":(q.w?fmt(num(q.w))+" × ":"")+esc(q.rp||"?");
+  const al=(wk?acc.slice(0,4):acc).map(r=>`<li><b>${esc(r.n)}</b><span>${f(r.c.q,r.c.so)} <small>vorher ${f(r.p.q,r.p.so)}</small> <em>+${Math.max(1,Math.round(r.pc))} %</em></span></li>`).join("");
+  h+=sec("Assistenz-Steigerungen",al?`<ul>${al}</ul>${wk&&acc.length>4?`<p class="rvM">+ ${acc.length-4} weitere</p>`:""}`:"");
+  const gls=(wk?gl.filter(x=>x.d>0.05||x.hit):gl).map(x=>{const v=x.v,c=goalCol(v.g);return`<li class="rvG"><div><b>${esc(v.g.n||lnOf(v.g.lift))}</b><span>${x.hit?"<em>✓ erreicht!</em>":`${Math.round(v.pc)} %${x.d>0.05?` <em>+${fmt(Math.round(x.d*10)/10)} %</em>`:""}`}</span></div><i style="--c:${c}"><s style="width:${Math.min(100,v.pc)}%"></s>${x.d>0.05?`<u style="left:${Math.max(0,Math.min(100,v.pc)-x.d)}%;width:${x.d}%"></u>`:""}</i></li>`}).join("");
+  h+=sec("Ziele",gls?`<ul class="rvGl">${gls}</ul>`:"");
+  h+=sec("Sätze Wettkampf-Lifts",`<div class="rvCnt">${RV_L.map(l=>`<div><b>${cnt[l]}</b><small>${esc(LN[l])}</small></div>`).join("")}</div>`);
+  if(!e1&&!vbl&&!al&&!gls)h+=`<p class="rvM" style="padding:0 14px">Diesmal keine neuen Bestwerte – Sätze zählen trotzdem. Weiter nach Plan.</p>`;
+  return h}
+function rvOpen(kind,n){let m=$("rvM");if(!m){m=document.createElement("div");m.id="rvM";m.className="vaM";m.innerHTML=`<div class="vaIn rvIn"><div class="vaHd"><b></b><button class="nb" id="rvX" aria-label="Schließen">✕</button></div><div id="rvBody"></div></div>`;document.body.appendChild(m)}
+  m.querySelector(".vaHd b").textContent=kind==="w"?"Wochenrückblick":"Blockrückblick";$("rvBody").innerHTML=rvHTML(kind,n);m.hidden=false;m.scrollTop=0;document.documentElement.style.overflow="hidden"}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rv]");if(b){const[k,n]=b.dataset.rv.split("|");rvOpen(k,+n);return}
+  if(e.target.id==="rvX"||e.target.id==="rvM"){$("rvM").hidden=true;document.documentElement.style.overflow=""}});
+
+/* ---------- Umfänge als wachsende Figur (Zeitraffer) ---------- */
+const MZF=[["brust","Brust",88],["arm","Oberarm",104],["taille","Taille",142],["huefte","Hüfte",166],["bein","Oberschenkel",206]];
+function mzList(){return(BODY.meas||[]).slice().sort((a,b)=>a.d<b.d?-1:1)}
+function mzFirst(M,k){for(const m of M){const v=num(m[k]);if(isFinite(v))return v}return NaN}
+function mzAt(M,i,k){for(let j=i;j>=0;j--){const v=num(M[j][k]);if(isFinite(v))return v}return NaN}
+function mzSvg(M,i){const f={};for(const[k]of MZF){const v0=mzFirst(M,k),v=M.length?mzAt(M,i,k):NaN;f[k]=isFinite(v0)&&isFinite(v)&&v0>0?Math.max(.82,Math.min(1.35,Math.pow(v/v0,3))):1}
+  const c=100,S=44*f.brust,C=39*f.brust,Wt=27*f.taille,Hp=33*f.huefte,A=10.5*f.arm,T=16.5*f.bein,lx=Math.max(Hp*.5,15);
+  const torso=`M${c-9} 50 L${c-9} 58 Q${c-S+6} 60 ${c-S} 66 Q${c-C-2} 80 ${c-C} 92 Q${c-Wt-4} 118 ${c-Wt} 140 Q${c-Hp-1} 152 ${c-Hp} 166 L${c-Hp+2} 184 L${c+Hp-2} 184 L${c+Hp} 166 Q${c+Hp+1} 152 ${c+Wt} 140 Q${c+Wt+4} 118 ${c+C} 92 Q${c+C+2} 80 ${c+S} 66 Q${c+S-6} 60 ${c+9} 58 L${c+9} 50 Z`;
+  const arm=s=>{const x0=c+s*(S-4),y0=66,ex=c+s*(S+7),ey=134,wx=c+s*(S+10),wy=178;return`M${x0} ${y0-4} Q${x0+s*(A*1.5)} ${y0+18} ${ex+s*(A*.55)} ${ey} Q${wx+s*5} ${wy-20} ${wx+s*4} ${wy} L${wx-s*5} ${wy} Q${wx-s*6} ${wy-22} ${ex-s*(A*.75)} ${ey} Q${x0-s*(A*.9)} ${y0+40} ${x0-s*11} ${y0+16} Z`};
+  const leg=s=>{const x=c+s*lx;return`M${x-s*0} 178 Q${x+s*(T+4)} 186 ${x+s*T} 212 Q${x+s*(T*.7)} 236 ${x+s*10} 252 Q${x+s*11} 280 ${x+s*7} 306 L${x-s*6} 306 Q${x-s*9} 280 ${x-s*8} 252 Q${x-s*(T*.75)} 228 ${x-s*(T*.85)} 200 L${x-s*(T*.6)} 182 Z`};
+  const band=(y,hw,k)=>`<ellipse class="mzB" cx="${c}" cy="${y}" rx="${hw+3}" ry="4.5" data-k="${k}"/>`;
+  const armBand=s=>`<ellipse class="mzB" cx="${c+s*(S+3)}" cy="100" rx="${A+3}" ry="3.6" transform="rotate(${s*-14} ${c+s*(S+3)} 100)"/>`;
+  const legBand=s=>`<ellipse class="mzB" cx="${c+s*lx}" cy="206" rx="${T+3}" ry="3.6"/>`;
+  return`<svg viewBox="0 0 200 320" class="mzSvg" aria-hidden="true"><defs><radialGradient id="mzG" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#f2c14e" stop-opacity=".35"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient><linearGradient id="mzBr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b469"/><stop offset=".45" stop-color="#a8692a"/><stop offset="1" stop-color="#4d2c10"/></linearGradient></defs>
+    <circle cx="100" cy="120" r="120" fill="url(#mzG)"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(j=>`<path d="M100 120 L${100+300*Math.cos(j*Math.PI/6)} ${120+300*Math.sin(j*Math.PI/6)} L${100+300*Math.cos((j+.5)*Math.PI/6)} ${120+300*Math.sin((j+.5)*Math.PI/6)}Z" fill="var(--acc)" opacity=".07"/>`).join("")}
+    <g class="mzBody"><circle cx="100" cy="32" r="15"/><path d="${torso}"/><path d="${arm(-1)}"/><path d="${arm(1)}"/><path d="${leg(-1)}"/><path d="${leg(1)}"/></g>
+    ${band(88,C,"brust")}${band(140,Wt,"taille")}${band(166,Hp,"huefte")}${armBand(-1)}${armBand(1)}${legBand(-1)}${legBand(1)}</svg>`}
+function mzCard(){const M=mzList();if(!M.length)return"";const i=Math.min(M.length-1,MZI??M.length-1),m=M[i];
+  const rows=MZF.map(([k,n])=>{const v=mzAt(M,i,k),v0=mzFirst(M,k);if(!isFinite(v))return"";const d=v-v0,good=d>0;
+    return`<li><span>${n}</span><b>${fmt(v)} cm</b><em class="${Math.abs(d)<.05||k==="taille"?"":good?"mzUp":"mzDn"}">${Math.abs(d)<.05?"±0":(d>0?"+":"−")+fmt(Math.abs(d))}</em></li>`}).join("");
+  return`<div class="card mzCard"><h3>Wachstum</h3><p class="meta">Die Figur wächst mit deinen Umfängen – Veränderung seit ${fDate(pDate(M[0].d))} (übertrieben dargestellt).</p>
+   <div class="mzWrap"><div class="mzFig" id="mzFig">${mzSvg(M,i)}</div><ul class="mzL">${rows}</ul></div>
+   ${M.length>1?`<div class="mzTl"><button class="btn sec" id="mzPlay">▶ Zeitraffer</button><input type="range" id="mzR" min="0" max="${M.length-1}" value="${i}" aria-label="Messung wählen"><span id="mzRd">${fDate(pDate(m.d))}</span></div>`:`<p class="meta">Ab der zweiten Messung siehst du hier, was wächst.</p>`}</div>`}
+let MZI=null,MZT=null;
+function mzSet(i){const M=mzList();MZI=i;const c=document.querySelector(".mzCard");if(!c)return;const tmp=document.createElement("div");tmp.innerHTML=mzCard();const n=tmp.firstElementChild;
+  c.querySelector(".mzFig").innerHTML=n.querySelector(".mzFig").innerHTML;c.querySelector(".mzL").innerHTML=n.querySelector(".mzL").innerHTML;const d=$("mzRd");if(d)d.textContent=fDate(pDate(M[i].d));const r=$("mzR");if(r)r.value=i}
+document.addEventListener("input",e=>{if(e.target.id==="mzR"){clearInterval(MZT);mzSet(+e.target.value)}});
+document.addEventListener("click",e=>{if(e.target.id!=="mzPlay")return;const M=mzList();clearInterval(MZT);let i=0;mzSet(0);MZT=setInterval(()=>{i++;if(i>=M.length){clearInterval(MZT);MZI=null;return}mzSet(i)},700)});
+
 /* ---------- Körpergewicht ---------- */
 let BODY={log:[],meas:[],goal:{}};
 const CLS={m:[59,66,74,83,93,105,120],w:[47,52,57,63,69,76,84]};
@@ -1799,7 +1903,7 @@ function bwWeekCard(L){const Wk=bwWeeks(L);if(!Wk.length)return"";const{lo,hi}=b
   h+=`<p class="meta">Wasser, Salz und Kohlenhydrate lassen das Tagesgewicht stark schwanken, deshalb zählt der Wochenschnitt. Die kcal-Angabe ist eine grobe Richtung (1 kg ≈ 7.700 kcal) – lieber in kleinen Schritten anpassen und eine Woche beobachten.</p></div>`;
   return h}
 document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.bwk===undefined)return;const v=num(t.value);BODY.wk=BODY.wk||{};if(isFinite(v)&&v>=0)BODY.wk[t.dataset.bwk]=v/1000;else delete BODY.wk[t.dataset.bwk];queue("body");renderBW()});
-function renderBW(){const L=bwSorted(),last=L[L.length-1],sex=BODY.sex||DEFSEX,g=BODY.goal||{};
+function renderBW(){MZI=null;clearInterval(MZT);const L=bwSorted(),last=L[L.length-1],sex=BODY.sex||DEFSEX,g=BODY.goal||{};
   const a7=last?bwAvg(L,last.d,7):NaN,a7p=last?bwAvg(L,fISO(addDays(pDate(last.d),-7)),7):NaN,dW=a7-a7p;
   let h=`<div class="card bwtop"><div class="bwnow"><small>Ø 7 Tage</small><b>${isFinite(a7)?fmt(a7):"–"}<span> kg</span></b>${isFinite(dW)?`<em class="${dW>0?"up":"dn"}">${dW>0?"▲":"▼"} ${fmt(Math.abs(dW))} kg / Woche</em>`:""}</div>
    <div class="bwin"><input type="date" id="bwD" value="${today()}" aria-label="Datum"><input id="bwK" inputmode="decimal" placeholder="kg" aria-label="Gewicht in kg" value="${esc((L.find(x=>x.d===today())||{}).kg??"")}"><button class="btn" id="bwAdd">Eintragen</button></div></div>`;
@@ -1811,7 +1915,7 @@ function renderBW(){const L=bwSorted(),last=L[L.length-1],sex=BODY.sex||DEFSEX,g
   let gl="";if(isFinite(num(g.kg))&&isFinite(a7)){const diff=num(g.kg)-a7,gd=pDate(g.date);let r="";if(gd){const wk=(gd-new Date())/6048e5;if(wk>0)r=` · nötig: ${diff>0?"+":"−"}${fmt(Math.abs(diff/wk))} kg pro Woche bis ${fDate(gd)}`}const st0=num((L[0]||{}).kg),tot=st0-num(g.kg),pcg=Math.abs(tot)>.05?Math.max(0,Math.min(100,(st0-a7)/tot*100)):(Math.abs(diff)<.3?100:0);gl=`<div class="gb" style="--lc:var(--acc);margin:8px 0"><div class="gbh"><b>Weg zum Ziel</b><span class="gpc">${Math.round(pcg)} %</span></div><div class="gtr"><i style="width:${pcg.toFixed(1)}%"></i></div><div class="gbf"><small>seit dem ersten Eintrag (${fmt(st0)} kg)</small></div></div><p><b>${Math.abs(diff)<.3?"Ziel erreicht ✓":(diff>0?"+":"−")+fmt(Math.abs(diff))+" kg bis zum Ziel"}</b>${r}</p>`}
   h+=`<div class="card"><h3>Ziel</h3><div class="fld"><label for="bgK">Zielgewicht (kg)</label><input id="bgK" inputmode="decimal" data-bg="kg" value="${esc(g.kg??"")}"></div><div class="fld"><label for="bgD">bis</label><input id="bgD" type="date" data-bg="date" value="${esc(g.date??"")}"></div><div class="fld"><label for="bgS">Klassen</label><select id="bgS" data-bg="sex"><option value="m"${sex==="m"?" selected":""}>Männer (IPF)</option><option value="w"${sex==="w"?" selected":""}>Frauen (IPF)</option></select></div>${gl}</div>`;
   const M=(BODY.meas||[]).slice().sort((a,b)=>a.d<b.d?-1:1),lm=M[M.length-1],pm=M[M.length-2],F=[["taille","Taille"],["huefte","Hüfte"],["brust","Brust"],["arm","Oberarm"],["bein","Oberschenkel"]];
-  h+=kcalCard(a7,dW)+wcBox(a7,dW,sex);
+  h+=kcalCard(a7,dW)+wcBox(a7,dW,sex)+mzCard();
   h+=`<details class="card mez"><summary><h3>Umfänge</h3><small>${lm?"zuletzt "+fDate(pDate(lm.d)):"noch nichts eingetragen"}</small></summary>
    ${lm?`<div class="mgrid">${F.map(([k,n])=>{const v=num(lm[k]),p=pm?num(pm[k]):NaN;return isFinite(v)?`<div><small>${n}</small><b>${fmt(v)} cm</b>${isFinite(p)?`<em>${v-p>=0?"+":"−"}${fmt(Math.abs(v-p))}</em>`:""}</div>`:""}).join("")}</div>`:""}
    <div class="mgrid in">${F.map(([k,n])=>`<label><small>${n} (cm)</small><input inputmode="decimal" data-mz="${k}"></label>`).join("")}</div><button class="btn sec" id="mzAdd">Umfänge speichern (heute)</button></details>`;
@@ -2290,7 +2394,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-022444";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261209-093248";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

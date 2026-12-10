@@ -58,7 +58,7 @@ function plan(w){
   A("cableCrunch","Core / Abs (z. B. Kabel-Crunches)",3,"8–10","8","Rippen Richtung Becken einrollen, nicht aus der Hüfte ziehen."),
   A("antiRot","Anti-Rotation Plank/Holds",2,"10/Seite","8","Hüfte bleibt parallel zum Boden.",[],{prog:null})]}
  ];
- LIFT.dl.n=isSv()?"Kreuzheben":"Kreuzheben (Sumo)";BLOCK[1].d=isSv()?"Pause-Squats, Leg Drive, saubere Technik.":"Pause-Squats, Leg Drive, neue Sleeves.";PAIN=isSv()?PAIN_SV:PAIN_N;
+ LIFT.dl.n="Kreuzheben (Competition)";BLOCK[1].d=isSv()?"Pause-Squats, Leg Drive, saubere Technik.":"Pause-Squats, Leg Drive, neue Sleeves.";PAIN=isSv()?PAIN_SV:PAIN_N;
  const days=isIn()?inDays(w,PREP):isSv()?svDays(w,PREP):[
  {n:"Schweres Beugen",sh:"Beugen",s:"Tag 1",items:[
   ...PREP(0),

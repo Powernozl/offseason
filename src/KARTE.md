@@ -17,7 +17,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `070_uebungspool.js` | 9 KB (~2k Tokens) | Übungspool (nach Bewegungen) |
 | `080_aufwaermen-prehab.js` | 6 KB (~1k Tokens) | Aufwärmen & Prehab |
 | `090_plan.js` | 13 KB (~3k Tokens) | Plan |
-| `092_hauptuebungen-varianten.js` | 18 KB (~5k Tokens) | Hauptübungen: Varianten-Bibliothek (Pascal: RNG4, RNG klassisch, RnG Hypertrophie, 3-Tage) + Empfehlungen |
+| `092_hauptuebungen-varianten.js` | 19 KB (~5k Tokens) | Hauptübungen: Varianten-Bibliothek (Pascal: RNG4, RNG klassisch, RnG Hypertrophie, 3-Tage) + Empfehlungen |
 | `100_belastung-anpassen-sofort-fuer.js` | 4 KB (~1k Tokens) | Belastung anpassen: sofort für den Rest des Blocks |
 | `110_cue-des-tages.js` | 4 KB (~1k Tokens) | Cue des Tages |
 | `120_zustand.js` | 0 KB (~0k Tokens) | Zustand |
@@ -122,9 +122,9 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `200_render-vbt.js`: `QW`, `renderVBT`
 - `210_render-block-check.js`: `QS`, `renderCheck`
 - `220_render-einstellungen.js`: `renderSet`
-- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `RGIDX`, `rgIdx`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
+- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
-- `252_render-hauptuebungen.js`: `mainHTML`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
+- `252_render-hauptuebungen.js`: `mainHTML`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`

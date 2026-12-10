@@ -610,7 +610,7 @@ const num=v=>{if(v===undefined||v===null||v==="")return NaN;return parseFloat(St
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=x=>isFinite(x)?(Math.round(x*10)/10).toLocaleString("de-DE"):"–";
 
-const LIFT={sq:{n:"Kniebeuge",c:"var(--sq)"},bp:{n:"Bankdrücken",c:"var(--bp)"},dl:{n:"Kreuzheben (Sumo)",c:"var(--dl)"}};
+const LIFT={sq:{n:"Kniebeuge",c:"var(--sq)"},bp:{n:"Bankdrücken",c:"var(--bp)"},dl:{n:"Kreuzheben (Competition)",c:"var(--dl)"}};
 const BLOCK={
  1:{n:"Block 1 · Technik & Basis",d:"Pause-Squats, Leg Drive, neue Sleeves.",top:[4,3,2,1.5],bo:[3.5,3,2.5,2],va:[4,3,2,2],boReps:5,sqBo:3,bpBo:3},
  2:{n:"Block 2 · Muskelaufbau",d:"Mehr Wdh, mehr Beuge-Volumen.",top:[4,3,2,1],bo:[3.5,3,2.5,2],va:[4,3,2,2],boReps:6,sqBo:4,bpBo:3},
@@ -834,7 +834,7 @@ function plan(w){
   A("cableCrunch","Core / Abs (z. B. Kabel-Crunches)",3,"8–10","8","Rippen Richtung Becken einrollen, nicht aus der Hüfte ziehen."),
   A("antiRot","Anti-Rotation Plank/Holds",2,"10/Seite","8","Hüfte bleibt parallel zum Boden.",[],{prog:null})]}
  ];
- LIFT.dl.n=isSv()?"Kreuzheben":"Kreuzheben (Sumo)";BLOCK[1].d=isSv()?"Pause-Squats, Leg Drive, saubere Technik.":"Pause-Squats, Leg Drive, neue Sleeves.";PAIN=isSv()?PAIN_SV:PAIN_N;
+ LIFT.dl.n="Kreuzheben (Competition)";BLOCK[1].d=isSv()?"Pause-Squats, Leg Drive, saubere Technik.":"Pause-Squats, Leg Drive, neue Sleeves.";PAIN=isSv()?PAIN_SV:PAIN_N;
  const days=isIn()?inDays(w,PREP):isSv()?svDays(w,PREP):[
  {n:"Schweres Beugen",sh:"Beugen",s:"Tag 1",items:[
   ...PREP(0),
@@ -984,17 +984,17 @@ const MLV={
   rec:["Nur als Indikator: steigt der mittlere Griff, wächst die Grundkraft.","Im Wettkampf bleibt der breite Griff."]},
  /* ---- Kreuzheben ---- */
  dlP:{n:"Pause-Kreuzheben (2 s Pause)",lift:"dl",f:.9,slot:"tech",src:["r4i","rk"],p:"RNG4 In (2ct Paused Deadlift): 3 × 3 @ RIR 4 → 1 (81–89 %), später 2 × 5. Klassisch: 1–3 Wdh @ RIR ~2,5 (82–95 %).",cue:"Pause immer an derselben Stelle, dann sofort weiter in den Lockout.",
-  rec:["Pause knapp unter dem Knie – trainiert die Position für deinen schwachen Lockout.","Langfristig mit am stärksten gewachsen (Analyse deiner Pläne)."]},
+  rec:["Pause knapp unter dem Knie – trainiert die Position für den Lockout (bei Noah die Schwachstelle).","Langfristig mit am stärksten gewachsen (Analyse deiner Pläne)."]},
  toKnee:{n:"Kreuzheben bis zum Knie",lift:"dl",f:.9,slot:"tech",src:["r4o"],p:"RNG4 Off (Deadlift to the Knees): 2 × 5 @ RIR 4 → 2 (76–82 % vom Varianten-1RM).",cue:"Stabile Startposition finden! Druck mittig im Fuß (Pascal).",
   rec:["Nur der erste Teil der Bewegung – lernt eine saubere Startposition ohne viel Ermüdung."]},
  deficit:{n:"Defizit-Kreuzheben",lift:"dl",f:.88,slot:"tech",src:["rl"],p:"Aus Pascals Variantenliste (Deficit Deadlifts) – Standard Technik-Slot: 2 × 5 @ RIR 4 → 2.",cue:"Auf einer 2–5 cm Platte stehen, Startposition wie im Wettkampf.",
-  rec:["Längerer Weg: mehr Kraft vom Boden.","Beim Sumo nur ein kleines Defizit."]},
+  rec:["Längerer Weg: mehr Kraft vom Boden.","Beim Sumo nur ein kleines Defizit, beim Conventional gern 3–5 cm."]},
  dlTempo:{n:"Tempo-Kreuzheben (4 s ablassen)",lift:"dl",f:.8,slot:"tech",src:["rl"],p:"Aus Pascals Variantenliste (Tempo 0:0:4) – Standard Technik-Slot.",cue:"Normal hoch, 4 s kontrolliert ablassen, Stange bleibt nah.",
   rec:["Kontrolle über die Position – kaum Belastung für den Rücken durch schwere Gewichte."]},
  blockP:{n:"Block Pulls (über dem Knie)",lift:"dl",f:1.05,slot:"tech",sets:[3,3,2],reps:[3,3,2],src:["rl"],p:"Aus Pascals Variantenliste (Block Pulls), keine feste Vorgabe.",cue:"Stange liegt knapp unter dem Knie auf, Hüfte fest nach vorn.",
-  rec:["Lockout überladen – genau deine Schwachstelle beim Sumo.","Blockhöhe knapp unter deinem Sticking Point."]},
+  rec:["Lockout überladen – gut, wenn der Lockout die Schwachstelle ist (bei Noahs Sumo).","Blockhöhe knapp unter deinem Sticking Point."]},
  conv:{n:"Kreuzheben Conventional",lift:"dl",f:.85,slot:"vol",sets:[3,3,3],reps:[5,5,4],src:["rh"],p:"RnG Hypertrophie (Deadlift Konv-Stil) als Volumen neben dem Wettkampf-Lift.",cue:"Stabile Startposition finden! Druck mittig im Fuß, Hüfte nicht zu früh hoch.",
-  rec:["Bei dir brachte mehr leichtes Volumen beim Heben mehr Fortschritt – Conventional liefert das, ohne den Sumo-Lift zu ermüden."]},
+  rec:["Für Sumo-Heber (Noah): mehr leichtes Volumen brachte mehr Fortschritt – Conventional liefert das, ohne den Sumo-Wettkampflift zu ermüden.","Für Conventional-Heber ist das der Wettkampflift – dann lieber eine Pause- oder Defizit-Variante wählen."]},
  convP:{n:"Pause-Kreuzheben Conventional",lift:"dl",f:.82,slot:"vol",sets:[1,1,1],reps:[5,5,5],src:["rh"],p:"RnG Hypertrophie: 1 × 5 @ RIR ~1,75 (77–83 %); auch als Cluster: kurze Pause, 10–15 s zwischen den Wdh.",cue:"Kurze Pause knapp über dem Boden, Rücken bleibt fest.",
   rec:["Position und Rückenspannung, ohne ganz schwer zu werden."]},
  sldlV:{n:"Stiff Legged Deadlift",lift:"dl",f:.7,slot:"vol",sets:[2,2,2],reps:[8,8,8],src:["r4i","rk"],p:"RNG4 In (Volumen-Slot Kreuzheben): 2 × 8, RIR ~2.",cue:"Fester Torso, Fokus auf Glutes! (Pascal)",
@@ -1004,7 +1004,7 @@ const MLV={
 const MLREC={
  sq:{n:"Wettkampf-Kniebeuge",rec:["Weniger ist mehr: beste Blöcke mit etwa 6–9 Sätzen pro Woche (Wettkampf + Varianten), der Großteil der Wdh bei 75–80 %.","Technik hat Priorität: Tiefe genau auf Wettkampfhöhe (Tiefe-Messer) – zu tief kostet Kilos.","Highbar- und Tempo-Pause-Kniebeuge waren bei dir die stärksten Begleiter.","Knie zwickt bei sehr hoher Intensität → schwere Singles lieber bei RPE 8 deckeln."],more:"Ausführliche Analyse zur Kniebeuge folgt."},
  bp:{n:"Wettkampf-Bankdrücken",rec:["Prep 2026: Wettkampf-e1RM ab Woche 4 bei 165 festgefahren, Singles meist schwerer als geplant, Blöcke endeten bei RIR ≤1,5.","Offseason: Single bei RPE 8 deckeln.","10 harte Sätze pro Woche sind die Untergrenze, +1–2 (z. B. 4 × 5 Backoffs) sind möglich.","Breiter Griff bleibt; mittlerer Griff nur als Indikator.","Hauptfaktor ist Muskelmasse – die großen Sprünge kamen nach Hypertrophie-Phasen.","Bulldog-Griff und Schulter per Video prüfen; Cue: „Brust trifft Stange auf halbem Weg“."]},
- dl:{n:"Wettkampf-Kreuzheben (Sumo)",rec:["Mehr Sätze und Wdh brachten mehr – vor allem unter 75 % und mit Abstand zum Versagen (Ø RIR um 2,5).","Schwere Wdh ab 85 % machten kaum einen Unterschied.","Schwachstelle Lockout: Pause unter dem Knie oder Block Pulls; Hüftposition statt reiner Kraft (Dan Green)."],more:"Ausführliche Analyse zum Kreuzheben folgt."}
+ dl:{n:"Kreuzheben (Competition)",rec:["Mehr Sätze und Wdh brachten mehr – vor allem unter 75 % und mit Abstand zum Versagen (Ø RIR um 2,5).","Schwere Wdh ab 85 % machten kaum einen Unterschied.","Noah (Sumo) – Schwachstelle Lockout: Pause unter dem Knie oder Block Pulls; Hüftposition statt reiner Kraft (Dan Green)."],more:"Ausführliche Analyse zum Kreuzheben folgt."}
 };
 function mlvCur(w,d,k0){const L=((S.mlv||{})[curPlan()]||{})[d+"-"+k0]||[];let v=null;for(const e of L)if(e.w<=w)v=e.v;return v}
 function mlvSet(d,k0,v){const P=curPlan(),w=S.ui.w;S.mlv=S.mlv||{};S.mlv[P]=S.mlv[P]||{};const K=d+"-"+k0,L=(S.mlv[P][K]||[]).filter(e=>e.w<w);L.push({w,v:v||""});S.mlv[P][K]=L;queue("state")}

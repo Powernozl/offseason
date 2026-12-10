@@ -8,7 +8,7 @@ const num=v=>{if(v===undefined||v===null||v==="")return NaN;return parseFloat(St
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=x=>isFinite(x)?(Math.round(x*10)/10).toLocaleString("de-DE"):"–";
 
-const LIFT={sq:{n:"Kniebeuge",c:"var(--sq)"},bp:{n:"Bankdrücken",c:"var(--bp)"},dl:{n:"Kreuzheben (Sumo)",c:"var(--dl)"}};
+const LIFT={sq:{n:"Kniebeuge",c:"var(--sq)"},bp:{n:"Bankdrücken",c:"var(--bp)"},dl:{n:"Kreuzheben (Competition)",c:"var(--dl)"}};
 const BLOCK={
  1:{n:"Block 1 · Technik & Basis",d:"Pause-Squats, Leg Drive, neue Sleeves.",top:[4,3,2,1.5],bo:[3.5,3,2.5,2],va:[4,3,2,2],boReps:5,sqBo:3,bpBo:3},
  2:{n:"Block 2 · Muskelaufbau",d:"Mehr Wdh, mehr Beuge-Volumen.",top:[4,3,2,1],bo:[3.5,3,2.5,2],va:[4,3,2,2],boReps:6,sqBo:4,bpBo:3},

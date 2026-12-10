@@ -1139,9 +1139,9 @@ function badgeMv(it,w,d,s,st){const mv=num(st.mv);if(!isFinite(mv))return"";let 
     h+=`<span class="vd ${c}">W${pv.w}: ${pc>=0?"+":"−"}${fmt(Math.abs(pc))} %${!same&&isFinite(dk)?` <small>(${dk>0?"+":"−"}${fmt(Math.abs(dk))} kg)</small>`:""}</span>`}
   if(s>0&&(it.t==="bo"||it.t==="var")){const e0=peek(w,d,it.k),m0=e0&&e0.s&&e0.s[0]?num(e0.s[0].mv):NaN;if(isFinite(m0)&&m0>0){const vl=(1-mv/m0)*100;if(vl>=5)h+=`<span class="vd ${vl>=20?"slow":"eq"}">Ermüdung −${fmt(vl)} % ggü. Satz 1${vl>=20?" · letzter Satz?":""}</span>`}}
   return h}
-/* Tagesform: letzter Aufwärmsatz bei 75 % des Block-1RM (nur Messungen mit gleichem %) */
-function wuHist(w,d,lift){const out=[];for(let x=1;x<=15;x++)plan(x).days.forEach((dd,y)=>{if(x*10+y>=w*10+d)return;dd.items.forEach(it=>{if(it.t==="top"&&it.lift===lift){const e=peek(x,y,it.k);if(e&&isFinite(num(e.wu))&&(e.wp||70)===TFP)out.push({w:x,mv:num(e.wu)})}})});return out}
-function readiness(w,d,it){const e=peek(w,d,it.k),mv=e?num(e.wu):NaN,H=wuHist(w,d,it.lift).slice(-6);if(!isFinite(mv)||H.length<3)return{mv,n:H.length,shift:0};
+/* Tagesform: letzter Aufwärmsatz bei 75 % des Block-1RM bzw. 90 % des ersten Satzes, wenn die Backoffs zuerst kommen (nur Messungen derselben Art werden verglichen) */
+function wuHist(w,d,lift,wp=TFP){const out=[];for(let x=1;x<=15;x++)plan(x).days.forEach((dd,y)=>{if(x*10+y>=w*10+d)return;dd.items.forEach(it=>{if(it.t==="top"&&it.lift===lift){const e=peek(x,y,it.k);if(e&&isFinite(num(e.wu))&&(e.wp||70)===wp)out.push({w:x,mv:num(e.wu)})}})});return out}
+function readiness(w,d,it,wp=TFP){const e=peek(w,d,it.k),mv=e?num(e.wu):NaN,H=wuHist(w,d,it.lift,wp).slice(-6);if(!isFinite(mv)||H.length<3)return{mv,n:H.length,shift:0};
   const avg=H.reduce((a,c)=>a+c.mv,0)/H.length,pc=(mv/avg-1)*100;const shift=pc>=5?2.5:pc<=-10?-5:pc<=-5?-2.5:0;return{mv,n:H.length,pc,shift}}
 function plates(t){const bar=num(S.set.bar)||20;let side=(t-bar)/2;if(!(side>0))return"";const P=[25,20,15,10,5,2.5,1.25],o=[];for(const q of P)while(side>=q-1e-6){o.push(q);side-=q}return o.map(q=>String(q).replace(".",",")).join(" · ")+(side>.01?" (+"+fmt(side*2)+" kg Rest)":"")}
 function brakeBadge(it,w,d,s,st){if(curPlan()!=="off5t"||it.lift!=="bp"||!(it.t==="bo"||it.t==="var")||s>=it.sets-1||!st)return"";const rp=num(st.rpe),kg=num(st.w);if(!isFinite(rp)||!isFinite(kg)||strk(it,st))return"";const tg=rpe(it.rir);if(rp-tg<.5)return"";const v=setE1(st,it.reps,it.rir,it.k);if(!isFinite(v))return"";const nx=r25(v*pct(it.reps+it.rir));return nx<kg?`<span class="vd slow">RIR-Bremse: @${fmt(rp)} statt @${fmt(tg)} → nächste Sätze ~${fmt(nx)} kg</span>`:""}
@@ -1224,8 +1224,8 @@ function renderPlan(){PIN_SEEN=new Set();
     else{const lv=lastVarE1(w,d,it);base=isFinite(lv)?lv:orm(P.b,it.lift)*it.f;baseTxt=isFinite(lv)?`aus deinem letzten e1RM dieser Übung: ${fmt(lv)} kg`:`Startschätzung ${Math.round(it.f*100)} % vom Wettkampf-1RM`}
     let target=base*pct(it.reps+it.rir);let wuH="";
     const TFI=TPo?(it.t==="bo"&&!todaysBo["_"+it.lift]?P.days[d].items.find(x=>x.t==="top"&&x.lift===it.lift):null):(it.t==="top"?it:null);
-    if(TFI&&!P.deload&&S.set.tf!==false){todaysBo["_"+it.lift]=1;const rk=r25(TFP/100*orm(P.b,it.lift)),R0=readiness(w,d,TFI);if(R0.shift)target+=R0.shift;
-      wuH=`<div class="wu"><span>Tagesform-Check: letzter Aufwärmsatz <b>${isFinite(rk)?fmt(rk)+" kg":TFP+" %"}</b>${isFinite(rk)?" ("+TFP+" % 1RM)":""} × 1 · m/s</span><button class="lnk tfx" data-tfoff="1" aria-label="Tagesform-Check ausblenden">✕ ausblenden</button><input inputmode="decimal" data-wu="${TFI.k}" value="${esc((peek(w,d,TFI.k)||{}).wu??"")}" placeholder="m/s" aria-label="Tagesform m/s">${isFinite(R0.mv)?(R0.n<3?`<small>noch ${3-R0.n} Messung${3-R0.n>1?"en":""} bis zur Auswertung</small>`:`<small class="${R0.pc>=5?"tf-up":R0.pc<=-5?"tf-dn":""}">${R0.pc>=0?"+":"−"}${fmt(Math.abs(R0.pc))} % ggü. deinem Schnitt${R0.shift?` → Spanne ${R0.shift>0?"+":"−"}${fmt(Math.abs(R0.shift))} kg`:" → Spanne bleibt"}</small>`):""}</div>`}
+    if(TFI&&!P.deload&&S.set.tf!==false){todaysBo["_"+it.lift]=1;const bf=TPo&&it.t==="bo",wp=bf?"b"+TFB:TFP,rk=bf?r25(TFB/100*target):r25(TFP/100*orm(P.b,it.lift)),R0=readiness(w,d,TFI,wp);if(R0.shift)target+=R0.shift;
+      wuH=`<div class="wu"><span>Tagesform-Check: letzter Aufwärmsatz <b>${isFinite(rk)?fmt(rk)+" kg":TFP+" %"}</b>${isFinite(rk)?(bf?" ("+TFB+" % vom 1. Satz)":" ("+TFP+" % 1RM)"):""} × 1 · m/s</span><button class="lnk tfx" data-tfoff="1" aria-label="Tagesform-Check ausblenden">✕ ausblenden</button><input inputmode="decimal" data-wu="${TFI.k}" data-wp="${wp}" value="${esc((peek(w,d,TFI.k)||{}).wu??"")}" placeholder="m/s" aria-label="Tagesform m/s">${isFinite(R0.mv)?(R0.n<3?`<small>noch ${3-R0.n} Messung${3-R0.n>1?"en":""} bis zur Auswertung</small>`:`<small class="${R0.pc>=5?"tf-up":R0.pc<=-5?"tf-dn":""}">${R0.pc>=0?"+":"−"}${fmt(Math.abs(R0.pc))} % ggü. deinem Schnitt${R0.shift?` → Spanne ${R0.shift>0?"+":"−"}${fmt(Math.abs(R0.shift))} kg`:" → Spanne bleibt"}</small>`):""}</div>`}
     const g=vgroup(it.k.replace(/Alt$/,""));
     let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span>m/s</span><span style="text-align:right">e1RM</span><span></span></div>`;
     let best=NaN;
@@ -1522,7 +1522,7 @@ function renderKnow(){const kv=S.ui.knv||"rg",sub=`<div class="exTabs knTabs"><b
   const G=SRCG.map(([n,d,ks])=>[n,d,ks.filter(k=>SRC[k]&&!((NOME||isSv())&&k==="me"))]);G.forEach(g=>g[2].forEach(k=>used.add(k)));
   const rest=Object.keys(SRC).filter(k=>!used.has(k)&&!((NOME||isSv())&&k==="me"));if(rest.length)G.splice(G.length-1,0,["Weitere","Einzelne Cues und Hinweise in den Übungen",rest]);
   for(const[n,d,ks]of G){if(!ks.length)continue;h+=`<details class="card srcg"><summary><h3>${esc(n)}</h3><small>${ks.length}</small></summary>${d?`<p class="meta">Wofür: ${esc(d)}</p>`:""}<ol>${ks.map(k=>`<li>${L(k)}</li>`).join("")}</ol></details>`}
-  $("v-know").innerHTML=sub+h+`<h2>Rechnung</h2><p class="meta">Spanne = Ziel ±2,5 kg. Ziel = 1RM × % aus der RPE-Tabelle (Wdh + (10 − RPE)). e1RM = Gewicht ÷ % mit deiner Ist-RPE. Backoffs rechnen mit dem e1RM des heutigen Top-Singles. Tagesform-Check: letzter Aufwärmsatz bei ${TFP} % des Block-1RM, verglichen mit deinem Schnitt der letzten 6 Messungen.</p>`;
+  $("v-know").innerHTML=sub+h+`<h2>Rechnung</h2><p class="meta">Spanne = Ziel ±2,5 kg. Ziel = 1RM × % aus der RPE-Tabelle (Wdh + (10 − RPE)). e1RM = Gewicht ÷ % mit deiner Ist-RPE. Backoffs rechnen mit dem e1RM des heutigen Top-Singles. Tagesform-Check: letzter Aufwärmsatz bei ${TFP} % des Block-1RM – an Tagen, an denen die Backoffs vor dem Top-Single kommen, bei ${TFB} % des ersten Satzes – verglichen mit deinem Schnitt der letzten 6 Messungen.</p>`;
 }
 
 /* ---------- Render: Übungen (Prehab & Pool) ---------- */
@@ -2968,7 +2968,7 @@ const GRP={vpull:"pull",hpull:"pull",rear:"pull",rc:"pull",vpush:"sh",latd:"sh",
 const GRPN={pull:"Zug",sh:"Schulter",push:"Drücken",arm:"Arme",legs:"Beine",core:"Core",pre:"Prehab"};
 function grpOf(it){const t=tagOf(it);if(t==="pre")return"pre";if(t==="core")return"core";const c=(POOL[it.ex]||POOL[it.ex0]||{}).cat;return GRP[c]||"push"}
 /* ---------- Tagesform, Block-Check-Hinweis, Quellen ---------- */
-const TFP=75;
+const TFP=75,TFB=90;/* TFB: Testplan mit Backoffs zuerst – letzter Aufwärmsatz in % des ersten Arbeitssatzes */
 const TAGS=["LIGHTWEIGHT BABY!","THE PUMP!","YEAH BUDDY!","KILL ME","LOCK IT OUT!"];
 
 function dueBlock(){for(const b of [1,2]){const w=b*5,P=plan(w),last=P.days.length-1;const fb=S.fb&&S.fb[b],ok=fb&&fb.q&&fb.q.filter(Boolean).length===4;if(ok)continue;
@@ -3611,7 +3611,7 @@ day.addEventListener("click",e=>{const b=e.target.closest("[data-cp]");if(!b)ret
   const pv=prevAcc(w,d,it),ps=pv&&pv.s[s];if(!ps)return;const E=ex(w,d,k);E.s[s]=E.s[s]||{};
   if(ps.w)E.s[s].w=ps.w;if(ps.rpe)E.s[s].rpe=ps.rpe;queue("w"+w);
   const row=b.closest("[data-row]");for(const f of ["w","rpe"]){const i=row.querySelector(`input[data-f="${f}"]`);if(i)i.value=E.s[s][f]||""}liveCalc(row.querySelector("input"))});
-day.addEventListener("change",e=>{const t=e.target;if(t.dataset.wu===undefined)return;const E=ex(S.ui.w,S.ui.d,t.dataset.wu);const v=num(t.value);if(isFinite(v)){E.wu=v;E.wp=TFP}else{delete E.wu;delete E.wp}queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
+day.addEventListener("change",e=>{const t=e.target;if(t.dataset.wu===undefined)return;const E=ex(S.ui.w,S.ui.d,t.dataset.wu);const v=num(t.value);if(isFinite(v)){E.wu=v;E.wp=t.dataset.wp&&t.dataset.wp[0]==="b"?t.dataset.wp:TFP}else{delete E.wu;delete E.wp}queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
 const TSTART=new Set();let TT=null,TEND=0,TTOT=0;
 const isCab=it=>/Facepull|Außenrotation|Kabel|Pallof|Seitheben/i.test(String(it.n||""));
 const cabKey=it=>String(it.n||"").replace(/\s+/g," ").trim();
@@ -3649,7 +3649,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-094634";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-110343";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

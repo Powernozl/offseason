@@ -219,6 +219,19 @@ body.mdOn{overflow:hidden}
 .mlt s{display:block;height:4px;border-radius:2px;background:var(--soft);margin-top:6px;overflow:hidden;text-decoration:none}.mlt s u{display:block;height:100%;background:var(--mut);text-decoration:none}.mlt em{display:block;font-style:normal;font-size:11.5px;color:var(--acc);margin-top:3px}
 .mlt.ok{border-color:color-mix(in srgb,#e2b822 60%,transparent);background:linear-gradient(150deg,color-mix(in srgb,#e2b822 18%,var(--bg)),var(--bg) 70%)}
 .mlt.ok i{background:radial-gradient(circle at 35% 30%,#ffe08a,#c99a1c 70%);color:#3a2800;border:0;box-shadow:0 0 0 2px color-mix(in srgb,#e2b822 35%,transparent),0 3px 10px rgba(0,0,0,.35)}
+.rkHd{margin:14px 0 6px}.rkHd b{display:block;font:400 24px/1.05 var(--cond);text-transform:uppercase}.rkHd span{font-size:13px;color:var(--mut)}
+.rkNum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.rkNum>div{background:var(--soft);border-radius:10px;padding:8px 10px;min-width:0}.rkNum small{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.rkNum b{display:block;font-family:var(--cond);font-weight:400;line-height:1.05;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkNum span{font-size:12.5px;color:var(--mut)}
+.rkbar2{margin:14px 0 2px}.rkTr{position:relative;height:22px;border-radius:4px;background:var(--soft);overflow:hidden}.rkTr i{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}.rkTr em{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--fg);border-radius:2px}.rkTr s{position:absolute;top:0;bottom:0;border-left:1.5px dashed color-mix(in srgb,var(--fg) 60%,transparent)}
+.rkLb{position:relative;height:16px}.rkLb small{position:absolute;top:2px;transform:translateX(-50%);font-size:10.5px;color:var(--mut);white-space:nowrap}.rkLb small:last-child{transform:translateX(-100%)}
+.mlsG{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.mlsG>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none}.mlsG>summary::-webkit-details-marker{display:none}.mlsG>summary span{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11.5px}.mlsG>summary span::before{content:"▸ ";color:var(--mut)}.mlsG[open]>summary span::before{content:"▾ "}.mlsG>summary em{font-style:normal;font-weight:700;color:var(--acc);font-size:13px}
+.mlsL{list-style:none;margin:6px 0 0;padding:0;position:relative}.mlsL::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.mlsL li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
+.mlsL li>i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;background:var(--bg);color:var(--mut);border:1.5px dashed var(--line);position:relative;z-index:1}
+.mlsL li.ok>i{background:radial-gradient(circle at 35% 30%,#ffe08a,#c99a1c 70%);color:#3a2800;border:0;box-shadow:0 0 0 2px color-mix(in srgb,#e2b822 35%,transparent)}
+.mlsL li div{min-width:0}.mlsL li b{display:block;font-size:14px;line-height:1.2;overflow-wrap:anywhere}.mlsL li span{display:block;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.mlsL li s{display:block;height:4px;border-radius:2px;background:var(--bg);margin-top:5px;overflow:hidden;text-decoration:none}.mlsL li s u{display:block;height:100%;background:var(--mut)}
+.mlsL li>em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc);text-align:right;white-space:nowrap}.mlsL li.ok>em{color:#c99a1c}
+.wsiNx{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wsiNx b,.wsiNx em{overflow-wrap:anywhere}
 .musH{display:flex;justify-content:space-between;align-items:center;gap:8px}.musH{flex-wrap:wrap}.musH h3{margin:0}.musNav{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .musL{display:grid;gap:6px;margin:10px 0}.musR{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13.5px}.musR i{position:relative;height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.musR s{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.musR s.pl{background:color-mix(in srgb,var(--acc) 28%,transparent)}.musR s.dn{background:var(--acc)}.musR em{font-style:normal;font-weight:700;text-align:right}.musR em small{font-weight:400;color:var(--mut)}
 
@@ -2510,18 +2523,18 @@ function rkSection(){if(!OPLS){oplsLoad();return`<p class="meta">Lade Rangliste 
   const my=bestIPFDots(),E=bestAll(),et=["sq","bp","dl"].every(l=>isFinite(E[l]))?E.sq+E.bp+E.dl:NaN,ed=isFinite(et)&&isFinite(bw)?dotsOf(et,bw):NaN,R=isFinite(my)?wsiRank(G,my):null,RE=isFinite(ed)?wsiRank(G,ed):null,N=G.reduce((a,b)=>a+b[1],0);
   const ttl=`${K.mt==="cls"?"Rangliste "+cl+" kg":K.mt==="sex"?(K.sex==="w"?"Alle Frauen":"Alle Männer"):"Alle Athlet*innen"}`,sub=`${K.sc==="bvdk"?"BVDK":"IPF weltweit"} · Classic · nach DOTS · ${K.pd==="y"?"letzte 12 Monate":"alle Jahre"}`;
   /* Platz-Leiste (bis Platz 1) */
-  const pos=R?R.r:N,SC=pos<=400&&N>=100?Math.max(500,Math.min(N,500)):pos<=4000?Math.min(N,5000):N,mk=SC<=500?[100,50,10]:SC<=5000?[1000,500,100,10]:[10000,1000,100,10],px=r=>((SC-Math.min(r,SC))/(SC-1)*100).toFixed(1);
-  h+=`<div class="rkbig"><div class="rkn"><small>Dein Platz</small><b>${R?fmtN(R.r)+".":"–"}</b></div><div class="rkt"><b>${ttl}</b><span>${sub}</span><span>${R?"von "+fmtN(N)+" Lifter*innen · die besten <b>"+pc1(R.top)+" %</b>":fmtN(N)+" Lifter*innen"}</span></div></div>
-   <div class="rkbar" aria-hidden="true">${SC<N?"":`<div class="rkna" style="width:0%"></div>`}${R?`<i style="width:${px(pos)}%"></i><em style="left:${px(pos)}%"></em>`:""}${mk.filter(t=>t<SC).map((t,i)=>`<s style="left:${px(t)}%"><small>${i===0?"Top ":""}${fmtN(t)}</small></s>`).join("")}</div>
-   <div class="rkax"><span>Platz ${fmtN(SC)}</span><span>Platz 1</span></div>`;
+  const pos=R?R.r:N,SC=N,lg=SC>600,px=r=>{r=Math.max(1,Math.min(r,SC));return(lg?(1-Math.log(r)/Math.log(SC))*100:(SC-r)/(SC-1)*100).toFixed(1)},mk=[10000,1000,100,50,10].filter(t=>t<SC&&(lg?[10000,1000,100,10].includes(t):[100,50,10].includes(t)));
+  h+=`<div class="rkHd"><b>${ttl}</b><span>${sub}</span></div><div class="rkNum"><div><small>Dein Platz</small><b style="font-size:${R&&String(fmtN(R.r)).length>4?44:56}px">${R?fmtN(R.r)+".":"–"}</b><span>von ${fmtN(N)}</span></div><div><small>Das sind die besten</small><b style="font-size:${R&&String(fmtN(R.r)).length>4?44:56}px">${R?pc1(R.top)+" %":"–"}</b><span>${R?fmt(Math.round(my*10)/10)+" DOTS":"kein IPF-Wettkampf"}</span></div></div>
+   <div class="rkbar2" aria-hidden="true"><div class="rkTr">${R?`<i style="width:${px(pos)}%"></i><em style="left:${px(pos)}%"></em>`:""}${mk.map(t=>`<s style="left:${px(t)}%"></s>`).join("")}</div><div class="rkLb">${mk.map(t=>`<small style="left:${px(t)}%">${fmtN(t)}</small>`).join("")}</div></div>
+   <div class="rkax"><span>Platz ${fmtN(SC)}</span><span>${lg?"logarithmisch · ":""}Platz 1</span></div>`;
   /* Glockenkurve */
   const step=10,hiV=G[0][0],loV=wsiAt(G,99.5),bins=new Map();for(const[x,c]of G){if(x<loV)continue;const b=Math.floor(x/step)*step;bins.set(b,(bins.get(b)||0)+c)}
-  const B0=Math.floor(loV/step)*step,B1=Math.floor(hiV/step)*step,nb=Math.round((B1-B0)/step)+1,mx=Math.max(...bins.values()),Wd=340,Hg=150,pl=6,pr=6,bwd=(Wd-pl-pr)/nb,X=x=>pl+(x-B0)/(B1+step-B0)*(Wd-pl-pr);
+  const B0=Math.floor(loV/step)*step,B1=Math.floor(hiV/step)*step,nb=Math.round((B1-B0)/step)+1,mx=Math.max(...bins.values()),Wd=340,Hg=176,TB=42,pl=6,pr=6,bwd=(Wd-pl-pr)/nb,X=x=>pl+(x-B0)/(B1+step-B0)*(Wd-pl-pr);
   let svg=`<svg class="wsiSvg" viewBox="0 0 ${Wd} ${Hg+34}" role="img" aria-label="Verteilung der DOTS">`;
-  for(let i=0;i<nb;i++){const b=B0+i*step,c=bins.get(b)||0,hh=c/mx*(Hg-14),mine=isFinite(my)&&my>=b&&my<b+step;svg+=`<rect x="${(pl+i*bwd+.5).toFixed(1)}" y="${(Hg-hh).toFixed(1)}" width="${Math.max(1,bwd-1).toFixed(1)}" height="${hh.toFixed(1)}" rx="1" fill="${mine?"var(--acc)":isFinite(my)&&b>=my?"#c9bfae":"#6b655c"}"/>`}
-  for(const p of[10,5,1]){const t=wsiAt(G,p);if(!isFinite(t))continue;const x=X(t),end=p===10||x>Wd-40;svg+=`<line x1="${x}" x2="${x}" y1="6" y2="${Hg}" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="${x}" y="${p===1?14:p===5?26:38}" font-size="10" fill="var(--mut)" text-anchor="${end?"end":"start"}" dx="${end?-3:3}">Top ${p} %</text>`}
-  if(isFinite(ed)&&ed>=B0){const x=X(ed);svg+=`<line x1="${x}" x2="${x}" y1="0" y2="${Hg}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 3"/>`}
-  if(isFinite(my)&&my>=B0){const x=X(my);svg+=`<line x1="${x}" x2="${x}" y1="0" y2="${Hg+4}" stroke="var(--acc)" stroke-width="3"/><text x="${x}" y="${Hg+16}" font-size="11" font-weight="700" fill="var(--acc)" text-anchor="middle">Du</text>`}
+  for(let i=0;i<nb;i++){const b=B0+i*step,c=bins.get(b)||0,hh=c/mx*(Hg-TB-4),mine=isFinite(my)&&my>=b&&my<b+step;svg+=`<rect x="${(pl+i*bwd+.5).toFixed(1)}" y="${(Hg-hh).toFixed(1)}" width="${Math.max(1,bwd-1).toFixed(1)}" height="${hh.toFixed(1)}" rx="1" fill="${mine?"var(--acc)":isFinite(my)&&b>=my?"#c9bfae":"#6b655c"}"/>`}
+  {let lastX=-99,row=0;for(const p of[10,5,1]){const t=wsiAt(G,p);if(!isFinite(t))continue;const x=X(t);row=x-lastX<44?row+1:0;lastX=x;const y=11+row*13,anc=x>Wd-30?"end":x<30?"start":"middle";svg+=`<line x1="${x}" x2="${x}" y1="${y+3}" y2="${Hg}" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="${x}" y="${y}" font-size="10" fill="var(--mut)" text-anchor="${anc}">Top ${p} %</text>`}}
+  if(isFinite(ed)&&ed>=B0){const x=X(ed);svg+=`<line x1="${x}" x2="${x}" y1="${TB}" y2="${Hg}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 3"/>`}
+  if(isFinite(my)&&my>=B0){const x=X(my);svg+=`<line x1="${x}" x2="${x}" y1="${TB}" y2="${Hg+4}" stroke="var(--acc)" stroke-width="3"/><text x="${x}" y="${Hg+16}" font-size="11" font-weight="700" fill="var(--acc)" text-anchor="middle">Du</text>`}
   const ts=step*(nb>30?8:4),tk=[];for(let t=Math.ceil(B0/ts)*ts;t<=B1+step;t+=ts)tk.push(t);svg+=tk.map(t=>`<text x="${X(t)}" y="${Hg+30}" font-size="10" fill="var(--mut)" text-anchor="middle">${fmt(t)}</text>`).join("")+`</svg>`;
   h+=`<b class="rkh">Verteilung</b>${svg}<p class="meta wsiLeg">Jeder Balken = Anzahl Lifter*innen je 10 DOTS, hell = vor dir. Durchgezogen: deine besten IPF-DOTS (${isFinite(my)?fmt(Math.round(my*10)/10):"–"})${isFinite(ed)?`, gestrichelt: dein Trainings-e1RM (${fmt(Math.round(ed*10)/10)} DOTS${RE?" → Platz "+fmtN(RE.r):""})`:""}.</p>`;
   /* Nächste Ziele */
@@ -2535,8 +2548,8 @@ function rkSection(){if(!OPLS){oplsLoad();return`<p class="meta">Lade Rangliste 
   return h+mlsBox()}
 /* Meilensteine */
 function mlsList(){const sex=SEX(),cls=normCls(),SX=sex==="w"?"F":"M",M=(S.meets||[]).filter(isIPF),bm=bestIPFMeet(),c=bm?meetCalc(bm):{},bw=bm?num(bm.bw):NaN,tot=c.tot,dots=bestIPFDots(),L=[];
-  const add=(g,ic,t,sub,cur,goal,unit)=>{const ok=isFinite(cur)&&cur>=goal-1e-9;L.push({g,ic,t,sub,ok,p:isFinite(cur)&&goal>0?Math.max(0,Math.min(1,cur/goal)):0,need:isFinite(cur)?goal-cur:NaN,unit})};
-  const flag=(g,ic,t,sub,ok)=>L.push({g,ic,t,sub,ok,p:ok?1:0,need:NaN});
+  const add=(g,ic,t,sub,cur,goal,unit)=>{const ok=isFinite(cur)&&cur>=goal-1e-9;L.push({g,ic,t,sub,ok,goal,o:L.length,p:isFinite(cur)&&goal>0?Math.max(0,Math.min(1,cur/goal)):0,need:isFinite(cur)?goal-cur:NaN,unit})};
+  const flag=(g,ic,t,sub,ok)=>L.push({g,ic,t,sub,ok,o:L.length,p:ok?1:0,need:NaN});
   /* Wettkampf */
   flag("Wettkampf","⚑","Erster IPF-Wettkampf","auf der Plattform gestanden",M.length>0);
   flag("Wettkampf","♜","Landesmeisterschaft","bei einer LM angetreten",M.some(m=>/landes|\bLM\b/i.test(m.name||"")));
@@ -2556,8 +2569,10 @@ function mlsList(){const sex=SEX(),cls=normCls(),SX=sex==="w"?"F":"M",M=(S.meets
   if(lr&&isFinite(lr[0]))add("BVDK","♛","Landesrekord SH","Total Aktive",tot,lr[0],"kg");
   return L}
 function mlsBox(){const L=mlsList();if(!L.length)return"";const ok=L.filter(x=>x.ok).length,gs=[...new Set(L.map(x=>x.g))];
-  return`<div class="mls"><div class="mlsH"><b>Meilensteine</b><span><em>${ok}</em> / ${L.length} geknackt</span></div><div class="mlsBar"><i style="width:${ok/L.length*100}%"></i></div>
-   ${gs.map(g=>{const X=L.filter(x=>x.g===g).sort((a,b)=>(b.ok-a.ok)||(b.p-a.p));return`<div class="mlsG"><small>${g}</small><div class="mlsT">${X.map(x=>`<div class="mlt${x.ok?" ok":""}"><i>${x.ok?"✓":x.ic}</i><b>${esc(x.t)}</b><span>${esc(x.sub)}</span>${x.ok?"":`<s><u style="width:${(x.p*100).toFixed(0)}%"></u></s><em>${isFinite(x.need)?"noch "+fmt(Math.round(x.need*10)/10)+" "+x.unit:"offen"}</em>`}</div>`).join("")}</div></div>`}).join("")}
+  const GI={Wettkampf:"Auf der Plattform",Relativkraft:"Relativkraft · × Körpergewicht",DOTS:"DOTS",Rangliste:"Rangliste",BVDK:"Titel & Rekorde"};
+  return`<div class="mls"><div class="mlsH"><b>Meilensteine</b><span><em>${ok}</em> / ${L.length}</span></div><div class="mlsBar"><i style="width:${ok/L.length*100}%"></i></div>
+   ${gs.map(g=>{const X=L.filter(x=>x.g===g).sort((a,b)=>g==="Relativkraft"||g==="Wettkampf"?a.o-b.o:(isFinite(a.goal)&&isFinite(b.goal)?a.goal-b.goal:a.o-b.o)),n=X.filter(x=>x.ok).length;
+     return`<details class="mlsG"${n<X.length?" open":""}><summary><span>${GI[g]||g}</span><em>${n}/${X.length}</em></summary><ol class="mlsL">${X.map(x=>`<li class="${x.ok?"ok":""}"><i>${x.ok?"✓":x.ic}</i><div><b>${esc(x.t)}</b><span>${esc(x.sub)}</span>${x.ok?"":`<s><u style="width:${(x.p*100).toFixed(0)}%"></u></s>`}</div><em>${x.ok?"geschafft":isFinite(x.need)?"noch "+fmt(Math.round(x.need*10)/10)+" "+x.unit:"offen"}</em></li>`).join("")}</ol></details>`}).join("")}
    <p class="meta">Gerechnet mit deinem besten IPF-Wettkampf (Total, DOTS, Körpergewicht an dem Tag). Ranglisten-Meilensteine aus der aktuellen OpenPowerlifting-Liste.</p></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wsi]");if(!b)return;const[k,v]=b.dataset.wsi.split("|");S.wsi=S.wsi||{};S.wsi[k]=v;queue("state");reSaison()});
 /* Oberfläche */
@@ -3404,7 +3419,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-010141";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-010623";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

@@ -93,7 +93,7 @@ function plan(w){
   ...PREP(3),
   P("ld","Leg-Drive-Setup-Drill","3× je 5 s","",[],"ld"),
   V("sqP","sq","Pause-Kniebeuge (2 s)",R([.8,.8,.84]),3,R([3,5,3]),"Unten komplett stillstehen, dann ohne Wippen hoch. Spannung in der Pause halten!",[],"sq"),
-  ...(TP?[{...V("dbenchS","bp","Dead-Bench – schwerer Single",.85,1,1,"Ein sauberer, schwerer Single @RPE 7 – kein Grinder. Erst Beine an, dann drücken.",[],"bp"),rir:deload?4:3}]:[]),
+  ...(TP?[{...V("dbenchS","bp","Dead Bench – heavy Single",.85,1,1,"Ein sauberer, schwerer Single @RPE 7 – kein Grinder. Erst Beine an, dann drücken.",[],"bp"),rir:deload?4:3}]:[]),
   V("dbench","bp","Dead-Bench (von Pins auf Brusthöhe)",.85,3,R([3,4,3]),"Erst Beine an, dann drücken. Jede Wdh neu aufbauen.",[],"bp"),
   ...(hack0?[]:[HACK()]),
   A("wpu2","Gewichtete Klimmzüge – Volumen",3,["8–10","10–12","8–10"],"8","Kontrolliert runter, kein Kipping."),
@@ -132,7 +132,7 @@ function plan(w){
    }
    return x})}
  
- {const T=S.txt||{};for(const d of days)for(const it of d.items){it.nk=it.ex||it.k;it.n0=it.n;it.c0=it.cue;if(T["n:"+it.nk])it.n=T["n:"+it.nk];if(T["c:"+it.nk])it.cue=T["c:"+it.nk]}}
+ {const T=S.txt||{};for(const d of days)for(const it of d.items){if(it.mlv&&MLV[it.mlv]){it.nk=it.mlrow?it.k:"ml:"+it.mlv;it.n0=MLV[it.mlv].n+(it.mlsuf||"");it.c0=it.cue;const c=T["c:"+it.nk]||T["c:"+(it.slot0||it.k)];if(c)it.cue=c;continue}it.nk=it.ex||it.k;it.n0=it.n;it.c0=it.cue;if(T["n:"+it.nk])it.n=T["n:"+it.nk];if(T["c:"+it.nk])it.cue=T["c:"+it.nk]}}
  {const O=(S.ped||{})[curPlan()]||{};days.forEach((D,di)=>{for(const it of D.items){if(it.t==="prep"||it.t==="comp")continue;const o=O[di+"-"+it.k];if(!o||!(w>=o.from))continue;it.ped={reps:it.reps,rpe:it.t==="acc"?it.rpeR:10-it.rir};
    if(o.reps!==undefined&&o.reps!==""){if(it.t==="acc")it.reps=String(o.reps);else if(it.t!=="top"&&isFinite(num(o.reps))&&num(o.reps)>=1)it.reps=Math.round(num(o.reps))}
    if(o.sets!==undefined&&o.sets!==""&&it.t!=="top"){const n0=Math.round(num(o.sets));if(n0>=1&&n0<=12){it.ped.sets=it.sets;it.sets=deload?Math.max(1,n0-1):n0}}

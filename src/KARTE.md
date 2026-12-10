@@ -17,7 +17,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `070_uebungspool.js` | 9 KB (~2k Tokens) | Übungspool (nach Bewegungen) |
 | `080_aufwaermen-prehab.js` | 6 KB (~1k Tokens) | Aufwärmen & Prehab |
 | `090_plan.js` | 13 KB (~3k Tokens) | Plan |
-| `092_hauptuebungen-varianten.js` | 19 KB (~5k Tokens) | Hauptübungen: Varianten-Bibliothek (Pascal: RNG4, RNG klassisch, RnG Hypertrophie, 3-Tage) + Empfehlungen |
+| `092_hauptuebungen-varianten.js` | 20 KB (~5k Tokens) | Hauptübungen: Varianten-Bibliothek (Pascal: RNG4, RNG klassisch, RnG Hypertrophie, 3-Tage) + Empfehlungen |
 | `100_belastung-anpassen-sofort-fuer.js` | 4 KB (~1k Tokens) | Belastung anpassen: sofort für den Rest des Blocks |
 | `110_cue-des-tages.js` | 4 KB (~1k Tokens) | Cue des Tages |
 | `120_zustand.js` | 0 KB (~0k Tokens) | Zustand |
@@ -60,7 +60,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `480_koerpergewicht.js` | 14 KB (~4k Tokens) | Körpergewicht |
 | `490_gruppen-farben.js` | 0 KB (~0k Tokens) | Gruppen-Farben |
 | `500_tagesform-block-check-hinweis.js` | 5 KB (~1k Tokens) | Tagesform, Block-Check-Hinweis, Quellen |
-| `510_alle-texte-bearbeitbar.js` | 0 KB (~0k Tokens) | Alle Texte bearbeitbar |
+| `510_alle-texte-bearbeitbar.js` | 1 KB (~0k Tokens) | Alle Texte bearbeitbar |
 | `520_kalorien.js` | 5 KB (~1k Tokens) | Kalorien |
 | `530_wettkaempfe-log-progression.js` | 24 KB (~7k Tokens) | Wettkämpfe: Log & Progression |
 | `540_wettkaempfe-log-progression-daten-lrec.js` | 19 KB (~5k Tokens) | Programmlogik |
@@ -108,7 +108,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
 - `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`
-- `092_hauptuebungen-varianten.js`: `ACCREC`, `accRecHTML`, `MLREC`, `MLSLOTN`, `MLSRC`, `MLV`, `MLV_SLOT`, `mlvCur`, `mlvHook`, `mlvItem`, `mlvOrder`, `mlvSet`, `recBox`, `recHTML`
+- `092_hauptuebungen-varianten.js`: `ACCREC`, `accRecHTML`, `MLALIAS`, `mlName`, `MLREC`, `MLSLOTN`, `MLSRC`, `mlSuf`, `MLV`, `MLV_SLOT`, `mlvCur`, `mlvHook`, `mlvItem`, `mlvOrder`, `mlvSet`, `recBox`, `recHTML`
 - `100_belastung-anpassen-sofort-fuer.js`: `activePains`, `applyPain`, `hipScope`, `PAIN`, `PAIN_N`, `PAIN_SV`, `painAt`, `painList`, `setPain`, `TOPCUE`
 - `110_cue-des-tages.js`: `cueBox`, `CUEDAY`, `cueFor`, `CUEL`, `cueRank`, `CUES`, `TAG`, `tagChip`, `tagCls`, `tagOf`, `TOPSRC`
 - `120_zustand.js`: `db`, `DEF`, `orm`, `S`, `W`
@@ -122,9 +122,9 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `200_render-vbt.js`: `QW`, `renderVBT`
 - `210_render-block-check.js`: `QS`, `renderCheck`
 - `220_render-einstellungen.js`: `renderSet`
-- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `RGIDX`, `rgIdx`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
+- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
-- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
+- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`
@@ -150,7 +150,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `480_koerpergewicht.js`: `BODY`, `bwAvg`, `bwClass`, `bwRange`, `bwRO`, `bwSorted`, `bwSync`, `bwVerdict`, `bwWeekCard`, `bwWeeks`, `CLS`, `drawBW`, `kwOf`, `MZO`, `renderBW`, `wcBox`, `wkMon`
 - `490_gruppen-farben.js`: `GRP`, `GRPN`, `grpOf`
 - `500_tagesform-block-check-hinweis.js`: `dueBanner`, `dueBlock`, `figFill`, `FIGS`, `grpOf2`, `SRCG`, `tabDue`, `TAGS`, `tapeChip`, `TFP`
-- `510_alle-texte-bearbeitbar.js`: `ATQ`, `ATX`, `autoTx`
+- `510_alle-texte-bearbeitbar.js`: `ATQ`, `ATX`, `ATX2`, `autoTx`
 - `520_kalorien.js`: `CATF`, `figOf`, `kcalCard`, `SPRW`
 - `530_wettkaempfe-log-progression.js`: `bestIPFDots`, `csvParse`, `dotsAt`, `gymKg`, `gymTot`, `ipfBest12`, `isIPF`, `MDEL`, `MEDIT`, `meetCalc`, `meetChart`, `meetEditor`, `meetsCard`, `meetsSorted`, `MSEL`, `mValid`, `NORM`, `normCls`, `OPLD`, `OPLIMP`, `oplImport`, `OPLO`, `oplOthers`, `oplRank`, `oplUrl`, `rankChart`, `rankChart2`, `rankFor`, `reSaison`
 - `540_wettkaempfe-log-progression-daten-lrec.js`: `LREC`

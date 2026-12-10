@@ -1758,6 +1758,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.dataset)return;if(
     status(m==="s"?"Getauscht ab Woche "+S.ui.w:"Hinzugefügt ab Woche "+S.ui.w);render()}});
 
 /* ---------- Render: Hauptübungen (Varianten wählen, Sätze/Wdh/RPE, Reihenfolge, Bibliothek mit Empfehlungen) ---------- */
+const MLCATN={sq:"Squat (pressen)",bp:"Bench (pressen)",dl:"Deadlift (pressen)"};/* nur im Übungen-Tab, im Plan bleiben die normalen Namen */
 function mlRPE(it){return it.t==="acc"?it.rpeR:fmt(10-it.rir)}
 function mlOrigName(it){return it.orig||it.n0||it.n}
 function mlSelHTML(it,d){if(it.t!=="var"||it.mlx||it.mlrow)return"";const k0=it.mlb||it.slot0||it.k,sw=it.k!==(it.slot0||it.k),L=Object.keys(MLV).filter(k=>MLV[k].lift===it.lift&&k!==k0);
@@ -1772,13 +1773,13 @@ function mainHTML(d,w){const P=plan(w),D=P.days[d]||{items:[]},its=D.items.filte
   const typ=it.t==="top"?"Top-Single":it.t==="bo"?"Backoffs":it.mlx?"zusätzlich":sw?"getauscht":"Variante";
   h+=`<details class="exRow mlR in"${op===key?" open":""}><summary><span class="exN" style="color:${LIFT[it.lift]?LIFT[it.lift].c:"inherit"}">${i+1}</span><div><b>${esc(it.n)}</b><small>${it.sets} × ${esc(String(it.reps))} @ RPE ${mlRPE(it)} · ${typ}</small></div><span class="exBt"><button data-mordop="up|${d}|${esc(k0)}"${i?"":" disabled"} aria-label="nach oben">↑</button><button data-mordop="dn|${d}|${esc(k0)}"${i<its.length-1?"":" disabled"} aria-label="nach unten">↓</button></span></summary><div class="exDet">
    ${mlSelHTML(it,d)}${recBox(it)}${pedBox(it,d)}${it.mlx?`<button class="lnk" data-mlxrm="${it.mlx}">✕ Variante aus dem Plan nehmen (ab Woche ${w})</button>`:""}</div></details>`});
- h+=`<div class="mlAdd"><select data-mlxadd="${d}" aria-label="Variante hinzufügen"><option value="">＋ Variante an ${dS(d)} hinzufügen …</option>${["sq","bp","dl"].map(l=>`<optgroup label="${esc(LIFT[l].n)}">${Object.keys(MLV).filter(k=>MLV[k].lift===l).map(k=>`<option value="${k}">${esc(MLV[k].n)}</option>`).join("")}</optgroup>`).join("")}</select></div>
+ h+=`<div class="mlAdd"><select data-mlxadd="${d}" aria-label="Variante hinzufügen"><option value="">＋ Variante an ${dS(d)} hinzufügen …</option>${["sq","bp","dl"].map(l=>`<optgroup label="${esc(MLCATN[l])}">${Object.keys(MLV).filter(k=>MLV[k].lift===l).map(k=>`<option value="${k}">${esc(MLV[k].n)}</option>`).join("")}</optgroup>`).join("")}</select></div>
   ${((S.mord||{})[PL]||{})[d]?`<button class="lnk" data-mordreset="${d}">Ursprüngliche Reihenfolge wiederherstellen</button>`:""}
   <p class="meta">Übung antippen → Variante tauschen, Sätze, Wdh und RPE ändern. Gilt ab Woche ${w} bis Planende. Beim Tauschen bleibt das Satzschema des Plans (wie bei Pascal: der Slot bleibt, nur die Variante wechselt); beim Hinzufügen gilt Pascals Vorgabe der Variante. Neue Varianten starten mit Pascals Faustregel (Variante ≈ 90 % vom Wettkampf-1RM, je nach Übung angepasst) – sobald du sie geloggt hast, rechnet die App mit deinem e1RM.</p></div>`;
  const slots=[];P.days.forEach((dd,di)=>dd.items.forEach(it=>{if(it.t==="var"&&!it.mlx)slots.push({d:di,it})}));
  h+=`<h3 class="mlH">Varianten-Bibliothek</h3><p class="meta">Alle Haupt-Varianten aus Pascals Plänen mit seinen Vorgaben (Sätze, Wdh, Intensität, RIR) und Empfehlungen aus deinen Analysen.</p>`;
  for(const l of ["sq","bp","dl"]){const ks=Object.keys(MLV).filter(k=>MLV[k].lift===l),co=(S.ui.mlco||{})[l],r=MLREC[l];
-  h+=`<details class="catd exCat" data-mlcat="${l}"${co?" open":""}><summary><div><b>${esc(LIFT[l].n)}</b><small>Wettkampf-Empfehlungen + ${ks.length} Varianten</small></div><em>${ks.length}</em></summary><div class="card exList">
+  h+=`<details class="catd exCat" data-mlcat="${l}"${co?" open":""}><summary><div><b>${esc(MLCATN[l])}</b><small>Wettkampf-Empfehlungen + ${ks.length} Varianten</small></div><em>${ks.length}</em></summary><div class="card exList">
    <details class="exRow"><summary><div><b>💡 ${esc(r.n)}</b><small>Empfehlungen für Top-Single und Backoffs</small></div></summary><div class="exDet">${recHTML({t:"top",lift:l})}</div></details>`;
   for(const k of ks){const V=MLV[k],inP=[];P.days.forEach((dd,di)=>{if(dd.items.some(it=>it.t==="var"&&it.mlv===k))inP.push(dS(di))});
    const sl=slots.filter(o=>o.it.lift===l&&o.it.mlv!==k&&!o.it.mlrow);
@@ -3975,7 +3976,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-225440";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261211-001833";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

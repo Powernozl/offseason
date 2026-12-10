@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Baut data/opl.json aus dem OpenIPF-Datensatz (gemeinfrei, openpowerlifting.org).
 Classic (Raw) Kraftdreikampf, bestes Ergebnis je Heber, ohne Disqualifikationen.
-Gruppen: Geschlecht | Verband (bvdk / ipf = alle IPF-Verbände) | Klasse oder 'all' | Zeitraum (a = alle Jahre, y = letzte 12 Monate)
-Werte: Klassen nach Total (auf 2,5 kg gerundet), 'all' nach DOTS (auf 0,5 gerundet), als [Wert, Anzahl] absteigend."""
+Gruppen: Geschlecht | Verband (bvdk = BVDK-Wettkämpfe + deutsche Lifter bei EPF/IPF, wie die OPL-Rangliste 'BVDK'; ipf = alle IPF-Verbände) | Klasse oder 'all' | Zeitraum (a = alle Jahre, y = letzte 12 Monate)
+Werte: DOTS (auf 0,5 gerundet), je Klasse und über alle Klassen, als [Wert, Anzahl] absteigend."""
 import csv, io, json, sys, zipfile, urllib.request, datetime, collections, os
 URL = "https://openpowerlifting.gitlab.io/opl-csv/files/openipf-latest.zip"
 CLS = {"M": ["53", "59", "66", "74", "83", "93", "105", "120", "120+"], "F": ["43", "47", "52", "57", "63", "69", "76", "84", "84+"]}
@@ -23,7 +23,9 @@ with z.open(name) as fh:
             t = float(r["TotalKg"]); d = float(r["Dots"] or 0)
         except ValueError:
             continue
-        rows.append((r["Name"], r["Sex"], r["WeightClassKg"], r["Federation"], r["Date"], t, d, r["MeetName"], r["Division"]))
+        fed = "BVDK" if (r["Federation"] == "BVDK" or r["Country"] == "Germany") else r["Federation"]
+        if r["Federation"] == "BVDK": fed = "BVDK*"
+        rows.append((r["Name"], r["Sex"], r["WeightClassKg"], fed, r["Date"], t, d, r["MeetName"], r["Division"]))
         maxd = max(maxd, r["Date"])
 cut = (datetime.date.fromisoformat(maxd) - datetime.timedelta(days=365)).isoformat()
 best = collections.defaultdict(dict)  # key -> name -> value
@@ -32,23 +34,23 @@ for (n, s, c, fed, dt, t, d, mn, dv) in rows:
         if per == "y" and dt < cut:
             continue
         for sc in ("ipf", "bvdk"):
-            if sc == "bvdk" and fed != "BVDK":
+            if sc == "bvdk" and not fed.startswith("BVDK"):
                 continue
-            if c in CLS[s]:
+            if c in CLS[s] and d > 0:
                 k = f"{s}|{sc}|{c}|{per}"
-                if t > best[k].get(n, -1): best[k][n] = t
-            if d > 0:
-                k = f"{s}|{sc}|all|{per}"
                 if d > best[k].get(n, -1): best[k][n] = d
+            if d > 0:
+                for k in (f"{s}|{sc}|all|{per}", f"X|{sc}|all|{per}"):
+                    if d > best[k].get(n, -1): best[k][n] = d
 g = {}
 for k, m in best.items():
-    step = 0.5 if "|all|" in k else 2.5
+    step = 0.5
     cnt = collections.Counter(round(v / step) * step for v in m.values())
     g[k] = [[round(v, 1), c] for v, c in sorted(cnt.items(), reverse=True)]
 # Letzte Deutsche Meisterschaft Classic Aktive (Open) je Klasse: Totals der Plätze
 dm = {}
 for (n, s, c, fed, dt, t, d, mn, dv) in rows:
-    if fed != "BVDK" or dv != "Open" or "Deutsche Meisterschaft" not in mn and not mn.startswith("DM "):
+    if fed != "BVDK*" or dv != "Open" or "Deutsche Meisterschaft" not in mn and not mn.startswith("DM "):
         continue
     if any(x in mn for x in ("Jugend", "Junior", "Master", "Senior", "Bank", "Kreuzheben", "Equipped")) and "Classic" not in mn and "Aktive" not in mn:
         continue

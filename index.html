@@ -2632,26 +2632,28 @@ function mlsList(){const sex=SEX(),cls=normCls(),SX=sex==="w"?"F":"M",M=(S.meets
   const flag=(g,ic,t,sub,ok)=>L.push({g,ic,t,sub,ok,o:L.length,p:ok?1:0,need:NaN});
   /* Wettkampf */
   flag("Wettkampf","⚑","Erster IPF-Wettkampf","auf der Plattform gestanden",M.length>0);
-  flag("Wettkampf","♜","Landesmeisterschaft","bei einer LM angetreten",M.some(m=>/landes|\bLM\b/i.test(m.name||"")));
+  flag("Wettkampf","♜","LM-Teilnahme","bei einer Landesmeisterschaft angetreten",M.some(m=>/landes|\bLM\b/i.test(m.name||"")));
   flag("Wettkampf","9","9 von 9","alle neun Versuche gültig",M.some(m=>["sq","bp","dl"].every(l=>{const A=((m.a||{})[l]||[]).filter(t=>t&&isFinite(num(t.kg)));return A.length===3&&A.every(mValid)})));
   /* Relativkraft (bestes IPF-Ergebnis, Wettkampf-Körpergewicht) */
-  if(isFinite(bw)){for(const[l,n,ms]of[["sq","Kniebeuge",[2,2.5,3]],["bp","Bank",[1.5,2]],["dl","Kreuzheben",[2.5,3]]])for(const x of ms)add("Relativkraft","↑",`${n} ${fmt(x)}× KG`,`${fmt(r05(x*bw))} kg bei ${fmt(bw)} kg`,c[l],x*bw,"kg");
-    for(const x of[6,7,8])add("Relativkraft","↑",`Total ${x}× KG`,`${fmt(r05(x*bw))} kg`,tot,x*bw,"kg")}
+  if(isFinite(bw)){for(const[l,n,ms]of(sex==="w"?[["sq","Kniebeuge",[1.5,2,2.5]],["bp","Bank",[1,1.25,1.5]],["dl","Kreuzheben",[2,2.5,3]]]:[["sq","Kniebeuge",[2,2.5,3]],["bp","Bank",[1.5,2]],["dl","Kreuzheben",[2.5,3]]]))for(const x of ms)add("Relativkraft","↑",`${n} ${fmt(x)}× KG`,`${fmt(r05(x*bw))} kg bei ${fmt(bw)} kg`,c[l],x*bw,"kg");
+    for(const x of(sex==="w"?[5,6,7]:[6,7,8]))add("Relativkraft","↑",`Total ${x}× KG`,`${fmt(r05(x*bw))} kg`,tot,x*bw,"kg")}
   for(const d of[300,350,400,450,500])add("DOTS","◆",`${d} DOTS`,"bestes IPF-Ergebnis",dots,d,"DOTS");
   /* Rangliste */
   if(OPLS&&OPLS.g&&isFinite(dots)){const G1=OPLS.g[`${SX}|bvdk|${cls}|a`]||[],G2=OPLS.g[`${SX}|ipf|${cls}|a`]||[],cl=cls.includes("+")?"+"+cls.replace("+",""):"−"+cls;
     const rank=(G,lab,ps,pl)=>{if(!G.length)return;const r=wsiRank(G,dots);for(const p of ps){const d=wsiAt(G,p);add("Rangliste","▲",`Top ${p} % ${lab}`,`ab ${fmt(Math.round(d*10)/10)} DOTS`,dots,d,"DOTS")}for(const p of pl||[]){const d=rkAtPlace(G,p);if(isFinite(d))add("Rangliste","▲",`Top ${p} ${lab}`,`ab ${fmt(Math.round(d*10)/10)} DOTS`,dots,d,"DOTS")}};
-    rank(G1,"BVDK "+cl,[50,25,10],[100,50]);rank(G2,"weltweit "+cl,[25,10,5,1])}
+    rank(G1,"BVDK "+cl,[50,25,10,5],[100,50,10]);rank(G2,"weltweit "+cl,[50,25,10,5,1],[100])}
   /* BVDK-Titel & Rekorde (Total) */
   const n=NORM[sex][cls],D=OPLS&&(OPLS.dm||{})[SX+"|"+cls],lr=((((LREC[sex]||{}).Aktive||{}).c||{})[cls]||{}).tot;
-  if(isFinite(n))add("BVDK","★","DM-Norm","Aktive Classic, Total",tot,n,"kg");
-  if(D&&D.t.length){const y=D.date.slice(0,4);if(D.t[7])add("BVDK","★",`Top 8 der DM ${y}`,"Total von Platz 8",tot,D.t[7],"kg");if(D.t[2])add("BVDK","★",`DM-Podest ${y}`,"Total von Platz 3",tot,D.t[2],"kg");add("BVDK","♛",`Deutscher Meister ${y}`,"Siegertotal",tot,D.t[0],"kg")}
+  const W=sex==="w",LM=OPLS&&(OPLS.lm||{})[SX+"|"+cls],yr=x=>x.date.slice(0,4);
+  if(LM&&LM.t.length){add("BVDK","★","Podest Landesmeisterschaft",`Total von Platz ${Math.min(3,LM.t.length)} der letzten LM SH (${yr(LM)})`,tot,LM.t[Math.min(2,LM.t.length-1)],"kg");add("BVDK","♛",W?"Landesmeisterin":"Landesmeister",`Siegertotal der letzten LM SH (${yr(LM)})`,tot,LM.t[0],"kg")}
   if(lr&&isFinite(lr[0]))add("BVDK","♛","Landesrekord SH","Total Aktive",tot,lr[0],"kg");
+  if(isFinite(n))add("BVDK","★","DM-Norm","Aktive Classic, Total",tot,n,"kg");
+  if(D&&D.t.length){if(D.t[7])add("BVDK","★","Top 8 bei der DM",`Total von Platz 8 der letzten DM (${yr(D)})`,tot,D.t[7],"kg");if(D.t[2])add("BVDK","★","DM-Podest",`Total von Platz 3 der letzten DM (${yr(D)})`,tot,D.t[2],"kg");add("BVDK","♛",W?"Deutsche Meisterin":"Deutscher Meister",`Siegertotal der letzten DM (${yr(D)})`,tot,D.t[0],"kg")}
   return L}
 function mlsBox(){const L=mlsList();if(!L.length)return"";const ok=L.filter(x=>x.ok).length,gs=[...new Set(L.map(x=>x.g))];
-  const GI={Wettkampf:"Auf der Plattform",Relativkraft:"Relativkraft · × Körpergewicht",DOTS:"DOTS",Rangliste:"Rangliste",BVDK:"Titel & Rekorde"};
+  const GI={Wettkampf:"Auf der Plattform",Relativkraft:"Relativkraft · × Körpergewicht",DOTS:"DOTS",Rangliste:"Rangliste · erst BVDK, dann weltweit",BVDK:"Titel & Rekorde"};
   return`<div class="mls"><div class="mlsH"><b>Meilensteine</b><span><em>${ok}</em> / ${L.length}</span></div><div class="mlsBar"><i style="width:${ok/L.length*100}%"></i></div>
-   ${gs.map(g=>{const X=L.filter(x=>x.g===g).sort((a,b)=>g==="Relativkraft"||g==="Wettkampf"?a.o-b.o:(isFinite(a.goal)&&isFinite(b.goal)?a.goal-b.goal:a.o-b.o)),n=X.filter(x=>x.ok).length;
+   ${gs.map(g=>{const X=L.filter(x=>x.g===g).sort((a,b)=>a.o-b.o),n=X.filter(x=>x.ok).length;
      return`<details class="mlsG"${n<X.length?" open":""}><summary><span>${GI[g]||g}</span><em>${n}/${X.length}</em></summary><ol class="mlsL">${X.map(x=>`<li class="${x.ok?"ok":""}"><i>${x.ok?"✓":x.ic}</i><div><b>${esc(x.t)}</b><span>${esc(x.sub)}</span>${x.ok?"":`<s><u style="width:${(x.p*100).toFixed(0)}%"></u></s>`}</div><em>${x.ok?"geschafft":isFinite(x.need)?"noch "+fmt(Math.round(x.need*10)/10)+" "+x.unit:"offen"}</em></li>`).join("")}</ol></details>`}).join("")}
    <p class="meta">Gerechnet mit deinem besten IPF-Wettkampf (Total, DOTS, Körpergewicht an dem Tag). Ranglisten-Meilensteine aus der aktuellen OpenPowerlifting-Liste.</p></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wsi]");if(!b)return;const[k,v]=b.dataset.wsi.split("|");S.wsi=S.wsi||{};S.wsi[k]=v;queue("state");reSaison()});
@@ -3509,7 +3511,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-083207";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-083744";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

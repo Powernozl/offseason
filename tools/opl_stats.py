@@ -62,6 +62,19 @@ for (n, s, c, fed, dt, t, d, mn, dv) in rows:
         cur["t"].append(t)
 for v in dm.values():
     v["t"] = sorted(v["t"], reverse=True)[:10]
+# Letzte Landesmeisterschaft Schleswig-Holstein KDK (Classic, Aktive/Open) je Klasse
+lm = {}
+for (n, s, c, fed, dt, t, d, mn, dv) in rows:
+    if fed != "BVDK*" or dv != "Open" or "Landesmeisterschaft Schleswig-Holstein" not in mn or "Bank" in mn or "Kreuzheben" in mn:
+        continue
+    k = f"{s}|{c}"
+    cur = lm.get(k)
+    if cur is None or dt > cur["date"]:
+        cur = lm[k] = {"date": dt, "name": mn, "t": []}
+    if dt == cur["date"]:
+        cur["t"].append(t)
+for v in lm.values():
+    v["t"] = sorted(v["t"], reverse=True)[:5]
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-json.dump({"date": maxd, "file": name.split("/")[-1], "src": "OpenPowerlifting (OpenIPF), gemeinfrei", "g": g, "dm": dm}, open(out, "w"), separators=(",", ":"))
+json.dump({"date": maxd, "file": name.split("/")[-1], "src": "OpenPowerlifting (OpenIPF), gemeinfrei", "g": g, "dm": dm, "lm": lm}, open(out, "w"), separators=(",", ":"))
 print("ok", maxd, len(g), "groups", os.path.getsize(out), "bytes")

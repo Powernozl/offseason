@@ -1239,7 +1239,7 @@ function renderPlan(){PIN_SEEN=new Set();
     /* top / bo / var */
     let base,baseTxt;
     const TPo=curPlan()==="off5t"&&it.lift!=="bp";
-    if(it.t==="top"&&TPo){const tb=todaysBo[it.lift];base=isFinite(tb)?tb:orm(P.b,it.lift);baseTxt=isFinite(tb)?`aus deinen heutigen Backoffs (e1RM ${fmt(tb)} kg) – nach dem Volumen, daher etwas leichter`:`Basis-1RM ${fmt(base)} kg`}
+    if(it.t==="top"&&TPo){const tb=todaysBo[it.lift],pb=P.days[d].items.some(x=>x.t==="bo"&&x.lift===it.lift&&x.f),FT=pb?TOPRED:1;base=(isFinite(tb)?tb:orm(P.b,it.lift))*FT;baseTxt=(isFinite(tb)?`aus deinen heutigen Backoffs (e1RM ${fmt(tb)} kg)`:`Basis-1RM ${fmt(orm(P.b,it.lift))} kg`)+(pb?` − ${fmt(Math.round((1-TOPRED)*1000)/10)} % wegen der pausierten Backoffs davor`:"")}
     else if(it.t==="top"){base=orm(P.b,it.lift);baseTxt=`Basis-1RM ${fmt(base)} kg`}
     else if(it.t==="bo"&&TPo){const l=lastTopE1(w,it.lift);base=(isFinite(l)?l:orm(P.b,it.lift))*(it.f||1);baseTxt=(isFinite(l)?`aus deinem letzten e1RM (${fmt(l)} kg)`:`Basis-1RM ${fmt(orm(P.b,it.lift))} kg`)+(it.f?` × ${Math.round(it.f*100)} % wegen Pause`:"")}
     else if(it.t==="bo"){const t=todays[it.lift];base=(isFinite(t)?t:orm(P.b,it.lift))*(it.f||1);baseTxt=(isFinite(t)?`aus heutigem Top-Single (e1RM ${fmt(t)} kg)`:`noch kein Top-Single – Basis-1RM ${fmt(orm(P.b,it.lift))} kg`)+(it.f?` × ${Math.round(it.f*100)} % wegen Pause`:"")}
@@ -2993,7 +2993,7 @@ const GRP={vpull:"pull",hpull:"pull",rear:"pull",rc:"pull",vpush:"sh",latd:"sh",
 const GRPN={pull:"Zug",sh:"Schulter",push:"Drücken",arm:"Arme",legs:"Beine",core:"Core",pre:"Prehab"};
 function grpOf(it){const t=tagOf(it);if(t==="pre")return"pre";if(t==="core")return"core";const c=(POOL[it.ex]||POOL[it.ex0]||{}).cat;return GRP[c]||"push"}
 /* ---------- Tagesform, Block-Check-Hinweis, Quellen ---------- */
-const TFP=75,TFB=90;/* TFB: Testplan mit Backoffs zuerst – letzter Aufwärmsatz in % des ersten Arbeitssatzes */
+const TFP=75,TFB=90,TOPRED=.975;/* TOPRED: Single nach pausierten Backoffs −2,5 % (RNG4-Fatigue-Single hat leichtes Front-Volumen ohne Pause – deins ermüdet mehr) *//* TFB: Testplan mit Backoffs zuerst – letzter Aufwärmsatz in % des ersten Arbeitssatzes */
 const TAGS=["LIGHTWEIGHT BABY!","THE PUMP!","YEAH BUDDY!","KILL ME","LOCK IT OUT!"];
 
 function dueBlock(){for(const b of [1,2]){const w=b*5,P=plan(w),last=P.days.length-1;const fb=S.fb&&S.fb[b],ok=fb&&fb.q&&fb.q.filter(Boolean).length===4;if(ok)continue;
@@ -3679,7 +3679,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-141224";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-141345";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

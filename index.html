@@ -260,6 +260,11 @@ body.mdOn{overflow:hidden}
 .lmP{background:#fff!important;box-shadow:0 0 0 2px #000!important;width:5px!important;margin-left:-2.5px!important;top:-4px!important;bottom:-4px!important}.lmD{background:#111!important;border:2px solid #fff;width:12px!important;height:12px;top:4px!important;bottom:auto!important;margin-left:-6px!important}
 .lmLeg .lz{opacity:1}.lmLeg .lmP.st{display:inline-block;height:12px;width:5px!important;margin:0!important;position:static}.lmLeg .lmD.st{position:static;display:inline-block;margin:0!important}
 .lmH em.lo{color:#aab0b8!important}.lmH em.ok{color:#e8b84a!important}.lmH em.mav{color:#4cc46f!important}.lmH em.hi{color:#f08a3c!important}.lmH em.max{color:#e5484d!important}.lmH em b{font-size:14px}
+.volSeg{display:flex;gap:0;margin:10px 0 2px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content}.volSeg button{border:0;background:transparent;color:var(--mut);font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;cursor:pointer}.volSeg button.on{background:var(--acc);color:#111}
+.lmP{left:var(--i);transition:left .5s cubic-bezier(.3,1.4,.5,1)}.lmD{left:var(--di);transition:left .5s cubic-bezier(.3,1.4,.5,1) .05s}.lmL.tr .lmP{left:var(--t)}.lmL.tr .lmD{left:var(--dt)}
+.lmX{position:absolute;top:2px;bottom:2px;left:var(--i);width:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 4px,rgba(255,255,255,.35) 4px 8px);border-radius:2px;transition:width .5s cubic-bezier(.3,1.4,.5,1);pointer-events:none}.lmL.tr .lmX{width:calc(var(--t) - var(--i))}
+.lmH .vT{display:none}.lmL.tr .lmH .vT{display:inline}.lmL.tr .lmH .vI{display:none}.lmH em small{font-weight:600;opacity:.8}
+.lmXt{font-size:11.5px;color:var(--mut);height:0;overflow:hidden;opacity:0;transition:opacity .3s,height .3s}.lmL.tr .lmXt{height:15px;opacity:1;margin-top:3px}
 .lmAx{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin:6px 0 -4px}
 .lmEx{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:0 10px}.lmEx>summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:14px}.lmExSvg{width:100%;height:auto;display:block}
 .lmDl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:13px}.lmDl dt{font-weight:800}.lmDl dd{margin:0}
@@ -2556,7 +2561,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const MUSN={quad:"Quadrizeps",glute:"Gesäß",ham:"Beinbeuger",add:"Adduktoren",low:"Unterer Rücken",back:"Oberer Rücken & Lat",chest:"Brust",fdelt:"Schulter vorne",sdelt:"Schulter seitl./hinten",tri:"Trizeps",bi:"Bizeps",core:"Rumpf"};
 const MUSL={sq:{quad:1,glute:1,add:.5,low:.5},bp:{chest:1,tri:.5,fdelt:.5},dl:{glute:1,low:1,ham:.5,back:.5,quad:.5}};
 const MUSC={vpull:{back:1,bi:.5},hpull:{back:1,bi:.5,sdelt:.5},rear:{sdelt:1},rc:{sdelt:.5},vpush:{fdelt:1,tri:.5},latd:{sdelt:1},hpush:{chest:1,tri:.5,fdelt:.5},tri:{tri:1},bi:{bi:1},quad:{quad:1,glute:.5,add:.5},quadIso:{quad:1},ham:{ham:1},hinge:{ham:1,glute:.5,low:.5},glute:{glute:1},add:{add:1},abd:{glute:.5},coreExt:{core:1},coreLat:{core:1},coreRot:{core:1}};
-function musMap(it){if(it.lift&&MUSL[it.lift]&&it.t!=="acc")return MUSL[it.lift];const c=(POOL[it.ex]||POOL[it.ex0]||{}).cat;if(c&&MUSC[c])return MUSC[c];if(it.lift&&MUSL[it.lift])return MUSL[it.lift];const g=grpOf(it);return g==="core"?{core:1}:null}
+const MUSL_SUMO={glute:1,low:1,ham:.5,back:.5,quad:.5,add:.5};
+function musMap(it){if(it.lift==="dl"&&it.t!=="acc"&&!isSv())return MUSL_SUMO;if(it.lift&&MUSL[it.lift]&&it.t!=="acc")return MUSL[it.lift];const c=(POOL[it.ex]||POOL[it.ex0]||{}).cat;if(c&&MUSC[c])return MUSC[c];if(it.lift&&MUSL[it.lift])return MUSL[it.lift];const g=grpOf(it);return g==="core"?{core:1}:null}
 function musWeek(w){const R={},un=new Set();plan(w).days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const M=musMap(it);if(!M){un.add(it.n);return}
   const e=peek(w,d,it.k),n=num(it.sets)||0;let done=0;if(e&&e.s)e.s.slice(0,n).forEach(q=>{if(!q||strk(it,q))return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1"||q.ok==="0":!!q.w;if(ok)done++});
   for(const[m,f]of Object.entries(M)){R[m]=R[m]||{p:0,d:0};R[m].p+=n*f;R[m].d+=done*f}}));return{R,un:[...un]}}
@@ -2569,11 +2575,12 @@ function musDirect(w){const R={};plan(w).days.forEach((D,d)=>D.items.forEach(it=
   if(c==="abd"){add("glute");return}
   for(const[m,f]of Object.entries(M)){if(f<1)continue;if(m==="glute"&&(main||c!=="glute"))continue;if(m==="fdelt"&&c!=="vpush")continue;add(m)}}));return R}
 const LMZ=[["mm","#8a8f98","Erhalt","reicht, um Muskeln zu halten"],["me","#e8b84a","Wachstum beginnt","ab hier wächst der Muskel"],["ma","#4cc46f","Optimal","meistes Wachstum für die Erholung"],["mr","#f08a3c","Viel","wächst noch, Erholung wird knapp"],["ov","#e5484d","Zu viel","über der Erholungsgrenze"]];
-function musLmRow(k,r){const L=MUSLM[k],top=30,x=v=>Math.min(100,v/top*100),[mv,mev,a0,a1,mrv]=L;
+function musLmRow(k,r,t){const L=MUSLM[k],top=30,x=v=>Math.min(100,v/top*100),[mv,mev,a0,a1,mrv]=L,f1=v=>fmt(Math.round(v*2)/2);
   const z=(f,t,c)=>t>f?`<s class="lz ${c}" style="left:${x(f)}%;width:${x(t)-x(f)}%"></s>`:"";
-  const st=r.p<mev?["zu wenig für Wachstum","lo"]:r.p<a0?["Wachstum beginnt","ok"]:r.p<=a1?["optimal","mav"]:r.p<mrv?["viel","hi"]:["zu viel","max"];
-  return`<div class="lmR"><div class="lmH"><span>${MUSN[k]}</span><em class="${st[1]}"><b>${fmt(r.p)}</b> Sätze · ${st[0]}</em></div><div class="lmB">${z(mv,mev,"mm")}${z(mev,a0,"me")}${z(a0,a1,"ma")}${z(a1,mrv,"mr")}${z(mrv,top,"ov")}
-   <i class="lmP" style="left:${x(r.p)}%" title="geplant"></i>${r.d?`<i class="lmD" style="left:${x(r.d)}%" title="erledigt"></i>`:""}</div></div>`}
+  const st=p=>p<mev?["zu wenig für Wachstum","lo"]:p<a0?["Wachstum beginnt","ok"]:p<=a1?["optimal","mav"]:p<mrv?["viel","hi"]:["zu viel","max"];
+  const ex=Math.max(0,t.p-r.p),s1=st(r.p),s2=st(r.p+ex),dd=r.d+Math.max(0,t.d-r.d);
+  return`<div class="lmR" style="--i:${x(r.p)}%;--t:${x(r.p+ex)}%;--di:${x(r.d)}%;--dt:${x(dd)}%"><div class="lmH"><span>${MUSN[k]}</span><em class="${s1[1]} vI"><b>${f1(r.p)}</b> Sätze · ${s1[0]}</em><em class="${s2[1]} vT"><b>${f1(r.p+ex)}</b> Sätze${ex?` <small>(${f1(r.p)} + ${f1(ex)})</small>`:""} · ${s2[0]}</em></div><div class="lmB">${z(mv,mev,"mm")}${z(mev,a0,"me")}${z(a0,a1,"ma")}${z(a1,mrv,"mr")}${z(mrv,top,"ov")}
+   ${ex?`<s class="lmX" title="Übertrag"></s>`:""}<i class="lmP" title="geplant"></i>${dd?`<i class="lmD" title="erledigt"></i>`:""}</div>${ex?`<div class="lmXt">+ ${f1(ex)} Übertrag</div>`:""}</div>`}
 function musExplain(){const W=320,H=160,X=v=>22+v/30*(W-34),Y=g=>H-30-g*(H-56);
   const P=[[0,0],[4,.05],[8,.3],[12,.72],[15,.93],[18,1],[22,.86],[25,.5],[28,.05],[30,-.2]];let d="";for(let i=0;i<P.length;i++){const[x,y]=P[i];if(!i){d+=`M${X(x)},${Y(y)}`;continue}const[x0,y0]=P[i-1],cx=(X(x0)+X(x))/2;d+=` C${cx},${Y(y0)} ${cx},${Y(y)} ${X(x)},${Y(y)}`}
   const zs=[[0,4,"#8a8f98"],[4,8,"#8a8f98"],[8,12,"#e8b84a"],[12,18,"#4cc46f"],[18,22,"#f08a3c"],[22,30,"#e5484d"]];
@@ -2587,17 +2594,22 @@ function musExplain(){const W=320,H=160,X=v=>22+v/30*(W-34),Y=g=>H-30-g*(H-56);
    <dl class="lmDl"><dt>MV</dt><dd>Maintenance Volume – so viele Sätze reichen, um den Muskel zu <b>halten</b>.</dd><dt>MEV</dt><dd>Minimum Effective Volume – ab hier <b>wächst</b> der Muskel messbar.</dd><dt>MAV</dt><dd>Maximum Adaptive Volume – der Bereich mit dem <b>meisten Wachstum</b>, den du noch gut erholst.</dd><dt>MRV</dt><dd>Maximum Recoverable Volume – mehr kannst du <b>nicht mehr erholen</b>; darüber wird es schlechter statt besser.</dd></dl>
    <p class="meta">Schematische Kurve zur Erklärung, keine echten Messwerte. Begriffe nach Renaissance Periodization (Mike Israetel). In den Balken unten sind die Zonen pro Muskel mit RP-Durchschnittswerten eingezeichnet.</p></details>`}
 function musCard(){const w=MUSW||S.ui.w||1,{R,un}=musWeek(w),DR=musDirect(w),ks=Object.keys(MUSN).filter(k=>R[k]&&R[k].p>0).sort((a,b)=>R[b].p-R[a].p),mx=Math.max(1,...ks.map(k=>R[k].p));
-  const f1=v=>fmt(Math.round(v*2)/2),lk=Object.keys(MUSLM).filter(k=>DR[k]||MUSLM[k][1]>0);
+  const f1=v=>fmt(Math.round(v*2)/2),lk=Object.keys(MUSLM).filter(k=>DR[k]||R[k]||MUSLM[k][1]>0),tr=!!S.ui.volTr;
   return`<div class="card musC"><div class="musH"><h3>Volumen</h3><div class="musNav"><button class="mdB" data-musw="-1" aria-label="Woche zurück">‹</button><b>Woche ${w}${wkInfo(w).deload?" · Deload":""}</b><button class="mdB" data-musw="1" aria-label="Woche vor">›</button></div></div>
    <p class="mWarn"><b>Bodybuilding-Richtwerte, nicht powerlifting-spezifisch.</b> Die Bereiche zeigen, wie viele Sätze pro Woche für <i>Muskelaufbau</i> typischerweise wirken. Für Kraft im Wettkampf zählen vor allem Technik und schwere Arbeit an Kniebeuge, Bank und Kreuzheben – unter MEV bei einem Muskel ist im Powerlifting also nicht automatisch ein Problem.</p>
    ${musExplain()}
+   <div class="volSeg" role="group" aria-label="Zählweise"><button data-voltr="0" class="${tr?"":"on"}">Isoliert</button><button data-voltr="1" class="${tr?"on":""}">Mit Übertrag</button></div>
+   <p class="meta volHint">${tr?"Grundübungen zählen für Mithelfer halb (z. B. Bank → Trizeps 0,5 pro Satz). Der schraffierte Teil ist der Übertrag aus Grund- und Mithelferübungen.":"Nur direkte Sätze – so sind die RP-Bereiche gemeint."}</p>
    <div class="lmLeg">${LMZ.map(z=>`<span><s class="lz ${z[0]}"></s>${z[2]}</span>`).join("")}<span><i class="lmP st"></i>geplant</span><span><i class="lmD st"></i>erledigt</span></div>
    <div class="lmAx"><span>0</span><span>10</span><span>20</span><span>30 Sätze</span></div>
-   <div class="lmL">${lk.map(k=>musLmRow(k,DR[k]||{p:0,d:0})).join("")}</div>
-   <p class="meta">Skala 0–30 Sätze/Woche. Landmarken: Durchschnittswerte für Fortgeschrittene nach Renaissance Periodization (Mike Israetel) – individuell sehr verschieden. Wie dort zählen hier nur <b>direkte</b> Sätze: Kniebeuge zählt für den Quadrizeps, Bank für die Brust; Gesäß und vordere Schulter nur durch gezielte Übungen, weil RP deren Grundlast über die Grundübungen schon voraussetzt. Kreuzheben zählt für keine dieser Gruppen.</p>
+   <div class="lmL${tr?" tr":""}">${lk.map(k=>musLmRow(k,DR[k]||{p:0,d:0},R[k]||{p:0,d:0})).join("")}</div>
+   <p class="meta">Skala 0–30 Sätze/Woche. Landmarken: Durchschnittswerte für Fortgeschrittene nach Renaissance Periodization (Mike Israetel) – individuell sehr verschieden. <b>Isoliert</b> zählt wie RP nur direkte Sätze: Kniebeuge für den Quadrizeps, Bank für die Brust; Gesäß und vordere Schulter nur durch gezielte Übungen, Kreuzheben für keine dieser Gruppen. <b>Mit Übertrag</b> zählt Mithelfer mit 0,5 pro Satz – diese Zählweise passt laut der großen Satzzahl-Auswertung von Pelland et al. (2024) am besten zum gemessenen Muskelwachstum. Die RP-Bereiche sind aber für direkte Sätze gedacht; mit Übertrag sehen sie also großzügiger aus, als sie gemeint sind.</p>
    <details class="musMore"><summary>Alle Muskeln mit Mithelfer-Anteil</summary>
    <div class="musL">${ks.map(k=>{const r=R[k];return`<div class="musR"><span>${MUSN[k]}</span><i><s class="pl" style="width:${r.p/mx*100}%"></s><s class="dn" style="width:${r.d/mx*100}%"></s></i><em>${f1(r.d)}<small> / ${f1(r.p)}</small></em></div>`}).join("")||`<p class="meta">Keine Sätze in dieser Woche.</p>`}</div>
-   <p class="meta">Dunkel = erledigt, hell = geplant. Hier zählt jeder Satz für den Hauptmuskel 1 und für Mithelfer 0,5 (Kniebeuge: Quadrizeps und Gesäß je 1, Adduktoren und unterer Rücken je 0,5). Aufwärmen/Prehab zählt nicht.${un.length?" Ohne Zuordnung: "+esc(un.slice(0,4).join(", "))+(un.length>4?" …":"")+".":""}</p></details></div>`}
+   <p class="meta">Dunkel = erledigt, hell = geplant. Hier zählt jeder Satz für den Hauptmuskel 1 und für Mithelfer 0,5 (Kniebeuge: Quadrizeps und Gesäß je 1, Adduktoren und unterer Rücken je 0,5; Kreuzheben${isSv()?"":" (Sumo)"}: Gesäß und unterer Rücken je 1, Beinbeuger, oberer Rücken und Quadrizeps${isSv()?"":", Adduktoren"} je 0,5). Aufwärmen/Prehab zählt nicht.${un.length?" Ohne Zuordnung: "+esc(un.slice(0,4).join(", "))+(un.length>4?" …":"")+".":""}</p></details></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-voltr]");if(!b)return;const on=b.dataset.voltr==="1";S.ui.volTr=on;queue("state");
+  const c=b.closest(".musC");if(!c)return;c.querySelectorAll("[data-voltr]").forEach(x=>x.classList.toggle("on",x===b));const L=c.querySelector(".lmL");if(L)L.classList.toggle("tr",on);
+  const h=c.querySelector(".volHint");if(h)h.textContent=on?"Grundübungen zählen für Mithelfer halb (z. B. Bank → Trizeps 0,5 pro Satz). Der schraffierte Teil ist der Übertrag aus Grund- und Mithelferübungen.":"Nur direkte Sätze – so sind die RP-Bereiche gemeint."});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-musw]");if(!b)return;const P=curPlan&&PT[curPlan()],max=15;MUSW=Math.min(max,Math.max(1,(MUSW||S.ui.w||1)+ +b.dataset.musw));const el=$("musBody");if(el)el.innerHTML=musCard()});
 /* ---------- Rangliste aus OpenIPF (in „DM-Norm & Rangliste“) + Meilensteine ---------- */
 let OPLS=null,OPLS_L=0;
@@ -3534,7 +3546,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-091306";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-093209";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

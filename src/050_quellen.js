@@ -1,0 +1,33 @@
+/* ---------- Quellen ---------- */
+const SRC={
+ rag:{t:"Carl Raghavan (Starting Strength Coach): Knee Sleeves are Ruining Your Squat",u:"https://startingstrength.com/training/knee-sleeves-are-ruining-your-squat"},
+ aviSleeve:{t:"Avi Silverberg (Powerlifting Technique): Knee Sleeves – Passform & Rebound",u:"https://powerliftingtechnique.com/knee-sleeves/"},
+ ipf:{t:"BarBend: IPF streicht steife Knee Sleeves von der Approved List",u:"https://barbend.com/news/ipf-bans-stiff-knee-sleeves/"},
+ cws:{t:"Chad Wesley Smith (Juggernaut): Building Strength Out of the Hole",u:"https://www.jtsstrength.com/building-strength-out-of-the-hole"},
+ greg:{t:"Greg Nuckols (Stronger by Science): Implementing Paused Squats",u:"https://www.strongerbyscience.com/implementing-paused-squats/"},
+ aviPause:{t:"Avi Silverberg: Pause Squat – Ausführung",u:"https://powerliftingtechnique.com/pause-squat/"},
+ aviLeg:{t:"Avi Silverberg: Leg Drive im Bankdrücken",u:"https://powerliftingtechnique.com/leg-drive-bench-press/"},
+ bl:{t:"Barbell Logic (Niki Sims, Andrew Jackson): How To Use Leg Drive",u:"https://barbell-logic.com/how-to-use-leg-drive-for-bench-press/"},
+ pollack:{t:"Ben Pollack, PhD (Profi-Powerlifter): Deadlift Fixes",u:"https://barbend.com/deadlift-fixes"},
+ aviLock:{t:"Avi Silverberg: 10 Tipps für den Kreuzheben-Lockout",u:"https://powerliftingtechnique.com/improve-your-deadlift-lockout/"},
+ sbsKnee:{t:"Stronger by Science: Squatting with Patellar Tendinopathy",u:"https://www.strongerbyscience.com/squatting-with-patellar-tendinopathy/"},
+ jat:{t:"Review (J. Athletic Training 2021): Clinical Management of Patellar Tendinopathy",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9528703"},
+ sbsClass:{t:"Stronger by Science: Gewichtsklasse wählen",u:"https://www.strongerbyscience.com/?p=38521"},
+ aviClass:{t:"Avi Silverberg: How to Pick Your Weight Class",u:"https://powerliftingtechnique.com/how-to-pick-your-weight-class-for-powerlifting/"},
+ aviHyp:{t:"Avi Silverberg: Hypertrophie-Training für Powerlifter",u:"https://powerliftingtechnique.com/powerlifters-hypertrophy/"},
+ rts:{t:"RPE-Prozenttabelle nach Mike Tuchscherer (Reactive Training Systems)",u:""},
+ zourdos:{t:"Zourdos, Helms et al. (2021): Genauigkeit der RIR-basierten RPE",u:"https://pubmed.ncbi.nlm.nih.gov/30747900/"},
+ pollack2:{t:"Ben Pollack: Bankdrücken reagiert gut auf höhere Frequenz",u:"https://barbend.com/ben-pollack-bench-press/"},
+ bryk:{t:"Jeromy Bryk: Why I Program Bench Press 2–3x Per Week",u:"https://jeromybryk.substack.com/p/why-i-program-bench-press-23x-per"},
+ jtsSumo:{t:"Juggernaut Training Systems: Sumo-Lockout früh einleiten",u:"https://jtsstrength.com/?p=581857"},
+ green:{t:"Dan Green (elitefts Table Talk): Hüftposition statt Kraft beim Lockout",u:"https://elitefts.com/blogs/training/watch-table-talk-with-dan-green-hip-position-not-strength-to-fix-your-deadlift-lockout"},
+ dp:{t:"Doppelte Progression (Wdh zuerst, dann Gewicht) – Standardmethode",u:""},
+ purzel1:{t:"Alexander Pürzel et al.: Muskelkräfte bei steigender Beuge-Intensität (Elite-Powerlifter)",u:"https://neuromechanics.univie.ac.at/?p=3372"},
+ purzel2:{t:"Alexander Pürzel et al.: Gelenkbelastung beim Powerlifting-Squat (PLOS ONE 2025)",u:"https://neuromechanics.univie.ac.at/?p=3460"},
+ aviCore:{t:"Avi Silverberg (Head Coach Team Canada): Ab Exercises for Powerlifters",u:"https://powerliftingtechnique.com/ab-exercises-for-powerlifters/"},
+ pollackPlank:{t:"Ben Pollack: Progressing with Planks",u:"https://elitefts.com/blogs/training/training-tip-progressing-with-planks"},
+ woolam:{t:"BarBend-Interview: Off-Season die andere Kreuzhebe-Variante trainieren",u:"https://barbend.com/?p=12951"},
+ rng:{t:"Pascal – Rise n Grind 4 (Off-Season): Grundstruktur Top-Single + Backoffs, Volumen-Feedback",u:""},
+ me:{t:"Deine eigenen Learnings aus der letzten Vorbereitung",u:""}
+};
+

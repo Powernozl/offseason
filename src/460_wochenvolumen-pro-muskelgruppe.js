@@ -1,0 +1,54 @@
+/* ---------- Wochenvolumen pro Muskelgruppe (fraktional: Hauptmuskel 1, Mithelfer 0,5) ---------- */
+const MUSN={quad:"Quadrizeps",glute:"Gesäß",ham:"Beinbeuger",add:"Adduktoren",low:"Unterer Rücken",back:"Oberer Rücken & Lat",chest:"Brust",fdelt:"Schulter vorne",sdelt:"Schulter seitl./hinten",tri:"Trizeps",bi:"Bizeps",core:"Rumpf"};
+const MUSL={sq:{quad:1,glute:1,add:.5,low:.5},bp:{chest:1,tri:.5,fdelt:.5},dl:{glute:1,low:1,ham:.5,back:.5,quad:.5}};
+const MUSC={vpull:{back:1,bi:.5},hpull:{back:1,bi:.5,sdelt:.5},rear:{sdelt:1},rc:{sdelt:.5},vpush:{fdelt:1,tri:.5},latd:{sdelt:1},hpush:{chest:1,tri:.5,fdelt:.5},tri:{tri:1},bi:{bi:1},quad:{quad:1,glute:.5,add:.5},quadIso:{quad:1},ham:{ham:1},hinge:{ham:1,glute:.5,low:.5},glute:{glute:1},add:{add:1},abd:{glute:.5},coreExt:{core:1},coreLat:{core:1},coreRot:{core:1}};
+const MUSL_SUMO={glute:1,low:1,ham:.5,back:.5,quad:.5,add:.5};
+function musMap(it){if(it.lift==="dl"&&it.t!=="acc"&&!isSv())return MUSL_SUMO;if(it.lift&&MUSL[it.lift]&&it.t!=="acc")return MUSL[it.lift];const c=(POOL[it.ex]||POOL[it.ex0]||{}).cat;if(c&&MUSC[c])return MUSC[c];if(it.lift&&MUSL[it.lift])return MUSL[it.lift];const g=grpOf(it);return g==="core"?{core:1}:null}
+function musWeek(w){const R={},un=new Set();plan(w).days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const M=musMap(it);if(!M){un.add(it.n);return}
+  const e=peek(w,d,it.k),n=num(it.sets)||0;let done=0;if(e&&e.s)e.s.slice(0,n).forEach(q=>{if(!q||strk(it,q))return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1"||q.ok==="0":!!q.w;if(ok)done++});
+  for(const[m,f]of Object.entries(M)){R[m]=R[m]||{p:0,d:0};R[m].p+=n*f;R[m].d+=done*f}}));return{R,un:[...un]}}
+let MUSW=null;
+/* Volumen-Landmarken nach Renaissance Periodization (Israetel), Sätze/Woche: MV, MEV, MAV von–bis, MRV – Bodybuilding-Richtwerte, gezählt werden direkte Sätze */
+const MUSLM={quad:[6,8,12,18,20],ham:[4,6,10,16,20],glute:[0,0,4,12,16],back:[8,10,14,22,25],chest:[8,10,12,20,22],fdelt:[0,0,6,8,12],sdelt:[0,8,16,22,26],bi:[5,8,14,20,26],tri:[4,6,10,14,18],core:[0,0,16,20,25]};
+function musDirect(w){const R={};plan(w).days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const M=musMap(it);if(!M)return;const c=(POOL[it.ex]||POOL[it.ex0]||{}).cat,main=it.t!=="acc"&&!!it.lift;
+  const e=peek(w,d,it.k),n=num(it.sets)||0;let done=0;if(e&&e.s)e.s.slice(0,n).forEach(q=>{if(!q||strk(it,q))return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1"||q.ok==="0":!!q.w;if(ok)done++});
+  const add=m=>{R[m]=R[m]||{p:0,d:0};R[m].p+=n;R[m].d+=done};
+  if(c==="abd"){add("glute");return}
+  for(const[m,f]of Object.entries(M)){if(f<1)continue;if(m==="glute"&&(main||c!=="glute"))continue;if(m==="fdelt"&&c!=="vpush")continue;add(m)}}));return R}
+const LMZ=[["mm","#8a8f98","Erhalt","reicht, um Muskeln zu halten"],["me","#e8b84a","Wachstum beginnt","ab hier wächst der Muskel"],["ma","#4cc46f","Optimal","meistes Wachstum für die Erholung"],["mr","#f08a3c","Viel","wächst noch, Erholung wird knapp"],["ov","#e5484d","Zu viel","über der Erholungsgrenze"]];
+function musLmRow(k,r,t){const L=MUSLM[k],top=30,x=v=>Math.min(100,v/top*100),[mv,mev,a0,a1,mrv]=L,f1=v=>fmt(Math.round(v*2)/2);
+  const z=(f,t,c)=>t>f?`<s class="lz ${c}" style="left:${x(f)}%;width:${x(t)-x(f)}%"></s>`:"";
+  const st=p=>p<mev?["zu wenig für Wachstum","lo"]:p<a0?["Wachstum beginnt","ok"]:p<=a1?["optimal","mav"]:p<mrv?["viel","hi"]:["zu viel","max"];
+  const ex=Math.max(0,t.p-r.p),s1=st(r.p),s2=st(r.p+ex),dd=r.d+Math.max(0,t.d-r.d);
+  return`<div class="lmR" style="--i:${x(r.p)}%;--t:${x(r.p+ex)}%;--di:${x(r.d)}%;--dt:${x(dd)}%"><div class="lmH"><span>${MUSN[k]}</span><em class="${s1[1]} vI"><b>${f1(r.p)}</b> Sätze · ${s1[0]}</em><em class="${s2[1]} vT"><b>${f1(r.p+ex)}</b> Sätze${ex?` <small>(${f1(r.p)} + ${f1(ex)})</small>`:""} · ${s2[0]}</em></div><div class="lmB">${z(mv,mev,"mm")}${z(mev,a0,"me")}${z(a0,a1,"ma")}${z(a1,mrv,"mr")}${z(mrv,top,"ov")}
+   ${ex?`<s class="lmX" title="Übertrag"></s>`:""}<i class="lmP" title="geplant"></i>${dd?`<i class="lmD" title="erledigt"></i>`:""}</div>${ex?`<div class="lmXt">+ ${f1(ex)} Übertrag</div>`:""}</div>`}
+function musExplain(){const W=320,H=160,X=v=>22+v/30*(W-34),Y=g=>H-30-g*(H-56);
+  const P=[[0,0],[4,.05],[8,.3],[12,.72],[15,.93],[18,1],[22,.86],[25,.5],[28,.05],[30,-.2]];let d="";for(let i=0;i<P.length;i++){const[x,y]=P[i];if(!i){d+=`M${X(x)},${Y(y)}`;continue}const[x0,y0]=P[i-1],cx=(X(x0)+X(x))/2;d+=` C${cx},${Y(y0)} ${cx},${Y(y)} ${X(x)},${Y(y)}`}
+  const zs=[[0,4,"#8a8f98"],[4,8,"#8a8f98"],[8,12,"#e8b84a"],[12,18,"#4cc46f"],[18,22,"#f08a3c"],[22,30,"#e5484d"]];
+  return`<details class="lmEx"><summary>Was bedeuten MV, MEV, MAV und MRV?</summary>
+   <svg viewBox="0 0 ${W} ${H}" class="lmExSvg" role="img" aria-label="Beispielkurve: Muskelwachstum je Sätze pro Woche">
+    ${zs.map(([a,b,c],i)=>`<rect x="${X(a)}" y="18" width="${X(b)-X(a)}" height="${H-48}" fill="${c}" opacity="${i===0?.12:.32}"/>`).join("")}
+    <line x1="${X(0)}" x2="${X(30)}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9a9da4"/><path d="${d}" fill="none" stroke="#ecebe6" stroke-width="3"/>
+    ${[[4,"MV",0],[8,"MEV",1],[12,"MAV",0],[22,"MRV",0]].map(([v,t,r])=>`<line x1="${X(v)}" x2="${X(v)}" y1="18" y2="${H-30+r*10}" stroke="#ecebe6" stroke-dasharray="3 3" opacity=".55"/><text x="${X(v)}" y="${H-18+r*11}" font-size="10.5" font-weight="800" fill="#ecebe6" text-anchor="middle">${t}</text>`).join("")}
+    <text x="${X(15)}" y="13" font-size="10" fill="#4cc46f" font-weight="700" text-anchor="middle">meistes Wachstum</text><text x="${X(26)}" y="13" font-size="10" fill="#e5484d" font-weight="700" text-anchor="middle">zu viel</text><text x="${X(2)}" y="13" font-size="10" fill="#9a9da4" text-anchor="middle">halten</text>
+    <text x="${X(30)}" y="${H-4}" font-size="9.5" fill="#9a9da4" text-anchor="end">Sätze pro Woche →</text><text x="4" y="${Y(.5)}" font-size="9.5" fill="#9a9da4" transform="rotate(-90 10 ${Y(.5)})" text-anchor="middle">Wachstum</text></svg>
+   <dl class="lmDl"><dt>MV</dt><dd>Maintenance Volume – so viele Sätze reichen, um den Muskel zu <b>halten</b>.</dd><dt>MEV</dt><dd>Minimum Effective Volume – ab hier <b>wächst</b> der Muskel messbar.</dd><dt>MAV</dt><dd>Maximum Adaptive Volume – der Bereich mit dem <b>meisten Wachstum</b>, den du noch gut erholst.</dd><dt>MRV</dt><dd>Maximum Recoverable Volume – mehr kannst du <b>nicht mehr erholen</b>; darüber wird es schlechter statt besser.</dd></dl>
+   <p class="meta">Schematische Kurve zur Erklärung, keine echten Messwerte. Begriffe nach Renaissance Periodization (Mike Israetel). In den Balken unten sind die Zonen pro Muskel mit RP-Durchschnittswerten eingezeichnet.</p></details>`}
+function musCard(){const w=MUSW||S.ui.w||1,{R,un}=musWeek(w),DR=musDirect(w),ks=Object.keys(MUSN).filter(k=>R[k]&&R[k].p>0).sort((a,b)=>R[b].p-R[a].p),mx=Math.max(1,...ks.map(k=>R[k].p));
+  const f1=v=>fmt(Math.round(v*2)/2),lk=Object.keys(MUSLM).filter(k=>DR[k]||R[k]||MUSLM[k][1]>0),tr=!!S.ui.volTr;
+  return`<div class="card musC"><div class="musH"><h3>Volumen</h3><div class="musNav"><button class="mdB" data-musw="-1" aria-label="Woche zurück">‹</button><b>Woche ${w}${wkInfo(w).deload?" · Deload":""}</b><button class="mdB" data-musw="1" aria-label="Woche vor">›</button></div></div>
+   <p class="mWarn"><b>Bodybuilding-Richtwerte, nicht powerlifting-spezifisch.</b> Die Bereiche zeigen, wie viele Sätze pro Woche für <i>Muskelaufbau</i> typischerweise wirken. Für Kraft im Wettkampf zählen vor allem Technik und schwere Arbeit an Kniebeuge, Bank und Kreuzheben – unter MEV bei einem Muskel ist im Powerlifting also nicht automatisch ein Problem.</p>
+   ${musExplain()}
+   <div class="volSeg" role="group" aria-label="Zählweise"><button data-voltr="0" class="${tr?"":"on"}">Isoliert</button><button data-voltr="1" class="${tr?"on":""}">Mit Übertrag</button></div>
+   <p class="meta volHint">${tr?"Grundübungen zählen für Mithelfer halb (z. B. Bank → Trizeps 0,5 pro Satz). Der schraffierte Teil ist der Übertrag aus Grund- und Mithelferübungen.":"Nur direkte Sätze – so sind die RP-Bereiche gemeint."}</p>
+   <div class="lmLeg">${LMZ.map(z=>`<span><s class="lz ${z[0]}"></s>${z[2]}</span>`).join("")}<span><i class="lmP st"></i>geplant</span><span><i class="lmD st"></i>erledigt</span></div>
+   <div class="lmAx"><span>0</span><span>10</span><span>20</span><span>30 Sätze</span></div>
+   <div class="lmL${tr?" tr":""}">${lk.map(k=>musLmRow(k,DR[k]||{p:0,d:0},R[k]||{p:0,d:0})).join("")}</div>
+   <p class="meta">Skala 0–30 Sätze/Woche. Landmarken: Durchschnittswerte für Fortgeschrittene nach Renaissance Periodization (Mike Israetel) – individuell sehr verschieden. <b>Isoliert</b> zählt wie RP nur direkte Sätze: Kniebeuge für den Quadrizeps, Bank für die Brust; Gesäß und vordere Schulter nur durch gezielte Übungen, Kreuzheben für keine dieser Gruppen. <b>Mit Übertrag</b> zählt Mithelfer mit 0,5 pro Satz – diese Zählweise passt laut der großen Satzzahl-Auswertung von Pelland et al. (2024) am besten zum gemessenen Muskelwachstum. Die RP-Bereiche sind aber für direkte Sätze gedacht; mit Übertrag sehen sie also großzügiger aus, als sie gemeint sind.</p>
+   <details class="musMore"><summary>Alle Muskeln mit Mithelfer-Anteil</summary>
+   <div class="musL">${ks.map(k=>{const r=R[k];return`<div class="musR"><span>${MUSN[k]}</span><i><s class="pl" style="width:${r.p/mx*100}%"></s><s class="dn" style="width:${r.d/mx*100}%"></s></i><em>${f1(r.d)}<small> / ${f1(r.p)}</small></em></div>`}).join("")||`<p class="meta">Keine Sätze in dieser Woche.</p>`}</div>
+   <p class="meta">Dunkel = erledigt, hell = geplant. Hier zählt jeder Satz für den Hauptmuskel 1 und für Mithelfer 0,5 (Kniebeuge: Quadrizeps und Gesäß je 1, Adduktoren und unterer Rücken je 0,5; Kreuzheben${isSv()?"":" (Sumo)"}: Gesäß und unterer Rücken je 1, Beinbeuger, oberer Rücken und Quadrizeps${isSv()?"":", Adduktoren"} je 0,5). Aufwärmen/Prehab zählt nicht.${un.length?" Ohne Zuordnung: "+esc(un.slice(0,4).join(", "))+(un.length>4?" …":"")+".":""}</p></details></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-voltr]");if(!b)return;const on=b.dataset.voltr==="1";S.ui.volTr=on;queue("state");
+  const c=b.closest(".musC");if(!c)return;c.querySelectorAll("[data-voltr]").forEach(x=>x.classList.toggle("on",x===b));const L=c.querySelector(".lmL");if(L)L.classList.toggle("tr",on);
+  const h=c.querySelector(".volHint");if(h)h.textContent=on?"Grundübungen zählen für Mithelfer halb (z. B. Bank → Trizeps 0,5 pro Satz). Der schraffierte Teil ist der Übertrag aus Grund- und Mithelferübungen.":"Nur direkte Sätze – so sind die RP-Bereiche gemeint."});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-musw]");if(!b)return;const P=curPlan&&PT[curPlan()],max=15;MUSW=Math.min(max,Math.max(1,(MUSW||S.ui.w||1)+ +b.dataset.musw));const el=$("musBody");if(el)el.innerHTML=musCard()});

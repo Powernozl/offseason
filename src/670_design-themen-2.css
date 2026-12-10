@@ -1,0 +1,48 @@
+.dayhd .dt,.dayhd .cred{max-width:calc(100% - 112px)}
+.dfig{position:absolute;right:24px;bottom:22px;top:auto;width:90px;height:120px;background:var(--crm);-webkit-mask:var(--x) center/cover no-repeat;mask:var(--x) center/cover no-repeat;opacity:.34;pointer-events:none;font-style:normal}
+.sumc{overflow:hidden;position:relative}.sumc .dfig{right:8px;bottom:8px;width:72px;height:96px;opacity:.2}
+</style>
+<style>
+.kcal>summary{display:flex;justify-content:space-between;align-items:baseline}
+.kres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px}.kres div,.kproj div{background:var(--soft);padding:8px}
+.kres small,.kproj small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.kres b,.kproj b{display:block;font-family:var(--cond);font-weight:400;font-size:24px;line-height:1.1}.kres em,.kproj em{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+.kst{margin:6px 0;font-weight:700;padding-left:10px;border-left:4px solid var(--mut)}.kst.ok{border-color:var(--ok)}.kst.over{border-color:var(--acc)}.kst.under,.kst.cut{border-color:var(--gold)}
+.kproj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.dayhd .dt{line-height:1.22!important;padding-top:.06em!important}
+.hsi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:currentColor;stroke:currentColor;margin:0 .35em}
+.hsbg{display:none!important}
+</style>
+<style>body:not(.editing) [data-tx^="a:"]{pointer-events:none}</style>
+<style>
+.gtr u{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--lc) 30%,transparent);text-decoration:none;animation:gw 1.2s cubic-bezier(.2,.8,.2,1)}
+.gbf small b{color:var(--ink)}.gexp{color:color-mix(in srgb,var(--lc) 65%,var(--mut))}
+.exptot{margin:16px 0 8px;padding:10px 12px;background:var(--soft);border-left:4px solid var(--gold)}.exptot small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.exptot b{display:block;font-family:var(--cond);font-weight:400;font-size:30px;line-height:1.1}.exptot span{font-size:13px;color:var(--mut)}
+.pbx{margin-top:8px}.pbx>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;min-height:40px}.pbx>summary small{color:var(--mut)}
+</style>
+<style>
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px}.score>div{background:var(--soft);padding:10px;border-top:3px solid var(--gold)}.score>div+div{border-top-color:var(--mut)}
+.score small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.score b{display:block;font-family:var(--cond);font-weight:400;font-size:34px;line-height:1.05}.score b span{font-size:16px;color:var(--mut)}
+.score em{display:block;font-style:normal;font-weight:700;color:var(--acc)}.score em.sub{font-weight:400;font-size:12px;color:var(--mut)}
+.gconv{color:var(--mut)}
+</style>
+<style>
+/* Plakat-Tageskopf à la La Haine: Papier, schwarze Typo, rotes Graffiti */
+.dayhd{background:var(--paper)!important;color:#111!important;border:0!important;padding:10px 12px 40px!important;overflow:hidden}
+.dayhd .cred{color:#5a554d!important}.dayhd .cred em{color:#111!important}
+.dayhd .dt{color:#111!important;max-width:60%!important;position:relative;z-index:1}
+.dayhd .cred{max-width:58%!important;position:relative;z-index:1}
+.dayhd .rep{color:rgba(0,0,0,.05)!important}
+.dayhd .vtxt{color:var(--acc)!important;z-index:1}
+.dayhd .dbar{background:#cfc8b8!important;z-index:1;max-width:60%}
+.dfig{left:auto!important;right:0!important;top:0!important;bottom:0!important;width:46%!important;height:auto!important;background:#111!important;opacity:.95!important;-webkit-mask-size:cover!important;mask-size:cover!important;-webkit-mask-position:center 25%!important;mask-position:center 25%!important}
+.spray{position:absolute;left:8px;bottom:4px;z-index:3;font:400 clamp(30px,9.5vw,50px)/1 "Sedgwick Ave Display","Permanent Marker",cursive;color:#e0362c;transform:rotate(-5deg);transform-origin:left bottom;white-space:nowrap;pointer-events:none;text-shadow:0 0 1px #e0362c,0 0 7px rgba(224,54,44,.45);opacity:.94;font-style:normal;letter-spacing:.01em}
+.sumc{background:var(--paper)!important;color:#111!important;border:0!important}
+.sumc .sumh{font:400 clamp(34px,10vw,52px)/1 "Sedgwick Ave Display","Permanent Marker",cursive!important;color:#e0362c!important;text-shadow:0 0 6px rgba(224,54,44,.4)}
+.sumc .sm b{color:#111!important}.sumc .sm small{color:#5a554d!important}.sumc .dfig{width:40%!important;opacity:.8!important}.sumc .hs{fill:#111;stroke:#111;opacity:.12}
+.stamp{font-family:"Sedgwick Ave Display","Permanent Marker",cursive!important;font-size:24px!important}
+.gb.hit .gpc,.gfx-st{font-family:"Sedgwick Ave Display","Permanent Marker",cursive!important}
+</style>
+<style>

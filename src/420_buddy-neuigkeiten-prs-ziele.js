@@ -1,0 +1,46 @@
+/* ---------- Buddy-Neuigkeiten: PRs (echte Kilos), Ziele, Monster-Einheiten ---------- */
+function evSet(key,o){S.evOut=S.evOut||[];const i=S.evOut.findIndex(e=>e.key===key);if(i>=0){const e=S.evOut[i];if(e.txt===o.txt)return;S.evOut[i]={...e,...o}}else S.evOut.push({key,t:Date.now(),...o});S.evOut=S.evOut.slice(-20);queue("state");if(typeof bdPublish==="function")bdPublish()}
+function evDel(key){if(!S.evOut)return;const n=S.evOut.length;S.evOut=S.evOut.filter(e=>e.key!==key);if(S.evOut.length!==n){queue("state");if(typeof bdPublish==="function")bdPublish()}}
+const EV_LN={sq:"Kniebeuge",bp:"Bankdrücken",dl:"Kreuzheben"};
+function evDayCheck(w,d){try{const D=plan(w).days[d];if(!D)return;let best=null,prs=0;
+  D.items.forEach(it=>{if(!(it.t==="top"||it.t==="bo"||it.t==="var"))return;const e=peek(w,d,it.k);(e&&e.s||[]).forEach((q,s)=>{if(!q||strk(it,q))return;const v=setE1(q,it.reps,it.rir,it.k);if(!isFinite(v))return;const b=bestE1Before(it,w,d,s);if(!isFinite(b)||b<=0)return;const r=v/b;if(!best||r>best.r)best={r,it,q}})});
+  for(const e of S.evOut||[])if(e.type==="pr"&&String(e.key).startsWith("pr|"+w+"|"+d+"|"))prs++;
+  const key="day|"+(S.cur||1)+"|"+w+"|"+d;
+  if((best&&best.r>=1.03)||prs>=2){const q=best&&best.q,it=best&&best.it;const set=q?`${fmt(num(q.w))} kg × ${isFinite(num(q.rp))?num(q.rp):it.reps} ${it.n.replace(/ – .*/,"")}${isFinite(num(q.rpe))?" @"+fmt(num(q.rpe)):""}`:"";
+    evSet(key,{type:"day",txt:`Monster-Einheit! ${prs>=2?prs+" Bestwerte an einem Tag":"Stärkster Satz seit Langem"}${set?" – "+set:""}`})}else evDel(key)}catch(e){console.warn(e)}}
+function evFeed(){const me=bdMe();const L=[];for(const f of BD.friends||[])for(const e of (f.ev||[]))L.push({...e,uid:f.uid,name:f.name,f});return L.sort((a,b)=>b.t-a.t)}
+function evNotify(){if(!BD.friends)return;S.evSeen=S.evSeen||{};let news=[];const now=Date.now();
+  for(const f of BD.friends){const seen=S.evSeen[f.uid];const ev=f.ev||[];const fresh=ev.filter(e=>seen!=null?e.t>seen:now-e.t<3*864e5);news.push(...fresh.map(e=>({...e,name:f.name})));if(ev.length)S.evSeen[f.uid]=Math.max(seen||0,...ev.map(e=>e.t))}
+  if(!news.length)return;queue("state");news.sort((a,b)=>a.t-b.t);const top=news[news.length-1];
+  const icon={pr:"🏆",goal:"🎯",day:"🔥"}[top.type]||"⚡";toast(`${icon} ${top.name||"Buddy"}: ${top.txt}`,news.length>1?`+${news.length-1} weitere Neuigkeit${news.length>2?"en":""} im Buddies-Tab`:"");
+  BD.unread=(BD.unread||0)+news.length;const b=document.querySelector('#tabs button[data-tab="bud"]');if(b)b.dataset.badge=BD.unread;
+  try{if(document.hidden&&window.Notification&&Notification.permission==="granted")for(const n of news.slice(-3))new Notification((n.name||"Buddy")+" "+({pr:"🏆",goal:"🎯",day:"🔥"}[n.type]||""),{body:n.txt,icon:"icons/icon-192.png"})}catch(_){}}
+document.addEventListener("click",ev=>{if(ev.target.id==="evPerm"&&window.Notification){Notification.requestPermission().then(()=>{if(tab==="bud")renderBud()})}});
+setInterval(()=>{try{if(bdOn()&&!document.hidden)bdLoad()}catch(_){}},180000);
+document.addEventListener("visibilitychange",()=>{try{if(!document.hidden&&bdOn())bdLoad()}catch(_){}});
+/* laden */
+async function bdLoad(force){if(!bdOn()||BD.busy)return;if(!force&&Date.now()-BD.load<20000)return;BD.busy=true;const fs=bdFS(),me=bdMe();
+  try{const [fl,rq,bt]=await Promise.all([fs.collection("friends/"+me+"/list").get(),fs.collection("friends/"+me+"/req").get(),fs.collection("battles").where("p","array-contains",me).get()]);
+    const ids=fl.docs.map(d=>d.id);const profs=await Promise.all(ids.map(id=>fs.doc("profiles/"+id).get().then(d=>d.exists?{uid:id,...d.data()}:{uid:id,name:"?"}).catch(()=>({uid:id,name:"?"}))));
+    BD.friends=profs;BD.reqs=rq.docs.map(d=>({uid:d.id,...d.data()}));BD.battles=bt.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));BD.load=Date.now();
+    const kw=bdKw(),need=new Set();for(const b of BD.battles){if(b.st!=="active")continue;for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>kw)break;for(const u of b.p){need.add(u+"|"+k);need.add(u+"|"+bdKwAdd(k,-1))}}}
+    await Promise.all([...need].filter(x=>!BD.wk[x]||x.endsWith(kw)).map(x=>{const[u,k]=x.split("|");return fs.doc("profiles/"+u+"/weeks/"+k).get().then(d=>{BD.wk[x]=d.exists?d.data():{}}).catch(()=>{BD.wk[x]={}})}));
+    for(const b of BD.battles){if(b.st==="active"&&bdKwAdd(b.kw0,b.weeks)<=kw){try{await fs.doc("battles/"+b.id).update({st:"done"});b.st="done"}catch(_){}}}}
+  catch(e){console.warn("bdLoad",e);BD.err=e&&e.code==="permission-denied"?"rules":"net"}
+  BD.busy=false;try{evNotify()}catch(_){}if(tab==="bud")renderBud();bdAutoScene()}
+/* Auswertung */
+function bdScore(c,u,kw){const W=BD.wk[u+"|"+kw]||{},P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{};
+  if(c.c==="pct")return W.pct&&isFinite(W.pct[c.k])?W.pct[c.k]:null;
+  if(c.c==="vbt")return W.vbt&&isFinite(W.vbt[c.k])?W.vbt[c.k]:null;
+  if(c.c==="sets")return isFinite(W.sets)?W.sets:null;
+  if(c.c==="prs")return isFinite(W.prs)?W.prs:null;
+  if(c.c==="dots")return isFinite(W.dots)&&isFinite(P.dots)?Math.round((W.dots-P.dots)*10)/10:null;
+  if(c.c==="goal")return isFinite(W.goal)&&isFinite(P.goal)?Math.round((W.goal-P.goal)*10)/10:null;return null}
+function bdEval(b,kw){const[a,c]=b.p;let wa=0,wc=0;const rows=b.cats.map(ct=>{const x=bdScore(ct,a,kw),y=bdScore(ct,c,kw);let win=null;if(x!=null||y!=null){const X=x??-Infinity,Y=y??-Infinity;if(X>Y){win=a;wa++}else if(Y>X){win=c;wc++}}return{ct,x,y,win}});
+  return{rows,wa,wc,win:wa>wc?a:wc>wa?c:null}}
+const bdCatLbl=ct=>ct.c==="pct"?`${BD_CAT.pct} · ${ct.k[0]==="x"?exName(ct.k.slice(2)):LN[ct.k]}`:ct.c==="vbt"?`${BD_CAT.vbt} · ${LN[ct.k]}`:BD_CAT[ct.c];
+const bdFmt=(ct,v)=>v==null?"–":ct.c==="pct"?(v>0?"+":"")+fmt(v)+" %":ct.c==="vbt"?vaF2(v)+" m/s":ct.c==="dots"||ct.c==="goal"?(v>0?"+":"")+fmt(v):String(v);
+function bdProf(u){if(u===bdMe())return{uid:u,name:S.prof.name,img:S.prof.img,stats:bdMyStats()};return BD.friends.find(f=>f.uid===u)||{uid:u,name:"?"}}
+const bdAv=(p,cls)=>p&&p.img?`<img class="bdAv ${cls||""}" src="${esc(p.img)}" alt="">`:`<span class="bdAv bdAv0 ${cls||""}">${esc(((p&&p.name)||"?").slice(0,1).toUpperCase())}</span>`;
+/* Ergebnis-Szene – sehen beide */
+

@@ -2,7 +2,7 @@
    App-Seite und Wochen-Daten: erst Netz (immer aktuell), sonst Speicher.
    Bilder, Schriften, Firebase-Skripte, Erkennungsmodell: erst Speicher, sonst Netz. */
 const V = "osl-__APPV__";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "data.json", "img/poster.jpg", "img/poster_week.jpg", "img/poster_block.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
+const SHELL = ["./", "index.html", "manifest.webmanifest", "data.json", "img/poster.jpg", "img/poster_week.jpg", "img/poster_block.jpg", "img/kn_mog.jpg", "img/kn_cha.jpg", "img/kn_mon.jpg", "img/kn_feh.jpg", "img/kn_chr.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js",
   "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"];
@@ -39,7 +39,7 @@ self.addEventListener("fetch", e => {
   /* Firebase-Login und Datenbank nie abfangen */
   if (/(firestore|identitytoolkit|securetoken|firebaseinstallations)\.googleapis\.com$/.test(u.hostname) || u.hostname.endsWith("firebaseapp.com")) return;
   if (u.origin === location.origin) {
-    if (req.mode === "navigate" || u.pathname.endsWith("/") || u.pathname.endsWith("index.html") || u.pathname.endsWith("data.json")) { e.respondWith(netFirst(req)); return }
+    if (req.mode === "navigate" || u.pathname.endsWith("/") || u.pathname.endsWith("index.html") || u.pathname.endsWith("data.json") || u.pathname.endsWith("opl.json")) { e.respondWith(netFirst(req)); return }
     if (u.pathname.endsWith("version.txt")) return;
     e.respondWith(cacheFirst(req)); return;
   }

@@ -1,0 +1,56 @@
+/* ---------- Verlauf / PRs ---------- */
+function prevSets(w,d,k){for(let x=w-1;x>=1;x--){const e=peek(x,d,k);if(e&&e.s&&e.s.some(s=>s&&(s.w||s.rp)))return{w:x,s:e.s}}return null}
+function bestE1Before(it,w,d,s){/* bestes e1RM dieser Gruppe außer dem aktuellen Satz */
+  const gk=j=>j.t==="var"||j.f?j.k:j.lift;const g=gk(it);let m=NaN;
+  for(let x=1;x<=15;x++){const P=plan(x);P.days.forEach((dd,di)=>dd.items.forEach(j=>{const gj=gk(j);if(!(j.t==="top"||j.t==="bo"||j.t==="var")||gj!==g)return;const e=peek(x,di,j.k);if(!e)return;(e.s||[]).forEach((st,si)=>{if(x===w&&di===d&&j.k===it.k&&si===s)return;const v=setE1(st,j.reps,j.rir,j.k);if(isFinite(v)&&!(v<=m))m=v})}))}
+  return m}
+const f2=x=>x.toFixed(2).replace(".",",");
+function expMv(it,rpeT){const g=vgroup(it.k.replace(/Alt$/,""));if(!g)return NaN;const m=vbtPick(g,it.reps);if(!m||!m.b)return NaN;const v=(rpeT-m.a)/m.b;return v>.05&&v<2?v:NaN}
+function invPctN(p){let lo=1,hi=14;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(pct(m)>p)lo=m;else hi=m}return(lo+hi)/2}
+function lastTopE1(w,lift){for(let x=w-1;x>=1;x--){const v=topE1(x,lift);if(isFinite(v))return v}return NaN}
+function itemBase(w,d,it){const P=plan(w);if(it.t==="top"){const l=lastTopE1(w,it.lift);return isFinite(l)?l:orm(P.b,it.lift)}
+  if(it.t==="bo"){const T=P.days[d].items.find(x=>x.t==="top"&&x.lift===it.lift);const t=T?exE1(w,d,T.k,1,T.rir):NaN;return(isFinite(t)?t:orm(P.b,it.lift))*(it.f||1)}
+  const lv=lastVarE1(w,d,it);return isFinite(lv)?lv:orm(P.b,it.lift)*it.f}
+/* Pausen-Varianten: gehaltene Pause eintragen, mit Ziel vergleichen, Verlauf */
+const pzTarget=it=>{if(!(it.t==="bo"||it.t==="var"))return NaN;const n=String(it.n||"");if(!/Paus/i.test(n))return NaN;const m=n.match(/\((\d(?:[.,]\d)?)\s*s\)/)||n.match(/(\d(?:[.,]\d)?)\s*s\b/);return m?num(m[1]):NaN};
+function pzHist(w,d,it){const out=[];for(let x=1;x<=w;x++)plan(x).days.forEach((dd,y)=>{if(x*10+y>w*10+d)return;dd.items.forEach(j=>{if(j.k!==it.k)return;const e=peek(x,y,j.k);if(!e||!isFinite(num(e.pz)))return;let b=NaN;(e.s||[]).slice(0,j.sets).forEach(q=>{const v=setE1(q||{},j.reps,j.rir,j.k);if(isFinite(v)&&!(v<=b))b=v});out.push({w:x,d:y,pz:num(e.pz),e1:b,t:pzTarget(j)})})});return out}
+function pzBox(w,d,it,e){const T=pzTarget(it);if(!isFinite(T))return"";const v=num(e.pz),H=pzHist(w,d,it).filter(h=>!(h.w===w&&h.d===d)).slice(-4);
+  const cmp=isFinite(v)?(v>=T-.25?`<span class="pzOk">✓ Ziel ${fmt(T)} s erreicht</span>`:`<span class="pzLo">${fmt(T-v)} s kürzer als Ziel (${fmt(T)} s)</span>`):`<small>Ziel ${fmt(T)} s</small>`;
+  const hist=H.length?`<div class="pzH">${H.map(h=>`<span>W${h.w}: <b>${fmt(h.pz)} s</b>${isFinite(h.e1)?" · e1RM "+fmt(r05(h.e1)):""}</span>`).join("")}</div>`:"";
+  return`<div class="pzB"><label>Pause gehalten <input inputmode="decimal" data-pz="${it.k}" value="${esc(e.pz??"")}" placeholder="${fmt(T)}" aria-label="Pause in Sekunden"> s</label>${cmp}${hist}${isFinite(v)&&v<T-.25?`<small class="pzN">Kürzere Pause = leichter: das e1RM dieser Einheit ist nicht direkt mit Einheiten bei ${fmt(T)} s vergleichbar.</small>`:""}</div>`}
+document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset||t.dataset.pz===undefined)return;const E=ex(S.ui.w,S.ui.d,t.dataset.pz),v=num(t.value);if(isFinite(v)&&v>=0&&v<=10)E.pz=v;else delete E.pz;queue("w"+S.ui.w);const y=window.scrollY;OPENC.add(S.ui.w+"|"+S.ui.d+"|"+t.dataset.pz);renderPlan();window.scrollTo(0,y)});
+/* erwartete m/s: Hinweis, warum (noch) keine Werte */
+function mvNeed(it){const g=vgroup(it.k.replace(/Alt$/,""));if(!g)return"";const cls=it.reps>1?"m":"1",m=vbtModel(g,cls);if(vbtPick(g,it.reps))return"";const n=m.n||0;
+  return`<p class="meta mvNeed">Erwartete m/s für diese Übung: ${n<6?`noch ${6-n} Sätze mit m/s <b>und</b> RPE nötig (bisher ${n}).`:`Kurve noch unplausibel (zu wenig Streuung) – mehr Sätze mit unterschiedlicher RPE eintragen.`} Eigene Kurve, weil sich Pausen-Varianten anders bewegen als der Wettkampf-Lift.</p>`}
+/* erwartete m/s bei genau diesem Gewicht: Gewicht → erwartete RPE (RTS-Tabelle) → m/s aus deiner Kurve */
+function expMvLoad(w,d,it,kg){const base=itemBase(w,d,it);if(!isFinite(kg)||!isFinite(base)||base<=0)return NaN;const n=invPctN(Math.min(1,kg/base));const r=Math.max(5,Math.min(10,10-(n-it.reps)));return expMv(it,r)}
+function badgeMv(it,w,d,s,st){const mv=num(st.mv);if(!isFinite(mv))return"";let h="";
+  const xm=expMvLoad(w,d,it,num(st.w));if(isFinite(xm)){const pc=(mv/xm-1)*100,c=Math.abs(pc)<3?"eq":pc>0?"fast":"slow";h+=`<span class="vd ${c}">${pc>=0?"+":"−"}${fmt(Math.abs(pc))} % ggü. erwartet</span>`}
+  const pv=prevSets(w,d,it.k),ps=pv&&pv.s[s];if(ps&&isFinite(num(ps.mv))){const pc=(mv/num(ps.mv)-1)*100,dk=num(st.w)-num(ps.w),same=isFinite(dk)&&Math.abs(dk)<.1;const c=!same||Math.abs(pc)<2?"eq":pc>0?"fast":"slow";
+    h+=`<span class="vd ${c}">W${pv.w}: ${pc>=0?"+":"−"}${fmt(Math.abs(pc))} %${!same&&isFinite(dk)?` <small>(${dk>0?"+":"−"}${fmt(Math.abs(dk))} kg)</small>`:""}</span>`}
+  if(s>0&&(it.t==="bo"||it.t==="var")){const e0=peek(w,d,it.k),m0=e0&&e0.s&&e0.s[0]?num(e0.s[0].mv):NaN;if(isFinite(m0)&&m0>0){const vl=(1-mv/m0)*100;if(vl>=5)h+=`<span class="vd ${vl>=20?"slow":"eq"}">Ermüdung −${fmt(vl)} % ggü. Satz 1${vl>=20?" · letzter Satz?":""}</span>`}}
+  return h}
+/* Tagesform: letzter Aufwärmsatz bei 75 % des Block-1RM bzw. 90 % des ersten Satzes, wenn die Backoffs zuerst kommen (nur Messungen derselben Art werden verglichen) */
+function wuHist(w,d,lift,wp=TFP){const out=[];for(let x=1;x<=15;x++)plan(x).days.forEach((dd,y)=>{if(x*10+y>=w*10+d)return;dd.items.forEach(it=>{if(it.t==="top"&&it.lift===lift){const e=peek(x,y,it.k);if(e&&isFinite(num(e.wu))&&(e.wp||70)===wp)out.push({w:x,mv:num(e.wu)})}})});return out}
+function readiness(w,d,it,wp=TFP){const e=peek(w,d,it.k),mv=e?num(e.wu):NaN,H=wuHist(w,d,it.lift,wp).slice(-6);if(!isFinite(mv)||H.length<3)return{mv,n:H.length,shift:0};
+  const avg=H.reduce((a,c)=>a+c.mv,0)/H.length,pc=(mv/avg-1)*100;const shift=pc>=5?2.5:pc<=-10?-5:pc<=-5?-2.5:0;return{mv,n:H.length,pc,shift}}
+function plates(t){const bar=num(S.set.bar)||20;let side=(t-bar)/2;if(!(side>0))return"";const P=[25,20,15,10,5,2.5,1.25],o=[];for(const q of P)while(side>=q-1e-6){o.push(q);side-=q}return o.map(q=>String(q).replace(".",",")).join(" · ")+(side>.01?" (+"+fmt(side*2)+" kg Rest)":"")}
+/* Plan-Editor: Wdh und RPE je Übung ab einer Woche ändern */
+function pedBox(it){if(it.t==="prep"||it.t==="comp")return"";const d=S.ui.d,w=S.ui.w,key=d+"-"+it.k,o=((S.ped||{})[curPlan()]||{})[key],orig=it.ped||{reps:it.reps,rpe:it.t==="acc"?it.rpeR:10-it.rir};
+  const repTxt=it.t==="acc"?(Array.isArray(it.reps)?it.reps.join("/"):String(it.reps)):String(it.reps),rpeTxt=it.t==="acc"?String(it.rpeR||""):fmt(10-it.rir);
+  return`<div class="ped"><b>Plan anpassen</b><div class="pedF">${it.t!=="top"?`<label><small>Wdh</small><input data-pedf="reps" ${it.t==="acc"?'placeholder="z. B. 10–12"':'inputmode="numeric"'} value="${esc(o&&o.reps!==undefined?o.reps:repTxt)}"></label>`:""}<label><small>RPE</small><input data-pedf="rpe" ${it.t==="acc"?'placeholder="z. B. 8–9"':'inputmode="decimal"'} value="${esc(o&&o.rpe!==undefined?o.rpe:rpeTxt)}"></label></div>
+   <div class="pedB"><button class="mdB" data-ped="${esc(key)}|save">ab dieser Woche speichern</button>${o?`<button class="lnk" data-ped="${esc(key)}|reset">auf Plan zurücksetzen</button>`:""}</div>
+   ${o?`<small class="meta">Angepasst ab Woche ${o.from}. Original: ${esc(String(Array.isArray(orig.reps)?orig.reps.join("/"):orig.reps))} Wdh @ RPE ${esc(String(orig.rpe))}</small>`:`<small class="meta">Gilt für diese Übung an diesem Tag ab Woche ${w} bis Planende. Name und Cue änderst du oben über „Bearbeiten“.</small>`}</div>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ped]");if(!b)return;const[key,act]=b.dataset.ped.split("|"),P=curPlan();S.ped=S.ped||{};S.ped[P]=S.ped[P]||{};
+  if(act==="reset"){delete S.ped[P][key];toast("Zurückgesetzt","Übung wieder wie im Plan")}
+  else{const box=b.closest(".ped"),g=f=>{const i=box.querySelector(`[data-pedf="${f}"]`);return i?i.value.trim():undefined},o={from:S.ui.w};const r=g("reps"),p=g("rpe");if(r!==undefined)o.reps=r.replace(/-/g,"–");if(p!==undefined)o.rpe=p.replace(/-/g,"–").replace(".",",");
+    if(o.rpe&&!/^[\d,–\s]+$/.test(o.rpe)){toast("RPE prüfen","Bitte eine Zahl oder Spanne, z. B. 8 oder 8–9");return}
+    S.ped[P][key]=o;toast("Gespeichert","ab Woche "+o.from)}
+  queue("state");const y=window.scrollY;OPENC.add(S.ui.w+"|"+S.ui.d+"|"+key.split("-").slice(1).join("-"));renderPlan();window.scrollTo(0,y)});
+function setsBox(it,e){const sc=(n)=>`<button class="mdB" data-xs="${it.k}|${n}|d">nur heute</button><button class="mdB" data-xs="${it.k}|${n}|b">Rest des Blocks</button><button class="mdB" data-xs="${it.k}|${n}|p">Rest des Plans</button>`;
+  const base=it.xs0??it.sets,dx=e&&e.xs||0;
+  return`<div class="xsb xsc"><span>Sätze: <b>${it.sets}</b>${dx?` <small>(Plan ${base}, ${dx>0?"+":"−"}${Math.abs(dx)})</small>`:""}</span></div><div class="xsb xsc"><span>＋ 1 Satz:</span>${sc(1)}</div>${it.sets>1?`<div class="xsb xsc"><span>− 1 Satz:</span>${sc(-1)}</div>`:""}`}
+function brakeBadge(it,w,d,s,st){if(curPlan()!=="off5t"||it.lift!=="bp"||!(it.t==="bo"||it.t==="var")||s>=it.sets-1||!st)return"";const rp=num(st.rpe),kg=num(st.w);if(!isFinite(rp)||!isFinite(kg)||strk(it,st))return"";const tg=rpe(it.rir);if(rp-tg<.5)return"";const v=setE1(st,it.reps,it.rir,it.k);if(!isFinite(v))return"";const nx=r25(v*pct(it.reps+it.rir));return nx<kg?`<span class="vd slow">RIR-Bremse: @${fmt(rp)} statt @${fmt(tg)} → nächste Sätze ~${fmt(nx)} kg</span>`:""}
+function badgeMain(it,w,d,s,v){if(!isFinite(v))return"";const b=bestE1Before(it,w,d,s);return isFinite(b)&&v>b+0.01?`<span class="pr">Neuer PR · e1RM +${fmt(v-b)} kg</span>`:""}
+function badgeAcc(it,w,d,st){const kg=num(st.w);if(!isFinite(kg))return"";const p=prevAcc(w,d,it);if(!p)return"";const ks=p.s.map(x=>num(x&&x.w)).filter(isFinite);if(!ks.length)return"";const m=Math.max(...ks);return kg>m?`<span class="up">+${fmt(kg-m)} kg ggü. ${pvLbl(p)}</span>`:""}
+

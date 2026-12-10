@@ -1,0 +1,9 @@
+/* ---------- In-Season: deine Belegung von Pascals Platzhaltern ---------- */
+const IN_V={tech:{sq:{k:"sqT",n:"Pause-Kniebeuge (2 s)",f:.9,pk:"sqP",cue:"Unten komplett stillstehen, dann ohne Wippen hoch."},bp:{k:"bpT",n:"Dead-Bench (von Pins auf Brusthöhe)",f:.9,pk:"dbench",cue:"Erst Beine an, dann drücken. Jede Wdh neu aufbauen."},dl:{k:"dlT",n:"Pause-Sumo (2 s unter dem Knie)",f:.9,pk:"dlP",cue:"Pause immer an derselben Stelle, dann Lockout sofort einleiten."}},
+ volv:{bp:{k:"bpV",n:"Pause-Bankdrücken (2 s) – Leg Drive halten",f:.95,pk:"bpP",cue:"Beine bleiben in der Pause an – der Druck startet aus den Füßen."}}};
+const IN_EX={iRow1:"tbar",iBi1:"dbCurl",iQuad:"legext",iAntiExt:"rkc",iShoulder:"latRaise",iVpull:"wpu",iAntiLat:"sideplank",iDlVol:"sldl",iSqVol:"hack",iRow2:"row",iBi2:"cableCurl",iGlute:"hip",iChest:"incl",iRow3:"tbar",iTri:"tri",iCore:"abw",iAntiRot:"pallof"};
+const IN_EXTRA={in5:[{d:1,it:{k:"iFace",t:"acc",n:"Facepulls",sets:2,reps:"15–20",rpeR:"8",ex0:"face",prog:"dp"}},{d:3,it:{k:"iFace2",t:"acc",n:"Facepulls",sets:2,reps:"15–20",rpeR:"8",ex0:"face",prog:"dp"}},{d:3,it:{k:"iAbd",t:"acc",n:"Hüftabduktion (Maschine)",sets:2,reps:"12–15",rpeR:"8",ex0:"abd",prog:"dp"}},{d:4,it:{k:"iHam",t:"acc",n:"Beinbeuger sitzend",sets:2,reps:"10–12",rpeR:"8–9",ex0:"curl",prog:"dp"}}],
+ in4:[{d:1,it:{k:"iFace",t:"acc",n:"Facepulls",sets:2,reps:"15–20",rpeR:"8",ex0:"face",prog:"dp"}},{d:2,it:{k:"iAbd",t:"acc",n:"Hüftabduktion (Maschine)",sets:2,reps:"12–15",rpeR:"8",ex0:"abd",prog:"dp"}},{d:3,it:{k:"iHam",t:"acc",n:"Beinbeuger sitzend",sets:2,reps:"10–12",rpeR:"8–9",ex0:"curl",prog:"dp"}}]};
+function defPreIn(pt,w,d){const D=DEFPRE;if(w===15)return[D[3],D[2],D[0]][d]||[];if(pt==="in4")return[D[3],D[1],D[3],D[4]][d]||[];return D[d]||[]}
+const IN_VG={sqT:"sqP",bpT:"dbench",dlT:"sumoP",bpV:"bpP"};
+const BIG_GOAL={lift:"bp",mult:2,n:"Bank: doppeltes Körpergewicht"};

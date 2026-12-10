@@ -1,0 +1,34 @@
+name: App bauen
+# Wenn du eine Datei in src/ (oder tools/) änderst, setzt dieser Ablauf die App neu zusammen
+# und speichert index.html, app.html, data.json, version.txt, sw.js und src/KARTE.md.
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "tools/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: App zusammensetzen und prüfen
+        run: python3 tools/build.py
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "app-bot"
+          git config user.email "app-bot@users.noreply.github.com"
+          git add index.html app.html data.json version.txt sw.js src/KARTE.md
+          if git diff --cached --quiet; then echo "Nichts geändert"; exit 0; fi
+          git commit -m "App gebaut aus src/"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

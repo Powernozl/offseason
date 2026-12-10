@@ -263,6 +263,10 @@ body.mdOn{overflow:hidden}
 .lmAx{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin:6px 0 -4px}
 .lmEx{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:0 10px}.lmEx>summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:14px}.lmExSvg{width:100%;height:auto;display:block}
 .lmDl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:13px}.lmDl dt{font-weight:800}.lmDl dd{margin:0}
+.exCat[open]{border:1.5px solid var(--acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent);background:color-mix(in srgb,var(--acc) 5%,var(--card))}
+.exCat[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}.exCat[open]>.exList{margin:8px 10px 10px!important;border-left:3px solid var(--acc)!important;border-radius:4px 10px 10px 4px}
+.src0.own{background:color-mix(in srgb,var(--lift) 25%,transparent);color:var(--ink)}.exRow>summary b .src0{font-size:10px;vertical-align:1px;margin-left:2px}
+.cexAdd{padding:10px 0 6px;display:grid;gap:8px}.cexAdd input{min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:15px}.cexB{display:flex;gap:8px}
 .musH{display:flex;justify-content:space-between;align-items:center;gap:8px}.musH{flex-wrap:wrap}.musH h3{margin:0}.musNav{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .musL{display:grid;gap:6px;margin:10px 0}.musR{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13.5px}.musR i{position:relative;height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.musR s{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.musR s.pl{background:color-mix(in srgb,var(--acc) 28%,transparent)}.musR s.dn{background:var(--acc)}.musR em{font-style:normal;font-weight:700;text-align:right}.musR em small{font-weight:400;color:var(--mut)}
 
@@ -1145,10 +1149,10 @@ function painBar(w,d){d=d||0;
   <p class="meta">Gilt ab diesem Tag (Woche ${w} · Tag ${d+1}) für alle folgenden Tage bis Blockende (Woche ${blockEnd}). Frühere Tage bleiben, wie sie waren. Ändert es sich, an dem Tag einfach neu einstellen. Leicht: RPE −1 und 1 Satz weniger bei betroffenen Übungen. Deutlich: RPE −2, weniger Sätze, schonendere Ersatzübungen.</p></details>`}
 
 function stagNote(I,it){if(!it.ex)return"";const st=exStat(I,it.ex);if(st.maxed)return`<div class="stag">Als ausgereizt markiert – Zeit zu wechseln?</div>`;return st.stag?`<div class="stag">Seit 3 Einheiten keine Steigerung – ausgereizt? Zeit zu wechseln.</div>`:""}
-function swapBox(I,it){if(!it.slot||!POOL[it.ex0])return"";const cat=POOL[it.ex0].cat;const opts=Object.keys(POOL).filter(k=>POOL[k].cat===cat);
+function swapBox(I,it){if(!it.slot||!POOL[it.ex0])return"";const cat=POOL[it.ex0].cat;const opts=Object.keys(POOL).filter(k=>POOL[k].cat===cat&&(!POOL_HIDE.has(k)||k===it.ex));
   return`<details class="swap"><summary>⇄ Übung wechseln <small>(${esc(CAT[cat])})</small></summary><div class="opts">${opts.map(k=>{const st=exStat(I,k),cur=k===it.ex;
     const info=cur?"aktuell":st.maxed?"ausgereizt (Woche "+st.maxed+")":st.n?"zuletzt Woche "+st.last.w+(st.stag?" · stagniert":""):"noch nie gemacht";
-    return`<button data-swap="${it.slot}|${k}" ${cur?'aria-pressed="true"':""}><b>${esc(POOL[k].n)}</b>${POOL[k].src?` <span class="src0">${POOL[k].src}</span>`:""}<small>${esc(info)}</small></button>`}).join("")}</div><p class="meta">Gilt ab dieser Woche. Frühere Wochen bleiben, wie sie waren.</p></details>`}
+    return`<button data-swap="${it.slot}|${k}" ${cur?'aria-pressed="true"':""}><b>${esc(POOL[k].n)}</b><small>${esc(info)}</small></button>`}).join("")}</div><p class="meta">Gilt ab dieser Woche. Frühere Wochen bleiben, wie sie waren.</p></details>`}
 function renderPlan(){PIN_SEEN=new Set();
   const w=S.ui.w,P=plan(w);if(S.ui.d>=P.days.length)S.ui.d=0;const d=S.ui.d,B=isIn()?INBLOCK[w===15?4:P.b]:BLOCK[P.b];
   $("wSel").value=w;
@@ -1171,7 +1175,7 @@ function renderPlan(){PIN_SEEN=new Set();
       const chk=e.s[0]&&e.s[0].d;
       if(!gridOpen){gridOpen=1;doneW=[];h+=`<div class="warm"><div class="warmh"><b>Aufwärmen & Prehab</b><button class="lnk" data-goto="pre">anpassen</button></div><div class="warmin">`}
       if(chk){doneW.push(it);continue}
-      h+=`<div class="card${tagCls(it)}${chk?" ok":""}"><label class="prep"><input type="checkbox" data-prep="${it.k}"${chk?" checked":""}><span class="t">${tagChip(it)}<b>${TX("n:"+it.nk,it.n,it.n0)}</b>${it.src0?` <span class="src0">${esc(it.src0)}</span>`:""}<div class="meta">${esc(it.d)}</div></span></label>${vids(it)}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}</div>`;
+      h+=`<div class="card${tagCls(it)}${chk?" ok":""}"><label class="prep"><input type="checkbox" data-prep="${it.k}"${chk?" checked":""}><span class="t">${tagChip(it)}<b>${TX("n:"+it.nk,it.n,it.n0)}</b><div class="meta">${esc(it.d)}</div></span></label>${vids(it)}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}</div>`;
       continue;
     }
     const pv=it.t==="acc"?prevAcc(w,d,it):prevSets(w,d,it.k);
@@ -1410,7 +1414,7 @@ function renderKnow(){
 
 /* ---------- Render: Übungen (Prehab & Pool) ---------- */
 let DAYN=["T1","T2","T3","T4","T5"];
-function renderEx(){
+function renderEx(){cexApply();
   const v=S.ui.exv||"pre",w=S.ui.w,D0=S.ui.pd??S.ui.d,dS=i=>DAYN[i].split(" ")[0];
   let h=`<div class="exTabs">${[["pre","Aufwärmen"],["pool","Übungspool"],["ord","Reihenfolge"],["depth","Tiefe-Messer"]].map(([k,n])=>`<button class="${v===k?"on":""}" data-exv="${k}">${n}</button>`).join("")}</div>`;
   if(v==="depth"){$("exBody").innerHTML=h+depthHTML();dpInit();return}
@@ -1423,7 +1427,7 @@ function renderEx(){
     for(const r in REG){if(rf&&rf!==r)continue;const L=Object.keys(PRE).filter(id=>PRE[id].reg===r&&(!q||(PRE[id].n+" "+PRE[id].d+" "+(PRE[id].g||"")).toLowerCase().includes(q)));if(!L.length)continue;
       h+=`<div class="exGrp">${esc(REG[r])}</div>`;
       for(const id of L){const p=PRE[id],inn=ids.includes(id);
-        h+=`<details class="exRow${inn?" in":""}"><summary><div><b>${esc(p.n.replace("Schulter-Mobility: ",""))}</b><small>${esc(p.d)}${p.src?" · "+p.src:""}</small></div><button class="exAdd${inn?" on":""}" data-preadd="${id}" aria-label="${inn?"schon drin":"zu "+dS(d)+" hinzufügen"}"${inn?" disabled":""}>${inn?"✓":"+"}</button></summary><div class="exDet">${p.g?`<p><b>Wofür:</b> ${esc(p.g)}</p>`:""}${p.cue?`<p><b>So geht's:</b> ${esc(p.cue)}</p>`:""}${VID[id]?vids({k:id}):""}</div></details>`}}
+        h+=`<details class="exRow${inn?" in":""}"><summary><div><b>${esc(p.n.replace("Schulter-Mobility: ",""))}${p.src?` <span class="src0">${esc(p.src)}</span>`:""}</b><small>${esc(p.d)}</small></div><button class="exAdd${inn?" on":""}" data-preadd="${id}" aria-label="${inn?"schon drin":"zu "+dS(d)+" hinzufügen"}"${inn?" disabled":""}>${inn?"✓":"+"}</button></summary><div class="exDet">${p.g?`<p><b>Wofür:</b> ${esc(p.g)}</p>`:""}${p.cue?`<p><b>So geht's:</b> ${esc(p.cue)}</p>`:""}${VID[id]?vids({k:id}):""}</div></details>`}}
     h+=`</div>`}
   else if(v==="ord"){const d=D0,P=plan(w).days[d]||{items:[]},its=P.items.filter(it=>it.t!=="prep");
     h+=days+`<div class="card exMine"><div class="exMH"><b>Reihenfolge · ${esc(DAYN[d])}</b><small>gilt für alle Wochen</small></div>
@@ -1434,18 +1438,18 @@ function renderEx(){
      <p class="meta exHint">Übung antippen → Infos, Video und <b>Einplanen</b> (tauschen oder zusätzlich, ab Woche ${w}).</p>`;
     let any=false;
     for(const c in CAT){const sl=slots.filter(o=>POOL[o.it.ex0]&&POOL[o.it.ex0].cat===c),inK=new Set(sl.map(o=>o.it.ex));
-      let exs=Object.keys(POOL).filter(k=>POOL[k].cat===c&&(!q||(POOL[k].n+" "+(POOL[k].cue||"")+" "+CAT[c]).toLowerCase().includes(q))&&(!only||inK.has(k)));if(!exs.length)continue;any=true;
+      let exs=Object.keys(POOL).filter(k=>POOL[k].cat===c&&(!POOL_HIDE.has(k)||inK.has(k))&&(!q||(POOL[k].n+" "+(POOL[k].cue||"")+" "+CAT[c]).toLowerCase().includes(q))&&(!only||inK.has(k)));if(!exs.length)continue;any=true;
       exs.sort((a,b)=>(inK.has(b)-inK.has(a)));const co=q||only?true:(S.ui.co||{})[c];
       h+=`<details class="catd exCat" data-cat="${c}"${co?" open":""}><summary><div><b>${esc(CAT[c])}</b><small>${inK.size?"im Plan: "+esc([...new Set(sl.map(o=>dS(o.d)))].join(", ")):"nicht im Plan"}</small></div><em>${exs.length}</em></summary><div class="card exList">${CATG[c]?`<p class="exGoal">${esc(CATG[c])}</p>`:""}`;
       for(const k of exs){const st=exStat(I,k),act=sl.filter(o=>o.it.ex===k).map(o=>dS(o.d)),T0=S.txt||{},cu=T0["c:"+k]||POOL[k].cue||"";
         const tag=act.length?`<span class="exTag in">${act.join(" · ")}</span>`:st.maxed?`<span class="exTag mx">ausgereizt</span>`:st.n?`<span class="exTag">zuletzt W${st.last.w}</span>`:`<span class="exTag nw">neu</span>`;
         const prog=st.n?`${st.n}× gemacht · Start ${st.first.top}${st.n>1?" → zuletzt "+st.last.top+(isFinite(st.gain)?" ("+(st.gain>=0?"+":"")+fmt(st.gain)+" %)":""):""}`:"noch nie gemacht";
-        h+=`<details class="exRow${act.length?" in":""}"><summary><div><b>${esc(T0["n:"+k]||POOL[k].n)}</b><small>${esc(prog)}</small></div>${tag}</summary><div class="exDet">
-          ${cu||EDIT?`<p class="cue">${TX("c:"+k,cu,POOL[k].cue||"")}</p>`:""}${EDIT?`<p><small>Name:</small> ${TX("n:"+k,T0["n:"+k]||POOL[k].n,POOL[k].n)}</p>`:""}${POOL[k].src?`<p class="meta">Quelle: ${POOL[k].src}</p>`:""}
+        h+=`<details class="exRow${act.length?" in":""}"><summary><div><b>${esc(T0["n:"+k]||POOL[k].n)}${POOL[k].src?` <span class="src0">${esc(POOL[k].src)}</span>`:""}${POOL[k].own?` <span class="src0 own">eigene</span>`:""}</b><small>${esc(prog)}</small></div>${tag}</summary><div class="exDet">
+          ${cu||EDIT?`<p class="cue">${TX("c:"+k,cu,POOL[k].cue||"")}</p>`:""}${EDIT?`<p><small>Name:</small> ${TX("n:"+k,T0["n:"+k]||POOL[k].n,POOL[k].n)}</p>`:""}${POOL[k].own&&!act.length?`<button class="lnk" data-cexdel="${k}">Eigene Übung löschen</button>`:""}
           ${st.stag&&!st.maxed?`<p class="stag">stagniert seit 3 Einheiten – Zeit zu wechseln?</p>`:""}${vids({k})}
           <div class="exPlan"><small>Einplanen ab Woche ${w}</small>${sl.filter(o=>o.it.ex!==k).map(o=>`<button data-explan="${k}|s|${o.it.slot}">${dS(o.d)}: statt ${esc(POOL[o.it.ex]?POOL[o.it.ex].n:o.it.n)}</button>`).join("")}<div class="exAddD"><span>zusätzlich an</span>${DAYN.map((_,i)=>`<button data-explan="${k}|a|${i}">${dS(i)}</button>`).join("")}</div></div>
           <button class="lnk" data-maxed="${k}">${st.maxed?"Markierung „ausgereizt“ entfernen":"als ausgereizt markieren"}</button></div></details>`}
-      h+=`</div></details>`}
+      h+=`<div class="cexAdd">${S.ui.cexc===c?`<input id="cexN" placeholder="Name der Übung" maxlength="60" aria-label="Name der Übung"><input id="cexC" placeholder="Technik-Hinweis (optional)" maxlength="140" aria-label="Technik-Hinweis"><div class="cexB"><button class="btn" data-cexsave="${c}">Speichern</button><button class="btn sec" data-cexc="">Abbrechen</button></div>`:`<button class="lnk" data-cexc="${c}">＋ Eigene Übung in „${esc(CAT[c])}“</button>`}</div></div></details>`}
     if(!any)h+=`<p class="meta">Keine Übung gefunden.</p>`}
   $("exBody").innerHTML=h;
 }
@@ -2652,6 +2656,15 @@ function mlsBox(){const L=mlsList();if(!L.length)return"";const ok=L.filter(x=>x
    <p class="meta">Gerechnet mit deinem besten IPF-Wettkampf (Total, DOTS, Körpergewicht an dem Tag). Ranglisten-Meilensteine aus der aktuellen OpenPowerlifting-Liste.</p></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wsi]");if(!b)return;const[k,v]=b.dataset.wsi.split("|");S.wsi=S.wsi||{};S.wsi[k]=v;queue("state");reSaison()});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cuel]");if(!b)return;CUEL=b.dataset.cuel;$("cueRank").innerHTML=cueRank()});
+/* Pool aufgeräumt + eigene Übungen */
+const POOL_HIDE=new Set(["tbarLm","dbRow","landmine","cableLat","dbFly","dbFlat","legextSlow"]);
+const LR0={n:POOL.latRaise.n,cue:POOL.latRaise.cue},POOL_HIDE0=[...POOL_HIDE];
+function cexApply(){const sv=typeof isSv==="function"&&isSv();POOL.latRaise.n=sv?LR0.n:"Seitheben am Kabelturm";POOL.latRaise.cue=sv?LR0.cue:"Kabel auf Hüfthöhe, leicht nach vorn geneigt, Ellbogen führt.";POOL_HIDE.clear();if(!sv)POOL_HIDE0.forEach(k=>POOL_HIDE.add(k));for(const[k,o]of Object.entries(S.cex||{}))if(o&&o.n&&CAT[o.cat])POOL[k]={n:o.n,cat:o.cat,cue:o.cue||"",own:1}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cexc],[data-cexsave],[data-cexdel]");if(!t)return;
+  if(t.dataset.cexc!==undefined){S.ui.cexc=t.dataset.cexc;S.ui.co=S.ui.co||{};if(t.dataset.cexc)S.ui.co[t.dataset.cexc]=true;renderEx();const n=$("cexN");if(n)n.focus();return}
+  if(t.dataset.cexsave){const c=t.dataset.cexsave,n=($("cexN").value||"").trim(),cu=($("cexC").value||"").trim();if(!n){toast("Name fehlt","");return}
+    S.cex=S.cex||{};const k="cx"+Date.now().toString(36);S.cex[k]={n,cat:c,cue:cu};cexApply();S.ui.cexc="";queue("state");toast("Übung angelegt",n+" · jetzt einplanen");renderEx();return}
+  if(t.dataset.cexdel){const k=t.dataset.cexdel;if(!confirm("„"+POOL[k].n+"“ löschen?"))return;delete S.cex[k];delete POOL[k];queue("state");renderEx()}});
 /* Oberfläche */
 function renderBud(){const B=$("budBody");if(!B)return;BD.unread=0;{const tb=document.querySelector('#tabs button[data-tab="bud"]');if(tb)delete tb.dataset.badge}
   if(!bdOn()){B.innerHTML=`<div class="card"><h3>Gymbuddies</h3><p>Freunde, Profile und Battles gibt es in der installierten App mit Konto (<b>powernozl.github.io/offseason</b>). Hier in der Claude-Version gibt es kein gemeinsames Konto.</p></div>`;return}
@@ -3435,7 +3448,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ial]");i
 
 function show(t){tab=t;for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.tab===t);for(const s of ["plan","bw","saison","ex","prog","vbt","check","know","set","bud","ana"])$("v-"+s).hidden=s!==t;render()}
 function migFace(){if(curPlan()!=="off5t"||(S.mig&&S.mig.face)||!W[1])return;const a=W[1]["0-face2"],b=W[1]["1-face"];const reps=e=>{const v=((e&&e.s)||[]).map(q=>num(q&&q.rp)).filter(isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:NaN};const ra=reps(a),rb=reps(b);if(!isFinite(ra)||!isFinite(rb))return;S.mig=S.mig||{};S.mig.face=1;if(ra<rb){W[1]["0-face2"]=b;W[1]["1-face"]=a;queue("w1")}queue("state")}
-function render(){if(typeof iaTabVis==="function")iaTabVis();try{migFace()}catch(_){}clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="ana"){renderAna();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
+function render(){cexApply();if(typeof iaTabVis==="function")iaTabVis();try{migFace()}catch(_){}clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="ana"){renderAna();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
 
 function wkOpts(){const v=$("wSel").value;$("wSel").innerHTML=Array.from({length:15},(_,i)=>{const w=i+1,I=wkInfo(w);return`<option value="${w}">Woche ${w} · ${I.taper?"Taper & Wettkampf":"Block "+I.b+(I.deload?" · Deload":"")}</option>`}).join("");if(v)$("wSel").value=v}
 wkOpts();
@@ -3496,7 +3509,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-082455";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-083207";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

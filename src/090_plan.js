@@ -118,6 +118,7 @@ function plan(w){
  for(const e of (S.extra||[])){if(!POOL[e.ex]||e.w>w||(e.to&&w>e.to)||(e.plan||"off5")!==curPlan()||!days[e.d])continue;const p=POOL[e.ex],core=/^core/.test(p.cat);
    const it={k:"x"+e.id,t:"acc",n:p.n,sets:core?2:3,reps:p.reps||["10–12","12–15","8–10"],rpeR:"8–9",cue:p.cue||"",prog:("prog" in p)?p.prog:"dp",ex0:e.ex,extra:e.id};
    const L=days[e.d].items,ci=L.findIndex(x=>x.t==="acc"&&TAG[x.k]==="core");if(!core&&ci>=0)L.splice(ci,0,it);else L.push(it)}
+ mlvHook(days,w,b,vaRir);
  for(const d of days){d.items=d.items.map(it=>{
    const x={...it};
    if(x.t==="acc"){x.slot=x.k;{const sa=(S.setsAdj||{})[x.k];if(sa)x.sets=Math.max(1,x.sets+sa)}x.ex0=x.ex0||x.k.replace(/2$/,"");const cx=curEx(w,x.slot);x.ex=cx&&POOL[cx]?cx:x.ex0;x.v=x.ex;
@@ -134,9 +135,11 @@ function plan(w){
  {const T=S.txt||{};for(const d of days)for(const it of d.items){it.nk=it.ex||it.k;it.n0=it.n;it.c0=it.cue;if(T["n:"+it.nk])it.n=T["n:"+it.nk];if(T["c:"+it.nk])it.cue=T["c:"+it.nk]}}
  {const O=(S.ped||{})[curPlan()]||{};days.forEach((D,di)=>{for(const it of D.items){if(it.t==="prep"||it.t==="comp")continue;const o=O[di+"-"+it.k];if(!o||!(w>=o.from))continue;it.ped={reps:it.reps,rpe:it.t==="acc"?it.rpeR:10-it.rir};
    if(o.reps!==undefined&&o.reps!==""){if(it.t==="acc")it.reps=String(o.reps);else if(it.t!=="top"&&isFinite(num(o.reps))&&num(o.reps)>=1)it.reps=Math.round(num(o.reps))}
+   if(o.sets!==undefined&&o.sets!==""&&it.t!=="top"){const n0=Math.round(num(o.sets));if(n0>=1&&n0<=12){it.ped.sets=it.sets;it.sets=deload?Math.max(1,n0-1):n0}}
    if(o.rpe!==undefined&&o.rpe!==""){if(it.t==="acc")it.rpeR=String(o.rpe);else{const r=num(o.rpe);if(isFinite(r)&&r>=5&&r<=10)it.rir=10-r}}}})}
  days.forEach((D,di)=>{for(const it of D.items){if(it.t==="prep"||it.t==="top"||it.t==="comp")continue;const e=W[w]&&W[w][di+"-"+it.k];if(e&&e.xs){it.xs0=it.sets;it.sets=Math.max(1,it.sets+e.xs)}}});
  {const O=(S.ord||{})[curPlan()]||{};days.forEach((D,di)=>{const o=O[di];if(!o||!o.length)return;const pos=[],acc=[];D.items.forEach((it,i)=>{if(it.t==='acc'){pos.push(i);acc.push(it)}});const ix=k=>{const i=o.indexOf(k);return i<0?999:i};acc.sort((a,b)=>ix(a.k)-ix(b.k));pos.forEach((p,j)=>D.items[p]=acc[j])})}
+ mlvOrder(days);
  {const H=(S.hide||{})[curPlan()]||{};days.forEach((D,di)=>{const off=[];D.items=D.items.filter(it=>{if(it.t==="prep")return true;const e=W[w]&&W[w][di+"-"+it.k],from=H[di+"-"+it.k];const day=!!(e&&e.off),perm=isFinite(from)&&w>=from;if(day||perm){off.push({k:it.k,n:it.n,day,from:perm?from:null});return false}return true});if(off.length)D.off=off})}
  days.forEach((D,di)=>{const pains=activePains(w,di);if(pains.length)D.items=D.items.map(it=>applyPain(it,pains))});
  return{b,i,deload,days};

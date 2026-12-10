@@ -2,9 +2,10 @@
 let DAYN=["T1","T2","T3","T4","T5"];
 function renderEx(){cexApply();
   const v=S.ui.exv||"pre",w=S.ui.w,D0=S.ui.pd??S.ui.d,dS=i=>DAYN[i].split(" ")[0];
-  let h=`<div class="exTabs">${[["pre","Aufwärmen"],["pool","Übungspool"],["ord","Reihenfolge"],["depth","Tiefe-Messer"]].map(([k,n])=>`<button class="${v===k?"on":""}" data-exv="${k}">${n}</button>`).join("")}</div>`;
+  let h=`<div class="exTabs">${[["main","Haupt\u00adübungen"],["pre","Auf\u00adwärmen"],["pool","Übungs\u00adpool"],["ord","Reihen\u00adfolge"],["depth","Tiefe-Messer"]].map(([k,n])=>`<button class="${v===k?"on":""}" data-exv="${k}">${n}</button>`).join("")}</div>`;
   if(v==="depth"){$("exBody").innerHTML=h+depthHTML();dpInit();return}
   const days=`<div class="exDays">${DAYN.map((n,i)=>`<button class="${i===D0?"on":""}" data-pday="${i}"><b>${dS(i)}</b><small>${esc(n.split(" ").slice(1).join(" "))}</small></button>`).join("")}</div>`;
+  if(v==="main"){h+=days+mainHTML(D0,w);$("exBody").innerHTML=h;return}
   if(v==="pre"){const d=D0,ids=preList(w,d),q=(S.ui.preq||"").trim().toLowerCase(),rf=S.ui.prer||"";
     h+=days+`<div class="card exMine"><div class="exMH"><b>Dein Aufwärmen · ${esc(DAYN[d])}</b><small>ab Woche ${w}</small></div>
      ${ids.length?`<ol class="exOl">${ids.map((id,i)=>`<li><span class="exN">${i+1}</span><div><b>${esc(PRE[id].n.replace("Schulter-Mobility: ",""))}</b><small>${esc(PRE[id].d)}</small></div><span class="exBt"><button data-preop="up|${i}" aria-label="nach oben"${i?"":" disabled"}>↑</button><button data-preop="dn|${i}" aria-label="nach unten"${i<ids.length-1?"":" disabled"}>↓</button><button data-preop="rm|${i}" aria-label="entfernen">✕</button></span></li>`).join("")}</ol>`:`<p class="meta">Noch nichts ausgewählt – unten antippen und hinzufügen.</p>`}
@@ -18,7 +19,7 @@ function renderEx(){cexApply();
   else if(v==="ord"){const d=D0,P=plan(w).days[d]||{items:[]},its=P.items.filter(it=>it.t!=="prep");
     h+=days+`<div class="card exMine"><div class="exMH"><b>Reihenfolge · ${esc(DAYN[d])}</b><small>gilt für alle Wochen</small></div>
      <ol class="exOl">${its.map(it=>{const acc=it.t==="acc",A=its.filter(x=>x.t==="acc"),j=A.indexOf(it);return`<li class="${acc?"":"fix"}"><span class="exN">${acc?"≡":"●"}</span><div><b>${esc(it.n)}</b><small>${acc?(it.sets+" × "+esc(it.reps)):"Hauptübung · fest"}</small></div>${acc?`<span class="exBt"><button data-ordop="up|${it.k}" aria-label="nach oben"${j?"":" disabled"}>↑</button><button data-ordop="dn|${it.k}" aria-label="nach unten"${j<A.length-1?"":" disabled"}>↓</button></span>`:""}</li>`}).join("")}</ol>
-     ${((S.ord||{})[curPlan()]||{})[d]?`<button class="lnk" data-ordreset="${d}">Ursprüngliche Reihenfolge wiederherstellen</button>`:""}<p class="meta">Die Hauptübungen bleiben vorne fest. Assistenzen kannst du frei sortieren – zum Beispiel die wichtigste zuerst, solange du frisch bist.</p></div>`}
+     ${((S.ord||{})[curPlan()]||{})[d]?`<button class="lnk" data-ordreset="${d}">Ursprüngliche Reihenfolge wiederherstellen</button>`:""}<p class="meta">Die Hauptübungen sortierst du unter „Hauptübungen“. Assistenzen kannst du frei sortieren – zum Beispiel die wichtigste zuerst, solange du frisch bist.</p></div>`}
   else{const I=exIndex(),slots=slotsNow(w),q=(S.ui.poolq||"").trim().toLowerCase(),only=!!S.ui.poolin;
     h+=`<div class="exFind"><input type="search" id="poolQ" placeholder="Übung suchen …" value="${esc(S.ui.poolq||"")}" aria-label="Übung suchen"><div class="exChips"><button class="${only?"":"on"}" data-poolin="0">Alle Übungen</button><button class="${only?"on":""}" data-poolin="1">Nur im Plan</button></div></div>
      <p class="meta exHint">Übung antippen → Infos, Video und <b>Einplanen</b> (tauschen oder zusätzlich, ab Woche ${w}).</p>`;
@@ -32,7 +33,7 @@ function renderEx(){cexApply();
         const prog=st.n?`${st.n}× gemacht · Start ${st.first.top}${st.n>1?" → zuletzt "+st.last.top+(isFinite(st.gain)?" ("+(st.gain>=0?"+":"")+fmt(st.gain)+" %)":""):""}`:"noch nie gemacht";
         h+=`<details class="exRow${act.length?" in":""}"><summary><div><b>${esc(T0["n:"+k]||POOL[k].n)}${POOL[k].src?` <span class="src0">${esc(POOL[k].src)}</span>`:""}${POOL[k].own?` <span class="src0 own">eigene</span>`:""}</b><small>${esc(prog)}</small></div>${tag}</summary><div class="exDet">
           ${cu||EDIT?`<p class="cue">${TX("c:"+k,cu,POOL[k].cue||"")}</p>`:""}${EDIT?`<p><small>Name:</small> ${TX("n:"+k,T0["n:"+k]||POOL[k].n,POOL[k].n)}</p>`:""}${POOL[k].own&&!act.length?`<button class="lnk" data-cexdel="${k}">Eigene Übung löschen</button>`:""}
-          ${st.stag&&!st.maxed?`<p class="stag">stagniert seit 3 Einheiten – Zeit zu wechseln?</p>`:""}${vids({k})}
+          <details class="recB"><summary>💡 Empfehlungen</summary>${accRecHTML(k)}</details>${st.stag&&!st.maxed?`<p class="stag">stagniert seit 3 Einheiten – Zeit zu wechseln?</p>`:""}${vids({k})}
           <div class="exPlan"><small>Einplanen ab Woche ${w}</small>${sl.filter(o=>o.it.ex!==k).map(o=>`<button data-explan="${k}|s|${o.it.slot}">${dS(o.d)}: statt ${esc(POOL[o.it.ex]?POOL[o.it.ex].n:o.it.n)}</button>`).join("")}<div class="exAddD"><span>zusätzlich an</span>${DAYN.map((_,i)=>`<button data-explan="${k}|a|${i}">${dS(i)}</button>`).join("")}</div></div>
           <button class="lnk" data-maxed="${k}">${st.maxed?"Markierung „ausgereizt“ entfernen":"als ausgereizt markieren"}</button></div></details>`}
       h+=`<div class="cexAdd">${S.ui.cexc===c?`<input id="cexN" placeholder="Name der Übung" maxlength="60" aria-label="Name der Übung"><input id="cexC" placeholder="Technik-Hinweis (optional)" maxlength="140" aria-label="Technik-Hinweis"><div class="cexB"><button class="btn" data-cexsave="${c}">Speichern</button><button class="btn sec" data-cexc="">Abbrechen</button></div>`:`<button class="lnk" data-cexc="${c}">＋ Eigene Übung in „${esc(CAT[c])}“</button>`}</div></div></details>`}

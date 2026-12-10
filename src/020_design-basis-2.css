@@ -111,5 +111,8 @@
 /* Druck/PDF-Export */
 #prt{display:none}
 @media print{body.printing>*:not(#prt){display:none!important}body.printing #prt{display:block!important;color:#000;background:#fff;font:10.5pt/1.35 Inter,Arial,sans-serif;padding:0}body.printing{background:#fff!important}#prt h1{font:700 20pt Arial;margin:0 0 4pt}#prt h2{font:700 13pt Arial;margin:14pt 0 5pt;break-after:avoid}#prt table{width:100%;border-collapse:collapse;margin:0 0 6pt;break-inside:auto}#prt tr{break-inside:avoid}#prt th,#prt td{border:1px solid #999;padding:3pt 4pt;text-align:left;vertical-align:top}#prt th{background:#eee}@page{margin:12mm}}
+.recB{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--soft)}.recB>summary{cursor:pointer;font-weight:700;font-size:13.5px}.recB p{margin:6px 0;font-size:13px}.recL{margin:6px 0 2px;padding-left:18px;font-size:13px;line-height:1.4}.recL li{margin:3px 0}
+.mlSel{display:grid;gap:3px;margin:8px 0}.mlSel select,.mlAdd select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:14px}.mlAdd{margin:10px 0 6px}.mlH{margin:18px 2px 4px}.mlR>summary .exN{font-weight:800}
+.exTabs{grid-template-columns:repeat(5,minmax(0,1fr))}.exTabs button{font-size:12px;line-height:1.15;hyphens:manual;padding:4px 3px}
 </style>
 </head>

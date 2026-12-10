@@ -9,7 +9,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 |---|---|---|
 | `000_kopf.html` | 1 KB (~0k Tokens) | Seitenaufbau (HTML) |
 | `010_design-basis.css` | 37 KB (~10k Tokens) | Ritter-Plakate (Battles, Monster, Fehde, Chronik) |
-| `020_design-basis-2.css` | 26 KB (~7k Tokens) | Aussehen (CSS) |
+| `020_design-basis-2.css` | 27 KB (~8k Tokens) | Aussehen (CSS) |
 | `030_seitenaufbau.html` | 27 KB (~7k Tokens) | Seitenaufbau (HTML) |
 | `040_start-skript.js` | 0 KB (~0k Tokens) | Programmlogik |
 | `050_quellen.js` | 3 KB (~1k Tokens) | Quellen |
@@ -17,6 +17,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `070_uebungspool.js` | 9 KB (~2k Tokens) | Übungspool (nach Bewegungen) |
 | `080_aufwaermen-prehab.js` | 6 KB (~1k Tokens) | Aufwärmen & Prehab |
 | `090_plan.js` | 13 KB (~3k Tokens) | Plan |
+| `092_hauptuebungen-varianten.js` | 18 KB (~5k Tokens) | Hauptübungen: Varianten-Bibliothek (Pascal: RNG4, RNG klassisch, RnG Hypertrophie, 3-Tage) + Empfehlungen |
 | `100_belastung-anpassen-sofort-fuer.js` | 4 KB (~1k Tokens) | Belastung anpassen: sofort für den Rest des Blocks |
 | `110_cue-des-tages.js` | 4 KB (~1k Tokens) | Cue des Tages |
 | `120_zustand.js` | 0 KB (~0k Tokens) | Zustand |
@@ -24,7 +25,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `140_log-helfer.js` | 1 KB (~0k Tokens) | Log-Helfer |
 | `150_render-training.js` | 8 KB (~2k Tokens) | Render: Training |
 | `160_vbt.js` | 2 KB (~0k Tokens) | VBT |
-| `170_verlauf-prs.js` | 9 KB (~2k Tokens) | Verlauf / PRs |
+| `170_verlauf-prs.js` | 10 KB (~3k Tokens) | Verlauf / PRs |
 | `180_render-training.js` | 19 KB (~5k Tokens) | Render: Training |
 | `190_render-fortschritt.js` | 6 KB (~1k Tokens) | Render: Fortschritt |
 | `200_render-vbt.js` | 10 KB (~3k Tokens) | Render: VBT |
@@ -33,6 +34,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `230_render-wissen.js` | 0 KB (~0k Tokens) | Render: Wissen |
 | `240_regeln-in-eigenen-worten.js` | 33 KB (~9k Tokens) | Regeln (IPF Technische Regeln, BVDK-Übersetzung Stand 16.03.2025) – in eigenen Worten zusammengefasst |
 | `250_render-uebungen.js` | 11 KB (~3k Tokens) | Render: Übungen (Prehab & Pool) |
+| `252_render-hauptuebungen.js` | 7 KB (~2k Tokens) | Render: Hauptübungen (Varianten wählen, Sätze/Wdh/RPE, Reihenfolge, Bibliothek mit Empfehlungen) |
 | `260_render-uebungen-daten-ins.js` | 43 KB (~12k Tokens) | Programmlogik |
 | `270_in-season-deine-belegung.js` | 1 KB (~0k Tokens) | In-Season: deine Belegung von Pascals Platzhaltern |
 | `280_plaene-zyklen.js` | 3 KB (~1k Tokens) | Pläne & Zyklen |
@@ -106,6 +108,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
 - `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`
+- `092_hauptuebungen-varianten.js`: `ACCREC`, `accRecHTML`, `MLREC`, `MLSLOTN`, `MLSRC`, `MLV`, `MLV_SLOT`, `mlvCur`, `mlvHook`, `mlvItem`, `mlvOrder`, `mlvSet`, `recBox`, `recHTML`
 - `100_belastung-anpassen-sofort-fuer.js`: `activePains`, `applyPain`, `hipScope`, `PAIN`, `PAIN_N`, `PAIN_SV`, `painAt`, `painList`, `setPain`, `TOPCUE`
 - `110_cue-des-tages.js`: `cueBox`, `CUEDAY`, `cueFor`, `CUEL`, `cueRank`, `CUES`, `TAG`, `tagChip`, `tagCls`, `tagOf`, `TOPSRC`
 - `120_zustand.js`: `db`, `DEF`, `orm`, `S`, `W`
@@ -121,6 +124,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `220_render-einstellungen.js`: `renderSet`
 - `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
+- `252_render-hauptuebungen.js`: `mainHTML`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`

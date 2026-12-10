@@ -270,6 +270,9 @@ body.mdOn{overflow:hidden}
 .bdMs{margin:10px 0 4px;display:grid;gap:6px}.bdRk{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.bdRk b{font:400 24px/1 var(--cond);color:var(--acc)}.bdRk span{font-size:12.5px;color:var(--mut)}
 .bdMl{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:13.5px}.bdMl i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:var(--soft);color:var(--mut);grid-row:span 2}.bdMl.ok i{background:radial-gradient(circle at 35% 30%,#ffe08a,#c99a1c 70%);color:#3a2800;grid-row:auto}
 .bdMl span{font-weight:600;min-width:0;overflow-wrap:anywhere}.bdMl em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap}.bdMl.ok em{color:#c99a1c}.bdMl s{grid-column:2/4;display:block;height:5px;border-radius:3px;background:var(--soft);overflow:hidden;text-decoration:none}.bdMl s u{display:block;height:100%;background:var(--acc)}
+.mdCue{margin:6px 0 2px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--soft);border-radius:4px;font-weight:600;font-size:14.5px}.mdCue small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.mdPs{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px}.mdT td:nth-child(2){white-space:nowrap}.mdPs svg{display:block;flex:none}.mdPs small{font-size:12px;color:var(--mut);white-space:nowrap}
+.mdCues{margin-top:12px;display:grid;gap:10px}.mdCues>b{font:400 18px var(--cond);text-transform:uppercase}.mdCues label,.mdCues>div{display:grid;gap:4px}.mdCues small{font-size:12px;color:var(--mut)}.mdCues select,.mdCues input{min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px;font-size:15px;width:100%}.mdCues em{font-style:normal;font-size:12px;color:var(--mut)}
 .musH{display:flex;justify-content:space-between;align-items:center;gap:8px}.musH{flex-wrap:wrap}.musH h3{margin:0}.musNav{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .musL{display:grid;gap:6px;margin:10px 0}.musR{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13.5px}.musR i{position:relative;height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.musR s{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.musR s.pl{background:color-mix(in srgb,var(--acc) 28%,transparent)}.musR s.dn{background:var(--acc)}.musR em{font-style:normal;font-weight:700;text-align:right}.musR em small{font-weight:400;color:var(--mut)}
 
@@ -2419,17 +2422,21 @@ const MD_WU0={sq:"20x5, 40x5, 55x3, 70x2, 80x1, 90x1",bp:"20x8, 40x5, 55x3, 70x2
 const MD_PL=[[25,"#c8262c"],[20,"#2453a6"],[15,"#e2b822"],[10,"#2f8a4a"],[5,"#f2f0ea"],[2.5,"#222"],[1.25,"#b9bcc2"],[.5,"#b9bcc2"],[.25,"#b9bcc2"]];
 let MDU=null,MDT=null;
 const mdR25=v=>Math.round(v/2.5)*2.5;
+function mdCueBest(l){const agg={};for(const k in(S.cueLog||{})){const x=S.cueLog[k];if(x&&x.r)(agg[x.id]=agg[x.id]||[]).push(x.r)}let best=null,bm=-1;for(const c of CUES[l]||[]){const a=agg[c.id];if(!a)continue;const m=a.reduce((p,q)=>p+q,0)/a.length;if(m>bm){bm=m;best=c}}return best?best.t:""}
+function mdCues(){const o={},C=(S.md||{}).cue||{};for(const l of["sq","bp","dl"])o[l]=(C[l]&&C[l].trim())||mdCueBest(l);return o}
 function mdMine(){const md=S.md||{},att={},mx={};
-  for(const l of["sq","bp","dl"]){const B=vpBase(l);mx[l]=isFinite(B.v)?r05(B.v):null;att[l]=ATTP[l].map(([p,rir])=>isFinite(B.v)?{kg:mdR25(B.v*p),rir}:null)}
+  const E1=bestAll(),e1={};for(const l of["sq","bp","dl"]){const B=vpBase(l),e=E1[l];mx[l]=isFinite(B.v)?r05(B.v):null;e1[l]=isFinite(e)?r05(e):null;att[l]=ATTP[l].map(([p])=>{if(!isFinite(B.v))return null;const kg=mdR25(B.v*p);return{kg,pe:isFinite(e)&&e>0?Math.round(kg/e*100):null}})}
   const L=bwSorted(),last=L[L.length-1];
-  return{comp:S.comp||{},att,mx,rack:md.rack||{},wu:md.wu||{},sch:md.sch||{},bw:last?last.v:num(S.set.bw),cls:normCls(),sex:SEX(),t:Date.now()}}
+  return{comp:S.comp||{},att,mx,e1,cue:mdCues(),rack:md.rack||{},wu:md.wu||{},sch:md.sch||{},bw:last?last.v:num(S.set.bw),cls:normCls(),sex:SEX(),t:Date.now()}}
 function mdData(uid){if(!uid||uid==="me")return{name:(S.prof&&S.prof.name)||"Ich",own:1,...mdMine()};const f=(BD.friends||[]).find(x=>x.uid===uid);if(!f)return null;return{name:f.name,img:f.img,own:0,...(f.meet||{})}}
 function mdCid(D){const c=D.comp||{};return(c.date||"")+"|"+(c.name||"")}
 function mdLive(uid,D){S.md=S.md||{};S.md.live=S.md.live||{};let L=S.md.live[uid];const cid=mdCid(D);if(!L||L.cid!==cid){L=S.md.live[uid]={cid,sq:[{},{},{}],bp:[{},{},{}],dl:[{},{},{}]}}return L}
 function mdSch(uid,D){S.md=S.md||{};S.md.schL=S.md.schL||{};const own=uid==="me";return Object.assign({start:"",N:10,F:1,g:1,p:5,gap:8,shift:0,bp:"",dl:""},own?{}:(D.sch||{}),own?(S.md.sch||{}):(S.md.schL[uid]||{}))}
 function mdWu(D,l){const w=(D.wu||{})[l];return(w&&String(w).trim())||MD_WU0[l]}
 function mdPlates(kg,bar){if(!isFinite(kg))return"";let r=(kg-bar)/2;if(r<0)return`<span class="mdpn">unter Stangengewicht</span>`;if(r<.01)return`<span class="mdpn">nur Stange</span>`;const out=[];for(const[p,c]of MD_PL){while(r>=p-1e-6){out.push([p,c]);r-=p}}
-  return out.map(([p,c])=>`<i class="mdp" style="--pc:${c};--ph:${Math.round(14+Math.min(p,25)*1.1)}px"${p===5||p<2?' data-l="1"':""}>${String(p).replace(".",",")}</i>`).join("")+(r>.01?`<span class="mdpn">+${fmt(r*2)} kg?</span>`:"")}
+  const H={25:44,20:44,15:40,10:34,5:26,2.5:20,1.25:16,.5:12,.25:10},Wd={25:9,20:8,15:7,10:6,5:5,2.5:5,1.25:4,.5:3,.25:3},hm=44;let x=4,g="";
+  for(const[p,c]of out){const h=H[p],w=Wd[p];g+=`<rect x="${x}" y="${(hm-h)/2+2}" width="${w}" height="${h}" rx="1.5" fill="${c}" stroke="${p===5||p<2?"#0006":"#ffffff40"}" stroke-width=".8"/>`;x+=w+1}
+  const sw=x+10;return`<span class="mdPs"><svg width="${sw}" height="${hm+4}" viewBox="0 0 ${sw} ${hm+4}" aria-hidden="true"><rect x="0" y="${hm/2}" width="${sw}" height="4" rx="2" fill="#9a9da4"/><rect x="0" y="${hm/2-6}" width="3" height="16" rx="1" fill="#c4c6cb"/>${g}<rect x="${x}" y="${hm/2-5}" width="4" height="14" rx="1" fill="#c4c6cb"/></svg><small>${out.map(([p])=>String(p).replace(".",",")).join(" + ")}${r>.01?` <span class="mdpn">+${fmt(r*2)}?</span>`:""}</small></span>`}
 const mdHM=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 const mdMin=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s||"");return m?+m[1]*60+ +m[2]:NaN};
 function mdTimes(sc){const st=mdMin(sc.start),N=Math.max(1,num(sc.N)||10),F=Math.max(1,num(sc.F)||1),g=Math.min(F,Math.max(1,num(sc.g)||1)),p=Math.max(1,num(sc.p)||1),blk=F*N*3,sh=num(sc.shift)||0;
@@ -2465,12 +2472,11 @@ function mdRender(){const m=$("mdM");if(!m||m.hidden)return;const uid=MDU,D=mdDa
   /* Versuche live */
   h+=`<div class="card"><h3>Versuche</h3><p class="meta">Nach jedem Versuch Ergebnis antippen. Ab dann läuft <b>1 Minute</b>: so lange hat man, um den nächsten Versuch zu melden.</p>`;
   for(const l of["sq","bp","dl"]){const P=(D.att||{})[l]||[],A=L[l],b=mdBest(L,l);
-    h+=`<div class="mdLift"><div class="mdLH"><b>${MD_L[l]}</b><span>${isFinite(b)?"bester: "+fmt(b)+" kg":D.mx&&D.mx[l]?"erw. Max "+fmt(D.mx[l]):""}</span></div>`;
+    const cu=(D.cue||{})[l];h+=`<div class="mdLift"><div class="mdLH"><b>${MD_L[l]}</b><span>${isFinite(b)?"bester heute: "+fmt(b)+" kg":D.e1&&D.e1[l]?"e1RM "+fmt(D.e1[l])+" kg":D.mx&&D.mx[l]?"erw. Max "+fmt(D.mx[l]):""}</span></div>${cu?`<p class="mdCue"><small>Cue</small>${esc(cu)}</p>`:""}`;
     for(let i=0;i<3;i++){const a=A[i],p=P[i],sg=i?mdSug(D,L,l,i):null,kg=num(a.kg),val=isFinite(kg)?kg:sg?sg.kg:p?p.kg:NaN;
-      h+=`<div class="mdAt${a.ok==="1"?" ok":a.ok==="0"?" no":""}"><div class="mdAtH"><small>${i+1}. Versuch${p?` · Plan ${fmt(p.kg)}${isFinite(p.rir)?" · RIR "+fmt(p.rir):""}`:""}</small>
+      h+=`<div class="mdAt${a.ok==="1"?" ok":a.ok==="0"?" no":""}"><div class="mdAtH"><small>${i+1}. Versuch${p?` · Plan ${fmt(p.kg)} kg${Number.isFinite(p.pe)?" · "+p.pe+" % e1RM":""}`:""}</small>
        <input inputmode="decimal" data-mdkg="${l}|${i}" value="${isFinite(kg)?fmt(kg):""}" placeholder="${isFinite(val)?fmt(val):"kg"}" aria-label="${MD_L[l]} ${i+1}. Versuch kg"></div>
        ${sg&&!isFinite(kg)&&a.ok==null?`<p class="mdSg">Vorschlag <b>${fmt(sg.kg)} kg</b> – ${sg.txt}</p>`:""}
-       <div class="mdPl">${mdPlates(val,25)}</div>
        <div class="mdRes"><button class="mdB${a.ok==="1"?" on":""}" data-mdok="${l}|${i}|1">✓ gültig</button><button class="mdB${a.ok==="0"?" on":""}" data-mdok="${l}|${i}|0">✗ ungültig</button>${a.ok==="1"&&i<2?["easy|leicht","ok|passend","hard|schwer"].map(x=>{const[k,n]=x.split("|");return`<button class="mdB f${(a.f||"ok")===k?" on":""}" data-mdf="${l}|${i}|${k}">${n}</button>`}).join(""):""}</div>
        ${a.tr&&Date.now()-a.tr<6e4&&i<2?`<p class="mdTmr">Nächsten Versuch melden: <b data-cd="${a.tr+6e4}"></b></p>`:""}</div>`}
     if(l==="dl")h+=`<p class="meta">Den 3. Kreuzheben-Versuch darf man zweimal ändern, solange die Stange noch nicht geladen ist. Bei Kniebeuge und Bank ist der gemeldete 2./3. Versuch fix.</p>`;
@@ -2489,7 +2495,10 @@ function mdRender(){const m=$("mdM");if(!m||m.hidden)return;const uid=MDU,D=mdDa
   h+=`<p class="meta">Aufwärmscheiben: Stange 20 kg ohne Verschlüsse. Versuche: Wettkampfstange 20 kg + 2 × 2,5 kg Verschlüsse.</p></details>`;
   /* Setup */
   const R=D.rack||{},rf=(k,lab,ph)=>D.own?`<label><small>${lab}</small><input data-mdrk="${k}" value="${esc(R[k]||"")}" placeholder="${ph}"></label>`:`<div><small>${lab}</small><b>${R[k]?esc(R[k]):"–"}</b></div>`;
-  h+=`<details class="card mdSec"${D.own?"":" open"}><summary><h3>Setup & Cues</h3><small>Rackhöhen, Bank, Kommandos</small></summary><div class="mdF ${D.own?"":"ro"}">${rf("sqH","Rackhöhe Kniebeuge","z. B. 12")}${rf("sqS","Safety Kniebeuge","z. B. 6")}${rf("bpH","Ablage Bank","z. B. 9")}${rf("bpS","Safety Bank","")}${rf("bpB","Fußblöcke Bank","nein / 5 cm")}${rf("grip","Griff Bank","Zeigefinger am Ring")}${rf("ho","Ausheben Bank","selbst / Handoff")}${rf("pump","Pusht mich vorm Versuch","z. B. „Komm jetzt!“")}${rf("calm","Beruhigt mich","z. B. ruhig, Atmung")}${rf("no","Bitte nicht","z. B. Technik-Tipps zwischen Versuchen")}${rf("cue","Mein wichtigster Cue je Lift","SQ: … · BP: … · DL: …")}</div>
+  h+=`<details class="card mdSec"${D.own?"":" open"}><summary><h3>Setup & Cues</h3><small>Rackhöhen, Bank, Kommandos</small></summary><div class="mdF ${D.own?"":"ro"}">${rf("sqH","Rackhöhe Kniebeuge","z. B. 12")}${rf("sqS","Safety Kniebeuge","z. B. 6")}${rf("bpH","Ablage Bank","z. B. 9")}${rf("bpS","Safety Bank","")}${rf("bpB","Fußblöcke Bank","nein / 5 cm")}${rf("grip","Griff Bank","Zeigefinger am Ring")}${rf("ho","Ausheben Bank","selbst / Handoff")}${rf("pump","Pusht mich vorm Versuch","z. B. „Komm jetzt!“")}${rf("calm","Beruhigt mich","z. B. ruhig, Atmung")}${rf("no","Bitte nicht","z. B. Technik-Tipps zwischen Versuchen")}</div>
+   <div class="mdCues"><b>Cues für die Plattform</b>${["sq","bp","dl"].map(l=>{const cur=(D.cue||{})[l]||"",own=D.own?(((S.md||{}).cue||{})[l]||""):"";if(!D.own)return`<div><small>${MD_L[l]}</small><b>${cur?esc(cur):"–"}</b></div>`;
+     const agg={};for(const k in(S.cueLog||{})){const x=S.cueLog[k];if(x&&x.r)(agg[x.id]=agg[x.id]||[]).push(x.r)}const R2=(CUES[l]||[]).map(c=>({c,a:agg[c.id]})).filter(x=>x.a).map(x=>({t:x.c.t,m:x.a.reduce((p,q)=>p+q,0)/x.a.length})).sort((a,b)=>b.m-a.m);
+     return`<label><small>${MD_L[l]}</small><select data-mdcs="${l}"><option value="">${R2.length?"Bester bewerteter Cue (automatisch)":"– noch kein Cue bewertet –"}</option>${R2.map(x=>`<option value="${esc(x.t)}"${own===x.t?" selected":""}>${esc(x.t)} · Ø ${fmt(Math.round(x.m*10)/10)}</option>`).join("")}<option value="__own"${own&&!R2.some(x=>x.t===own)?" selected":""}>Eigener Cue …</option></select>${own&&!R2.some(x=>x.t===own)?`<input data-mdco="${l}" value="${esc(own)}" placeholder="Eigener Cue">`:""}<em>Aktuell: ${cur?esc(cur):"–"}</em></label>`}).join("")}</div>
    ${D.own?`<p class="meta">Rackhöhen am Probe-Rack beim Wiegen <b>in Wettkampfschuhen</b> einstellen. Buddies sehen diese Angaben, wenn sie dich betreuen.</p>`:""}</details>`;
   h+=mdHelp(uid,D);
   m.innerHTML=h;m.scrollTop=sy;mdTick()}
@@ -2526,6 +2535,8 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closes
   if(t.dataset.mdkg){const[l,i]=t.dataset.mdkg.split("|"),L=mdLive(MDU,mdData(MDU)),v=num(t.value);L[l][+i].kg=isFinite(v)?mdR25(v):null;queue("state");mdRender();return}
   if(t.dataset.mdsc){mdSaveSch(t.dataset.mdsc,t.value);mdRender();return}
   if(t.dataset.mdwu){S.md=S.md||{};S.md.wu=S.md.wu||{};S.md.wu[t.dataset.mdwu]=t.value;queue("state");bdPublish();mdRender();return}
+  if(t.dataset.mdcs){const l=t.dataset.mdcs;S.md=S.md||{};S.md.cue=S.md.cue||{};if(t.value==="__own"){S.md.cue[l]=S.md.cue[l]&&!CUES[l].some(c=>c.t===S.md.cue[l])?S.md.cue[l]:" "}else S.md.cue[l]=t.value;queue("state");bdPublish();mdRender();if(t.value==="__own"){const n=document.querySelector(`[data-mdco="${l}"]`);if(n){n.value="";n.focus()}}return}
+  if(t.dataset.mdco){S.md=S.md||{};S.md.cue=S.md.cue||{};S.md.cue[t.dataset.mdco]=t.value.trim();queue("state");bdPublish();mdRender();return}
   if(t.dataset.mdrk){S.md=S.md||{};S.md.rack=S.md.rack||{};S.md.rack[t.dataset.mdrk]=t.value.trim();queue("state");bdPublish();return}
   if(t.dataset.mdck){const[cid,k]=t.dataset.mdck.split(/\|(?=[^|]*$)/);S.md=S.md||{};S.md.chk=S.md.chk||{};S.md.chk[cid]=S.md.chk[cid]||{};if(t.checked)S.md.chk[cid][k]=1;else delete S.md.chk[cid][k];queue("state");
     const s=t.closest("details").querySelector("summary small");if(s){const all=t.closest(".mdChk").querySelectorAll("input");s.textContent=[...all].filter(x=>x.checked).length+"/"+all.length}}});
@@ -3523,7 +3534,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-085143";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-091306";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

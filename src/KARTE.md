@@ -65,7 +65,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `550_wettkaempfe-log-progression-2.js` | 37 KB (~11k Tokens) | Programmlogik |
 | `560_wettkaempfe-log-progression-3.js` | 1 KB (~0k Tokens) | Programmlogik |
 | `570_tabs-events.js` | 19 KB (~5k Tokens) | Tabs & Events |
-| `580_export-excel-und-pdf.js` | 37 KB (~11k Tokens) | Export: Excel (Aufbau wie RNG4) und PDF |
+| `580_export-excel-und-pdf.js` | 38 KB (~11k Tokens) | Export: Excel (Aufbau wie RNG4) und PDF |
 | `590_export-excel-und-pdf-2.js` | 7 KB (~2k Tokens) | Programmlogik |
 | `600_start.js` | 1 KB (~0k Tokens) | Start |
 | `610_design-themen.css` | 18 KB (~5k Tokens) | Kreide & Eisen: roher Look; Brutalistisches Plakat / Xerox-Zine: Schwarz, Knochenweiß, ein Rot |
@@ -102,7 +102,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 
 - `050_quellen.js`: `SRC`
-- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `pct`, `PCT`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
+- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `PCT`, `pct`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
 - `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`

@@ -93,6 +93,7 @@ function plan(w){
   ...PREP(3),
   P("ld","Leg-Drive-Setup-Drill","3× je 5 s","",[],"ld"),
   V("sqP","sq","Pause-Kniebeuge (2 s)",R([.8,.8,.84]),3,R([3,5,3]),"Unten komplett stillstehen, dann ohne Wippen hoch. Spannung in der Pause halten!",[],"sq"),
+  ...(TP?[{...V("dbenchS","bp","Dead-Bench – schwerer Single",.85,1,1,"Ein sauberer, schwerer Single @RPE 7 – kein Grinder. Erst Beine an, dann drücken.",[],"bp"),rir:deload?4:3}]:[]),
   V("dbench","bp","Dead-Bench (von Pins auf Brusthöhe)",.85,3,R([3,4,3]),"Erst Beine an, dann drücken. Jede Wdh neu aufbauen.",[],"bp"),
   ...(hack0?[]:[HACK()]),
   A("wpu2","Gewichtete Klimmzüge – Volumen",3,["8–10","10–12","8–10"],"8","Kontrolliert runter, kein Kipping."),

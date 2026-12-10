@@ -877,6 +877,7 @@ function plan(w){
   ...PREP(3),
   P("ld","Leg-Drive-Setup-Drill","3× je 5 s","",[],"ld"),
   V("sqP","sq","Pause-Kniebeuge (2 s)",R([.8,.8,.84]),3,R([3,5,3]),"Unten komplett stillstehen, dann ohne Wippen hoch. Spannung in der Pause halten!",[],"sq"),
+  ...(TP?[{...V("dbenchS","bp","Dead-Bench – schwerer Single",.85,1,1,"Ein sauberer, schwerer Single @RPE 7 – kein Grinder. Erst Beine an, dann drücken.",[],"bp"),rir:deload?4:3}]:[]),
   V("dbench","bp","Dead-Bench (von Pins auf Brusthöhe)",.85,3,R([3,4,3]),"Erst Beine an, dann drücken. Jede Wdh neu aufbauen.",[],"bp"),
   ...(hack0?[]:[HACK()]),
   A("wpu2","Gewichtete Klimmzüge – Volumen",3,["8–10","10–12","8–10"],"8","Kontrolliert runter, kein Kipping."),
@@ -3698,6 +3699,7 @@ function renderAna(){const B=$("anaBody");if(!B)return;if(!iaVis()){B.innerHTML=
   h=`<div class="card"><h3>Was dich stärker macht</h3><p class="meta">Auswertung aller Pläne seit 2022 (${IAD.P.length} Pläne, ${IAD.B.length} Blöcke) nach Jonah Windigs Frage: Welcher Reiz reicht, damit du stärker wirst? Neue Trainingstage aus der App rechnen automatisch mit.</p>
   <div class="ialearn"><div><b style="color:var(--sq)">Kniebeuge</b><p>Weniger ist mehr: beste Blöcke um 6–9 Sätze pro Woche (Wettkampf + Varianten), der Großteil der Wiederholungen bei 75–85 %. Viele Wiederholungen ab 85 % brachten eher weniger.</p></div>
   <div><b style="color:var(--bp)">Bankdrücken</b><p>Klarster Befund: mehr Sätze = weniger Fortschritt. Stark mit etwa 9–12 Sätzen, vielen Wiederholungen bei 75–80 % und wenig Grinden über 85 %. Deine Ist-RIR lag oft unter der Vorgabe – die Sätze waren schwerer als geplant.</p></div>
+  <div><b style="color:var(--bp)">Bank-Check Dez. 2026</b><p>Prep 2026: Wettkampf-e1RM ab Woche 4 bei 165 festgefahren, Singles meist schwerer als geplant, Blöcke endeten bei RIR ≤1,5. Daraus: Single in der Offseason bei RPE 8 deckeln · 10 harte Sätze sind die Untergrenze, +1–2 (z. B. 4×5 Backoffs) möglich · Varianten liegen bei 90–95 % der Wettkampfbank → Pause-Faktor 0,88 wohl zu niedrig, nach ein paar Einheiten prüfen · enger Griff war nie stärker → breiter Griff bleibt, mittlerer Griff nur als Indikator · Hauptfaktor ist Muskelmasse – die großen Sprünge kamen nach Hypertrophie-Phasen · Video-Check Bulldog-Griff/Schulter, Cue „Brust trifft Stange auf halbem Weg“.</p></div>
   <div><b style="color:var(--dl)">Kreuzheben</b><p>Umgekehrt: mehr Sätze und mehr Wiederholungen brachten mehr – vor allem unter 75 % und mit Abstand zum Versagen (Ø RIR um 2,5). Schwere Wiederholungen ab 85 % machten kaum einen Unterschied.</p></div>
   <div><b>Varianten</b><p>Highbar-Pause- und Tempo-Pause-Beuge, Larsen-Bank eng und Pause-Kreuzheben sind langfristig am stärksten gewachsen. In Plänen mit Highbar-Pause-Beuge stieg auch die Wettkampfbeuge am schnellsten.</p></div>
   <div><b>Niveau</b><p>Fortschritt wird in % des e1RM gerechnet. Ein zusätzlicher „je stärker, desto zäher“-Effekt ist in deinem Bereich (ca. 180–285 kg) noch nicht messbar.</p></div></div></div>`;
@@ -3811,7 +3813,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-141643";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-190459";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

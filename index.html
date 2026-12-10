@@ -34,7 +34,7 @@ a{color:var(--bp)}
 button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #gM{}
-:root{--lift:light-dark(#2c6e68,#4f9e94)}
+:root{--lift:light-dark(#2c6e68,#4f9e94)}:root{--fg:var(--ink)}
 .dpbusy{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:dpspin .8s linear infinite}@keyframes dpspin{to{transform:rotate(360deg)}}
 .vaM{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);overflow:auto;-webkit-overflow-scrolling:touch}.vaM[hidden]{display:none}
 .vaIn{max-width:720px;margin:0 auto;background:var(--bg);min-height:100%;padding:calc(10px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom))}
@@ -239,7 +239,7 @@ body.mdOn{overflow:hidden}
 .exN{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--mut)}.exOl b{display:block;font-size:14.5px;line-height:1.25}.exOl small{display:block;font-size:12px;color:var(--mut)}
 .exBt{display:flex;gap:4px}.exBt button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:15px}.exBt button:disabled{opacity:.25}
 .exFind{position:sticky;top:var(--hdrH,0);z-index:3;background:var(--bg);padding:6px 0 8px}.exFind input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--fg);padding:0 12px;font-size:16px}
-.exChips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}.exChips button{flex:none;white-space:nowrap;border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}.exChips button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.exChips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}.exChips button{flex:none;white-space:nowrap;border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}.exChips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .exHint{margin:0 0 8px}
 .exList{padding:4px 12px!important}.exGrp{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--mut);padding:12px 0 4px}
 .exRow{border-bottom:1px solid var(--line)}.exRow:last-child{border-bottom:0}.exRow>summary{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;list-style:none}.exRow>summary::-webkit-details-marker{display:none}.exRow>summary>div{flex:1;min-width:0}.exRow>summary b{display:block;font-size:14.5px;line-height:1.25}.exRow>summary small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exRow[open]>summary small{white-space:normal}
@@ -251,6 +251,18 @@ body.mdOn{overflow:hidden}
 .exAddD{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.exAddD span{font-size:13px;color:var(--mut);margin-right:2px}.exAddD button{min-width:44px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font-weight:700}
 .exCat>summary{display:flex!important;justify-content:space-between;align-items:center;gap:8px}.exCat>summary>div{min-width:0}.exCat>summary small{display:block}.exCat>summary em{font-style:normal;font-weight:700;color:var(--mut);background:var(--soft);border-radius:99px;padding:2px 9px;font-size:12px}
 .exGoal{font-size:12.5px;color:var(--mut);margin:8px 0 2px}.ordLnk{display:block;margin:4px auto 10px}
+.cueTabs{margin:4px 0 8px}.cueTabs small{opacity:.7;font-weight:500}
+.cueL{list-style:none;margin:0;padding:0}.cueL li{display:grid;grid-template-columns:24px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.cueRk{width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mut)}.cueL li.top .cueRk{background:#3e9b62;color:#fff}
+.cueL b{display:block;font-size:14px;line-height:1.25}.cueL small{display:block;font-size:11.5px;color:var(--mut)}
+.cueSc{position:relative;height:22px;border-radius:6px;background:var(--soft);overflow:hidden;display:block}.cueSc i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,#3e9b62 70%,transparent)}.cueL li.low .cueSc i{background:color-mix(in srgb,#e07a2e 70%,transparent)}.cueSc em{position:relative;display:block;text-align:right;padding-right:7px;font-style:normal;font-weight:700;font-size:13px;line-height:22px}
+.cueOpen{margin-top:8px}.cueOpen summary,.cueHow summary{cursor:pointer;font-weight:600;font-size:13.5px;padding:6px 0;color:var(--mut)}.cueOpen ul{list-style:none;margin:0;padding:0}.cueOpen li{padding:5px 0;border-bottom:1px solid var(--line)}.cueOpen b{display:block;font-size:13.5px;font-weight:500}.cueOpen small{font-size:11.5px;color:var(--mut)}
+.lmB{background:#2a2a2a!important;height:20px!important}.lz.mm{background:#8a8f98!important}.lz.me{background:#e8b84a!important}.lz.ma{background:#4cc46f!important}.lz.mr{background:#f08a3c!important}.lz.ov{background:#e5484d!important}.lmB .lz{opacity:.9}
+.lmP{background:#fff!important;box-shadow:0 0 0 2px #000!important;width:5px!important;margin-left:-2.5px!important;top:-4px!important;bottom:-4px!important}.lmD{background:#111!important;border:2px solid #fff;width:12px!important;height:12px;top:4px!important;bottom:auto!important;margin-left:-6px!important}
+.lmLeg .lz{opacity:1}.lmLeg .lmP.st{display:inline-block;height:12px;width:5px!important;margin:0!important;position:static}.lmLeg .lmD.st{position:static;display:inline-block;margin:0!important}
+.lmH em.lo{color:#aab0b8!important}.lmH em.ok{color:#e8b84a!important}.lmH em.mav{color:#4cc46f!important}.lmH em.hi{color:#f08a3c!important}.lmH em.max{color:#e5484d!important}.lmH em b{font-size:14px}
+.lmAx{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin:6px 0 -4px}
+.lmEx{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:0 10px}.lmEx>summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:14px}.lmExSvg{width:100%;height:auto;display:block}
+.lmDl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:13px}.lmDl dt{font-weight:800}.lmDl dd{margin:0}
 .musH{display:flex;justify-content:space-between;align-items:center;gap:8px}.musH{flex-wrap:wrap}.musH h3{margin:0}.musNav{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .musL{display:grid;gap:6px;margin:10px 0}.musR{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13.5px}.musR i{position:relative;height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.musR s{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.musR s.pl{background:color-mix(in srgb,var(--acc) 28%,transparent)}.musR s.dn{background:var(--acc)}.musR em{font-style:normal;font-weight:700;text-align:right}.musR em small{font-weight:400;color:var(--mut)}
 
@@ -423,15 +435,16 @@ body.editing [data-tx]:focus{outline-style:solid;background:var(--card)}
 .kpi .lbl{font-size:13px;color:var(--mut)}
 </style>
 <section id="v-prog" hidden>
+  <nav class="subnav" aria-label="Bereiche"><button data-jump="sec-e1">Kraft</button><button data-jump="sec-vol">Volumen</button><button data-jump="sec-mv">Tempo</button><button data-jump="sec-cue">Cues</button><button data-jump="plansBody">Pläne</button></nav>
   <div class="kpis" id="kpis"></div>
-  <div class="card"><h3>Est. 1RM aus den Top-Singles pro Woche</h3>
+  <div class="card" id="sec-e1"><h3>Est. 1RM aus den Top-Singles pro Woche</h3>
     <div class="legend" id="legend"></div>
     <div class="fig" id="chart"><svg id="chartSvg" role="img" aria-label="Verlauf des geschätzten 1RM"></svg></div>
     <p class="meta">Pro Woche zählt das höchste e1RM aus Top-Single und Backoffs des Wettkampf-Lifts.</p>
   </div>
-  <div class="card"><h3>Geschwindigkeit · Tagesform-Check (70 %)</h3><div class="legend" id="legend2"></div><div class="fig sm"><svg id="mvSvg" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="m/s beim Tagesform-Check pro Woche"></svg></div><p class="meta">Gleiche relative Last jede Woche – steigt die Linie, bewegst du dasselbe %-Gewicht schneller. Ab 2 Messungen pro Lift.</p></div>
-  <div class="card"><h3>Cues – deine Bewertung</h3><p class="meta">1 = konnte ich kaum umsetzen, 5 = hat sofort geklappt. Sortiert nach Durchschnitt. Erst kommt jeder Cue einmal dran, danach gut bewertete öfter, schlecht bewertete seltener – nie zweimal direkt hintereinander.</p><div id="cueRank"></div></div>
-<div id="musBody"></div>
+  <div id="sec-vol"><div id="musBody"></div></div>
+  <div class="card" id="sec-mv"><h3>Geschwindigkeit · Tagesform-Check (70 %)</h3><div class="legend" id="legend2"></div><div class="fig sm"><svg id="mvSvg" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="m/s beim Tagesform-Check pro Woche"></svg></div><p class="meta">Gleiche relative Last jede Woche – steigt die Linie, bewegst du dasselbe %-Gewicht schneller. Ab 2 Messungen pro Lift.</p></div>
+  <div class="card" id="sec-cue"><h3>Cues – deine Bewertung</h3><div id="cueRank"></div><details class="cueHow"><summary>Wie funktioniert die Bewertung?</summary><p class="meta">1 = konnte ich kaum umsetzen, 5 = hat sofort geklappt. Erst kommt jeder Cue einmal dran, danach gut bewertete öfter, schlecht bewertete seltener – nie zweimal direkt hintereinander.</p></details></div>
 <div class="msep" aria-hidden="true"></div><div id="plansBody"></div>
 </section>
 
@@ -942,9 +955,13 @@ function cueFor(w,d){const l=cueLiftOf(w,d)||"sq",L=CUES[l],shown={},sum={},cnt=
 function cueBox(w,d){const {l,c}=cueFor(w,d);const log=((S.cueLog||{})[w+"|"+d]);const r=log&&log.id===c.id?log.r:0;
   return`<div class="card main cuecard" style="--lc:${LIFT[l].c}"><div class="meta">Cue des Tages · ${esc(LIFT[l].n.split(" ")[0])}</div><div class="cuet">${esc(c.t)}</div><div class="meta">${esc(c.by)}</div>
   <div class="rate"><span class="meta">Wie gut umgesetzt?</span>${[1,2,3,4,5].map(i=>`<button data-cr="${i}" aria-pressed="${i===r}">${i}</button>`).join("")}</div><button class="lnk" data-cswap>Anderen Cue nehmen</button></div>`}
+let CUEL="sq";
 function cueRank(){const agg={};for(const k in (S.cueLog||{})){const x=S.cueLog[k];if(!x||!x.r)continue;(agg[x.id]=agg[x.id]||[]).push(x.r)}
-  return["sq","bp","dl"].map(l=>{const rows=CUES[l].map(c=>{const a=agg[c.id]||[];return{c,n:a.length,m:a.length?a.reduce((p,q)=>p+q,0)/a.length:NaN}}).sort((a,b)=>(isFinite(b.m)?b.m:-1)-(isFinite(a.m)?a.m:-1));
-    return`<h3 style="color:${LIFT[l].c}">${esc(LIFT[l].n.split(" ")[0])}</h3><table class="crank"><tbody>${rows.map(x=>`<tr><td>${esc(x.c.t)}<div class="meta">${esc(x.c.by)}</div></td><td class="num">${isFinite(x.m)?"Ø "+fmt(Math.round(x.m*10)/10)+" <small>("+x.n+"×)</small>":"<small>noch offen</small>"}</td></tr>`).join("")}</tbody></table>`}).join("")}
+  const l=CUEL,rows=CUES[l].map(c=>{const a=agg[c.id]||[];return{c,n:a.length,m:a.length?a.reduce((p,q)=>p+q,0)/a.length:NaN}}),done=rows.filter(x=>x.n).sort((a,b)=>b.m-a.m||b.n-a.n),open=rows.filter(x=>!x.n);
+  const cnt=k=>CUES[k].filter(c=>(agg[c.id]||[]).length).length;
+  return`<div class="exChips cueTabs">${["sq","bp","dl"].map(k=>`<button class="${k===l?"on":""}" data-cuel="${k}">${esc(LIFT[k].n.split(" ")[0])} <small>${cnt(k)}/${CUES[k].length}</small></button>`).join("")}</div>
+   ${done.length?`<ol class="cueL">${done.map((x,i)=>`<li class="${x.m>=4?"top":x.m<2.5?"low":""}"><span class="cueRk">${i+1}</span><div><b>${esc(x.c.t)}</b><small>${esc(x.c.by)} · ${x.n}× bewertet</small></div><span class="cueSc"><i style="width:${(x.m/5*100).toFixed(0)}%"></i><em>${fmt(Math.round(x.m*10)/10)}</em></span></li>`).join("")}</ol>`:`<p class="meta">Für ${esc(LIFT[l].n.split(" ")[0])} hast du noch keinen Cue bewertet.</p>`}
+   ${open.length?`<details class="cueOpen"><summary>Noch nicht ausprobiert (${open.length})</summary><ul>${open.map(x=>`<li><b>${esc(x.c.t)}</b><small>${esc(x.c.by)}</small></li>`).join("")}</ul></details>`:""}`}
 const TOPSRC={sq:["rag","cws","purzel2"],bp:["aviLeg","bl"],dl:["jtsSumo","green"]};
 
 /* ---------- Zustand ---------- */
@@ -2533,16 +2550,31 @@ function musDirect(w){const R={};plan(w).days.forEach((D,d)=>D.items.forEach(it=
   const add=m=>{R[m]=R[m]||{p:0,d:0};R[m].p+=n;R[m].d+=done};
   if(c==="abd"){add("glute");return}
   for(const[m,f]of Object.entries(M)){if(f<1)continue;if(m==="glute"&&(main||c!=="glute"))continue;if(m==="fdelt"&&c!=="vpush")continue;add(m)}}));return R}
+const LMZ=[["mm","#8a8f98","Erhalt","reicht, um Muskeln zu halten"],["me","#e8b84a","Wachstum beginnt","ab hier wächst der Muskel"],["ma","#4cc46f","Optimal","meistes Wachstum für die Erholung"],["mr","#f08a3c","Viel","wächst noch, Erholung wird knapp"],["ov","#e5484d","Zu viel","über der Erholungsgrenze"]];
 function musLmRow(k,r){const L=MUSLM[k],top=30,x=v=>Math.min(100,v/top*100),[mv,mev,a0,a1,mrv]=L;
   const z=(f,t,c)=>t>f?`<s class="lz ${c}" style="left:${x(f)}%;width:${x(t)-x(f)}%"></s>`:"";
-  const st=r.p<mev?["unter MEV","lo"]:r.p<a0?["MEV–MAV","ok"]:r.p<=a1?["im MAV","mav"]:r.p<mrv?["über MAV","hi"]:["über MRV","max"];
-  return`<div class="lmR"><div class="lmH"><span>${MUSN[k]}</span><em class="${st[1]}">${fmt(r.p)} Sätze · ${st[0]}</em></div><div class="lmB">${z(0,mv,"mv")}${z(mv,mev,"mm")}${z(mev,a0,"me")}${z(a0,a1,"ma")}${z(a1,mrv,"mr")}${z(mrv,top,"ov")}
+  const st=r.p<mev?["zu wenig für Wachstum","lo"]:r.p<a0?["Wachstum beginnt","ok"]:r.p<=a1?["optimal","mav"]:r.p<mrv?["viel","hi"]:["zu viel","max"];
+  return`<div class="lmR"><div class="lmH"><span>${MUSN[k]}</span><em class="${st[1]}"><b>${fmt(r.p)}</b> Sätze · ${st[0]}</em></div><div class="lmB">${z(mv,mev,"mm")}${z(mev,a0,"me")}${z(a0,a1,"ma")}${z(a1,mrv,"mr")}${z(mrv,top,"ov")}
    <i class="lmP" style="left:${x(r.p)}%" title="geplant"></i>${r.d?`<i class="lmD" style="left:${x(r.d)}%" title="erledigt"></i>`:""}</div></div>`}
+function musExplain(){const W=320,H=160,X=v=>22+v/30*(W-34),Y=g=>H-30-g*(H-56);
+  const P=[[0,0],[4,.05],[8,.3],[12,.72],[15,.93],[18,1],[22,.86],[25,.5],[28,.05],[30,-.2]];let d="";for(let i=0;i<P.length;i++){const[x,y]=P[i];if(!i){d+=`M${X(x)},${Y(y)}`;continue}const[x0,y0]=P[i-1],cx=(X(x0)+X(x))/2;d+=` C${cx},${Y(y0)} ${cx},${Y(y)} ${X(x)},${Y(y)}`}
+  const zs=[[0,4,"#8a8f98"],[4,8,"#8a8f98"],[8,12,"#e8b84a"],[12,18,"#4cc46f"],[18,22,"#f08a3c"],[22,30,"#e5484d"]];
+  return`<details class="lmEx"><summary>Was bedeuten MV, MEV, MAV und MRV?</summary>
+   <svg viewBox="0 0 ${W} ${H}" class="lmExSvg" role="img" aria-label="Beispielkurve: Muskelwachstum je Sätze pro Woche">
+    ${zs.map(([a,b,c],i)=>`<rect x="${X(a)}" y="18" width="${X(b)-X(a)}" height="${H-48}" fill="${c}" opacity="${i===0?.12:.32}"/>`).join("")}
+    <line x1="${X(0)}" x2="${X(30)}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9a9da4"/><path d="${d}" fill="none" stroke="#ecebe6" stroke-width="3"/>
+    ${[[4,"MV",0],[8,"MEV",1],[12,"MAV",0],[22,"MRV",0]].map(([v,t,r])=>`<line x1="${X(v)}" x2="${X(v)}" y1="18" y2="${H-30+r*10}" stroke="#ecebe6" stroke-dasharray="3 3" opacity=".55"/><text x="${X(v)}" y="${H-18+r*11}" font-size="10.5" font-weight="800" fill="#ecebe6" text-anchor="middle">${t}</text>`).join("")}
+    <text x="${X(15)}" y="13" font-size="10" fill="#4cc46f" font-weight="700" text-anchor="middle">meistes Wachstum</text><text x="${X(26)}" y="13" font-size="10" fill="#e5484d" font-weight="700" text-anchor="middle">zu viel</text><text x="${X(2)}" y="13" font-size="10" fill="#9a9da4" text-anchor="middle">halten</text>
+    <text x="${X(30)}" y="${H-4}" font-size="9.5" fill="#9a9da4" text-anchor="end">Sätze pro Woche →</text><text x="4" y="${Y(.5)}" font-size="9.5" fill="#9a9da4" transform="rotate(-90 10 ${Y(.5)})" text-anchor="middle">Wachstum</text></svg>
+   <dl class="lmDl"><dt>MV</dt><dd>Maintenance Volume – so viele Sätze reichen, um den Muskel zu <b>halten</b>.</dd><dt>MEV</dt><dd>Minimum Effective Volume – ab hier <b>wächst</b> der Muskel messbar.</dd><dt>MAV</dt><dd>Maximum Adaptive Volume – der Bereich mit dem <b>meisten Wachstum</b>, den du noch gut erholst.</dd><dt>MRV</dt><dd>Maximum Recoverable Volume – mehr kannst du <b>nicht mehr erholen</b>; darüber wird es schlechter statt besser.</dd></dl>
+   <p class="meta">Schematische Kurve zur Erklärung, keine echten Messwerte. Begriffe nach Renaissance Periodization (Mike Israetel). In den Balken unten sind die Zonen pro Muskel mit RP-Durchschnittswerten eingezeichnet.</p></details>`}
 function musCard(){const w=MUSW||S.ui.w||1,{R,un}=musWeek(w),DR=musDirect(w),ks=Object.keys(MUSN).filter(k=>R[k]&&R[k].p>0).sort((a,b)=>R[b].p-R[a].p),mx=Math.max(1,...ks.map(k=>R[k].p));
   const f1=v=>fmt(Math.round(v*2)/2),lk=Object.keys(MUSLM).filter(k=>DR[k]||MUSLM[k][1]>0);
   return`<div class="card musC"><div class="musH"><h3>Volumen</h3><div class="musNav"><button class="mdB" data-musw="-1" aria-label="Woche zurück">‹</button><b>Woche ${w}${wkInfo(w).deload?" · Deload":""}</b><button class="mdB" data-musw="1" aria-label="Woche vor">›</button></div></div>
    <p class="mWarn"><b>Bodybuilding-Richtwerte, nicht powerlifting-spezifisch.</b> Die Bereiche zeigen, wie viele Sätze pro Woche für <i>Muskelaufbau</i> typischerweise wirken. Für Kraft im Wettkampf zählen vor allem Technik und schwere Arbeit an Kniebeuge, Bank und Kreuzheben – unter MEV bei einem Muskel ist im Powerlifting also nicht automatisch ein Problem.</p>
-   <div class="lmLeg"><span><s class="lz mm"></s>MV–MEV Erhalt</span><span><s class="lz me"></s>MEV–MAV</span><span><s class="lz ma"></s>MAV (meistes Wachstum)</span><span><s class="lz mr"></s>bis MRV</span><span><s class="lz ov"></s>über MRV</span><span><i class="lmP st"></i>geplant</span><span><i class="lmD st"></i>erledigt</span></div>
+   ${musExplain()}
+   <div class="lmLeg">${LMZ.map(z=>`<span><s class="lz ${z[0]}"></s>${z[2]}</span>`).join("")}<span><i class="lmP st"></i>geplant</span><span><i class="lmD st"></i>erledigt</span></div>
+   <div class="lmAx"><span>0</span><span>10</span><span>20</span><span>30 Sätze</span></div>
    <div class="lmL">${lk.map(k=>musLmRow(k,DR[k]||{p:0,d:0})).join("")}</div>
    <p class="meta">Skala 0–30 Sätze/Woche. Landmarken: Durchschnittswerte für Fortgeschrittene nach Renaissance Periodization (Mike Israetel) – individuell sehr verschieden. Wie dort zählen hier nur <b>direkte</b> Sätze: Kniebeuge zählt für den Quadrizeps, Bank für die Brust; Gesäß und vordere Schulter nur durch gezielte Übungen, weil RP deren Grundlast über die Grundübungen schon voraussetzt. Kreuzheben zählt für keine dieser Gruppen.</p>
    <details class="musMore"><summary>Alle Muskeln mit Mithelfer-Anteil</summary>
@@ -2619,6 +2651,7 @@ function mlsBox(){const L=mlsList();if(!L.length)return"";const ok=L.filter(x=>x
      return`<details class="mlsG"${n<X.length?" open":""}><summary><span>${GI[g]||g}</span><em>${n}/${X.length}</em></summary><ol class="mlsL">${X.map(x=>`<li class="${x.ok?"ok":""}"><i>${x.ok?"✓":x.ic}</i><div><b>${esc(x.t)}</b><span>${esc(x.sub)}</span>${x.ok?"":`<s><u style="width:${(x.p*100).toFixed(0)}%"></u></s>`}</div><em>${x.ok?"geschafft":isFinite(x.need)?"noch "+fmt(Math.round(x.need*10)/10)+" "+x.unit:"offen"}</em></li>`).join("")}</ol></details>`}).join("")}
    <p class="meta">Gerechnet mit deinem besten IPF-Wettkampf (Total, DOTS, Körpergewicht an dem Tag). Ranglisten-Meilensteine aus der aktuellen OpenPowerlifting-Liste.</p></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wsi]");if(!b)return;const[k,v]=b.dataset.wsi.split("|");S.wsi=S.wsi||{};S.wsi[k]=v;queue("state");reSaison()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cuel]");if(!b)return;CUEL=b.dataset.cuel;$("cueRank").innerHTML=cueRank()});
 /* Oberfläche */
 function renderBud(){const B=$("budBody");if(!B)return;BD.unread=0;{const tb=document.querySelector('#tabs button[data-tab="bud"]');if(tb)delete tb.dataset.badge}
   if(!bdOn()){B.innerHTML=`<div class="card"><h3>Gymbuddies</h3><p>Freunde, Profile und Battles gibt es in der installierten App mit Konto (<b>powernozl.github.io/offseason</b>). Hier in der Claude-Version gibt es kein gemeinsames Konto.</p></div>`;return}
@@ -3463,7 +3496,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-082103";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261210-082455";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

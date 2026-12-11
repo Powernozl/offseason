@@ -9,7 +9,7 @@ const knOrn=()=>`<i class="knOrn tl">${KN_CROSS}</i><i class="knOrn tr">${KN_CRO
 const KN_MOG=["Überrannt. Aufstehen, Helm richten – Montag reitest du zurück.","Die Reiter waren schneller. Diesmal.","Staub fressen, Rüstung flicken, zurückschlagen.","Eine Woche verloren, nicht die Fehde."];
 function knShow(html){let m=$("bdM");if(!m){m=document.createElement("div");m.id="bdM";m.className="bdM";document.body.appendChild(m)}
   m.className="bdM knOn";m.innerHTML=html;m.hidden=false;m.scrollTop=0;m.classList.remove("go");void m.offsetWidth;m.classList.add("go")}
-const knRows=(R,a,c)=>`<div class="knRows">${R.rows.map(r=>`<div><span class="${r.win===a?"w":""}">${bdFmt(r.ct,r.x)}</span><em>${esc(bdCatLbl(r.ct))}</em><span class="${r.win===c?"w":""}">${bdFmt(r.ct,r.y)}</span></div>`).join("")}</div>`;
+const knRows=(R,a,c)=>`<div class="knRows">${R.rows.map(r=>`<div><span class="${r.win===a?"w":""}${r.xg?" inv":""}">${r.xs??bdFmt(r.ct,r.x)}</span><em>${esc(bdCatLbl(r.ct))}</em><span class="${r.win===c?"w":""}${r.yg?" inv":""}">${r.ys??bdFmt(r.ct,r.y)}</span></div>`).join("")}</div>`;
 const knAvH=p=>`<div class="knAv">${p&&p.img?`<img src="${esc(p.img)}" alt="">`:esc(((p&&p.name)||"?").slice(0,1).toUpperCase())}</div>`;
 function bdScene(b,kw){const R=bdEval(b,kw),me=bdMe(),[a,c]=b.p,A=bdProf(a),C=bdProf(c),win=R.win,lose=win?(win===a?c:a):null,opp=b.p.find(x=>x!==me);
   const kick=`${bdKwLbl(kw)}${b.ti?" · Battle „"+esc(b.ti)+"“":" · Battle"}`,hi=Math.max(R.wa,R.wc),lo=Math.min(R.wa,R.wc);
@@ -17,19 +17,19 @@ function bdScene(b,kw){const R=bdEval(b,kw),me=bdMe(),[a,c]=b.p,A=bdProf(a),C=bd
   let h;
   if(lose===me){const L=KN_MOG[(+kw.split("-W")[1])%KN_MOG.length];
     h=`<div class="knP mog">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button>${knT("GEMOGGED",knFs("GEMOGGED",100))}<div class="knImg" style="background-image:url(img/kn_mog.jpg)"></div>
-     <div class="knWho"><div><small>verliert ${bdKwLbl(kw)}</small>${knN(bdProf(me).name||"Du",58,.6)}</div><i>${lo}:${hi}</i></div><p class="knTx">${L}</p>${knRows(R,a,c)}${legend}
+     <div class="knWho"><div><small>verliert ${bdKwLbl(kw)}</small>${knN(bdProf(me).name||"Du",58,.6)}</div><i>${fmt(lo)}:${fmt(hi)}</i></div><p class="knTx">${L}</p>${knRows(R,a,c)}${legend}
      <div class="knBtns"><button class="knB f" data-knrev="${opp}">Revanche ⚔</button><button class="knB" id="bdX2">Schließen</button></div></div>`}
   else if(win){const W=bdProf(win);
     h=`<div class="knP cha">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button><div class="knImg fd" style="background-image:url(img/kn_cha.jpg)"></div><p class="knK">${kick}</p>
-     ${knAvH(W)}${knT("CHAMPION",knFs("CHAMPION",100))}<p class="knNm" style="font-size:${knNs(W.name,52,.85)}px">${esc(W.name||"?")}</p><p class="knSub">gewinnt die Woche · ${hi} : ${lo}</p>${knRows(R,a,c)}${legend}
+     ${knAvH(W)}${knT("CHAMPION",knFs("CHAMPION",100))}<p class="knNm" style="font-size:${knNs(W.name,52,.85)}px">${esc(W.name||"?")}</p><p class="knSub">gewinnt die Woche · ${fmt(hi)} : ${fmt(lo)}</p>${knRows(R,a,c)}${legend}
      <div class="knBtns"><button class="knB f" id="bdX2">${win===me?"Ehre":"Schließen"}</button></div></div>`}
   else{h=`<div class="knP feh">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button><div class="knImg fd" style="background-image:url(img/kn_feh.jpg)"></div><p class="knK">${kick}</p>
-     ${knT("PATT",110)}<div class="knVs">${knN(A.name,46,.34)}<i>${R.wa} : ${R.wc}</i>${knN(C.name,46,.34)}</div><p class="knTx">Niemand mogged diese Woche. Die Fehde geht weiter.</p>${knRows(R,a,c)}
+     ${knT("PATT",110)}<div class="knVs">${knN(A.name,46,.34)}<i>${fmt(R.wa)} : ${fmt(R.wc)}</i>${knN(C.name,46,.34)}</div><p class="knTx">Niemand mogged diese Woche. Die Fehde geht weiter.</p>${knRows(R,a,c)}
      <div class="knBtns"><button class="knB f" id="bdX2">Schließen</button></div></div>`}
   knShow(h);S.btSeen=S.btSeen||{};if(!S.btSeen[b.id+"|"+kw]){S.btSeen[b.id+"|"+kw]=1;queue("state")}}
 /* Monats- und Endabrechnung (Monat = 4 Battle-Wochen). Sieger: mehr gewonnene Wochen, bei Gleichstand die Kategorien des Zeitraums */
 function bdSceneRng(b,k0,n,lbl,fin){const R=bdEvalRange(b,k0,n),me=bdMe(),[a,c]=b.p,A=bdProf(a),C=bdProf(c),win=R.win,lose=win?(win===a?c:a):null,opp=b.p.find(x=>x!==me);
-  const kick=`${lbl}${b.ti?" · Battle „"+esc(b.ti)+"“":" · Battle"}`,wk=`Wochen ${R.ga} : ${R.gc}`+(R.ga===R.gc?` · Kategorien ${R.wa} : ${R.wc}`:"");
+  const kick=`${lbl}${b.ti?" · Battle „"+esc(b.ti)+"“":" · Battle"}`,wk=`Wochen ${R.ga} : ${R.gc}`+(R.ga===R.gc?` · Kategorien ${fmt(R.wa)} : ${fmt(R.wc)}`:"");
   const legend=`<p class="knTx" style="font-size:12px;opacity:.8;margin-top:8px">links ${esc(A.name||"?")}, rechts ${esc(C.name||"?")} · Bestwerte, die ${fin?"seit Beginn der Fehde":"in diesem Monat"} im Training erzielt wurden${R.miss.length?" · – = keine Daten":""}</p>`;
   let h;const W=win?bdProf(win):null,T=fin?"SIEGER":"CHAMPION";
   if(lose===me){const L=KN_MOG[(+k0.split("-W")[1]+(fin?1:0))%KN_MOG.length];

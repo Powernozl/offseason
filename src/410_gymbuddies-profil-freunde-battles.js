@@ -3,7 +3,7 @@ const BD={friends:[],reqs:[],battles:[],wk:{},load:0,busy:false,ch:null,open:nul
 const bdOn=()=>!!(window.FSR&&window.FBUID);
 const bdFS=()=>window.FSR,bdMe=()=>window.FBUID;
 const BD_CAT={pct:"Steigerung in %",vbt:"VBT-Duell",sets:"Meiste Sätze",dots:"Dots-Zuwachs",prs:"Meiste PRs",goal:"Ziel-Fortschritt"};
-const BD_CATD={pct:"e1RM bzw. bester Satz einer Übung gegenüber dem bisherigen Bestwert",vbt:"Ø m/s der Sätze bei 70–85 % vom e1RM",sets:"alle eingetragenen Sätze der Woche",dots:"Dots-Plus durch neue Bestwerte (e1RM) im Zeitraum gegenüber den Bestwerten davor",prs:"Übungen mit neuem Bestwert",goal:"Zuwachs im Schnitt aller Ziele (Prozentpunkte)"};
+const BD_CATD={pct:"e1RM bzw. bester Satz einer Übung gegenüber dem bisherigen Bestwert",vbt:"Woche: schnellster Satz ab 70 % des aktuellen e1RM (schneller, aber bei weniger % = ½ Punkt). Monat/Ende: Ø m/s in denselben %-Bereichen",sets:"alle eingetragenen Sätze der Woche",dots:"Dots-Plus durch neue Bestwerte (e1RM) im Zeitraum gegenüber den Bestwerten davor",prs:"Übungen mit neuem Bestwert",goal:"Zuwachs im Schnitt aller Ziele (Prozentpunkte)"};
 /* Kalenderwoche */
 function bdKw(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear(),w=Math.ceil(((t-new Date(Date.UTC(y,0,1)))/864e5+1)/7);return y+"-W"+String(w).padStart(2,"0")}
 function bdKwStart(kw){const[y,w]=kw.split("-W").map(Number);const j=new Date(y,0,4),m=wkMon(j);return addDays(m,(w-1)*7)}
@@ -21,14 +21,20 @@ function bdPeriodStats(s0,s1){const cur={},prev={},e1in={},e1bef={},e1rec={},vb=
     const g=comp?it.lift:vgroup(String(it.k).replace(/Alt$/,""));if(inW&&g&&RV_L.includes(g)&&isFinite(num(q.mv))&&isFinite(num(q.w)))(vb[g]=vb[g]||[]).push({kg:num(q.w),mv:num(q.mv)});
     if(comp&&r.dt&&r.dt>=s6&&r.dt<s1)put(e1rec,it.lift,v)}
   for(const e of VBT.list||[]){if(e.inPlan||!e.dt||e.dt<s0||e.dt>=s1||!RV_L.includes(e.g))continue;if(isFinite(num(e.mv))&&isFinite(num(e.kg)))(vb[e.g]=vb[e.g]||[]).push({kg:num(e.kg),mv:num(e.mv)})}
+  /* Bestwerte aus früheren Zyklen (archiviert beim Zykluswechsel) zählen als „vorher“ */
+  {const A=S.bestArch||{};for(const l of RV_L){const a=num(A[l]);if(isFinite(a)&&a>0){if(!(a<=(prev[l]??-1)))prev[l]=a;if(!(a<=(e1bef[l]??-1)))e1bef[l]=a}}}
   const pct={};let prs=0;for(const k in cur){if(isFinite(prev[k])&&prev[k]>0){pct[k]=Math.round((cur[k]/prev[k]-1)*1000)/10;if(cur[k]>prev[k]+1e-6)prs++}}
   /* VBT-Duell: Bezug ist der aktuelle e1RM (beste Top-/Backoff-Sätze der letzten 5–6 Wochen), Sätze bei 70–85 % davon */
-  const vbt={},vbtN={},vref={};for(const g of RV_L){const m=isFinite(e1rec[g])?e1rec[g]:Math.max(e1in[g]??-1,e1bef[g]??-1);if(!(m>0))continue;vref[g]=Math.round(m*10)/10;const Q=(vb[g]||[]).filter(p=>p.kg/m>=.7&&p.kg/m<=.85);vbtN[g]=Q.length;if(Q.length)vbt[g]=Math.round(Q.reduce((a,p)=>a+p.mv,0)/Q.length*1000)/1000}
+  const vbt={},vbtN={},vref={},vbtF={},vbtB={};for(const g of RV_L){const m=isFinite(e1rec[g])?e1rec[g]:Math.max(e1in[g]??-1,e1bef[g]??-1);if(!(m>0))continue;vref[g]=Math.round(m*10)/10;const A=(vb[g]||[]).map(p=>({...p,pc:p.kg/m*100}));const Q=A.filter(p=>p.pc>=70&&p.pc<=85);vbtN[g]=Q.length;if(Q.length)vbt[g]=Math.round(Q.reduce((a,p)=>a+p.mv,0)/Q.length*1000)/1000;
+    /* Wochenwertung: schnellster Satz ab 70 % (auch Singles über 85 %); ohne Satz ab 70 % der schnellste überhaupt, aber ungültig */
+    const V=A.filter(p=>p.pc>=70),pool=V.length?V:A;if(pool.length){const f=pool.reduce((a,p)=>p.mv>a.mv?p:a);vbtF[g]={mv:f.mv,pc:Math.round(f.pc),kg:f.kg,ok:V.length>0}}
+    /* Gesamt-/Monatswertung: Ø m/s je 5-%-Bereich ab 70 % */
+    const B={};for(const p of V){const b=Math.min(100,Math.floor(p.pc/5)*5);(B[b]=B[b]||[0,0]);B[b][0]+=p.mv;B[b][1]++}if(Object.keys(B).length)vbtB[g]=B}
   /* Dots-Zuwachs: nur durch neue Bestwerte im Zeitraum (Total vorher → Total mit den neuen Bestwerten) */
   const bw=num(S.set.bw),t0=RV_L.every(l=>isFinite(e1bef[l]))?e1bef.sq+e1bef.bp+e1bef.dl:NaN,t1=RV_L.every(l=>isFinite(e1bef[l])||isFinite(e1in[l]))?RV_L.reduce((a,l)=>a+Math.max(e1bef[l]??-Infinity,e1in[l]??-Infinity),0):NaN;
   const dg=isFinite(t0)&&isFinite(t1)&&isFinite(bw)?Math.max(0,Math.round((dotsOf(t1,bw)-dotsOf(t0,bw))*10)/10):null;
   const GV=goalVals(),goal=GV.length?Math.round(GV.reduce((a,v)=>a+v.pc,0)/GV.length*10)/10:null;
-  return{sets,pct,prs,vbt,vbtN,vref,ref:prev,tot:isFinite(t1)?t1:null,bw:isFinite(bw)?bw:null,dg,goal,t:Date.now()}}
+  return{sets,pct,prs,vbt,vbtN,vref,vbtF,vbtB,ref:prev,tot:isFinite(t1)?t1:null,bw:isFinite(bw)?bw:null,dg,goal,t:Date.now()}}
 function bdMyStats(){const R=realBest(),V=goalVals().sort((a,b)=>gOrd(a.g)-gOrd(b.g)).slice(0,3).map(v=>({n:v.g.n||lnOf(v.g.lift),pc:Math.round(v.pc)}));const L=bwSorted(),last=L[L.length-1];
   return{tot:isFinite(R.tot)?R.tot:null,dots:isFinite(R.dots)?Math.round(R.dots*10)/10:null,bw:last?num(last.kg):null,sex:SEX(),cls:(()=>{try{return bwClass(num(last&&last.kg)||num(S.set.bw),SEX()).c}catch(_){return null}})(),plan:(curCyc()||{}).name||"",w:S.ui.w,goals:V}}
 /* veröffentlichen (Profil + Wochenwerte), gedrosselt */

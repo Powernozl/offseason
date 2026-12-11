@@ -51,12 +51,24 @@ function bdRngOf(b,u,k0,n){if(u===bdMe())return bdRngMine(b,k0,n);const key=bdRn
 function bdPerOf(b,u){return bdRngOf(b,u,b.kw0,b.weeks)}
 /* Wertung eines Zeitraums: Kategorien aus den Bestwerten im Zeitraum + gewonnene Wochen */
 function bdEvalRange(b,k0,n){const[a,c]=b.p,A=bdRngOf(b,a,k0,n)||{},C=bdRngOf(b,c,k0,n)||{};let wa=0,wc=0;
-  const sc=(ct,u,W)=>ct.c==="goal"?(Number.isFinite(W.gd)?W.gd:null):bdScore(ct,u,"",W),rows=b.cats.map(ct=>{const x=sc(ct,a,A),y=sc(ct,c,C);let win=null;if(x!=null||y!=null){const X=x??-Infinity,Y=y??-Infinity;if(X>Y){win=a;wa++}else if(Y>X){win=c;wc++}}return{ct,x,y,win}});
+  const sc=(ct,u,W)=>ct.c==="goal"?(Number.isFinite(W.gd)?W.gd:null):bdScore(ct,u,"",W),rows=b.cats.map(ct=>{if(ct.c==="vbt")return bdVbtRow(ct,A,C,a,c,true);const x=sc(ct,a,A),y=sc(ct,c,C);let win=null;if(x!=null||y!=null){const X=x??-Infinity,Y=y??-Infinity;if(X>Y)win=a;else if(Y>X)win=c}return{ct,x,y,win,pts:win?1:0}});({wa,wc}=bdTally(rows,a,c));
   const kw=bdKw();let ga=0,gc=0,gd=0;for(let i=0;i<n;i++){const k=bdKwAdd(k0,i);if(k>=kw)break;gd++;const w=bdEval(b,k).win;if(w===a)ga++;else if(w===c)gc++}
   const win=ga>gc?a:gc>ga?c:wa>wc?a:wc>wa?c:null;return{rows,wa,wc,ga,gc,gd,win,miss:[a,c].filter(u=>!bdRngOf(b,u,k0,n))}}
 function bdEvalAll(b){return bdEvalRange(b,b.kw0,b.weeks)}
-function bdEval(b,kw){const[a,c]=b.p;let wa=0,wc=0;const rows=b.cats.map(ct=>{const x=bdScore(ct,a,kw),y=bdScore(ct,c,kw);let win=null;if(x!=null||y!=null){const X=x??-Infinity,Y=y??-Infinity;if(X>Y){win=a;wa++}else if(Y>X){win=c;wc++}}return{ct,x,y,win}});
-  return{rows,wa,wc,win:wa>wc?a:wc>wa?c:null}}
+function bdW(u,kw){return u===bdMe()&&kw===bdKw()?bdLive(kw):BD.wk[u+"|"+kw]||{}}
+/* VBT-Duell. Woche: schnellster Satz ab 70 % – schneller gewinnt; schneller, aber bei weniger % = ½ Punkt; unter 70 % = ungültig (grau).
+   Monat/Ende: Ø m/s in denselben 5-%-Bereichen (nur Bereiche, in denen beide Sätze haben). */
+function bdVF(W,g){const f=W.vbtF&&W.vbtF[g];if(f)return f;return W.vbt&&Number.isFinite(W.vbt[g])?{mv:W.vbt[g],pc:null,ok:true,old:true}:null}
+const bdVS=f=>f?`${vaF2(f.mv)} m/s${f.pc!=null?`<small class="vpc">${f.ok?"":"ungültig · "}${f.pc} %</small>`:""}`:"–";
+function bdVbtRow(ct,A,C,a,c,rng){const g=ct.k;
+  if(rng){const BA=A.vbtB&&A.vbtB[g],BC=C.vbtB&&C.vbtB[g];if(BA&&BC){const sh=Object.keys(BA).filter(k=>BC[k]).map(Number).sort((p,q)=>p-q);if(sh.length){const av=B=>sh.reduce((t,k)=>t+B[k][0]/B[k][1],0)/sh.length,x=av(BA),y=av(BC),lb=sh[0]===sh[sh.length-1]?(sh[0]>=100?"≥100 %":sh[0]+"–"+(sh[0]+5)+" %"):sh[0]+"–"+Math.min(105,sh[sh.length-1]+5)+" %";
+    const win=x>y+1e-9?a:y>x+1e-9?c:null;const f=v=>`Ø ${vaF2(v)} m/s<small class="vpc">${lb}</small>`;return{ct,x,y,win,pts:win?1:0,xs:f(x),ys:f(y)}}}}
+  const X=bdVF(A,g),Y=bdVF(C,g);let win=null,pts=0;const vx=X&&X.ok,vy=Y&&Y.ok;
+  if(vx&&!vy){win=a;pts=1}else if(vy&&!vx){win=c;pts=1}else if(vx&&vy){if(X.mv>Y.mv+1e-9)win=a;else if(Y.mv>X.mv+1e-9)win=c;if(win){const Wn=win===a?X:Y,Ls=win===a?Y:X;pts=Wn.pc!=null&&Ls.pc!=null&&Wn.pc<Ls.pc?.5:1}}
+  return{ct,x:X?X.mv:null,y:Y?Y.mv:null,X,Y,win,pts,xs:bdVS(X)+(win===a&&pts===.5?'<small class="vpc">½ Punkt</small>':""),ys:bdVS(Y)+(win===c&&pts===.5?'<small class="vpc">½ Punkt</small>':""),xg:X&&!X.ok,yg:Y&&!Y.ok}}
+function bdTally(rows,a,c){let wa=0,wc=0;for(const r of rows){const p=r.pts??(r.win?1:0);if(r.win===a)wa+=p;else if(r.win===c)wc+=p}return{wa,wc}}
+function bdEval(b,kw){const[a,c]=b.p,A=bdW(a,kw),C=bdW(c,kw);const rows=b.cats.map(ct=>{if(ct.c==="vbt")return bdVbtRow(ct,A,C,a,c,false);const x=bdScore(ct,a,kw),y=bdScore(ct,c,kw);let win=null;if(x!=null||y!=null){const X=x??-Infinity,Y=y??-Infinity;if(X>Y)win=a;else if(Y>X)win=c}return{ct,x,y,win,pts:win?1:0}});
+  const{wa,wc}=bdTally(rows,a,c);return{rows,wa,wc,win:wa>wc?a:wc>wa?c:null}}
 const bdCatLbl=ct=>ct.c==="pct"?`${BD_CAT.pct} · ${ct.k[0]==="x"?exName(ct.k.slice(2)):LN[ct.k]}`:ct.c==="vbt"?`${BD_CAT.vbt} · ${LN[ct.k]}`:BD_CAT[ct.c];
 const bdFmt=(ct,v)=>v==null?"–":ct.c==="pct"?(v>0?"+":"")+fmt(v)+" %":ct.c==="vbt"?vaF2(v)+" m/s":ct.c==="dots"||ct.c==="goal"?(v>0?"+":"")+fmt(v):String(v);
 function bdProf(u){if(u===bdMe())return{uid:u,name:S.prof.name,img:S.prof.img,stats:bdMyStats()};return BD.friends.find(f=>f.uid===u)||{uid:u,name:"?"}}
@@ -78,6 +90,10 @@ function bdNeed(ct,x,y,St){const L=ct.k&&LN[ct.k]?LN[ct.k]:"";
 function bdLastDay(kw){const s0=fISO(bdKwStart(kw)),s1=fISO(addDays(bdKwStart(kw),7));for(let w=1;w<=15;w++){let P;try{P=plan(w)}catch(_){continue}const d=P.days.length-1;if(d<0)continue;
   for(const it of P.days[d].items){const e=peek(w,d,it.k);if(e&&e.s&&e.s.some(q=>q&&q.w&&q.dt&&q.dt>=s0&&q.dt<s1))return true}}return false}
 function bdNeedHTML(b,kw,R,all){const me=bdMe(),i=b.p.indexOf(me);if(i<0)return"";const o=bdProf(b.p[1-i]),St=all?bdPerMine(b):bdLive(kw),last=bdLastDay(kw),out=[];
-  for(const r of R.rows){const mine=i?r.y:r.x,oth=i?r.x:r.y;if(oth==null)continue;if(mine!=null&&mine>oth)continue;out.push(`<li><b>${esc(bdCatLbl(r.ct))}:</b> ${esc(bdNeed(r.ct,mine,oth,St))}</li>`)}
+  for(const r of R.rows){const mine=i?r.y:r.x,oth=i?r.x:r.y;if(oth==null)continue;if(r.win===me&&(r.pts??1)>=1)continue;if(r.ct.c!=="vbt"&&mine!=null&&mine>oth)continue;
+    if(r.ct.c==="vbt"&&!all){const O=i?r.X:r.Y,R0=(St.vref||{})[r.ct.k];if(!O)continue;if(!O.ok&&!(i?r.Y:r.X))continue;const kg70=isFinite(R0)?Math.ceil(R0*.7/2.5)*2.5:NaN,kgO=isFinite(R0)&&O.pc!=null?Math.ceil(R0*O.pc/100/2.5)*2.5:NaN;
+      out.push(`<li><b>${esc(bdCatLbl(r.ct))}:</b> ${O.ok?`ein Satz ab ${O.pc!=null?Math.max(70,O.pc)+" %":"70 %"}${isFinite(kgO)?" (≥ "+fmt(Math.max(kgO,kg70))+" kg)":""} schneller als ${vaF2(O.mv)} m/s – bei weniger % nur ½ Punkt`:`ein Satz ab 70 %${isFinite(kg70)?" (≥ "+fmt(kg70)+" kg)":""} mit m/s eintragen`}</li>`);continue}
+    if(r.ct.c==="vbt"&&all){out.push(`<li><b>${esc(bdCatLbl(r.ct))}:</b> in den gleichen %-Bereichen schneller werden (Sätze ab 70 % mit m/s eintragen)</li>`);continue}
+    out.push(`<li><b>${esc(bdCatLbl(r.ct))}:</b> ${esc(bdNeed(r.ct,mine,oth,St))}</li>`)}
   if(!out.length)return`<p class="meta bdNeedOk">✓ Du liegst in allen Kategorien vorn${last?" – letzter Trainingstag der Woche läuft":""}.</p>`;
   return`<div class="bdNeed${last?" last":""}"><b>${last?"🔥 Letzter Trainingstag – so schlägst du "+esc(o.name||"?")+" diese Woche noch:":(all?"So ziehst du seit Beginn der Fehde an ":"So ziehst du diese Woche an ")+esc(o.name||"?")+" vorbei:"}</b><ul>${out.join("")}</ul></div>`}

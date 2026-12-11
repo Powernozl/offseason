@@ -29,7 +29,7 @@ day.addEventListener("input",e=>{const t=e.target;const w=S.ui.w,d=S.ui.d;
   if(t.dataset.k){const E=ex(w,d,t.dataset.k);const s=+t.dataset.s;E.s[s]=E.s[s]||{};E.s[s][t.dataset.f]=t.value;if(t.dataset.f!=="n"&&t.value&&!E.s[s].dt)E.s[s].dt=fISO(new Date());queue("w"+w);if(t.dataset.f!=="n")liveCalc(t)}});
 day.addEventListener("toggle",e=>{const t=e.target;if(t.classList&&t.classList.contains("warm"))WARM.set(t.dataset.wk,t.open)},true);
 day.addEventListener("change",e=>{const t=e.target;if(t.dataset.prep){const E=ex(S.ui.w,S.ui.d,t.dataset.prep);E.s[0]={d:t.checked};queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)}
-  if(t.dataset.k&&t.dataset.f!=="n"&&(/Top$/.test(t.dataset.k)||t.dataset.f==="pz")){const a=document.activeElement,id=a&&a.dataset?[a.dataset.k,a.dataset.s,a.dataset.f]:null;renderPlan();if(id&&id[0]){const n=day.querySelector(`input[data-k="${id[0]}"][data-s="${id[1]}"][data-f="${id[2]}"]`);if(n)n.focus()}}});
+  if(t.dataset.k&&t.dataset.f!=="n"&&(/Top$/.test(t.dataset.k)||/^pz\d*$/.test(t.dataset.f))){const a=document.activeElement,id=a&&a.dataset?[a.dataset.k,a.dataset.s,a.dataset.f]:null;renderPlan();if(id&&id[0]){const n=day.querySelector(`input[data-k="${id[0]}"][data-s="${id[1]}"][data-f="${id[2]}"]`);if(n)n.focus()}}});
 
 document.addEventListener("change",e=>{const t=e.target;
   if(t.dataset.painsc){S.painScope=S.painScope||{};S.painScope[t.dataset.painsc]=t.value;VMC={};queue("state");renderPlan();return}

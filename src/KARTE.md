@@ -25,7 +25,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `140_log-helfer.js` | 1 KB (~0k Tokens) | Log-Helfer |
 | `150_render-training.js` | 8 KB (~2k Tokens) | Render: Training |
 | `160_vbt.js` | 3 KB (~0k Tokens) | VBT |
-| `170_verlauf-prs.js` | 12 KB (~3k Tokens) | Verlauf / PRs |
+| `170_verlauf-prs.js` | 13 KB (~4k Tokens) | Verlauf / PRs |
 | `180_render-training.js` | 19 KB (~5k Tokens) | Render: Training |
 | `190_render-fortschritt.js` | 6 KB (~1k Tokens) | Render: Fortschritt |
 | `200_render-vbt.js` | 10 KB (~3k Tokens) | Render: VBT |
@@ -104,7 +104,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 
 - `050_quellen.js`: `SRC`
-- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `PCT`, `pct`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
+- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `pct`, `PCT`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
 - `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`
@@ -116,7 +116,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `140_log-helfer.js`: `ex`, `exE1`, `lastAcc`, `lastNote`, `lastVarE1`, `peek`, `setE1`, `topE1`
 - `150_render-training.js`: `$`, `accHist`, `accOpts`, `accUp`, `ACH`, `carryNote`, `dayGains`, `DGN`, `dpInfo`, `dpNow`, `dpUp`, `exMaxKg`, `exName`, `isXL`, `lnOf`, `noKg`, `prevAcc`, `pvCell`, `pvLbl`, `secOnly`, `srcLinks`, `targetBox`, `vids`
 - `160_vbt.js`: `VBT`, `vbtFor`, `vbtModel0`, `vbtPick`, `vbtPoints`, `vbtPredict`, `VG`, `vgroup`, `VMC`, `VNAME`
-- `170_verlauf-prs.js`: `badgeAcc`, `badgeMain`, `badgeMv`, `bestE1Before`, `brakeBadge`, `expMv`, `expMvLoad`, `f2`, `invPctN`, `itemBase`, `lastTopE1`, `mvNeed`, `pedBox`, `plates`, `prevSets`, `pzAvg`, `pzBox`, `pzHist`, `pzIn`, `pzTarget`, `readiness`, `setsBox`, `wuHist`
+- `170_verlauf-prs.js`: `badgeAcc`, `badgeMain`, `badgeMv`, `bestE1Before`, `brakeBadge`, `expMv`, `expMvLoad`, `f2`, `invPctN`, `itemBase`, `lastTopE1`, `mvNeed`, `pedBox`, `plates`, `prevSets`, `pzAvg`, `pzBox`, `pzHist`, `pzIn`, `PZOPEN`, `pzReps`, `pzTarget`, `readiness`, `setsBox`, `wuHist`
 - `180_render-training.js`: `auHint`, `liveCalc`, `painBar`, `renderPlan`, `stagNote`, `swapBox`
 - `190_render-fortschritt.js`: `applyEdit`, `applyTitle`, `chartRO`, `dayState`, `doneCard`, `EDIT`, `goToday`, `renderProg`, `TX`, `WARM`
 - `200_render-vbt.js`: `QW`, `renderVBT`
@@ -124,7 +124,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `220_render-einstellungen.js`: `renderSet`
 - `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `RGIDX`, `rgIdx`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
-- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
+- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`

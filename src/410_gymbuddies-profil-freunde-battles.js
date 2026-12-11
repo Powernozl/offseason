@@ -10,16 +10,23 @@ function bdKwStart(kw){const[y,w]=kw.split("-W").map(Number);const j=new Date(y,
 const bdKwAdd=(kw,n)=>bdKw(addDays(bdKwStart(kw),n*7+3));
 const bdKwLbl=kw=>"KW "+(+kw.split("-W")[1]);
 /* Wochenwerte aus den eigenen Daten (nur Sätze mit Datum) */
+/* Alle geloggten Sätze aus ALLEN Zyklen (aktueller live, frühere aus dem Speicher, gecacht) */
+let BD_CYC={};
+function bdRowsOf(get){const out=[];for(let w=1;w<=15;w++){let P;try{P=plan(w)}catch(_){continue}P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=get(w,d,it.k);if(!e||!e.s)return;
+  e.s.slice(0,it.sets).forEach(q=>{if(!q||strk(it,q))return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1":!!q.w;if(!ok)return;const comp=(it.t==="top"||it.t==="bo")&&RV_L.includes(it.lift);let k=null,v=NaN;
+    if(comp){k=it.lift;v=setE1(q,it.reps,it.rir,it.k)}else if(it.t==="acc"&&it.ex){k="x:"+it.ex;v=rvSc(q,secOnly(it))}
+    out.push({dt:q.dt||"",comp,lift:it.lift,k,v,g:comp?it.lift:vgroup(String(it.k).replace(/Alt$/,"")),mv:num(q.mv),kg:num(q.w)})})}))}return out}
+function bdRowsAll(){const cur=S.cur||1;if(BD_CYC._c!==cur)BD_CYC={_c:cur};const rows=bdRowsOf((w,d,k)=>peek(w,d,k));
+  for(const c of S.cycles||[]){if(c.id===cur)continue;if(!BD_CYC["c"+c.id]){const Wc={};for(let w=1;w<=15;w++)Wc[w]=lsLoad(wkey(c.id,w))||{};let R=[];const keep=S.cur;try{S.cur=c.id;R=bdRowsOf((w,d,k)=>Wc[w]&&Wc[w][d+"-"+k])}catch(_){}finally{S.cur=keep}BD_CYC["c"+c.id]=R}rows.push(...BD_CYC["c"+c.id])}
+  return rows}
 /* Kennzahlen für einen Zeitraum [s0, s1): Bestwerte, die IN diesem Zeitraum im Training erzielt wurden, verglichen mit den Bestwerten davor */
 function bdWeekStats(kw){return bdPeriodStats(fISO(bdKwStart(kw)),fISO(addDays(bdKwStart(kw),7)))}
 function bdPeriodStats(s0,s1){const cur={},prev={},e1in={},e1bef={},e1rec={},vb={},s6=fISO(addDays(new Date(s0+"T12:00:00"),-35));let sets=0;
   const put=(T,k,v)=>{if(isFinite(v)&&!(v<=(T[k]??-1)))T[k]=v};
-  const rows=[];for(let w=1;w<=15;w++){const P=plan(w);P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=peek(w,d,it.k);if(!e||!e.s)return;e.s.slice(0,it.sets).forEach(q=>{if(!q||strk(it,q))return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1":!!q.w;if(!ok)return;rows.push({it,q,dt:q.dt||""})})}))}
-  for(const r of rows){const it=r.it,q=r.q,inW=!!r.dt&&r.dt>=s0&&r.dt<s1,bef=!r.dt||r.dt<s0;if(!inW&&!bef)continue;if(inW)sets++;
-    const comp=(it.t==="top"||it.t==="bo")&&RV_L.includes(it.lift);let k=null,v=NaN;if(comp){k=it.lift;v=setE1(q,it.reps,it.rir,it.k);put(inW?e1in:e1bef,it.lift,v)}else if(it.t==="acc"&&it.ex){k="x:"+it.ex;v=rvSc(q,secOnly(it))}
-    if(k)put(inW?cur:prev,k,v);
-    const g=comp?it.lift:vgroup(String(it.k).replace(/Alt$/,""));if(inW&&g&&RV_L.includes(g)&&isFinite(num(q.mv))&&isFinite(num(q.w)))(vb[g]=vb[g]||[]).push({kg:num(q.w),mv:num(q.mv)});
-    if(comp&&r.dt&&r.dt>=s6&&r.dt<s1)put(e1rec,it.lift,v)}
+  for(const r of bdRowsAll()){const inW=!!r.dt&&r.dt>=s0&&r.dt<s1,bef=!r.dt||r.dt<s0;if(!inW&&!bef)continue;if(inW)sets++;
+    if(r.k){put(inW?cur:prev,r.k,r.v);if(r.comp)put(inW?e1in:e1bef,r.lift,r.v)}
+    if(inW&&r.g&&RV_L.includes(r.g)&&isFinite(r.mv)&&isFinite(r.kg))(vb[r.g]=vb[r.g]||[]).push({kg:r.kg,mv:r.mv});
+    if(r.comp&&r.dt&&r.dt>=s6&&r.dt<s1)put(e1rec,r.lift,r.v)}
   for(const e of VBT.list||[]){if(e.inPlan||!e.dt||e.dt<s0||e.dt>=s1||!RV_L.includes(e.g))continue;if(isFinite(num(e.mv))&&isFinite(num(e.kg)))(vb[e.g]=vb[e.g]||[]).push({kg:num(e.kg),mv:num(e.mv)})}
   /* Bestwerte aus früheren Zyklen (archiviert beim Zykluswechsel) zählen als „vorher“ */
   {const A=S.bestArch||{};for(const l of RV_L){const a=num(A[l]);if(isFinite(a)&&a>0){if(!(a<=(prev[l]??-1)))prev[l]=a;if(!(a<=(e1bef[l]??-1)))e1bef[l]=a}}}

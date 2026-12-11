@@ -25,7 +25,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `140_log-helfer.js` | 1 KB (~0k Tokens) | Log-Helfer |
 | `150_render-training.js` | 8 KB (~2k Tokens) | Render: Training |
 | `160_vbt.js` | 3 KB (~0k Tokens) | VBT |
-| `170_verlauf-prs.js` | 13 KB (~4k Tokens) | Verlauf / PRs |
+| `170_verlauf-prs.js` | 14 KB (~4k Tokens) | Verlauf / PRs |
 | `180_render-training.js` | 19 KB (~5k Tokens) | Render: Training |
 | `190_render-fortschritt.js` | 6 KB (~1k Tokens) | Render: Fortschritt |
 | `200_render-vbt.js` | 10 KB (~3k Tokens) | Render: VBT |

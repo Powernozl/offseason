@@ -68,7 +68,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `560_wettkaempfe-log-progression-3.js` | 1 KB (~0k Tokens) | Programmlogik |
 | `570_tabs-events.js` | 19 KB (~5k Tokens) | Tabs & Events |
 | `580_export-excel-und-pdf.js` | 38 KB (~11k Tokens) | Export: Excel (Aufbau wie RNG4) und PDF |
-| `590_export-excel-und-pdf-2.js` | 7 KB (~2k Tokens) | Programmlogik |
+| `590_export-excel-und-pdf-2.js` | 8 KB (~2k Tokens) | Programmlogik |
 | `600_start.js` | 1 KB (~0k Tokens) | Start |
 | `610_design-themen.css` | 18 KB (~5k Tokens) | Kreide & Eisen: roher Look; Brutalistisches Plakat / Xerox-Zine: Schwarz, Knochenweiß, ein Rot |
 | `620_design-themen-bild.css` | 19 KB (~5k Tokens) | Aussehen (CSS) |
@@ -104,7 +104,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 
 - `050_quellen.js`: `SRC`
-- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `PCT`, `pct`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
+- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `pct`, `PCT`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
 - `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`
@@ -122,7 +122,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `200_render-vbt.js`: `QW`, `renderVBT`
 - `210_render-block-check.js`: `QS`, `renderCheck`
 - `220_render-einstellungen.js`: `renderSet`
-- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `RGIDX`, `rgIdx`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
+- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
 - `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
@@ -158,5 +158,5 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `560_wettkaempfe-log-progression-3.js`: `failEditor`
 - `570_tabs-events.js`: `AU_F`, `AU_PCT`, `auAnalyze`, `auClassify`, `auCol`, `auData`, `auExpand`, `auLet`, `auNum`, `auParseWb`, `auPct`, `auPlans`, `auRecalc`, `auWeekMeta`, `IA_B`, `IA_E`, `IA_P`, `IA_V`, `IAD`, `iaJonah`, `tab`
 - `580_export-excel-und-pdf.js`: `AU_XL`, `auAddFiles`, `auCard`, `auLearn`, `auLoadXlsx`, `day`, `exportPdf`, `exportXlsx`, `IA_HASH`, `IA_L`, `IA_LN`, `IA_Z`, `iaHist`, `iaLive`, `iaMean`, `iaMed`, `iaOwner`, `iaProfile`, `iaSvgE1`, `iaTabVis`, `iaTS`, `iaUnlock`, `migFace`, `render`, `renderAna`, `RIRS`, `show`, `wkOpts`, `XB`, `XC`, `xIdx`, `xlBody`, `xlFlat`, `xlIndiv`, `XLL`, `xlMeets`, `xlRir`, `xlSheet`, `xlVbt`, `xlWeek`, `XMAT`
-- `590_export-excel-und-pdf-2.js`: `CAB_FIX`, `cabBox`, `cabKey`, `cabUndo`, `isCab`, `isCab0`, `restFor`, `startRest`, `timerTick`, `TSTART`, `w0d0`
+- `590_export-excel-und-pdf-2.js`: `CAB_FIX`, `cabBox`, `cabKey`, `cabUndo`, `isCab`, `isCab0`, `isRack`, `rackBox`, `restFor`, `RK_ALIAS`, `startRest`, `timerTick`, `TSTART`, `w0d0`
 - `600_start.js`: `lsB`

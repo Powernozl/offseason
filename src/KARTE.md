@@ -122,7 +122,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `200_render-vbt.js`: `QW`, `renderVBT`
 - `210_render-block-check.js`: `QS`, `renderCheck`
 - `220_render-einstellungen.js`: `renderSet`
-- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `RGIDX`, `rgIdx`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
+- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
 - `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
@@ -141,7 +141,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `390_wochen-blockrueckblick.js`: `RV_L`, `RV_SLOG_B`, `RV_SLOG_W`, `rvAcc`, `rvBanner`, `rvBlockOf`, `rvCount`, `rvDayDone`, `rvE1`, `rvGoals`, `rvHTML`, `rvInRange`, `rvOpen`, `rvSc`, `rvSets`, `rvSnapGoals`, `rvVbt`, `rvWeekDone`
 - `400_umfaenge-als-wachsende-figur.js`: `mzAt`, `mzCard`, `MZF`, `mzFirst`, `MZI`, `mzList`, `mzSet`, `mzSvg`
 - `410_gymbuddies-profil-freunde-battles.js`: `BD`, `BD_CAT`, `BD_CATD`, `BD_PT`, `bdEnsureCode`, `bdFS`, `bdKw`, `bdKwAdd`, `bdKwLbl`, `bdKwStart`, `bdMyStats`, `bdOn`, `bdWeekStats`
-- `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `bdAv`, `bdCatLbl`, `bdEval`, `bdFmt`, `bdLoad`, `bdNeed`, `bdNeedHTML`, `bdProf`, `bdScore`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`
+- `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `bdAv`, `bdCatLbl`, `bdEval`, `bdFmt`, `bdLastDay`, `bdLoad`, `bdNeed`, `bdNeedHTML`, `bdProf`, `bdScore`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`
 - `430_ritter-plakate.js`: `bdAutoScene`, `bdScene`, `evCard`, `KN_CROSS`, `KN_FL`, `KN_MOG`, `knAvH`, `knChronList`, `knFehde`, `knFs`, `knMonster`, `knN`, `knNs`, `knOrn`, `knQueue`, `knRows`, `knShow`, `knSplit`, `knT`
 - `440_wettkampftag-cockpit.js`: `MD_CHK`, `MD_L`, `MD_PL`, `MD_TIPS`, `MD_WU0`, `mdBest`, `mdCard`, `mdCid`, `mdClose`, `mdCueBest`, `mdCues`, `mdData`, `mdHelp`, `mdHM`, `mdLive`, `mdMin`, `mdMine`, `mdOpen`, `mdPlates`, `mdR25`, `mdRender`, `mdSaveSch`, `mdSch`, `mdSug`, `mdTick`, `mdTimes`, `MDU`, `mdWu`, `mdWuRows`
 - `450_angeheftete-uebungsnotizen.js`: `PIN_SEEN`, `pinBlock`, `pinKey`

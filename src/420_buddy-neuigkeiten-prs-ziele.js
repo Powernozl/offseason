@@ -57,7 +57,10 @@ function bdNeed(ct,x,y,St){const L=ct.k&&LN[ct.k]?LN[ct.k]:"";
     return m>1.2?`mit einem Satz kaum aufzuholen – mehrere schnelle Sätze${rg} nötig (Ø über ${vaF2(y)} m/s)`:`nächster Satz${rg} schneller als ${vaF2(m)} m/s`}
   if(ct.c==="dots"){const need=y-(x||0)+.1,tot=St.tot,bw=St.bw;if(!isFinite(tot)||!isFinite(bw))return`Dots-Plus um ${fmt(need)} steigern`;const d0=dotsOf(tot,bw);let dk=0;while(dk<100&&dotsOf(tot+dk,bw)-d0<need)dk+=.5;return`Total-e1RM um ca. ${fmt(dk)} kg steigern`}
   if(ct.c==="goal")return`Ziel-Fortschritt um ${fmt(Math.round((y-(x||0)+.1)*10)/10)} Punkte steigern`;return""}
-function bdNeedHTML(b,kw,R){const me=bdMe(),i=b.p.indexOf(me);if(i<0)return"";const o=bdProf(b.p[1-i]),St=bdLive(kw),last=new Date().getDay()===0,out=[];
+/* „Letzter Tag“ = am letzten Trainingstag des Plans (T5) wurde in dieser Kalenderwoche schon ein Gewicht eingetragen */
+function bdLastDay(kw){const s0=fISO(bdKwStart(kw)),s1=fISO(addDays(bdKwStart(kw),7));for(let w=1;w<=15;w++){let P;try{P=plan(w)}catch(_){continue}const d=P.days.length-1;if(d<0)continue;
+  for(const it of P.days[d].items){const e=peek(w,d,it.k);if(e&&e.s&&e.s.some(q=>q&&q.w&&q.dt&&q.dt>=s0&&q.dt<s1))return true}}return false}
+function bdNeedHTML(b,kw,R){const me=bdMe(),i=b.p.indexOf(me);if(i<0)return"";const o=bdProf(b.p[1-i]),St=bdLive(kw),last=bdLastDay(kw),out=[];
   for(const r of R.rows){const mine=i?r.y:r.x,oth=i?r.x:r.y;if(oth==null)continue;if(mine!=null&&mine>oth)continue;out.push(`<li><b>${esc(bdCatLbl(r.ct))}:</b> ${esc(bdNeed(r.ct,mine,oth,St))}</li>`)}
-  if(!out.length)return`<p class="meta bdNeedOk">✓ Du liegst in allen Kategorien vorn${last?" – heute ist der letzte Tag der Woche":""}.</p>`;
-  return`<div class="bdNeed${last?" last":""}"><b>${last?"🔥 Letzter Tag – so schlägst du "+esc(o.name||"?")+" diese Woche noch:":"So ziehst du an "+esc(o.name||"?")+" vorbei:"}</b><ul>${out.join("")}</ul></div>`}
+  if(!out.length)return`<p class="meta bdNeedOk">✓ Du liegst in allen Kategorien vorn${last?" – letzter Trainingstag der Woche läuft":""}.</p>`;
+  return`<div class="bdNeed${last?" last":""}"><b>${last?"🔥 Letzter Trainingstag – so schlägst du "+esc(o.name||"?")+" diese Woche noch:":"So ziehst du an "+esc(o.name||"?")+" vorbei:"}</b><ul>${out.join("")}</ul></div>`}

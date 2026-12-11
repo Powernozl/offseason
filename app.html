@@ -2702,10 +2702,13 @@ function bdNeed(ct,x,y,St){const L=ct.k&&LN[ct.k]?LN[ct.k]:"";
     return m>1.2?`mit einem Satz kaum aufzuholen – mehrere schnelle Sätze${rg} nötig (Ø über ${vaF2(y)} m/s)`:`nächster Satz${rg} schneller als ${vaF2(m)} m/s`}
   if(ct.c==="dots"){const need=y-(x||0)+.1,tot=St.tot,bw=St.bw;if(!isFinite(tot)||!isFinite(bw))return`Dots-Plus um ${fmt(need)} steigern`;const d0=dotsOf(tot,bw);let dk=0;while(dk<100&&dotsOf(tot+dk,bw)-d0<need)dk+=.5;return`Total-e1RM um ca. ${fmt(dk)} kg steigern`}
   if(ct.c==="goal")return`Ziel-Fortschritt um ${fmt(Math.round((y-(x||0)+.1)*10)/10)} Punkte steigern`;return""}
-function bdNeedHTML(b,kw,R){const me=bdMe(),i=b.p.indexOf(me);if(i<0)return"";const o=bdProf(b.p[1-i]),St=bdLive(kw),last=new Date().getDay()===0,out=[];
+/* „Letzter Tag“ = am letzten Trainingstag des Plans (T5) wurde in dieser Kalenderwoche schon ein Gewicht eingetragen */
+function bdLastDay(kw){const s0=fISO(bdKwStart(kw)),s1=fISO(addDays(bdKwStart(kw),7));for(let w=1;w<=15;w++){let P;try{P=plan(w)}catch(_){continue}const d=P.days.length-1;if(d<0)continue;
+  for(const it of P.days[d].items){const e=peek(w,d,it.k);if(e&&e.s&&e.s.some(q=>q&&q.w&&q.dt&&q.dt>=s0&&q.dt<s1))return true}}return false}
+function bdNeedHTML(b,kw,R){const me=bdMe(),i=b.p.indexOf(me);if(i<0)return"";const o=bdProf(b.p[1-i]),St=bdLive(kw),last=bdLastDay(kw),out=[];
   for(const r of R.rows){const mine=i?r.y:r.x,oth=i?r.x:r.y;if(oth==null)continue;if(mine!=null&&mine>oth)continue;out.push(`<li><b>${esc(bdCatLbl(r.ct))}:</b> ${esc(bdNeed(r.ct,mine,oth,St))}</li>`)}
-  if(!out.length)return`<p class="meta bdNeedOk">✓ Du liegst in allen Kategorien vorn${last?" – heute ist der letzte Tag der Woche":""}.</p>`;
-  return`<div class="bdNeed${last?" last":""}"><b>${last?"🔥 Letzter Tag – so schlägst du "+esc(o.name||"?")+" diese Woche noch:":"So ziehst du an "+esc(o.name||"?")+" vorbei:"}</b><ul>${out.join("")}</ul></div>`}
+  if(!out.length)return`<p class="meta bdNeedOk">✓ Du liegst in allen Kategorien vorn${last?" – letzter Trainingstag der Woche läuft":""}.</p>`;
+  return`<div class="bdNeed${last?" last":""}"><b>${last?"🔥 Letzter Trainingstag – so schlägst du "+esc(o.name||"?")+" diese Woche noch:":"So ziehst du an "+esc(o.name||"?")+" vorbei:"}</b><ul>${out.join("")}</ul></div>`}
 /* ---------- Ritter-Plakate ---------- */
 const KN_CROSS=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C23 8 23 12 21.5 16L24 18.5C28 17 32 17 38 20C32 23 28 23 24 21.5L21.5 24C23 28 23 32 20 38C17 32 17 28 18.5 24L16 21.5C12 23 8 23 2 20C8 17 12 17 16 18.5L18.5 16C17 12 17 8 20 2Z" fill="currentColor"/></svg>`;
 const KN_FL=`<svg class="knFl" width="130" height="34" viewBox="0 0 200 60" aria-hidden="true"><path d="M100 6C106 16 112 18 120 14C114 22 116 30 126 32C116 34 110 40 108 52C104 42 100 40 100 40C100 40 96 42 92 52C90 40 84 34 74 32C84 30 86 22 80 14C88 18 94 16 100 6Z" fill="currentColor"/><path d="M4 50L70 50M130 50L196 50" stroke="currentColor" stroke-width="1.5"/></svg>`;

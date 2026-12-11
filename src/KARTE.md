@@ -24,7 +24,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `130_speichern.js` | 4 KB (~1k Tokens) | Speichern |
 | `140_log-helfer.js` | 1 KB (~0k Tokens) | Log-Helfer |
 | `150_render-training.js` | 8 KB (~2k Tokens) | Render: Training |
-| `160_vbt.js` | 2 KB (~0k Tokens) | VBT |
+| `160_vbt.js` | 3 KB (~0k Tokens) | VBT |
 | `170_verlauf-prs.js` | 10 KB (~3k Tokens) | Verlauf / PRs |
 | `180_render-training.js` | 19 KB (~5k Tokens) | Render: Training |
 | `190_render-fortschritt.js` | 6 KB (~1k Tokens) | Render: Fortschritt |
@@ -34,7 +34,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `230_render-wissen.js` | 0 KB (~0k Tokens) | Render: Wissen |
 | `240_regeln-in-eigenen-worten.js` | 33 KB (~9k Tokens) | Regeln (IPF Technische Regeln, BVDK-Übersetzung Stand 16.03.2025) – in eigenen Worten zusammengefasst |
 | `250_render-uebungen.js` | 11 KB (~3k Tokens) | Render: Übungen (Prehab & Pool) |
-| `252_render-hauptuebungen.js` | 7 KB (~2k Tokens) | Render: Hauptübungen (Varianten wählen, Sätze/Wdh/RPE, Reihenfolge, Bibliothek mit Empfehlungen) |
+| `252_render-hauptuebungen.js` | 8 KB (~2k Tokens) | Render: Hauptübungen (Varianten wählen, Sätze/Wdh/RPE, Reihenfolge, Bibliothek mit Empfehlungen) |
 | `260_render-uebungen-daten-ins.js` | 43 KB (~12k Tokens) | Programmlogik |
 | `270_in-season-deine-belegung.js` | 1 KB (~0k Tokens) | In-Season: deine Belegung von Pascals Platzhaltern |
 | `280_plaene-zyklen.js` | 3 KB (~1k Tokens) | Pläne & Zyklen |
@@ -50,13 +50,13 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `380_vbt-auswertung-uebungen-vergleichen.js` | 8 KB (~2k Tokens) | VBT-Auswertung: Übungen vergleichen, Entwicklung über alle Wochen |
 | `390_wochen-blockrueckblick.js` | 6 KB (~1k Tokens) | Wochen- & Blockrückblick (nur Steigerungen) |
 | `400_umfaenge-als-wachsende-figur.js` | 4 KB (~1k Tokens) | Umfänge als wachsende Figur (Zeitraffer) |
-| `410_gymbuddies-profil-freunde-battles.js` | 5 KB (~1k Tokens) | Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) |
-| `420_buddy-neuigkeiten-prs-ziele.js` | 8 KB (~2k Tokens) | Buddy-Neuigkeiten: PRs (echte Kilos), Ziele, Monster-Einheiten |
-| `430_ritter-plakate.js` | 9 KB (~2k Tokens) | Ritter-Plakate |
+| `410_gymbuddies-profil-freunde-battles.js` | 6 KB (~1k Tokens) | Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) |
+| `420_buddy-neuigkeiten-prs-ziele.js` | 11 KB (~3k Tokens) | Buddy-Neuigkeiten: PRs (echte Kilos), Ziele, Monster-Einheiten |
+| `430_ritter-plakate.js` | 12 KB (~3k Tokens) | Ritter-Plakate |
 | `440_wettkampftag-cockpit.js` | 22 KB (~6k Tokens) | Wettkampftag-Cockpit (Heber & Betreuer) |
 | `450_angeheftete-uebungsnotizen.js` | 1 KB (~0k Tokens) | Angeheftete Übungsnotizen |
 | `460_wochenvolumen-pro-muskelgruppe.js` | 10 KB (~3k Tokens) | Wochenvolumen pro Muskelgruppe (fraktional: Hauptmuskel 1, Mithelfer 0,5) |
-| `470_rangliste-aus-openipf-meilensteine.js` | 30 KB (~8k Tokens) | Rangliste aus OpenIPF (in „DM-Norm & Rangliste“) + Meilensteine |
+| `470_rangliste-aus-openipf-meilensteine.js` | 31 KB (~9k Tokens) | Rangliste aus OpenIPF (in „DM-Norm & Rangliste“) + Meilensteine |
 | `480_koerpergewicht.js` | 14 KB (~4k Tokens) | Körpergewicht |
 | `490_gruppen-farben.js` | 0 KB (~0k Tokens) | Gruppen-Farben |
 | `500_tagesform-block-check-hinweis.js` | 5 KB (~1k Tokens) | Tagesform, Block-Check-Hinweis, Quellen |
@@ -115,7 +115,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `130_speichern.js`: `bakSave`, `BASE`, `docOf`, `flush`, `loadRemote`, `LSFAIL`, `lsLoad`, `newer`, `queue`, `remT`, `RICHK`, `richness`, `skOf`, `status`, `timers`
 - `140_log-helfer.js`: `ex`, `exE1`, `lastAcc`, `lastNote`, `lastVarE1`, `peek`, `setE1`, `topE1`
 - `150_render-training.js`: `$`, `accHist`, `accOpts`, `accUp`, `ACH`, `carryNote`, `dayGains`, `DGN`, `dpInfo`, `dpNow`, `dpUp`, `exMaxKg`, `exName`, `isXL`, `lnOf`, `noKg`, `prevAcc`, `pvCell`, `pvLbl`, `secOnly`, `srcLinks`, `targetBox`, `vids`
-- `160_vbt.js`: `VBT`, `vbtModel0`, `vbtPick`, `vbtPoints`, `vbtPredict`, `VG`, `vgroup`, `VMC`, `VNAME`
+- `160_vbt.js`: `VBT`, `vbtFor`, `vbtModel0`, `vbtPick`, `vbtPoints`, `vbtPredict`, `VG`, `vgroup`, `VMC`, `VNAME`
 - `170_verlauf-prs.js`: `badgeAcc`, `badgeMain`, `badgeMv`, `bestE1Before`, `brakeBadge`, `expMv`, `expMvLoad`, `f2`, `invPctN`, `itemBase`, `lastTopE1`, `mvNeed`, `pedBox`, `plates`, `prevSets`, `pzBox`, `pzHist`, `pzTarget`, `readiness`, `setsBox`, `wuHist`
 - `180_render-training.js`: `auHint`, `liveCalc`, `painBar`, `renderPlan`, `stagNote`, `swapBox`
 - `190_render-fortschritt.js`: `applyEdit`, `applyTitle`, `chartRO`, `dayState`, `doneCard`, `EDIT`, `goToday`, `renderProg`, `TX`, `WARM`
@@ -124,7 +124,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `220_render-einstellungen.js`: `renderSet`
 - `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
-- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
+- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`
@@ -140,9 +140,9 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `380_vbt-auswertung-uebungen-vergleichen.js`: `VA_COL`, `vaAll`, `vaEvalFill`, `vaEvalHTML`, `vaLin`
 - `390_wochen-blockrueckblick.js`: `RV_L`, `RV_SLOG_B`, `RV_SLOG_W`, `rvAcc`, `rvBanner`, `rvBlockOf`, `rvCount`, `rvDayDone`, `rvE1`, `rvGoals`, `rvHTML`, `rvInRange`, `rvOpen`, `rvSc`, `rvSets`, `rvSnapGoals`, `rvVbt`, `rvWeekDone`
 - `400_umfaenge-als-wachsende-figur.js`: `mzAt`, `mzCard`, `MZF`, `mzFirst`, `MZI`, `mzList`, `mzSet`, `mzSvg`
-- `410_gymbuddies-profil-freunde-battles.js`: `BD`, `BD_CAT`, `BD_CATD`, `BD_PT`, `bdEnsureCode`, `bdFS`, `bdKw`, `bdKwAdd`, `bdKwLbl`, `bdKwStart`, `bdMyStats`, `bdOn`, `bdWeekStats`
-- `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `bdAv`, `bdCatLbl`, `bdEval`, `bdFmt`, `bdLastDay`, `bdLoad`, `bdNeed`, `bdNeedHTML`, `bdProf`, `bdScore`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`
-- `430_ritter-plakate.js`: `bdAutoScene`, `bdScene`, `evCard`, `KN_CROSS`, `KN_FL`, `KN_MOG`, `knAvH`, `knChronList`, `knFehde`, `knFs`, `knMonster`, `knN`, `knNs`, `knOrn`, `knQueue`, `knRows`, `knShow`, `knSplit`, `knT`
+- `410_gymbuddies-profil-freunde-battles.js`: `BD`, `BD_CAT`, `BD_CATD`, `BD_PT`, `bdEnsureCode`, `bdFS`, `bdKw`, `bdKwAdd`, `bdKwLbl`, `bdKwStart`, `bdMyStats`, `bdOn`, `bdPeriodStats`, `bdWeekStats`
+- `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `BD_LIVEP`, `bdAv`, `bdCatLbl`, `bdEval`, `bdEvalAll`, `bdEvalRange`, `bdFmt`, `bdG0`, `bdLastDay`, `bdLoad`, `bdMonths`, `bdNeed`, `bdNeedHTML`, `bdPerCalc`, `bdPerMine`, `bdPerOf`, `bdProf`, `bdRngCalc`, `bdRngKey`, `bdRngOf`, `bdScore`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`
+- `430_ritter-plakate.js`: `bdAutoScene`, `bdScene`, `bdSceneRng`, `evCard`, `KN_CROSS`, `KN_FL`, `KN_MOG`, `knAvH`, `knChronList`, `knFehde`, `knFs`, `knMonster`, `knN`, `knNs`, `knOrn`, `knQueue`, `knRows`, `knShow`, `knSplit`, `knT`
 - `440_wettkampftag-cockpit.js`: `MD_CHK`, `MD_L`, `MD_PL`, `MD_TIPS`, `MD_WU0`, `mdBest`, `mdCard`, `mdCid`, `mdClose`, `mdCueBest`, `mdCues`, `mdData`, `mdHelp`, `mdHM`, `mdLive`, `mdMin`, `mdMine`, `mdOpen`, `mdPlates`, `mdR25`, `mdRender`, `mdSaveSch`, `mdSch`, `mdSug`, `mdTick`, `mdTimes`, `MDU`, `mdWu`, `mdWuRows`
 - `450_angeheftete-uebungsnotizen.js`: `PIN_SEEN`, `pinBlock`, `pinKey`
 - `460_wochenvolumen-pro-muskelgruppe.js`: `LMZ`, `MUSC`, `musCard`, `musDirect`, `musExplain`, `MUSL`, `MUSL_SUMO`, `MUSLM`, `musLmRow`, `musMap`, `MUSN`, `MUSW`, `musWeek`

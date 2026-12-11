@@ -23,7 +23,7 @@ async function bdLoad(force){if(!bdOn()||BD.busy)return;if(!force&&Date.now()-BD
   try{const [fl,rq,bt]=await Promise.all([fs.collection("friends/"+me+"/list").get(),fs.collection("friends/"+me+"/req").get(),fs.collection("battles").where("p","array-contains",me).get()]);
     const ids=fl.docs.map(d=>d.id);const profs=await Promise.all(ids.map(id=>fs.doc("profiles/"+id).get().then(d=>d.exists?{uid:id,...d.data()}:{uid:id,name:"?"}).catch(()=>({uid:id,name:"?"}))));
     BD.friends=profs;BD.reqs=rq.docs.map(d=>({uid:d.id,...d.data()}));BD.battles=bt.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));BD.load=Date.now();
-    const kw=bdKw(),need=new Set();for(const b of BD.battles){if(b.st!=="active")continue;for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>kw)break;for(const u of b.p){need.add(u+"|"+k);need.add(u+"|"+bdKwAdd(k,-1))}}}
+    const kw=bdKw(),need=new Set();for(const b of BD.battles){if(b.st!=="active"&&b.st!=="done")continue;for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>kw)break;for(const u of b.p){need.add(u+"|"+k);need.add(u+"|"+bdKwAdd(k,-1))}}}
     await Promise.all([...need].filter(x=>!BD.wk[x]||x.endsWith(kw)).map(x=>{const[u,k]=x.split("|");return fs.doc("profiles/"+u+"/weeks/"+k).get().then(d=>{BD.wk[x]=d.exists?d.data():{}}).catch(()=>{BD.wk[x]={}})}));
     for(const b of BD.battles){if(b.st==="active"&&bdKwAdd(b.kw0,b.weeks)<=kw){try{await fs.doc("battles/"+b.id).update({st:"done"});b.st="done"}catch(_){}}}}
   catch(e){console.warn("bdLoad",e);BD.err=e&&e.code==="permission-denied"?"rules":"net"}
@@ -31,13 +31,30 @@ async function bdLoad(force){if(!bdOn()||BD.busy)return;if(!force&&Date.now()-BD
 /* Auswertung */
 /* Eigene Werte der laufenden Woche immer live rechnen (nicht erst nach dem Hochladen) */
 let BD_LIVE=null;function bdLive(kw){if(BD_LIVE&&BD_LIVE.kw===kw&&Date.now()-BD_LIVE.t<5000)return BD_LIVE.s;let s={};try{s=bdWeekStats(kw)}catch(_){}BD_LIVE={kw,t:Date.now(),s};return s}
-function bdScore(c,u,kw){const W=u===bdMe()&&kw===bdKw()?bdLive(kw):BD.wk[u+"|"+kw]||{},P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{};
-  if(c.c==="pct")return W.pct&&isFinite(W.pct[c.k])?W.pct[c.k]:null;
-  if(c.c==="vbt")return W.vbt&&isFinite(W.vbt[c.k])?W.vbt[c.k]:null;
-  if(c.c==="sets")return isFinite(W.sets)?W.sets:null;
-  if(c.c==="prs")return isFinite(W.prs)?W.prs:null;
-  if(c.c==="dots")return isFinite(W.dots)&&isFinite(P.dots)?Math.round((W.dots-P.dots)*10)/10:null;
-  if(c.c==="goal")return isFinite(W.goal)&&isFinite(P.goal)?Math.round((W.goal-P.goal)*10)/10:null;return null}
+function bdScore(c,u,kw,W){W=W||(u===bdMe()&&kw===bdKw()?bdLive(kw):BD.wk[u+"|"+kw]||{});const P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{},F=Number.isFinite;
+  if(c.c==="pct")return W.pct&&F(W.pct[c.k])?W.pct[c.k]:null;
+  if(c.c==="vbt")return W.vbt&&F(W.vbt[c.k])?W.vbt[c.k]:null;
+  if(c.c==="sets")return F(W.sets)?W.sets:null;
+  if(c.c==="prs")return F(W.prs)?W.prs:null;
+  if(c.c==="dots"){if("dg" in W)return F(W.dg)?W.dg:null;return F(W.dots)&&F(P.dots)?Math.max(0,Math.round((W.dots-P.dots)*10)/10):null}
+  if(c.c==="goal")return F(W.goal)&&F(P.goal)?Math.round((W.goal-P.goal)*10)/10:null;return null}
+/* Seit Beginn der Fehde: Bestwerte vom ersten Montag bis jetzt (bzw. bis zum Ende) */
+function bdG0(b,g){if(!Number.isFinite(g))return null;S.bdG0=S.bdG0||{};if(!(b.id in S.bdG0)){S.bdG0[b.id]=g;queue("state")}return Math.round((g-S.bdG0[b.id])*10)/10}
+/* Zeiträume einer Fehde: ganz (key = kw0), Monate = Blöcke à 4 Battle-Wochen (key = m<kw>_<n>) */
+function bdRngKey(b,k0,n){return k0===b.kw0&&n===b.weeks?b.kw0:"m"+k0+"_"+n}
+function bdMonths(b){const M=[];for(let i=0;i<b.weeks;i+=4)M.push({i:i/4+1,k0:bdKwAdd(b.kw0,i),n:Math.min(4,b.weeks-i)});return M}
+function bdRngCalc(b,k0,n){const s=bdPeriodStats(fISO(bdKwStart(k0)),fISO(bdKwStart(bdKwAdd(k0,n))));if(k0===b.kw0&&n===b.weeks)s.gd=bdG0(b,s.goal);return s}
+function bdPerCalc(b){return bdRngCalc(b,b.kw0,b.weeks)}
+let BD_LIVEP={};function bdRngMine(b,k0,n){const k=b.id+"|"+k0+"|"+n,c=BD_LIVEP[k];if(c&&Date.now()-c.t<5000)return c.s;let s={};try{s=bdRngCalc(b,k0,n)}catch(_){}BD_LIVEP[k]={t:Date.now(),s};return s}
+function bdPerMine(b){return bdRngMine(b,b.kw0,b.weeks)}
+function bdRngOf(b,u,k0,n){if(u===bdMe())return bdRngMine(b,k0,n);const key=bdRngKey(b,k0,n),kw=bdKw(),last=bdKwAdd(k0,n-1),k=kw<=last?kw:last;for(let x=k;x>=k0;x=bdKwAdd(x,-1)){const W=BD.wk[u+"|"+x];if(W&&W.per&&W.per[key])return W.per[key]}return null}
+function bdPerOf(b,u){return bdRngOf(b,u,b.kw0,b.weeks)}
+/* Wertung eines Zeitraums: Kategorien aus den Bestwerten im Zeitraum + gewonnene Wochen */
+function bdEvalRange(b,k0,n){const[a,c]=b.p,A=bdRngOf(b,a,k0,n)||{},C=bdRngOf(b,c,k0,n)||{};let wa=0,wc=0;
+  const sc=(ct,u,W)=>ct.c==="goal"?(Number.isFinite(W.gd)?W.gd:null):bdScore(ct,u,"",W),rows=b.cats.map(ct=>{const x=sc(ct,a,A),y=sc(ct,c,C);let win=null;if(x!=null||y!=null){const X=x??-Infinity,Y=y??-Infinity;if(X>Y){win=a;wa++}else if(Y>X){win=c;wc++}}return{ct,x,y,win}});
+  const kw=bdKw();let ga=0,gc=0,gd=0;for(let i=0;i<n;i++){const k=bdKwAdd(k0,i);if(k>=kw)break;gd++;const w=bdEval(b,k).win;if(w===a)ga++;else if(w===c)gc++}
+  const win=ga>gc?a:gc>ga?c:wa>wc?a:wc>wa?c:null;return{rows,wa,wc,ga,gc,gd,win,miss:[a,c].filter(u=>!bdRngOf(b,u,k0,n))}}
+function bdEvalAll(b){return bdEvalRange(b,b.kw0,b.weeks)}
 function bdEval(b,kw){const[a,c]=b.p;let wa=0,wc=0;const rows=b.cats.map(ct=>{const x=bdScore(ct,a,kw),y=bdScore(ct,c,kw);let win=null;if(x!=null||y!=null){const X=x??-Infinity,Y=y??-Infinity;if(X>Y){win=a;wa++}else if(Y>X){win=c;wc++}}return{ct,x,y,win}});
   return{rows,wa,wc,win:wa>wc?a:wc>wa?c:null}}
 const bdCatLbl=ct=>ct.c==="pct"?`${BD_CAT.pct} · ${ct.k[0]==="x"?exName(ct.k.slice(2)):LN[ct.k]}`:ct.c==="vbt"?`${BD_CAT.vbt} · ${LN[ct.k]}`:BD_CAT[ct.c];
@@ -55,12 +72,12 @@ function bdNeed(ct,x,y,St){const L=ct.k&&LN[ct.k]?LN[ct.k]:"";
     return ct.k[0]==="x"?`Bestwert um mehr als ${fmt(y)} % übertreffen (über ${fmt(Math.ceil(t*10)/10)})`:`e1RM über ${fmt(Math.ceil(t*2)/2)} kg (dein bisheriger Bestwert ${fmt(r)} kg)`}
   if(ct.c==="vbt"){const n=(St.vbtN||{})[ct.k]||0,a=x||0,m=y*(n+1)-n*a+.005,R=(St.vref||{})[ct.k],rg=isFinite(R)?` mit ${fmt(Math.ceil(R*.7/2.5)*2.5)}–${fmt(Math.floor(R*.85/2.5)*2.5)} kg`:"";
     return m>1.2?`mit einem Satz kaum aufzuholen – mehrere schnelle Sätze${rg} nötig (Ø über ${vaF2(y)} m/s)`:`nächster Satz${rg} schneller als ${vaF2(m)} m/s`}
-  if(ct.c==="dots"){const need=y-(x||0)+.1,tot=St.tot,bw=St.bw;if(!isFinite(tot)||!isFinite(bw))return`Dots-Plus um ${fmt(need)} steigern`;const d0=dotsOf(tot,bw);let dk=0;while(dk<100&&dotsOf(tot+dk,bw)-d0<need)dk+=.5;return`Total-e1RM um ca. ${fmt(dk)} kg steigern`}
+  if(ct.c==="dots"){const need=y-(x||0)+.1,tot=St.tot,bw=St.bw;if(!Number.isFinite(tot)||!Number.isFinite(bw))return`Dots-Plus um ${fmt(Math.round(need*10)/10)} steigern (neue Bestwerte in Kniebeuge, Bank oder Kreuzheben)`;const d0=dotsOf(tot,bw);let dk=0;while(dk<100&&dotsOf(tot+dk,bw)-d0<need)dk+=.5;return`Total-e1RM um ca. ${fmt(dk)} kg steigern`}
   if(ct.c==="goal")return`Ziel-Fortschritt um ${fmt(Math.round((y-(x||0)+.1)*10)/10)} Punkte steigern`;return""}
 /* „Letzter Tag“ = am letzten Trainingstag des Plans (T5) wurde in dieser Kalenderwoche schon ein Gewicht eingetragen */
 function bdLastDay(kw){const s0=fISO(bdKwStart(kw)),s1=fISO(addDays(bdKwStart(kw),7));for(let w=1;w<=15;w++){let P;try{P=plan(w)}catch(_){continue}const d=P.days.length-1;if(d<0)continue;
   for(const it of P.days[d].items){const e=peek(w,d,it.k);if(e&&e.s&&e.s.some(q=>q&&q.w&&q.dt&&q.dt>=s0&&q.dt<s1))return true}}return false}
-function bdNeedHTML(b,kw,R){const me=bdMe(),i=b.p.indexOf(me);if(i<0)return"";const o=bdProf(b.p[1-i]),St=bdLive(kw),last=bdLastDay(kw),out=[];
+function bdNeedHTML(b,kw,R,all){const me=bdMe(),i=b.p.indexOf(me);if(i<0)return"";const o=bdProf(b.p[1-i]),St=all?bdPerMine(b):bdLive(kw),last=bdLastDay(kw),out=[];
   for(const r of R.rows){const mine=i?r.y:r.x,oth=i?r.x:r.y;if(oth==null)continue;if(mine!=null&&mine>oth)continue;out.push(`<li><b>${esc(bdCatLbl(r.ct))}:</b> ${esc(bdNeed(r.ct,mine,oth,St))}</li>`)}
   if(!out.length)return`<p class="meta bdNeedOk">✓ Du liegst in allen Kategorien vorn${last?" – letzter Trainingstag der Woche läuft":""}.</p>`;
-  return`<div class="bdNeed${last?" last":""}"><b>${last?"🔥 Letzter Trainingstag – so schlägst du "+esc(o.name||"?")+" diese Woche noch:":"So ziehst du an "+esc(o.name||"?")+" vorbei:"}</b><ul>${out.join("")}</ul></div>`}
+  return`<div class="bdNeed${last?" last":""}"><b>${last?"🔥 Letzter Trainingstag – so schlägst du "+esc(o.name||"?")+" diese Woche noch:":(all?"So ziehst du seit Beginn der Fehde an ":"So ziehst du diese Woche an ")+esc(o.name||"?")+" vorbei:"}</b><ul>${out.join("")}</ul></div>`}

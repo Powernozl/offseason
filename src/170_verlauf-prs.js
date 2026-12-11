@@ -5,7 +5,7 @@ function bestE1Before(it,w,d,s){/* bestes e1RM dieser Gruppe außer dem aktuelle
   for(let x=1;x<=15;x++){const P=plan(x);P.days.forEach((dd,di)=>dd.items.forEach(j=>{const gj=gk(j);if(!(j.t==="top"||j.t==="bo"||j.t==="var")||gj!==g)return;const e=peek(x,di,j.k);if(!e)return;(e.s||[]).forEach((st,si)=>{if(x===w&&di===d&&j.k===it.k&&si===s)return;const v=setE1(st,j.reps,j.rir,j.k);if(isFinite(v)&&!(v<=m))m=v})}))}
   return m}
 const f2=x=>x.toFixed(2).replace(".",",");
-function expMv(it,rpeT){const g=vgroup(it.k.replace(/Alt$/,""));if(!g)return NaN;const m=vbtPick(g,it.reps);if(!m||!m.b)return NaN;const v=(rpeT-m.a)/m.b;return v>.05&&v<2?v:NaN}
+function expMv(it,rpeT){const F=vbtFor(it);if(!F)return NaN;const m=F.m;const v=(rpeT-m.a)/m.b;return v>.05&&v<2?v:NaN}
 function invPctN(p){let lo=1,hi=14;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(pct(m)>p)lo=m;else hi=m}return(lo+hi)/2}
 function lastTopE1(w,lift){for(let x=w-1;x>=1;x--){const v=topE1(x,lift);if(isFinite(v))return v}return NaN}
 function itemBase(w,d,it){const P=plan(w);if(it.t==="top"){const l=lastTopE1(w,it.lift);return isFinite(l)?l:orm(P.b,it.lift)}
@@ -20,7 +20,7 @@ function pzBox(w,d,it,e){const T=pzTarget(it);if(!isFinite(T))return"";const v=n
   return`<div class="pzB"><label>Pause gehalten <input inputmode="decimal" data-pz="${it.k}" value="${esc(e.pz??"")}" placeholder="${fmt(T)}" aria-label="Pause in Sekunden"> s</label>${cmp}${hist}${isFinite(v)&&v<T-.25?`<small class="pzN">Kürzere Pause = leichter: das e1RM dieser Einheit ist nicht direkt mit Einheiten bei ${fmt(T)} s vergleichbar.</small>`:""}</div>`}
 document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset||t.dataset.pz===undefined)return;const E=ex(S.ui.w,S.ui.d,t.dataset.pz),v=num(t.value);if(isFinite(v)&&v>=0&&v<=10)E.pz=v;else delete E.pz;queue("w"+S.ui.w);const y=window.scrollY;OPENC.add(S.ui.w+"|"+S.ui.d+"|"+t.dataset.pz);renderPlan();window.scrollTo(0,y)});
 /* erwartete m/s: Hinweis, warum (noch) keine Werte */
-function mvNeed(it){const g=vgroup(it.k.replace(/Alt$/,""));if(!g)return"";const cls=it.reps>1?"m":"1",m=vbtModel(g,cls);if(vbtPick(g,it.reps))return"";const n=m.n||0;
+function mvNeed(it){const g=vgroup(it.k.replace(/Alt$/,""))||it.lift;if(!g)return"";const cls=it.reps>1?"m":"1",m=vbtModel(g,cls),F=vbtFor(it);if(F&&F.own)return"";const n=m.n||0;if(F)return`<p class="meta mvNeed">Erwartete m/s: vorerst aus deinen ${esc(LN[F.g]||"Wettkampf")}-Sätzen geschätzt – eigene Kurve ab 6 Sätzen mit m/s <b>und</b> RPE (bisher ${n}).</p>`;
   return`<p class="meta mvNeed">Erwartete m/s für diese Übung: ${n<6?`noch ${6-n} Sätze mit m/s <b>und</b> RPE nötig (bisher ${n}).`:`Kurve noch unplausibel (zu wenig Streuung) – mehr Sätze mit unterschiedlicher RPE eintragen.`} Eigene Kurve, weil sich Pausen-Varianten anders bewegen als der Wettkampf-Lift.</p>`}
 /* erwartete m/s bei genau diesem Gewicht: Gewicht → erwartete RPE (RTS-Tabelle) → m/s aus deiner Kurve */
 function expMvLoad(w,d,it,kg){const base=itemBase(w,d,it);if(!isFinite(kg)||!isFinite(base)||base<=0)return NaN;const n=invPctN(Math.min(1,kg/base));const r=Math.max(5,Math.min(10,10-(n-it.reps)));return expMv(it,r)}

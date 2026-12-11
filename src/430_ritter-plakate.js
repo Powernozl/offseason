@@ -27,6 +27,22 @@ function bdScene(b,kw){const R=bdEval(b,kw),me=bdMe(),[a,c]=b.p,A=bdProf(a),C=bd
      ${knT("PATT",110)}<div class="knVs">${knN(A.name,46,.34)}<i>${R.wa} : ${R.wc}</i>${knN(C.name,46,.34)}</div><p class="knTx">Niemand mogged diese Woche. Die Fehde geht weiter.</p>${knRows(R,a,c)}
      <div class="knBtns"><button class="knB f" id="bdX2">Schließen</button></div></div>`}
   knShow(h);S.btSeen=S.btSeen||{};if(!S.btSeen[b.id+"|"+kw]){S.btSeen[b.id+"|"+kw]=1;queue("state")}}
+/* Monats- und Endabrechnung (Monat = 4 Battle-Wochen). Sieger: mehr gewonnene Wochen, bei Gleichstand die Kategorien des Zeitraums */
+function bdSceneRng(b,k0,n,lbl,fin){const R=bdEvalRange(b,k0,n),me=bdMe(),[a,c]=b.p,A=bdProf(a),C=bdProf(c),win=R.win,lose=win?(win===a?c:a):null,opp=b.p.find(x=>x!==me);
+  const kick=`${lbl}${b.ti?" · Battle „"+esc(b.ti)+"“":" · Battle"}`,wk=`Wochen ${R.ga} : ${R.gc}`+(R.ga===R.gc?` · Kategorien ${R.wa} : ${R.wc}`:"");
+  const legend=`<p class="knTx" style="font-size:12px;opacity:.8;margin-top:8px">links ${esc(A.name||"?")}, rechts ${esc(C.name||"?")} · Bestwerte, die ${fin?"seit Beginn der Fehde":"in diesem Monat"} im Training erzielt wurden${R.miss.length?" · – = keine Daten":""}</p>`;
+  let h;const W=win?bdProf(win):null,T=fin?"SIEGER":"CHAMPION";
+  if(lose===me){const L=KN_MOG[(+k0.split("-W")[1]+(fin?1:0))%KN_MOG.length];
+    h=`<div class="knP mog">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button>${knT("GEMOGGED",knFs("GEMOGGED",100))}<div class="knImg" style="background-image:url(img/kn_mog.jpg)"></div>
+     <div class="knWho"><div><small>verliert ${esc(lbl)}</small>${knN(bdProf(me).name||"Du",58,.6)}</div><i>${Math.min(R.ga,R.gc)}:${Math.max(R.ga,R.gc)}</i></div><p class="knTx">${L}</p><p class="knSub">${wk}</p>${knRows(R,a,c)}${legend}
+     <div class="knBtns">${fin?`<button class="knB f" data-knrev="${opp}">Revanche ⚔</button>`:""}<button class="knB" id="bdX2">Schließen</button></div></div>`}
+  else if(win){h=`<div class="knP cha">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button><div class="knImg fd" style="background-image:url(img/kn_cha.jpg)"></div><p class="knK">${kick}</p>
+     ${knAvH(W)}${knT(T,knFs(T,100))}<p class="knNm" style="font-size:${knNs(W.name,52,.85)}px">${esc(W.name||"?")}</p><p class="knSub">${fin?"gewinnt die Fehde":"gewinnt "+esc(lbl)} · ${wk}</p>${knRows(R,a,c)}${legend}
+     <div class="knBtns"><button class="knB f" id="bdX2">${win===me?"Ehre":"Schließen"}</button></div></div>`}
+  else{h=`<div class="knP feh">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button><div class="knImg fd" style="background-image:url(img/kn_feh.jpg)"></div><p class="knK">${kick}</p>
+     ${knT("PATT",110)}<div class="knVs">${knN(A.name,46,.34)}<i>${R.ga} : ${R.gc}</i>${knN(C.name,46,.34)}</div><p class="knTx">${fin?"Die Fehde endet unentschieden.":"Niemand holt den Monat."}</p>${knRows(R,a,c)}${legend}
+     <div class="knBtns"><button class="knB f" id="bdX2">Schließen</button></div></div>`}
+  knShow(h);const sk=b.id+"|"+(fin?"end":"m"+k0);S.btSeen=S.btSeen||{};if(!S.btSeen[sk]){S.btSeen[sk]=1;queue("state")}}
 function knFehde(b){const me=bdMe(),F=bdProf(b.from);const end=b.end?String(b.end).split("-").reverse().join("."):"";
   knShow(`<div class="knP feh">${knOrn()}<button class="knX" id="bdX" aria-label="Schließen">✕</button><div class="knImg fd" style="background-image:url(img/kn_feh.jpg)"></div><p class="knK">Herausforderung</p>
    ${knT("FEHDE",knFs("FEHDE",120))}<div class="knVs">${knN(F.name,46,.36)}<i>wider</i>${knN(bdProf(me).name||"Dich",46,.36)}</div>
@@ -43,7 +59,9 @@ function knQueue(){if($("bdM")&&!$("bdM").hidden)return true;S.knMon=S.knMon||{}
   const m=(evFeed()||[]).filter(e=>e.type==="day"&&!S.knMon[e.uid+"|"+e.key+"|"+e.t]&&Date.now()-e.t<3*864e5).sort((a,b)=>a.t-b.t)[0];
   if(m){S.knMon[m.uid+"|"+m.key+"|"+m.t]=1;queue("state");knMonster(m);return true}
   const me=bdMe(),f=(BD.battles||[]).find(b=>b.st==="pending"&&b.to===me&&!(S.knFeh||{})[b.id]);if(f){knFehde(f);return true}return false}
-function bdAutoScene(){if($("bdM")&&!$("bdM").hidden)return;if(knQueue())return;const kw=bdKw();for(const b of BD.battles){if(b.st!=="active"&&b.st!=="done")continue;for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>=kw)break;if(!(S.btSeen||{})[b.id+"|"+k]){bdScene(b,k);return}}}}
+function bdAutoScene(){if($("bdM")&&!$("bdM").hidden)return;if(knQueue())return;const kw=bdKw();for(const b of BD.battles){if(b.st!=="active"&&b.st!=="done")continue;for(let i=0;i<b.weeks;i++){const k=bdKwAdd(b.kw0,i);if(k>=kw)break;if(!(S.btSeen||{})[b.id+"|"+k]){bdScene(b,k);return}}
+  const seen=S.btSeen||{},endK=bdKwAdd(b.kw0,b.weeks);if(b.weeks>4)for(const m of bdMonths(b)){if(bdKwAdd(m.k0,m.n)>kw||bdKwAdd(m.k0,m.n)===endK)continue;if(!seen[b.id+"|m"+m.k0]){bdSceneRng(b,m.k0,m.n,"Monat "+m.i,false);return}}
+  if(endK<=kw&&!seen[b.id+"|end"]){bdSceneRng(b,b.kw0,b.weeks,"Endabrechnung",true);return}}}
 function knChronList(){const L=(evFeed()||[]).map(e=>({t:e.t,who:e.name||"?",lbl:{pr:"Neuer Bestwert",goal:"Ziel geknackt",day:"Monster-Einheit"}[e.type]||"Neuigkeit",det:e.type==="day"?String(e.txt||"").replace(/^Monster-Einheit!\s*/,"").split(" – ").reverse().join(" · "):knSplit(e.txt),ev:e}));
   const me=bdMe(),kw=bdKw();
   for(const b of BD.battles||[]){if(b.st!=="active"&&b.st!=="done")continue;const A=bdProf(b.p[0]).name||"?",C=bdProf(b.p[1]).name||"?";

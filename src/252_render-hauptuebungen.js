@@ -43,3 +43,6 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.dataset)return;
  if(t.dataset.mlvsel){const[d,k0]=t.dataset.mlvsel.split("|");mlvSet(+d,k0,t.value);S.ui.mlOpen=d+"-"+(t.value?k0+"~"+t.value:k0);toast(t.value?"Getauscht":"Zurück zum Plan",(t.value?mlName(t.value):"Original")+" ab Woche "+S.ui.w);mlRe(t);return}
  if(t.dataset.mlxadd!==undefined&&t.value){mlxAdd(t.value,t.dataset.mlxadd);renderEx()}});
 document.addEventListener("toggle",e=>{const t=e.target;if(t.dataset&&t.dataset.mlcat){S.ui.mlco=S.ui.mlco||{};S.ui.mlco[t.dataset.mlcat]=t.open}},true);
+
+/* VBT-Gruppen für alle Bibliotheks-Varianten benennen */
+for(const k in MLV)if(!VNAME[k])VNAME[k]=MLV[k].n;

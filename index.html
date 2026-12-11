@@ -2652,12 +2652,14 @@ const bdKwLbl=kw=>"KW "+(+kw.split("-W")[1]);
 /* Wochenwerte aus den eigenen Daten (nur Sätze mit Datum) */
 /* Alle geloggten Sätze aus ALLEN Zyklen (aktueller live, frühere aus dem Speicher, gecacht) */
 let BD_CYC={};
-function bdRowsOf(get){const out=[];for(let w=1;w<=15;w++){let P;try{P=plan(w)}catch(_){continue}P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=get(w,d,it.k);if(!e||!e.s)return;
+/* Sätze ohne Datum (z. B. früher über den Claude-Link eingetragen): Datum aus Zyklusstart + Woche + Trainingstag schätzen */
+function bdGuessDt(st,w,d){if(!st)return"";const t=addDays(pDate(st),(w-1)*7+d);return t<=new Date()?fISO(t):""}
+function bdRowsOf(get,st){const out=[];for(let w=1;w<=15;w++){let P;try{P=plan(w)}catch(_){continue}P.days.forEach((D,d)=>D.items.forEach(it=>{if(it.t==="prep")return;const e=get(w,d,it.k);if(!e||!e.s)return;
   e.s.slice(0,it.sets).forEach(q=>{if(!q||strk(it,q))return;const ok=it.t==="acc"?!!q.rp:it.t==="att"?q.ok==="1":!!q.w;if(!ok)return;const comp=(it.t==="top"||it.t==="bo")&&RV_L.includes(it.lift);let k=null,v=NaN;
     if(comp){k=it.lift;v=setE1(q,it.reps,it.rir,it.k)}else if(it.t==="acc"&&it.ex){k="x:"+it.ex;v=rvSc(q,secOnly(it))}
-    out.push({dt:q.dt||"",comp,lift:it.lift,k,v,g:comp?it.lift:vgroup(String(it.k).replace(/Alt$/,"")),mv:num(q.mv),kg:num(q.w)})})}))}return out}
-function bdRowsAll(){const cur=S.cur||1;if(BD_CYC._c!==cur)BD_CYC={_c:cur};const rows=bdRowsOf((w,d,k)=>peek(w,d,k));
-  for(const c of S.cycles||[]){if(c.id===cur)continue;if(!BD_CYC["c"+c.id]){const Wc={};for(let w=1;w<=15;w++)Wc[w]=lsLoad(wkey(c.id,w))||{};let R=[];const keep=S.cur;try{S.cur=c.id;R=bdRowsOf((w,d,k)=>Wc[w]&&Wc[w][d+"-"+k])}catch(_){}finally{S.cur=keep}BD_CYC["c"+c.id]=R}rows.push(...BD_CYC["c"+c.id])}
+    out.push({dt:q.dt||bdGuessDt(st,w,d),comp,lift:it.lift,k,v,g:comp?it.lift:vgroup(String(it.k).replace(/Alt$/,"")),mv:num(q.mv),kg:num(q.w)})})}))}return out}
+function bdRowsAll(){const cur=S.cur||1;if(BD_CYC._c!==cur)BD_CYC={_c:cur};const rows=bdRowsOf((w,d,k)=>peek(w,d,k),curCyc().start);
+  for(const c of S.cycles||[]){if(c.id===cur)continue;if(!BD_CYC["c"+c.id]){const Wc={};for(let w=1;w<=15;w++)Wc[w]=lsLoad(wkey(c.id,w))||{};let R=[];const keep=S.cur;try{S.cur=c.id;R=bdRowsOf((w,d,k)=>Wc[w]&&Wc[w][d+"-"+k],c.start)}catch(_){}finally{S.cur=keep}BD_CYC["c"+c.id]=R}rows.push(...BD_CYC["c"+c.id])}
   return rows}
 /* Kennzahlen für einen Zeitraum [s0, s1): Bestwerte, die IN diesem Zeitraum im Training erzielt wurden, verglichen mit den Bestwerten davor */
 function bdWeekStats(kw){return bdPeriodStats(fISO(bdKwStart(kw)),fISO(addDays(bdKwStart(kw),7)))}
@@ -4106,7 +4108,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261211-075654";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261211-100228";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

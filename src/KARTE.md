@@ -50,7 +50,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `380_vbt-auswertung-uebungen-vergleichen.js` | 8 KB (~2k Tokens) | VBT-Auswertung: Übungen vergleichen, Entwicklung über alle Wochen |
 | `390_wochen-blockrueckblick.js` | 6 KB (~1k Tokens) | Wochen- & Blockrückblick (nur Steigerungen) |
 | `400_umfaenge-als-wachsende-figur.js` | 4 KB (~1k Tokens) | Umfänge als wachsende Figur (Zeitraffer) |
-| `410_gymbuddies-profil-freunde-battles.js` | 7 KB (~2k Tokens) | Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) |
+| `410_gymbuddies-profil-freunde-battles.js` | 8 KB (~2k Tokens) | Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) |
 | `420_buddy-neuigkeiten-prs-ziele.js` | 13 KB (~4k Tokens) | Buddy-Neuigkeiten: PRs (echte Kilos), Ziele, Monster-Einheiten |
 | `430_ritter-plakate.js` | 12 KB (~3k Tokens) | Ritter-Plakate |
 | `440_wettkampftag-cockpit.js` | 22 KB (~6k Tokens) | Wettkampftag-Cockpit (Heber & Betreuer) |
@@ -122,7 +122,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `200_render-vbt.js`: `QW`, `renderVBT`
 - `210_render-block-check.js`: `QS`, `renderCheck`
 - `220_render-einstellungen.js`: `renderSet`
-- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `RGIDX`, `rgIdx`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
+- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
 - `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
@@ -140,7 +140,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `380_vbt-auswertung-uebungen-vergleichen.js`: `VA_COL`, `vaAll`, `vaEvalFill`, `vaEvalHTML`, `vaLin`
 - `390_wochen-blockrueckblick.js`: `RV_L`, `RV_SLOG_B`, `RV_SLOG_W`, `rvAcc`, `rvBanner`, `rvBlockOf`, `rvCount`, `rvDayDone`, `rvE1`, `rvGoals`, `rvHTML`, `rvInRange`, `rvOpen`, `rvSc`, `rvSets`, `rvSnapGoals`, `rvVbt`, `rvWeekDone`
 - `400_umfaenge-als-wachsende-figur.js`: `mzAt`, `mzCard`, `MZF`, `mzFirst`, `MZI`, `mzList`, `mzSet`, `mzSvg`
-- `410_gymbuddies-profil-freunde-battles.js`: `BD`, `BD_CAT`, `BD_CATD`, `BD_CYC`, `BD_PT`, `bdEnsureCode`, `bdFS`, `bdKw`, `bdKwAdd`, `bdKwLbl`, `bdKwStart`, `bdMyStats`, `bdOn`, `bdPeriodStats`, `bdRowsAll`, `bdRowsOf`, `bdWeekStats`
+- `410_gymbuddies-profil-freunde-battles.js`: `BD`, `BD_CAT`, `BD_CATD`, `BD_CYC`, `BD_PT`, `bdEnsureCode`, `bdFS`, `bdGuessDt`, `bdKw`, `bdKwAdd`, `bdKwLbl`, `bdKwStart`, `bdMyStats`, `bdOn`, `bdPeriodStats`, `bdRowsAll`, `bdRowsOf`, `bdWeekStats`
 - `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `BD_LIVEP`, `bdAv`, `bdCatLbl`, `bdEval`, `bdEvalAll`, `bdEvalRange`, `bdFmt`, `bdG0`, `bdLastDay`, `bdLoad`, `bdMonths`, `bdNeed`, `bdNeedHTML`, `bdPerCalc`, `bdPerMine`, `bdPerOf`, `bdProf`, `bdRngCalc`, `bdRngKey`, `bdRngOf`, `bdScore`, `bdTally`, `bdVbtRow`, `bdVF`, `bdVS`, `bdW`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`
 - `430_ritter-plakate.js`: `bdAutoScene`, `bdScene`, `bdSceneRng`, `evCard`, `KN_CROSS`, `KN_FL`, `KN_MOG`, `knAvH`, `knChronList`, `knFehde`, `knFs`, `knMonster`, `knN`, `knNs`, `knOrn`, `knQueue`, `knRows`, `knShow`, `knSplit`, `knT`
 - `440_wettkampftag-cockpit.js`: `MD_CHK`, `MD_L`, `MD_PL`, `MD_TIPS`, `MD_WU0`, `mdBest`, `mdCard`, `mdCid`, `mdClose`, `mdCueBest`, `mdCues`, `mdData`, `mdHelp`, `mdHM`, `mdLive`, `mdMin`, `mdMine`, `mdOpen`, `mdPlates`, `mdR25`, `mdRender`, `mdSaveSch`, `mdSch`, `mdSug`, `mdTick`, `mdTimes`, `MDU`, `mdWu`, `mdWuRows`

@@ -105,7 +105,8 @@ function mlvHook(days,w,b,vaRir){const P=curPlan();
    const L=MLV[v];return{...it,k:k0+"~"+v,n:mlName(v)+suf,mlsuf:suf,cue:L.cue||"",f:L.f,src:[],mlv:v,slot0:k0,mlb:mb,mlrow:mb!==k0,orig:it.n}})});
  for(const e of (S.mlx||[])){if(!MLV[e.v]||e.w>w||(e.to&&w>e.to)||(e.plan||"off5")!==P||!days[e.d])continue;
    const it=mlvItem(MLV[e.v],e.v,"mx"+e.id,b,vaRir,{mlx:e.id}),L=days[e.d].items;let pos=-1;L.forEach((x,i)=>{if(x.t!=="prep"&&x.t!=="acc")pos=i});L.splice(pos+1,0,it)}}
-function mlvOrder(days){const O=(S.mord||{})[curPlan()]||{};days.forEach((D,di)=>{const o=O[di];if(!o||!o.length)return;const pos=[],m=[];D.items.forEach((it,i)=>{if(it.t!=="prep"&&it.t!=="acc"){pos.push(i);m.push(it)}});const ix=it=>{let i=o.indexOf(it.slot0||it.k);if(i<0)i=o.indexOf(it.k);return i<0?999:i};m.sort((a,b)=>ix(a)-ix(b));pos.forEach((p,j)=>D.items[p]=m[j])})}
+/* Reihenfolge von Aufwärmübungen und Hauptübungen (Assistenzen haben ihre eigene Reihenfolge) */
+function mlvOrder(days){const O=(S.mord||{})[curPlan()]||{};days.forEach((D,di)=>{const o=O[di];if(!o||!o.length)return;const pos=[],m=[];D.items.forEach((it,i)=>{if(it.t!=="acc"){pos.push(i);m.push(it)}});const ix=it=>{let i=o.indexOf(it.slot0||it.k);if(i<0)i=o.indexOf(it.k);return i<0?999:i};m.sort((a,b)=>ix(a)-ix(b));pos.forEach((p,j)=>D.items[p]=m[j])})}
 /* Empfehlungs-Box für jede Übung (Training und Übungen-Tab) */
 function recHTML(it){let T="",L=[],src="",p="",more="",lab="Pascal";
  if(it.t==="var"){const v=MLV[it.mlv||it.slot0||it.k];if(v){T=v.n;L=v.rec||(MLREC[v.lift]?MLREC[v.lift].rec:[]);p=v.p;lab=(v.src||[]).includes("own")?"Vorgabe":"Pascal";src=(v.src||[]).map(s=>MLSRC[s]).join(" · ")}else if(MLREC[it.lift]){T=MLREC[it.lift].n;L=MLREC[it.lift].rec}}

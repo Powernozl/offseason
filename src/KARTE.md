@@ -16,8 +16,8 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `060_mathe-vom-1rm.js` | 4 KB (~1k Tokens) | Mathe (RTS-Tabelle, Wdh + (10−RPE) → % vom 1RM) |
 | `070_uebungspool.js` | 9 KB (~2k Tokens) | Übungspool (nach Bewegungen) |
 | `080_aufwaermen-prehab.js` | 6 KB (~1k Tokens) | Aufwärmen & Prehab |
-| `090_plan.js` | 13 KB (~3k Tokens) | Plan |
-| `092_hauptuebungen-varianten.js` | 20 KB (~5k Tokens) | Hauptübungen: Varianten-Bibliothek (Pascal: RNG4, RNG klassisch, RnG Hypertrophie, 3-Tage) + Empfehlungen |
+| `090_plan.js` | 14 KB (~4k Tokens) | Plan |
+| `092_hauptuebungen-varianten.js` | 20 KB (~6k Tokens) | Hauptübungen: Varianten-Bibliothek (Pascal: RNG4, RNG klassisch, RnG Hypertrophie, 3-Tage) + Empfehlungen |
 | `100_belastung-anpassen-sofort-fuer.js` | 4 KB (~1k Tokens) | Belastung anpassen: sofort für den Rest des Blocks |
 | `110_cue-des-tages.js` | 4 KB (~1k Tokens) | Cue des Tages |
 | `120_zustand.js` | 0 KB (~0k Tokens) | Zustand |
@@ -104,7 +104,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 
 - `050_quellen.js`: `SRC`
-- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `pct`, `PCT`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
+- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `PCT`, `pct`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
 - `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`

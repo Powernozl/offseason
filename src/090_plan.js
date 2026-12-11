@@ -71,7 +71,7 @@ function plan(w){
   A("rkc","RKC-Plank",3,["10–15 s","15–20 s","10–15 s"],"8","Ellbogen Richtung Füße ziehen, Po und Beine maximal anspannen. Kurz und richtig hart – nicht einfach lange halten.",[],{prog:null})]},
  {n:"Schweres Drücken",sh:"Drücken",s:"Tag 2",items:[
   ...PREP(1),
-  P("ld","Leg-Drive-Setup-Drill","3× je 5 s: Füße setzen, Schultern Richtung Ablage schieben, halten","Partner drückt gegen deine Schultern, du drückst mit den Beinen dagegen.",[],"ld"),
+  P("ld","Leg-Drive-Setup-Drill (ohne Partner)","3× je 5 s halten","Ohne Partner: Stange bleibt in der Ablage. Aufbauen wie zum Bankdrücken, Stange greifen, Füße setzen. Dann mit den Beinen Richtung Kopfende schieben – die Hände halten an der Stange dagegen, so werden Schultern und oberer Rücken in die Bank gedrückt. Po bleibt auf der Bank, Fersen bleiben unten. 5 s halten, lösen, neu aufbauen.",[],"ld"),
   TOP("bp"),
   BO("bp",B.bpBo,B.boReps),
   A("wpu","Gewichtete Klimmzüge – schwer",3,"4–6","8","Ganz unten aushängen, Brust zur Stange."),
@@ -91,8 +91,8 @@ function plan(w){
   A("sideplank","Seitstütz mit Beinabspreizen",2,["8–10/Seite","10–12/Seite","8–10/Seite"],"8","Hüfte hoch, Körper eine Linie. Oberes Bein leicht nach hinten, langsam ablassen.",[],{prog:null})]},
  {n:"Technik: Pause & Pins",sh:"Technik",s:"Tag 4",items:[
   ...PREP(3),
-  P("ld","Leg-Drive-Setup-Drill","3× je 5 s","",[],"ld"),
   V("sqP","sq","Pause-Kniebeuge (2 s)",R([.8,.8,.84]),3,R([3,5,3]),"Unten komplett stillstehen, dann ohne Wippen hoch. Spannung in der Pause halten!",[],"sq"),
+  P("ld","Leg-Drive-Setup-Drill (ohne Partner)","3× je 5 s halten","Ohne Partner: Stange bleibt in der Ablage. Aufbauen wie zum Bankdrücken, Stange greifen, Füße setzen. Dann mit den Beinen Richtung Kopfende schieben – die Hände halten an der Stange dagegen, so werden Schultern und oberer Rücken in die Bank gedrückt. Po bleibt auf der Bank, Fersen bleiben unten. 5 s halten, lösen, neu aufbauen.",[],"ld"),
   ...(TP?[{...V("dbenchS","bp","Dead Bench – heavy Single",.85,1,1,"Ein sauberer, schwerer Single @RPE 7 – kein Grinder. Erst Beine an, dann drücken.",[],"bp"),rir:deload?4:3}]:[]),
   V("dbench","bp","Dead-Bench (von Pins auf Brusthöhe)",.85,3,R([3,4,3]),"Erst Beine an, dann drücken. Jede Wdh neu aufbauen.",[],"bp"),
   ...(hack0?[]:[HACK()]),
@@ -105,8 +105,8 @@ function plan(w){
   A("abw","Ab Wheel Rollout",3,["6–8","8–12","6–8"],"8","Bracen wie beim Beugen, kein Hohlkreuz am Umkehrpunkt.")]},
  {n:"Conventional & Pause-Bank",sh:"Conv.",s:"Tag 5",items:[
   ...PREP(4),
-  P("ld","Leg-Drive-Setup-Drill","3× je 5 s","",[],"ld"),
   ...(()=>{const v=V("conv","dl","Kreuzheben Conventional",.85,3,R([4,6,3]),"Stabile Startposition finden! Midfoot Pressure, Hüfte nicht zu früh hoch.",[],"dl");if(TP){v.sets=4;v.reps=R([6,8,5]);v.rir=4;v.cue="Leichter Volumen-Tag (ca. 70–76 %): saubere, schnelle Wiederholungen, weit weg vom Versagen. "+v.cue}return[v]})(),
+  P("ld","Leg-Drive-Setup-Drill (ohne Partner)","3× je 5 s halten","Ohne Partner: Stange bleibt in der Ablage. Aufbauen wie zum Bankdrücken, Stange greifen, Füße setzen. Dann mit den Beinen Richtung Kopfende schieben – die Hände halten an der Stange dagegen, so werden Schultern und oberer Rücken in die Bank gedrückt. Po bleibt auf der Bank, Fersen bleiben unten. 5 s halten, lösen, neu aufbauen.",[],"ld"),
   V("bpP","bp","Pause-Bankdrücken (2 s) – Leg Drive in der Pause halten",.88,3,R([5,6,4]),"Beine bleiben in der Pause an – der Druck startet aus den Füßen.",[],"bp"),
   A("hip","Hip Thrust",3,["8–10","10–12","6–8"],"7–8","Oben 1 s halten, Rippen unten."),
   A("add","Adduktoren-Maschine",3,["10–12","12–15","10–12"],"8","Volle Öffnung, kontrolliert zurück."),

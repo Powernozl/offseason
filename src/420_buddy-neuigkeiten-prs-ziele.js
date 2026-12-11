@@ -29,7 +29,9 @@ async function bdLoad(force){if(!bdOn()||BD.busy)return;if(!force&&Date.now()-BD
   catch(e){console.warn("bdLoad",e);BD.err=e&&e.code==="permission-denied"?"rules":"net"}
   BD.busy=false;try{evNotify()}catch(_){}if(tab==="bud")renderBud();bdAutoScene()}
 /* Auswertung */
-function bdScore(c,u,kw){const W=BD.wk[u+"|"+kw]||{},P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{};
+/* Eigene Werte der laufenden Woche immer live rechnen (nicht erst nach dem Hochladen) */
+let BD_LIVE=null;function bdLive(kw){if(BD_LIVE&&BD_LIVE.kw===kw&&Date.now()-BD_LIVE.t<5000)return BD_LIVE.s;let s={};try{s=bdWeekStats(kw)}catch(_){}BD_LIVE={kw,t:Date.now(),s};return s}
+function bdScore(c,u,kw){const W=u===bdMe()&&kw===bdKw()?bdLive(kw):BD.wk[u+"|"+kw]||{},P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{};
   if(c.c==="pct")return W.pct&&isFinite(W.pct[c.k])?W.pct[c.k]:null;
   if(c.c==="vbt")return W.vbt&&isFinite(W.vbt[c.k])?W.vbt[c.k]:null;
   if(c.c==="sets")return isFinite(W.sets)?W.sets:null;
@@ -44,3 +46,18 @@ function bdProf(u){if(u===bdMe())return{uid:u,name:S.prof.name,img:S.prof.img,st
 const bdAv=(p,cls)=>p&&p.img?`<img class="bdAv ${cls||""}" src="${esc(p.img)}" alt="">`:`<span class="bdAv bdAv0 ${cls||""}">${esc(((p&&p.name)||"?").slice(0,1).toUpperCase())}</span>`;
 /* Ergebnis-Szene – sehen beide */
 
+
+/* Was fehlt noch, um diese Woche vorbeizuziehen? (bei Gleichstand: knapp vorbei) */
+function bdNeed(ct,x,y,St){const L=ct.k&&LN[ct.k]?LN[ct.k]:"";
+  if(ct.c==="sets"){const n=y-(x||0)+1;return`${n} ${n>1?"Sätze":"Satz"} mehr eintragen`}
+  if(ct.c==="prs"){const n=y-(x||0)+1;return`${n} ${n>1?"neue Bestwerte":"neuer Bestwert"} (e1RM bzw. bester Satz einer Übung)`}
+  if(ct.c==="pct"){const r=St.ref&&St.ref[ct.k];if(!isFinite(r))return"Noch kein Vergleichswert aus den Vorwochen.";const t=r*(1+Math.max(0,y)/100);
+    return ct.k[0]==="x"?`Bestwert um mehr als ${fmt(y)} % übertreffen (über ${fmt(Math.ceil(t*10)/10)})`:`e1RM über ${fmt(Math.ceil(t*2)/2)} kg (dein bisheriger Bestwert ${fmt(r)} kg)`}
+  if(ct.c==="vbt"){const n=(St.vbtN||{})[ct.k]||0,a=x||0,m=y*(n+1)-n*a+.005,R=(St.vref||{})[ct.k],rg=isFinite(R)?` mit ${fmt(Math.ceil(R*.7/2.5)*2.5)}–${fmt(Math.floor(R*.85/2.5)*2.5)} kg`:"";
+    return m>1.2?`mit einem Satz kaum aufzuholen – mehrere schnelle Sätze${rg} nötig (Ø über ${vaF2(y)} m/s)`:`nächster Satz${rg} schneller als ${vaF2(m)} m/s`}
+  if(ct.c==="dots"){const need=y-(x||0)+.1,tot=St.tot,bw=St.bw;if(!isFinite(tot)||!isFinite(bw))return`Dots-Plus um ${fmt(need)} steigern`;const d0=dotsOf(tot,bw);let dk=0;while(dk<100&&dotsOf(tot+dk,bw)-d0<need)dk+=.5;return`Total-e1RM um ca. ${fmt(dk)} kg steigern`}
+  if(ct.c==="goal")return`Ziel-Fortschritt um ${fmt(Math.round((y-(x||0)+.1)*10)/10)} Punkte steigern`;return""}
+function bdNeedHTML(b,kw,R){const me=bdMe(),i=b.p.indexOf(me);if(i<0)return"";const o=bdProf(b.p[1-i]),St=bdLive(kw),last=new Date().getDay()===0,out=[];
+  for(const r of R.rows){const mine=i?r.y:r.x,oth=i?r.x:r.y;if(oth==null)continue;if(mine!=null&&mine>oth)continue;out.push(`<li><b>${esc(bdCatLbl(r.ct))}:</b> ${esc(bdNeed(r.ct,mine,oth,St))}</li>`)}
+  if(!out.length)return`<p class="meta bdNeedOk">✓ Du liegst in allen Kategorien vorn${last?" – heute ist der letzte Tag der Woche":""}.</p>`;
+  return`<div class="bdNeed${last?" last":""}"><b>${last?"🔥 Letzter Tag – so schlägst du "+esc(o.name||"?")+" diese Woche noch:":"So ziehst du an "+esc(o.name||"?")+" vorbei:"}</b><ul>${out.join("")}</ul></div>`}

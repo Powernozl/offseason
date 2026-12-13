@@ -97,6 +97,7 @@ function renderPlan(){PIN_SEEN=new Set();
   P.days.forEach(dd=>dd.items.forEach(it=>{if(it.lift)cnt[it.lift]+=it.sets;if(it.k==="hack")cnt.sq+=it.sets;if(it.k==="incl")cnt.bp+=it.sets;if(it.k==="hip")cnt.dl+=it.sets*.5;if(/^curl/.test(it.k))cnt.ham+=it.sets}));
   h+=`<p class="vol">Wochenvolumen (Sätze): Kniebeuge <b>${fmt(cnt.sq)}</b> (inkl. Hackenschmidt) · Bank <b>${fmt(cnt.bp)}</b> (inkl. Schrägbank) · Kreuzheben <b>${fmt(cnt.dl)}</b> · Beinbeuger <b>${fmt(cnt.ham)}</b>. Letzter Block: 11 / 14 / 11.</p>`;
   if(gridOpen)h+=`</div>${doneW.length?`<details class="wdone"><summary>✓ ${doneW.length} erledigt · zurückholen</summary>${doneW.map(x=>`<button class="wback" data-unprep="${x.k}">↩ ${esc(x.n)}</button>`).join("")}</details>`:""}${preDone===preIt.length?`<p class="meta wall">Aufwärmen komplett ✓</p>`:""}</div>`;
+  h+=fbHTML(w,d,D);
   h+=`<button class="lnk ordLnk" data-gotoord="1">↕ Reihenfolge der Assistenzen ändern</button>`;
   if(D.off&&D.off.length)h+=`<details class="card xoffc"><summary>✕ ${D.off.length} ${D.off.length===1?"Übung":"Übungen"} gestrichen · zurückholen</summary>${D.off.map(x=>`<div class="xoffr"><span>${esc(x.n)}<small class="meta"> · ${x.from?"ab Woche "+x.from:"nur heute"}</small></span><button class="lnk" data-xon="${x.k}|${x.from?"p":"d"}">↩ zurückholen</button></div>`).join("")}</details>`;
   $("day").innerHTML=h;

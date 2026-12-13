@@ -296,6 +296,7 @@ body.mdOn{overflow:hidden}
 .mlSel{display:grid;gap:3px;margin:8px 0}.mlSel select,.mlAdd select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:14px}.mlAdd{margin:10px 0 6px}.mlH{margin:18px 2px 4px}.mlR>summary .exN{font-weight:800}
 .bdNeed{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13.5px}.bdNeed.last{border-color:var(--acc);background:var(--soft)}.bdNeed ul{margin:6px 0 0;padding-left:18px}.bdNeed li{margin:3px 0}
 .rackh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0 4px;font-size:13px;color:var(--mut)}.rackh>span{font-weight:700}.rackh label{display:flex;align-items:center;gap:5px}.rackh input{width:56px;padding:4px 6px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+.qwB{display:block;margin:6px 0 2px;font-size:13px}.fbC textarea{width:100%;min-height:70px;margin-top:4px}.fbH{font-weight:700;margin:10px 0 2px;font-size:13.5px}.fbL{margin:2px 0;padding-left:18px;font-size:13px;line-height:1.45}.fbL li{margin:3px 0}.fbS{color:var(--acc)}.fbF{color:#8aa05a}.fbPrev{font-size:13px;margin:4px 0;padding:6px 10px;border-left:3px solid var(--acc);background:var(--soft)}
 .pzW{grid-column:1/-1;display:block}.pzS{display:block;width:100%;font-size:13px;margin:2px 0 4px}.pzS>summary{cursor:pointer;padding:2px 0}.pzG{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pzG label{display:grid;gap:2px;text-align:center}.row .pzS input,.pzS input{width:54px!important;flex:0 0 54px;min-width:0;padding:3px 5px;font-size:13px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-align:center}.pzR{margin:4px 0;font-size:13px}
 .vpc{display:block;font-size:11px;opacity:.75;font-weight:500}.bdT td.inv,.knRows span.inv{opacity:.4;filter:grayscale(1)}
 .exTabs{grid-template-columns:repeat(5,minmax(0,1fr))}.exTabs button{font-size:12px;line-height:1.15;hyphens:manual;padding:4px 3px}
@@ -1305,7 +1306,7 @@ function pzBox(w,d,it,e,end){const T=pzTarget(it);if(!isFinite(T))return"";const
 const PZOPEN=new Set();
 function pzIn(it,s,st,w,d){const T=pzTarget(it);if(!isFinite(T))return"";const n=Math.max(1,Math.min(12,parseInt(st.rp)||parseInt(String(it.reps))||1)),R=pzReps(st),key=w+"|"+d+"|"+it.k+"|"+s,
   av=R.length?R.reduce((a,b)=>a+b,0)/R.length:NaN,dv=av-T;
-  return`<details class="pzS" data-pzo="${esc(key)}"${PZOPEN.has(key)?" open":""}><summary>Pause ${R.length?`<b>Ø ${fmt(Math.round(av*10)/10)} s</b> <span class="${Math.abs(dv)<=.25?"pzOk":"pzLo"}">${Math.abs(dv)<=.25?"✓":(dv>0?"+":"−")+fmt(Math.round(Math.abs(dv)*10)/10)+" s"}</span>`:`<small>pro Wdh eintragen · Ziel ${fmt(T)} s</small>`}</summary><div class="pzG">${Array.from({length:n},(_,i)=>`<label><small>Wdh ${i+1}</small><input inputmode="decimal" enterkeyhint="next" data-k="${it.k}" data-s="${s}" data-f="pz${i}" value="${esc(st["pz"+i]??(i===0&&st.pz!=null?st.pz:""))}" placeholder="${fmt(T)}" aria-label="Satz ${s+1}, Wdh ${i+1}: Pause in Sekunden"></label>`).join("")}</div></details>`}
+  return`<details class="pzS" data-pzo="${esc(key)}"${PZOPEN.has(key)?" open":""}><summary>Pause ${R.length?`<b>Ø ${fmt(Math.round(av*10)/10)} s</b> <span class="${Math.abs(dv)<=.25?"pzOk":"pzLo"}">${Math.abs(dv)<=.25?"✓":(dv>0?"+":"−")+fmt(Math.round(Math.abs(dv)*10)/10)+" s"}</span>`:`<small>pro Wdh eintragen · Ziel ${fmt(T)} s</small>`}</summary><div class="pzG">${Array.from({length:n},(_,i)=>`<label><small>Wdh ${i+1}</small><input inputmode="decimal" enterkeyhint="next" data-k="${it.k}" data-s="${s}" data-f="pz${i}" value="${esc(st["pz"+i]??(i===0&&st.pz!=null?st.pz:""))}" placeholder="${fmt(T)}" aria-label="Satz ${s+1}, Wdh ${i+1}: Pause in Sekunden"></label>`).join("")}</div><button class="lnk qwB" data-qwocr="${w}|${d}|${it.k}|${s}">📷 Pausen aus Qwik-Screenshot auslesen</button></details>`}
 /* Pause-Eingabe: nur Zusammenfassung und Auswertung neu zeichnen – Feld bleibt offen, Fokus und Scrollposition bleiben */
 document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!/^pz\d+$/.test(t.dataset.f||""))return;const D=t.closest("details.pzS");if(!D)return;const w=S.ui.w,d=S.ui.d,k=t.dataset.k,s=+t.dataset.s,it=plan(w).days[d].items.find(i=>i.k===k);if(!it)return;
   const e1=ex(w,d,k),st=e1.s[s]||{},tmp=document.createElement("div");tmp.innerHTML=pzIn(it,s,st,w,d);const sm=tmp.querySelector("summary");if(sm)D.querySelector("summary").innerHTML=sm.innerHTML;
@@ -1447,6 +1448,7 @@ function renderPlan(){PIN_SEEN=new Set();
   P.days.forEach(dd=>dd.items.forEach(it=>{if(it.lift)cnt[it.lift]+=it.sets;if(it.k==="hack")cnt.sq+=it.sets;if(it.k==="incl")cnt.bp+=it.sets;if(it.k==="hip")cnt.dl+=it.sets*.5;if(/^curl/.test(it.k))cnt.ham+=it.sets}));
   h+=`<p class="vol">Wochenvolumen (Sätze): Kniebeuge <b>${fmt(cnt.sq)}</b> (inkl. Hackenschmidt) · Bank <b>${fmt(cnt.bp)}</b> (inkl. Schrägbank) · Kreuzheben <b>${fmt(cnt.dl)}</b> · Beinbeuger <b>${fmt(cnt.ham)}</b>. Letzter Block: 11 / 14 / 11.</p>`;
   if(gridOpen)h+=`</div>${doneW.length?`<details class="wdone"><summary>✓ ${doneW.length} erledigt · zurückholen</summary>${doneW.map(x=>`<button class="wback" data-unprep="${x.k}">↩ ${esc(x.n)}</button>`).join("")}</details>`:""}${preDone===preIt.length?`<p class="meta wall">Aufwärmen komplett ✓</p>`:""}</div>`;
+  h+=fbHTML(w,d,D);
   h+=`<button class="lnk ordLnk" data-gotoord="1">↕ Reihenfolge der Assistenzen ändern</button>`;
   if(D.off&&D.off.length)h+=`<details class="card xoffc"><summary>✕ ${D.off.length} ${D.off.length===1?"Übung":"Übungen"} gestrichen · zurückholen</summary>${D.off.map(x=>`<div class="xoffr"><span>${esc(x.n)}<small class="meta"> · ${x.from?"ab Woche "+x.from:"nur heute"}</small></span><button class="lnk" data-xon="${x.k}|${x.from?"p":"d"}">↩ zurückholen</button></div>`).join("")}</details>`;
   $("day").innerHTML=h;
@@ -1461,6 +1463,66 @@ function liveCalc(t){/* Zeile aktualisieren ohne Fokusverlust */
   const mi=row.querySelector('input[data-f="mv"]');if(mi){const x=expMv(it,isFinite(num(st.rpe))?num(st.rpe):rpe(it.rir));mi.placeholder=isFinite(x)?"~"+f2(x):"m/s"}
   row.querySelector(".bd").innerHTML=badgeMain(it,w,d,s,v)+badgeMv(it,w,d,s,st)+brakeBadge(it,w,d,s,st)}
 
+/* ---------- Tagesfeedback: was ist heute von den Erwartungen abgewichen + Learnings (automatisch und selbst eingetragen) ---------- */
+function fbItem(w,d,it){if(!(it.t==="top"||it.t==="bo"||it.t==="var"))return null;const e=peek(w,d,it.k);if(!e||!e.s)return null;
+  const L=e.s.slice(0,it.sets).filter(q=>q&&q.w&&!strk(it,q));if(!L.length)return null;
+  const tgt=10-it.rir,R=L.map(q=>num(q.rpe)).filter(isFinite),rpe=R.length?R.reduce((a,b)=>a+b,0)/R.length:NaN;
+  const E=L.map(q=>setE1(q,it.reps,it.rir,it.k)).filter(isFinite),e1=E.length?Math.max(...E):NaN,base=itemBase(w,d,it);
+  const V=L.map(q=>{const mv=num(q.mv),xm=expMvLoad(w,d,it,num(q.w));return isFinite(mv)&&isFinite(xm)?(mv/xm-1)*100:NaN}).filter(isFinite),vd=V.length?V.reduce((a,b)=>a+b,0)/V.length:NaN;
+  const T=pzTarget(it),P=isFinite(T)?pzAvg(e,it.sets):null;
+  return{it,n:L.length,plan:it.sets,tgt,rpe,dR:rpe-tgt,e1,base,dE:isFinite(e1)&&isFinite(base)&&base>0?(e1/base-1)*100:NaN,vd,pT:T,pA:P&&P.L.length?P.v:NaN}}
+function fbHTML(w,d,D){const F=D.items.map(it=>fbItem(w,d,it)).filter(Boolean);const prev=lastNote(w,d,"_fb"),e=peek(w,d,"_fb")||{};
+  if(!F.length&&!e.note&&!prev)return"";const pts=[],lrn=[];
+  for(const f of F){const n=esc(f.it.n),x=[];
+    if(isFinite(f.dR)&&Math.abs(f.dR)>=.75)x.push(f.dR>0?`<span class="fbS">RPE ${fmt(Math.round(f.rpe*10)/10)} statt ${fmt(f.tgt)} – schwerer als geplant</span>`:`<span class="fbF">RPE ${fmt(Math.round(f.rpe*10)/10)} statt ${fmt(f.tgt)} – leichter als geplant</span>`);
+    if(isFinite(f.dE)&&Math.abs(f.dE)>=3)x.push(f.dE>0?`<span class="fbF">e1RM ${fmt(r05(f.e1))} kg (+${fmt(Math.round(f.dE*10)/10)} % ggü. Erwartung)</span>`:`<span class="fbS">e1RM ${fmt(r05(f.e1))} kg (−${fmt(Math.round(-f.dE*10)/10)} % ggü. Erwartung)</span>`);
+    if(isFinite(f.vd)&&Math.abs(f.vd)>=5)x.push(f.vd>0?`<span class="fbF">Ø ${fmt(Math.round(f.vd))} % schneller als erwartet</span>`:`<span class="fbS">Ø ${fmt(Math.round(-f.vd))} % langsamer als erwartet</span>`);
+    if(isFinite(f.pA)&&Math.abs(f.pA-f.pT)>.5)x.push(`<span class="fbS">Pause Ø ${fmt(Math.round(f.pA*10)/10)} s statt ${fmt(f.pT)} s</span>`);
+    if(f.n<f.plan)x.push(`<span class="fbS">${f.n} von ${f.plan} Sätzen</span>`);
+    if(x.length)pts.push(`<li><b>${n}:</b> ${x.join(" · ")}</li>`);
+    /* automatische Learnings */
+    if(isFinite(f.dR)&&f.dR>=1&&!(f.vd>=5))lrn.push(isFinite(f.dE)&&f.dE>=3?`${n}: mehr Gewicht als geplant – deshalb die höhere RPE, dein e1RM ist gestiegen. Trotzdem lieber in der Spanne bleiben, damit die RPE-Welle des Blocks aufgeht.`:`${n}: schwerer als geplant bei ähnlichem Gewicht – Tagesform. Nächstes Mal am unteren Ende der Spanne starten; Schlaf, Essen und Stress im Blick behalten.`);
+    if(isFinite(f.dR)&&f.dR<=-1&&!(f.vd<=-5))lrn.push(isFinite(f.dE)&&f.dE<=-3?`${n}: weniger Gewicht als geplant gewählt – nächstes Mal mutiger in die Spanne gehen.`:`${n}: viel Reserve – nächstes Mal ans obere Ende der Spanne gehen.`);
+    if(isFinite(f.vd)&&f.vd>=8&&!(f.dR>=.75))lrn.push(`${n}: die Stange war schneller als erwartet – RPE eventuell zu hoch geschätzt (du unterschätzt deine RIR oft).`);
+    if(isFinite(f.vd)&&f.vd<=-8&&!(f.dR>=.75))lrn.push(`${n}: langsamer als erwartet, die RPE fühlte sich aber normal an – auf Ermüdung achten oder RPE ehrlicher einschätzen.`);
+    if(isFinite(f.pA)&&f.pA<f.pT-.5)lrn.push(`${n}: Pause zu kurz – das macht die Sätze leichter als geplant. Nächstes Mal bewusst ${fmt(f.pT)} s zählen.`);
+    if(isFinite(f.dE)&&f.dE>=5&&!(f.dR>=.75)&&f.it.t!=="var")lrn.push(`${n}: starker Tag – wenn es sich wiederholt, liegt dein echtes Niveau über der aktuellen Schätzung.`)}
+  const ok=F.length&&!pts.length?`<p class="meta">Alles im Rahmen der Erwartung ✓</p>`:"";
+  return`<details class="card fbC"${F.length?" open":""}><summary><h3>Tagesfeedback</h3><small>${F.length?`${F.length} Hauptübung${F.length>1?"en":""} ausgewertet`:"Learnings"}</small></summary>
+   ${prev?`<p class="fbPrev"><b>Letztes Mal notiert (W${prev.w}):</b> ${esc(prev.t)}</p>`:""}
+   ${pts.length?`<p class="fbH">Abweichungen von der Erwartung</p><ul class="fbL">${pts.join("")}</ul>`:ok}
+   ${lrn.length?`<p class="fbH">Learnings (automatisch)</p><ul class="fbL">${lrn.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+   <p class="fbH">Deine Learnings</p><textarea data-note="_fb" placeholder="Was nimmst du von heute mit? Erscheint nächste Woche an diesem Tag wieder.">${esc(e.note||"")}</textarea></details>`}
+/* ---------- Qwik-Screenshot auslesen: Pausen (und Ø m/s) pro Wiederholung übernehmen ----------
+   Texterkennung läuft lokal im Browser (Tesseract.js, wird beim ersten Mal aus dem Netz geladen).
+   Das Bild wird NICHT gespeichert: nur in den Arbeitsspeicher gelesen, ausgewertet und sofort verworfen. */
+const TESS={src:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",opt:{}};
+let TESS_W=null;
+function tessLoad(){if(window.Tesseract)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement("script");s.src=TESS.src;s.onload=ok;s.onerror=()=>no(new Error("Texterkennung konnte nicht geladen werden (Internet?)"));document.head.appendChild(s)})}
+async function tessWorker(){if(TESS_W)return TESS_W;await tessLoad();TESS_W=await Tesseract.createWorker("eng",1,TESS.opt);await TESS_W.setParameters({tessedit_char_whitelist:"0123456789,. ",tessedit_pageseg_mode:"6"});return TESS_W}
+/* Bild doppelt so groß, Graustufen, Kontrast – Kommas werden so deutlich besser erkannt */
+async function qwPrep(file){const bm=await createImageBitmap(file),c=document.createElement("canvas"),sc=Math.min(2,3000/Math.max(bm.width,bm.height)*2);c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);
+  const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.4)";x.drawImage(bm,0,0,c.width,c.height);bm.close&&bm.close();return c}
+/* Zahl reparieren, falls das Komma verloren ging: „043“ → 0,43, „491“ → 49,1 */
+function qwNum(t,max){const s=String(t);if(/[.,]/.test(s))return parseFloat(s.replace(",","."));let v=parseFloat(s);if(!isFinite(v))return NaN;if(v>max){if(s.length>=3&&s[0]==="0")return v/Math.pow(10,s.length-1);for(const dv of[10,100,1000])if(v/dv<=max)return v/dv}return v}
+/* Qwik „Set Details“: Wdh-Zeile = 5 Zahlen (#, VEL, PEAK, DUR, ROM), Pausen-Zeile = 4 Zahlen (#, DUR, HEIGHT, MOV) unter der Wdh */
+function qwParse(txt){const reps=[];let cur=null;
+  for(const line of String(txt).split(/\n/)){const t=line.trim().split(/\s+/).filter(x=>/^\d+([.,]\d+)?$/.test(x));
+    if(t.length===5&&/^\d{1,2}$/.test(t[0])){const i=+t[0],v=qwNum(t[1],3);if(i>=1&&i<=30&&v>0&&v<3){cur={i,mv:v,pz:[]};reps.push(cur);continue}}
+    if(t.length===4&&cur&&/^\d{1,2}$/.test(t[0])){const p=qwNum(t[1],10);if(p>=0&&p<10)cur.pz.push(p)}}
+  return reps.map(r=>({i:r.i,mv:r.mv,pz:r.pz.length?Math.round(r.pz.reduce((a,b)=>a+b,0)*100)/100:NaN}))}
+let QW_T=null;
+async function qwRun(file){const[w,d,k,s]=QW_T;let c=null;try{toast("Screenshot wird gelesen …","dauert beim ersten Mal etwas länger");c=await qwPrep(file);const W0=await tessWorker(),r=await W0.recognize(c),R=qwParse(r.data.text);
+    if(!R.length){toast("Nichts erkannt","Bitte den Ausschnitt mit den Wiederholungen fotografieren bzw. scrollen");return}
+    const it=plan(w).days[d].items.find(i=>i.k===k),E=ex(w,d,k),st=E.s[s]=E.s[s]||{};let n=0;
+    for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
+    const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,setMv=isFinite(av)&&!st.mv;if(setMv)st.mv=String(av);
+    if(!st.dt&&(n||setMv))st.dt=fISO(new Date());queue("w"+w);PZOPEN.add(w+"|"+d+"|"+k+"|"+s);const y=window.scrollY;renderPlan();window.scrollTo(0,y);
+    toast(`${n} Pause${n===1?"":"n"} übernommen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
+  catch(err){toast("Auslesen fehlgeschlagen",String(err&&err.message||err))}
+  finally{if(c){c.width=c.height=0}c=null;QW_T=null;const f=$("qwFile");if(f)f.value=""}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-qwocr]");if(!b)return;e.preventDefault();QW_T=b.dataset.qwocr.split("|").map((x,i)=>i===2?x:+x);
+  let f=$("qwFile");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.id="qwFile";f.hidden=true;document.body.appendChild(f);f.addEventListener("change",()=>{const x=f.files&&f.files[0];if(x&&QW_T)qwRun(x)})}f.click()});
 /* ---------- Render: Fortschritt ---------- */
 const WARM=new Map(),OPENC=new Set();let VIEWK="",DAO=new Set(),FRESH=false;
 function dayState(w,d){const it=plan(w).days[d].items.filter(x=>x.t!=="prep");let tot=0,f=0;for(const x of it){const e=peek(w,d,x.k);for(let s=0;s<x.sets;s++){tot++;const q=e&&e.s&&e.s[s];if(q&&(q.w||q.rp))f++}}return{started:f>0,done:tot>0&&f/tot>=.6}}
@@ -4126,7 +4188,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261211-183249";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261213-190323";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

@@ -1,0 +1,30 @@
+/* ---------- Qwik-Screenshot auslesen: Pausen (und Ø m/s) pro Wiederholung übernehmen ----------
+   Texterkennung läuft lokal im Browser (Tesseract.js, wird beim ersten Mal aus dem Netz geladen).
+   Das Bild wird NICHT gespeichert: nur in den Arbeitsspeicher gelesen, ausgewertet und sofort verworfen. */
+const TESS={src:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",opt:{}};
+let TESS_W=null;
+function tessLoad(){if(window.Tesseract)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement("script");s.src=TESS.src;s.onload=ok;s.onerror=()=>no(new Error("Texterkennung konnte nicht geladen werden (Internet?)"));document.head.appendChild(s)})}
+async function tessWorker(){if(TESS_W)return TESS_W;await tessLoad();TESS_W=await Tesseract.createWorker("eng",1,TESS.opt);await TESS_W.setParameters({tessedit_char_whitelist:"0123456789,. ",tessedit_pageseg_mode:"6"});return TESS_W}
+/* Bild doppelt so groß, Graustufen, Kontrast – Kommas werden so deutlich besser erkannt */
+async function qwPrep(file){const bm=await createImageBitmap(file),c=document.createElement("canvas"),sc=Math.min(2,3000/Math.max(bm.width,bm.height)*2);c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);
+  const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.4)";x.drawImage(bm,0,0,c.width,c.height);bm.close&&bm.close();return c}
+/* Zahl reparieren, falls das Komma verloren ging: „043“ → 0,43, „491“ → 49,1 */
+function qwNum(t,max){const s=String(t);if(/[.,]/.test(s))return parseFloat(s.replace(",","."));let v=parseFloat(s);if(!isFinite(v))return NaN;if(v>max){if(s.length>=3&&s[0]==="0")return v/Math.pow(10,s.length-1);for(const dv of[10,100,1000])if(v/dv<=max)return v/dv}return v}
+/* Qwik „Set Details“: Wdh-Zeile = 5 Zahlen (#, VEL, PEAK, DUR, ROM), Pausen-Zeile = 4 Zahlen (#, DUR, HEIGHT, MOV) unter der Wdh */
+function qwParse(txt){const reps=[];let cur=null;
+  for(const line of String(txt).split(/\n/)){const t=line.trim().split(/\s+/).filter(x=>/^\d+([.,]\d+)?$/.test(x));
+    if(t.length===5&&/^\d{1,2}$/.test(t[0])){const i=+t[0],v=qwNum(t[1],3);if(i>=1&&i<=30&&v>0&&v<3){cur={i,mv:v,pz:[]};reps.push(cur);continue}}
+    if(t.length===4&&cur&&/^\d{1,2}$/.test(t[0])){const p=qwNum(t[1],10);if(p>=0&&p<10)cur.pz.push(p)}}
+  return reps.map(r=>({i:r.i,mv:r.mv,pz:r.pz.length?Math.round(r.pz.reduce((a,b)=>a+b,0)*100)/100:NaN}))}
+let QW_T=null;
+async function qwRun(file){const[w,d,k,s]=QW_T;let c=null;try{toast("Screenshot wird gelesen …","dauert beim ersten Mal etwas länger");c=await qwPrep(file);const W0=await tessWorker(),r=await W0.recognize(c),R=qwParse(r.data.text);
+    if(!R.length){toast("Nichts erkannt","Bitte den Ausschnitt mit den Wiederholungen fotografieren bzw. scrollen");return}
+    const it=plan(w).days[d].items.find(i=>i.k===k),E=ex(w,d,k),st=E.s[s]=E.s[s]||{};let n=0;
+    for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
+    const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,setMv=isFinite(av)&&!st.mv;if(setMv)st.mv=String(av);
+    if(!st.dt&&(n||setMv))st.dt=fISO(new Date());queue("w"+w);PZOPEN.add(w+"|"+d+"|"+k+"|"+s);const y=window.scrollY;renderPlan();window.scrollTo(0,y);
+    toast(`${n} Pause${n===1?"":"n"} übernommen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
+  catch(err){toast("Auslesen fehlgeschlagen",String(err&&err.message||err))}
+  finally{if(c){c.width=c.height=0}c=null;QW_T=null;const f=$("qwFile");if(f)f.value=""}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-qwocr]");if(!b)return;e.preventDefault();QW_T=b.dataset.qwocr.split("|").map((x,i)=>i===2?x:+x);
+  let f=$("qwFile");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.id="qwFile";f.hidden=true;document.body.appendChild(f);f.addEventListener("change",()=>{const x=f.files&&f.files[0];if(x&&QW_T)qwRun(x)})}f.click()});

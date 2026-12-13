@@ -3,7 +3,7 @@ const RV_RANKS=[[0,"Rekrut"],[150,"Schichtarbeiter"],[400,"Bestarbeiter"],[800,"
 const RV_BDEF=[["🏭","Plan erfüllt","alle Trainingstage einer Woche geschafft"],["🥇","Bestwert","neuer e1RM-Bestwert in Kniebeuge, Bank oder Kreuzheben"],["🎯","Plan-treu","mind. 80 % der Hauptsätze (mind. 6) innerhalb ±0,5 der Ziel-RPE"],["⚡","VBT-Fleiß","mind. 10 Sätze mit m/s"],["📷","Qwik-Analyst","mind. 3 Hauptsätze mit Qwik-Wiederholungsdaten"],["⏸","Pausen-Profi","bei allen Pausen-Übungen Ø höchstens 0,3 s neben dem Ziel"],["📏","Tiefe sitzt","Bewegungsweg der Kniebeuge in mind. 2 Sätzen um höchstens 2 cm schwankend"],["🧠","Nachdenker","an mind. 2 Tagen eigene Learnings notiert"],["🔧","Assistenz-Maschine","mind. 5 Assistenzübungen gesteigert"],["🔥","Serie","mind. 2 Wochen am Stück alle Tage durchgezogen"],
  ["🪨","Rumpf der Revolution","alle Sätze aller Core-Übungen der Woche erledigt"],["🧹","Aufwärm-Brigade","jede Aufwärmübung der Woche abgehakt"],
  /* legendär */
- ["☭","Held der Sowjetpump","5 Bestwerte in einer einzigen Einheit",1],["🛡","Orden des stählernen Rumpfes","alle Core-Sätze eines kompletten Blocks erledigt",1],["✖2","Doppelplan-Erfüller","+100 % Bestwert bei einer Assistenz",1],
+ ["☭","Rekord-Kombinat","5 Bestwerte in einer einzigen Einheit",1],["🛡","Orden des stählernen Rumpfes","alle Core-Sätze eines kompletten Blocks erledigt",1],["✖2","Hennecke-Norm","+100 % Bestwert bei einer Assistenz – wie Adolf Hennecke, der seine Norm 1948 um 387 % übertraf",1],
  ["🚩","Roter Oktober","Bestwert in Kniebeuge, Bank UND Kreuzheben in derselben Woche",1],["⚒","Stachanow-Woche","wirklich jeder geplante Satz der Woche erledigt – nichts gestrichen",1],["🏗","Fünfjahresplan in fünf Wochen","alle Trainingstage eines kompletten Blocks",1],
  ["🧱","Eiserner Vorhang der RPE","jeder Hauptsatz der Woche (mind. 10) innerhalb ±0,5 der Ziel-RPE",1],["⏱","Genosse Stoppuhr","mind. 6 Pausen-Sätze, alle höchstens 0,1 s neben dem Ziel",1],["📐","Lineal des Politbüros","Kniebeuge-Weg in mind. 3 Sätzen um höchstens 1 cm schwankend",1],
  ["🏆","Planwirtschaftsmeister","3 Wochen am Stück „Plan-treu“",1],["⛓","Schwerindustrie","mind. 60 Tonnen in einer Woche bewegt",1]];
@@ -31,9 +31,9 @@ function rvBadges(wa,wb){const B=[],add=(i,t,x)=>B.push({i,t,x,leg:RV_LEG.has(t)
   if(rvAllDone(wa,wb,isCore))add("🪨","Rumpf der Revolution","alle Core-Sätze erledigt");
   if(rvAllDone(wa,wb,it=>it.t==="prep"))add("🧹","Aufwärm-Brigade","jede Aufwärmübung abgehakt");
   /* legendär */
-  const dp=rvDayPRs(wa,wb);if(dp>=5)add("☭","Held der Sowjetpump",`${dp} Bestwerte in einer Einheit`);
+  const dp=rvDayPRs(wa,wb);if(dp>=5)add("☭","Rekord-Kombinat",`${dp} Bestwerte in einer Einheit`);
   const bk=rvBlockOf(wb),b0=(bk-1)*5+1,b1=bk*5;if(wb===b1&&rvAllDone(b0,b1,isCore))add("🛡","Orden des stählernen Rumpfes",`alle Core-Sätze in Block ${bk}`);
-  const dbl=acc.find(r=>r.pc>=100);if(dbl)add("✖2","Doppelplan-Erfüller",`${dbl.n}: +${Math.round(dbl.pc)} %`);
+  const dbl=acc.find(r=>r.pc>=100);if(dbl)add("✖2","Hennecke-Norm",`${dbl.n}: +${Math.round(dbl.pc)} %`);
   if(pr.length===3)add("🚩","Roter Oktober","Bestwert in allen drei Lifts");
   if(rvAllDone(wa,wb,it=>it.t!=="prep"))add("⚒","Stachanow-Woche","jeder geplante Satz erledigt");
   if(wb===b1){let ok=true;for(let w=b0;w<=b1;w++){const x=rvWeekStats(w);if(x.days<x.nd)ok=false}if(ok)add("🏗","Fünfjahresplan in fünf Wochen",`Block ${bk} komplett`)}

@@ -9,7 +9,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 |---|---|---|
 | `000_kopf.html` | 1 KB (~0k Tokens) | Seitenaufbau (HTML) |
 | `010_design-basis.css` | 37 KB (~10k Tokens) | Ritter-Plakate (Battles, Monster, Fehde, Chronik) |
-| `020_design-basis-2.css` | 29 KB (~8k Tokens) | Aussehen (CSS) |
+| `020_design-basis-2.css` | 30 KB (~8k Tokens) | Aussehen (CSS) |
 | `030_seitenaufbau.html` | 27 KB (~7k Tokens) | Seitenaufbau (HTML) |
 | `040_start-skript.js` | 0 KB (~0k Tokens) | Programmlogik |
 | `050_quellen.js` | 3 KB (~1k Tokens) | Quellen |
@@ -51,7 +51,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `370_video-auswertung-hantelgeschwindigkeit-aus.js` | 24 KB (~7k Tokens) | Video-Auswertung: Hantelgeschwindigkeit aus Video (Rahmen wie Qwik) + Sticking Point |
 | `380_vbt-auswertung-uebungen-vergleichen.js` | 8 KB (~2k Tokens) | VBT-Auswertung: Übungen vergleichen, Entwicklung über alle Wochen |
 | `390_wochen-blockrueckblick.js` | 6 KB (~1k Tokens) | Wochen- & Blockrückblick (nur Steigerungen) |
-| `391_rueckblick-belohnung.js` | 5 KB (~1k Tokens) | Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings |
+| `391_rueckblick-belohnung.js` | 7 KB (~2k Tokens) | Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings |
 | `400_umfaenge-als-wachsende-figur.js` | 4 KB (~1k Tokens) | Umfänge als wachsende Figur (Zeitraffer) |
 | `410_gymbuddies-profil-freunde-battles.js` | 8 KB (~2k Tokens) | Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) |
 | `420_buddy-neuigkeiten-prs-ziele.js` | 13 KB (~4k Tokens) | Buddy-Neuigkeiten: PRs (echte Kilos), Ziele, Monster-Einheiten |
@@ -144,10 +144,10 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `370_video-auswertung-hantelgeschwindigkeit-aus.js`: `VA`, `VA_ROM`, `vaClose`, `vaDetect`, `vaDraw`, `vaF2`, `vaFind`, `vaFindReps`, `vaGrab`, `vaGray`, `vaHead`, `vaLoad`, `vaNCC`, `vaOn`, `vaOpen`, `vaPix`, `vaPt`, `vaResFig`, `vaResHTML`, `vaRun`, `vaSave`, `vaSeek`, `vaShow`, `vaSignal`, `vaTgtTxt`, `vaTmpl`
 - `380_vbt-auswertung-uebungen-vergleichen.js`: `VA_COL`, `vaAll`, `vaEvalFill`, `vaEvalHTML`, `vaLin`
 - `390_wochen-blockrueckblick.js`: `RV_L`, `RV_SLOG_B`, `RV_SLOG_W`, `rvAcc`, `rvBanner`, `rvBlockOf`, `rvCount`, `rvDayDone`, `rvE1`, `rvGoals`, `rvHTML`, `rvInRange`, `rvOpen`, `rvSc`, `rvSets`, `rvSnapGoals`, `rvVbt`, `rvWeekDone`
-- `391_rueckblick-belohnung.js`: `RV_RANKS`, `rvBadges`, `rvHigh`, `rvPoints`, `rvRank`, `rvReward`, `rvTotal`, `rvWeekStats`
+- `391_rueckblick-belohnung.js`: `RV_BDEF`, `RV_RANKS`, `rvBadges`, `rvHigh`, `rvPoints`, `rvRank`, `rvReward`, `rvTotal`, `rvWeekStats`
 - `400_umfaenge-als-wachsende-figur.js`: `mzAt`, `mzCard`, `MZF`, `mzFirst`, `MZI`, `mzList`, `mzSet`, `mzSvg`
 - `410_gymbuddies-profil-freunde-battles.js`: `BD`, `BD_CAT`, `BD_CATD`, `BD_CYC`, `BD_PT`, `bdEnsureCode`, `bdFS`, `bdGuessDt`, `bdKw`, `bdKwAdd`, `bdKwLbl`, `bdKwStart`, `bdMyStats`, `bdOn`, `bdPeriodStats`, `bdRowsAll`, `bdRowsOf`, `bdWeekStats`
-- `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `BD_LIVEP`, `bdAv`, `bdCatLbl`, `bdEval`, `bdEvalAll`, `bdEvalRange`, `bdFmt`, `bdG0`, `bdLastDay`, `bdLoad`, `bdMonths`, `bdNeed`, `bdNeedHTML`, `bdPerCalc`, `bdPerMine`, `bdPerOf`, `bdProf`, `bdRngCalc`, `bdRngKey`, `bdRngOf`, `bdScore`, `bdTally`, `bdVbtRow`, `bdVF`, `bdVS`, `bdW`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`
+- `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `BD_LIVEM`, `BD_LIVEP`, `bdAv`, `bdCatLbl`, `bdEval`, `bdEvalAll`, `bdEvalRange`, `bdFmt`, `bdG0`, `bdLastDay`, `bdLoad`, `bdMonths`, `bdNeed`, `bdNeedHTML`, `bdPerCalc`, `bdPerMine`, `bdPerOf`, `bdProf`, `bdRngCalc`, `bdRngKey`, `bdRngOf`, `bdScore`, `bdTally`, `bdVbtRow`, `bdVF`, `bdVS`, `bdW`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`
 - `430_ritter-plakate.js`: `bdAutoScene`, `bdScene`, `bdSceneRng`, `evCard`, `KN_CROSS`, `KN_FL`, `KN_MOG`, `knAvH`, `knChronList`, `knFehde`, `knFs`, `knMonster`, `knN`, `knNs`, `knOrn`, `knQueue`, `knRows`, `knShow`, `knSplit`, `knT`
 - `440_wettkampftag-cockpit.js`: `MD_CHK`, `MD_L`, `MD_PL`, `MD_TIPS`, `MD_WU0`, `mdBest`, `mdCard`, `mdCid`, `mdClose`, `mdCueBest`, `mdCues`, `mdData`, `mdHelp`, `mdHM`, `mdLive`, `mdMin`, `mdMine`, `mdOpen`, `mdPlates`, `mdR25`, `mdRender`, `mdSaveSch`, `mdSch`, `mdSug`, `mdTick`, `mdTimes`, `MDU`, `mdWu`, `mdWuRows`
 - `450_angeheftete-uebungsnotizen.js`: `PIN_SEEN`, `pinBlock`, `pinKey`

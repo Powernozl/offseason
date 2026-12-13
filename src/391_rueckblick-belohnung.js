@@ -1,5 +1,6 @@
 /* ---------- Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings ---------- */
 const RV_RANKS=[[0,"Rekrut"],[150,"Schichtarbeiter"],[400,"Bestarbeiter"],[800,"Held der Arbeit"],[1400,"Stachanowist"],[2200,"Eiserner Genosse"],[3200,"Legende des Plans"]];
+const RV_BDEF=[["🏭","Plan erfüllt","alle Trainingstage einer Woche geschafft"],["🥇","Bestwert","neuer e1RM-Bestwert in Kniebeuge, Bank oder Kreuzheben"],["🎯","Plan-treu","mind. 80 % der Hauptsätze (mind. 6) innerhalb ±0,5 der Ziel-RPE"],["⚡","VBT-Fleiß","mind. 10 Sätze mit m/s"],["📷","Qwik-Analyst","mind. 3 Hauptsätze mit Qwik-Wiederholungsdaten"],["⏸","Pausen-Profi","bei allen Pausen-Übungen Ø höchstens 0,3 s neben dem Ziel"],["📏","Tiefe sitzt","Bewegungsweg der Kniebeuge in mind. 2 Sätzen um höchstens 2 cm schwankend"],["🧠","Nachdenker","an mind. 2 Tagen eigene Learnings notiert"],["🔧","Assistenz-Maschine","mind. 5 Assistenzübungen gesteigert"],["🔥","Serie","mind. 2 Wochen am Stück alle Tage durchgezogen"]];
 function rvWeekStats(w){const P=plan(w);let days=0,sets=0,reps=0,ton=0;P.days.forEach((D,d)=>{if(rvDayDone(w,d))days++;for(const it of D.items){if(it.t==="prep")continue;const e=peek(w,d,it.k);if(!e||!e.s)continue;
   e.s.slice(0,it.sets).forEach(q=>{if(!q||strk(it,q))return;const kg=num(q.w),r=it.t==="acc"?num(q.rp):(num(q.rp)||num(String(it.reps)));if(!(q.w||q.rp))return;sets++;if(isFinite(r))reps+=r;if(isFinite(kg)&&isFinite(r))ton+=kg*r})}});return{days,nd:P.days.length,sets,reps,ton}}
 function rvBadges(wa,wb){const B=[],add=(i,t,x)=>B.push({i,t,x});const sets=rvSets(wa,wb);
@@ -32,4 +33,9 @@ function rvReward(kind,n,wa,wb){const wk=kind==="w";const cur=[...Array(wb-wa+1)
   if(hl)h+=`<section class="rvSec"><h4>Highlights</h4><ul>${hl}</ul></section>`;
   const L=[];for(let w=wa;w<=wb;w++)plan(w).days.forEach((D,d)=>{const e=peek(w,d,"_fb");if(e&&e.note&&e.note.trim())L.push(`<li><b>${wk?"":"W"+w+" "}${esc(D.s||DAYN[d])}</b><span>${esc(e.note.trim())}</span></li>`)});
   if(L.length)h+=`<section class="rvSec rvLn"><h4>Deine Learnings</h4><ul>${L.join("")}</ul></section>`;
+  /* Übersicht: alle Abzeichen (wie oft verdient) und die Rangleiter */
+  const cnt={};for(let w=1;w<=wb;w++){let Bw=[];try{Bw=rvBadges(w,w)}catch(_){}for(const b of Bw)cnt[b.t]=(cnt[b.t]||0)+1}
+  h+=`<details class="rvSec rvAll"><summary><h4>Alle Abzeichen &amp; Ränge</h4></summary><div class="rvBd">${RV_BDEF.map(([i,t,x])=>`<div class="rvBg${cnt[t]?"":" off"}"><span>${i}</span><b>${esc(t)}${cnt[t]?` ×${cnt[t]}`:""}</b><small>${esc(x)}</small></div>`).join("")}</div>
+    <ul class="rvRl">${RV_RANKS.map(([p,n],i)=>`<li class="${i===rk.i?"on":i<rk.i?"done":""}"><b>${i<rk.i?"✓ ":i===rk.i?"▶ ":""}${esc(n)}</b><span>ab ${fmt(p)} Punkte</span></li>`).join("")}</ul>
+    <p class="rvM">Punkte: 1 pro Satz · 10 pro geschafftem Tag · 25 pro Bestwert-Lift · 3 pro gesteigerter Assistenz · 10 pro schneller gewordener Übung (VBT) · 15 pro Abzeichen</p></details>`;
   return h}

@@ -50,8 +50,11 @@ function bdMyStats(){const R=realBest(),V=goalVals().sort((a,b)=>gOrd(a.g)-gOrd(
 let BD_PT=null;function bdPublish(now){if(!bdOn()||!S.prof||!S.prof.name||(S.prof.uid&&S.prof.uid!==bdMe()))return;clearTimeout(BD_PT);BD_PT=setTimeout(async()=>{try{const fs=bdFS(),me=bdMe(),kw=bdKw();
     await fs.doc("profiles/"+me).set({name:S.prof.name,img:S.prof.img||"",code:S.prof.code||"",stats:bdMyStats(),ev:(S.evOut||[]).slice(-15).map(e=>({type:e.type,txt:e.txt,t:e.t})),meet:mdMine(),ms:mlsPick(),t:Date.now()});
     const st=bdWeekStats(kw);st.per={};for(const b of BD.battles||[]){if(b.st!=="active"||!b.p||!b.p.includes(me)||kw<b.kw0||kw>=bdKwAdd(b.kw0,b.weeks))continue;try{st.per[b.kw0]=bdPerCalc(b);const m=bdMonths(b).find(m=>kw>=m.k0&&kw<bdKwAdd(m.k0,m.n));if(m&&!(m.k0===b.kw0&&m.n===b.weeks))st.per[bdRngKey(b,m.k0,m.n)]=bdRngCalc(b,m.k0,m.n)}catch(_){}}
-    await fs.doc("profiles/"+me+"/weeks/"+kw).set(st);
-    const pk=bdKwAdd(kw,-1),p=await fs.doc("profiles/"+me+"/weeks/"+pk).get();if(!p.exists){const st=bdWeekStats(pk);delete st.goal;await fs.doc("profiles/"+me+"/weeks/"+pk).set(st)}}catch(e){console.warn("bdPublish",e)}},now?50:4000)}
+    /* Nicht überschreiben, wenn ein anderes Gerät (z. B. iPad mit älterem Stand) dort schon mehr Sätze gemeldet hat – und die Vorwoche immer nachziehen */
+    const put=async(k,v)=>{const ref=fs.doc("profiles/"+me+"/weeks/"+k),o=await ref.get(),od=o.exists?o.data():null;if(od&&(od.sets||0)>(v.sets||0))return;if(od&&od.per&&v.per)v.per={...od.per,...v.per};await ref.set(v)};
+    await put(kw,st);
+    const pk=bdKwAdd(kw,-1),sp=bdWeekStats(pk);delete sp.goal;sp.per={};for(const b of BD.battles||[]){if(!b.p||!b.p.includes(me)||pk<b.kw0||pk>=bdKwAdd(b.kw0,b.weeks))continue;try{sp.per[b.kw0]=bdPerCalc(b);const m=bdMonths(b).find(m=>pk>=m.k0&&pk<bdKwAdd(m.k0,m.n));if(m&&!(m.k0===b.kw0&&m.n===b.weeks))sp.per[bdRngKey(b,m.k0,m.n)]=bdRngCalc(b,m.k0,m.n)}catch(_){}}
+    await put(pk,sp)}catch(e){console.warn("bdPublish",e)}},now?50:4000)}
 async function bdEnsureCode(){if(!bdOn())return;S.prof=S.prof||{};const fs=bdFS(),me=bdMe();if(S.prof.code){try{const d=await fs.doc("codes/"+S.prof.code).get();if(d.exists&&d.data().uid===me)return}catch(_){} }
   const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(let i=0;i<6;i++){let c="";for(let j=0;j<6;j++)c+=A[Math.floor(Math.random()*A.length)];try{const d=await fs.doc("codes/"+c).get();if(d.exists)continue;await fs.doc("codes/"+c).set({uid:me});S.prof.code=c;queue("state");return}catch(e){console.warn(e);return}}}
 

@@ -300,6 +300,7 @@ body.mdOn{overflow:hidden}
 .rvStat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.rvStat b{display:block;font:400 30px/1 var(--cond);color:#151210}.rvStat small{font-size:11.5px;color:#4a3f36}.rvStat em{color:#2f7d32;font-style:normal;font-weight:700}
 .rvXp h4{font-size:30px!important}.rvRk b{display:block;font-size:17px;color:#151210}.rvRk small{font-size:12.5px;color:#4a3f36}.rvBar{display:block;height:12px;border:2px solid #151210;margin-top:8px;background:#fff}.rvBar s{display:block;height:100%;background:#b8271c;text-decoration:none}
 .rvBd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.rvBg{border:2px solid #151210;background:#fff8e6;padding:8px;text-align:center;box-shadow:2px 2px 0 #151210}.rvBg span{display:block;font-size:26px}.rvBg b{display:block;font-size:14px;color:#151210}.rvBg small{font-size:11.5px;color:#4a3f36}
+.rvBg.off{opacity:.38;filter:grayscale(1)}.rvAll>summary{cursor:pointer;list-style:none}.rvAll>summary h4{margin:0}.rvRl{list-style:none;margin:10px 0 0;padding:0}.rvRl li{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dashed rgba(21,18,16,.25);color:#4a3f36}.rvRl li.on b{color:#b8271c}.rvRl li.done{opacity:.7}
 .rvLn li{display:block!important}.rvLn li span{display:block;font-size:14px;margin-top:2px}
 .qwS{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px}.qwI{display:inline;font-size:12.5px;margin:2px 0}
 .pzW{grid-column:1/-1;display:block}.pzS{display:block;width:100%;font-size:13px;margin:2px 0 4px}.pzS>summary{cursor:pointer;padding:2px 0}.pzG{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pzG label{display:grid;gap:2px;text-align:center}.row .pzS input,.pzS input{width:54px!important;flex:0 0 54px;min-width:0;padding:3px 5px;font-size:13px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-align:center}.pzR{margin:4px 0;font-size:13px}
@@ -2731,6 +2732,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rv]");if(b
 
 /* ---------- Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings ---------- */
 const RV_RANKS=[[0,"Rekrut"],[150,"Schichtarbeiter"],[400,"Bestarbeiter"],[800,"Held der Arbeit"],[1400,"Stachanowist"],[2200,"Eiserner Genosse"],[3200,"Legende des Plans"]];
+const RV_BDEF=[["🏭","Plan erfüllt","alle Trainingstage einer Woche geschafft"],["🥇","Bestwert","neuer e1RM-Bestwert in Kniebeuge, Bank oder Kreuzheben"],["🎯","Plan-treu","mind. 80 % der Hauptsätze (mind. 6) innerhalb ±0,5 der Ziel-RPE"],["⚡","VBT-Fleiß","mind. 10 Sätze mit m/s"],["📷","Qwik-Analyst","mind. 3 Hauptsätze mit Qwik-Wiederholungsdaten"],["⏸","Pausen-Profi","bei allen Pausen-Übungen Ø höchstens 0,3 s neben dem Ziel"],["📏","Tiefe sitzt","Bewegungsweg der Kniebeuge in mind. 2 Sätzen um höchstens 2 cm schwankend"],["🧠","Nachdenker","an mind. 2 Tagen eigene Learnings notiert"],["🔧","Assistenz-Maschine","mind. 5 Assistenzübungen gesteigert"],["🔥","Serie","mind. 2 Wochen am Stück alle Tage durchgezogen"]];
 function rvWeekStats(w){const P=plan(w);let days=0,sets=0,reps=0,ton=0;P.days.forEach((D,d)=>{if(rvDayDone(w,d))days++;for(const it of D.items){if(it.t==="prep")continue;const e=peek(w,d,it.k);if(!e||!e.s)continue;
   e.s.slice(0,it.sets).forEach(q=>{if(!q||strk(it,q))return;const kg=num(q.w),r=it.t==="acc"?num(q.rp):(num(q.rp)||num(String(it.reps)));if(!(q.w||q.rp))return;sets++;if(isFinite(r))reps+=r;if(isFinite(kg)&&isFinite(r))ton+=kg*r})}});return{days,nd:P.days.length,sets,reps,ton}}
 function rvBadges(wa,wb){const B=[],add=(i,t,x)=>B.push({i,t,x});const sets=rvSets(wa,wb);
@@ -2763,6 +2765,11 @@ function rvReward(kind,n,wa,wb){const wk=kind==="w";const cur=[...Array(wb-wa+1)
   if(hl)h+=`<section class="rvSec"><h4>Highlights</h4><ul>${hl}</ul></section>`;
   const L=[];for(let w=wa;w<=wb;w++)plan(w).days.forEach((D,d)=>{const e=peek(w,d,"_fb");if(e&&e.note&&e.note.trim())L.push(`<li><b>${wk?"":"W"+w+" "}${esc(D.s||DAYN[d])}</b><span>${esc(e.note.trim())}</span></li>`)});
   if(L.length)h+=`<section class="rvSec rvLn"><h4>Deine Learnings</h4><ul>${L.join("")}</ul></section>`;
+  /* Übersicht: alle Abzeichen (wie oft verdient) und die Rangleiter */
+  const cnt={};for(let w=1;w<=wb;w++){let Bw=[];try{Bw=rvBadges(w,w)}catch(_){}for(const b of Bw)cnt[b.t]=(cnt[b.t]||0)+1}
+  h+=`<details class="rvSec rvAll"><summary><h4>Alle Abzeichen &amp; Ränge</h4></summary><div class="rvBd">${RV_BDEF.map(([i,t,x])=>`<div class="rvBg${cnt[t]?"":" off"}"><span>${i}</span><b>${esc(t)}${cnt[t]?` ×${cnt[t]}`:""}</b><small>${esc(x)}</small></div>`).join("")}</div>
+    <ul class="rvRl">${RV_RANKS.map(([p,n],i)=>`<li class="${i===rk.i?"on":i<rk.i?"done":""}"><b>${i<rk.i?"✓ ":i===rk.i?"▶ ":""}${esc(n)}</b><span>ab ${fmt(p)} Punkte</span></li>`).join("")}</ul>
+    <p class="rvM">Punkte: 1 pro Satz · 10 pro geschafftem Tag · 25 pro Bestwert-Lift · 3 pro gesteigerter Assistenz · 10 pro schneller gewordener Übung (VBT) · 15 pro Abzeichen</p></details>`;
   return h}
 /* ---------- Umfänge als wachsende Figur (Zeitraffer) ---------- */
 const MZF=[["brust","Brust",88],["arm","Oberarm",104],["taille","Taille",142],["huefte","Hüfte",166],["bein","Oberschenkel",206]];
@@ -2845,8 +2852,11 @@ function bdMyStats(){const R=realBest(),V=goalVals().sort((a,b)=>gOrd(a.g)-gOrd(
 let BD_PT=null;function bdPublish(now){if(!bdOn()||!S.prof||!S.prof.name||(S.prof.uid&&S.prof.uid!==bdMe()))return;clearTimeout(BD_PT);BD_PT=setTimeout(async()=>{try{const fs=bdFS(),me=bdMe(),kw=bdKw();
     await fs.doc("profiles/"+me).set({name:S.prof.name,img:S.prof.img||"",code:S.prof.code||"",stats:bdMyStats(),ev:(S.evOut||[]).slice(-15).map(e=>({type:e.type,txt:e.txt,t:e.t})),meet:mdMine(),ms:mlsPick(),t:Date.now()});
     const st=bdWeekStats(kw);st.per={};for(const b of BD.battles||[]){if(b.st!=="active"||!b.p||!b.p.includes(me)||kw<b.kw0||kw>=bdKwAdd(b.kw0,b.weeks))continue;try{st.per[b.kw0]=bdPerCalc(b);const m=bdMonths(b).find(m=>kw>=m.k0&&kw<bdKwAdd(m.k0,m.n));if(m&&!(m.k0===b.kw0&&m.n===b.weeks))st.per[bdRngKey(b,m.k0,m.n)]=bdRngCalc(b,m.k0,m.n)}catch(_){}}
-    await fs.doc("profiles/"+me+"/weeks/"+kw).set(st);
-    const pk=bdKwAdd(kw,-1),p=await fs.doc("profiles/"+me+"/weeks/"+pk).get();if(!p.exists){const st=bdWeekStats(pk);delete st.goal;await fs.doc("profiles/"+me+"/weeks/"+pk).set(st)}}catch(e){console.warn("bdPublish",e)}},now?50:4000)}
+    /* Nicht überschreiben, wenn ein anderes Gerät (z. B. iPad mit älterem Stand) dort schon mehr Sätze gemeldet hat – und die Vorwoche immer nachziehen */
+    const put=async(k,v)=>{const ref=fs.doc("profiles/"+me+"/weeks/"+k),o=await ref.get(),od=o.exists?o.data():null;if(od&&(od.sets||0)>(v.sets||0))return;if(od&&od.per&&v.per)v.per={...od.per,...v.per};await ref.set(v)};
+    await put(kw,st);
+    const pk=bdKwAdd(kw,-1),sp=bdWeekStats(pk);delete sp.goal;sp.per={};for(const b of BD.battles||[]){if(!b.p||!b.p.includes(me)||pk<b.kw0||pk>=bdKwAdd(b.kw0,b.weeks))continue;try{sp.per[b.kw0]=bdPerCalc(b);const m=bdMonths(b).find(m=>pk>=m.k0&&pk<bdKwAdd(m.k0,m.n));if(m&&!(m.k0===b.kw0&&m.n===b.weeks))sp.per[bdRngKey(b,m.k0,m.n)]=bdRngCalc(b,m.k0,m.n)}catch(_){}}
+    await put(pk,sp)}catch(e){console.warn("bdPublish",e)}},now?50:4000)}
 async function bdEnsureCode(){if(!bdOn())return;S.prof=S.prof||{};const fs=bdFS(),me=bdMe();if(S.prof.code){try{const d=await fs.doc("codes/"+S.prof.code).get();if(d.exists&&d.data().uid===me)return}catch(_){} }
   const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(let i=0;i<6;i++){let c="";for(let j=0;j<6;j++)c+=A[Math.floor(Math.random()*A.length)];try{const d=await fs.doc("codes/"+c).get();if(d.exists)continue;await fs.doc("codes/"+c).set({uid:me});S.prof.code=c;queue("state");return}catch(e){console.warn(e);return}}}
 
@@ -2882,8 +2892,9 @@ async function bdLoad(force){if(!bdOn()||BD.busy)return;if(!force&&Date.now()-BD
   BD.busy=false;try{evNotify()}catch(_){}if(tab==="bud")renderBud();bdAutoScene()}
 /* Auswertung */
 /* Eigene Werte der laufenden Woche immer live rechnen (nicht erst nach dem Hochladen) */
-let BD_LIVE=null;function bdLive(kw){if(BD_LIVE&&BD_LIVE.kw===kw&&Date.now()-BD_LIVE.t<5000)return BD_LIVE.s;let s={};try{s=bdWeekStats(kw)}catch(_){}BD_LIVE={kw,t:Date.now(),s};return s}
-function bdScore(c,u,kw,W){W=W||(u===bdMe()&&kw===bdKw()?bdLive(kw):BD.wk[u+"|"+kw]||{});const P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{},F=Number.isFinite;
+let BD_LIVE=null;/* Eigene Werte immer live aus den eigenen Daten – für jede Woche, nicht nur die laufende */
+let BD_LIVEM={};function bdLive(kw){const c=BD_LIVEM[kw];if(c&&Date.now()-c.t<5000)return c.s;let s={};try{s=bdWeekStats(kw)}catch(_){}BD_LIVEM[kw]={t:Date.now(),s};return s}
+function bdScore(c,u,kw,W){W=W||(u===bdMe()&&kw?bdLive(kw):BD.wk[u+"|"+kw]||{});const P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{},F=Number.isFinite;
   if(c.c==="pct")return W.pct&&F(W.pct[c.k])?W.pct[c.k]:null;
   if(c.c==="vbt")return W.vbt&&F(W.vbt[c.k])?W.vbt[c.k]:null;
   if(c.c==="sets")return F(W.sets)?W.sets:null;
@@ -2907,7 +2918,7 @@ function bdEvalRange(b,k0,n){const[a,c]=b.p,A=bdRngOf(b,a,k0,n)||{},C=bdRngOf(b,
   const kw=bdKw();let ga=0,gc=0,gd=0;for(let i=0;i<n;i++){const k=bdKwAdd(k0,i);if(k>=kw)break;gd++;const w=bdEval(b,k).win;if(w===a)ga++;else if(w===c)gc++}
   const win=ga>gc?a:gc>ga?c:wa>wc?a:wc>wa?c:null;return{rows,wa,wc,ga,gc,gd,win,miss:[a,c].filter(u=>!bdRngOf(b,u,k0,n))}}
 function bdEvalAll(b){return bdEvalRange(b,b.kw0,b.weeks)}
-function bdW(u,kw){return u===bdMe()&&kw===bdKw()?bdLive(kw):BD.wk[u+"|"+kw]||{}}
+function bdW(u,kw){return u===bdMe()?bdLive(kw):BD.wk[u+"|"+kw]||{}}
 /* VBT-Duell. Woche: schnellster Satz ab 70 % – schneller gewinnt; schneller, aber bei weniger % = ½ Punkt; unter 70 % = ungültig (grau).
    Monat/Ende: Ø m/s in denselben 5-%-Bereichen (nur Bereiche, in denen beide Sätze haben). */
 function bdVF(W,g){const f=W.vbtF&&W.vbtF[g];if(f)return f;return W.vbt&&Number.isFinite(W.vbt[g])?{mv:W.vbt[g],pc:null,ok:true,old:true}:null}
@@ -4277,7 +4288,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261213-185039";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261214-002818";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

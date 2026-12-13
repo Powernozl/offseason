@@ -30,8 +30,9 @@ async function bdLoad(force){if(!bdOn()||BD.busy)return;if(!force&&Date.now()-BD
   BD.busy=false;try{evNotify()}catch(_){}if(tab==="bud")renderBud();bdAutoScene()}
 /* Auswertung */
 /* Eigene Werte der laufenden Woche immer live rechnen (nicht erst nach dem Hochladen) */
-let BD_LIVE=null;function bdLive(kw){if(BD_LIVE&&BD_LIVE.kw===kw&&Date.now()-BD_LIVE.t<5000)return BD_LIVE.s;let s={};try{s=bdWeekStats(kw)}catch(_){}BD_LIVE={kw,t:Date.now(),s};return s}
-function bdScore(c,u,kw,W){W=W||(u===bdMe()&&kw===bdKw()?bdLive(kw):BD.wk[u+"|"+kw]||{});const P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{},F=Number.isFinite;
+let BD_LIVE=null;/* Eigene Werte immer live aus den eigenen Daten – für jede Woche, nicht nur die laufende */
+let BD_LIVEM={};function bdLive(kw){const c=BD_LIVEM[kw];if(c&&Date.now()-c.t<5000)return c.s;let s={};try{s=bdWeekStats(kw)}catch(_){}BD_LIVEM[kw]={t:Date.now(),s};return s}
+function bdScore(c,u,kw,W){W=W||(u===bdMe()&&kw?bdLive(kw):BD.wk[u+"|"+kw]||{});const P=BD.wk[u+"|"+bdKwAdd(kw,-1)]||{},F=Number.isFinite;
   if(c.c==="pct")return W.pct&&F(W.pct[c.k])?W.pct[c.k]:null;
   if(c.c==="vbt")return W.vbt&&F(W.vbt[c.k])?W.vbt[c.k]:null;
   if(c.c==="sets")return F(W.sets)?W.sets:null;
@@ -55,7 +56,7 @@ function bdEvalRange(b,k0,n){const[a,c]=b.p,A=bdRngOf(b,a,k0,n)||{},C=bdRngOf(b,
   const kw=bdKw();let ga=0,gc=0,gd=0;for(let i=0;i<n;i++){const k=bdKwAdd(k0,i);if(k>=kw)break;gd++;const w=bdEval(b,k).win;if(w===a)ga++;else if(w===c)gc++}
   const win=ga>gc?a:gc>ga?c:wa>wc?a:wc>wa?c:null;return{rows,wa,wc,ga,gc,gd,win,miss:[a,c].filter(u=>!bdRngOf(b,u,k0,n))}}
 function bdEvalAll(b){return bdEvalRange(b,b.kw0,b.weeks)}
-function bdW(u,kw){return u===bdMe()&&kw===bdKw()?bdLive(kw):BD.wk[u+"|"+kw]||{}}
+function bdW(u,kw){return u===bdMe()?bdLive(kw):BD.wk[u+"|"+kw]||{}}
 /* VBT-Duell. Woche: schnellster Satz ab 70 % – schneller gewinnt; schneller, aber bei weniger % = ½ Punkt; unter 70 % = ungültig (grau).
    Monat/Ende: Ø m/s in denselben 5-%-Bereichen (nur Bereiche, in denen beide Sätze haben). */
 function bdVF(W,g){const f=W.vbtF&&W.vbtF[g];if(f)return f;return W.vbt&&Number.isFinite(W.vbt[g])?{mv:W.vbt[g],pc:null,ok:true,old:true}:null}

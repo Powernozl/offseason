@@ -6,7 +6,7 @@ const RV_BDEF=[["🏭","Plan erfüllt","alle Trainingstage einer Woche geschafft
  ["☭","Sturm auf das Winterpalais","5 Bestwerte in einer einzigen Einheit",1],["🛡","Orden des stählernen Rumpfes","alle Core-Sätze eines kompletten Blocks erledigt",1],["✖2","Hennecke-Norm","+100 % Bestwert bei einer Assistenz – wie Adolf Hennecke, der seine Norm 1948 um 387 % übertraf",1],
  ["🚩","Roter Oktober","Bestwert in Kniebeuge, Bank UND Kreuzheben in derselben Woche",1],["⚒","Stachanow-Woche","wirklich jeder geplante Satz der Woche erledigt – kein Satz und keine Übung gestrichen (nach Alexei Stachanow, dem Bergmann, der 1935 in einer Schicht das 14-Fache der Norm förderte)",1],["🏗","Fünfjahresplan in fünf Wochen","alle Trainingstage eines kompletten Blocks",1],
  ["🧱","Eiserner Vorhang der RPE","jeder Hauptsatz der Woche (mind. 10) innerhalb ±0,5 der Ziel-RPE",1],["⏱","Genosse Stoppuhr","mind. 6 Pausen-Sätze, alle höchstens 0,1 s neben dem Ziel",1],["📐","VEB Präzisionstiefe","Kniebeuge-Weg in mind. 3 Sätzen um höchstens 1 cm schwankend",1],
- ["🏆","Planwirtschaftsmeister","3 Wochen am Stück „Plan-treu“",1],["⛓","Schwerindustrie","mind. 60 Tonnen in einer Woche bewegt",1]];
+ ["🏆","Planwirtschaftsmeister","3 Wochen am Stück „Plan-treu“",1],["⛓","Schwerindustrie","mind. 60 Tonnen in einer Woche bewegt",1],["🏚","Hausbesetzer","4 Wochen am Stück keine einzige Einheit ausgelassen – das Gym ist besetzt",1]];
 const RV_LEG=new Set(RV_BDEF.filter(x=>x[3]).map(x=>x[1]));
 const isCore=it=>it.t==="acc"&&POOL[it.ex]&&/^core/.test(POOL[it.ex].cat);
 function rvAllDone(wa,wb,f){let n=0;for(let w=wa;w<=wb;w++)for(const[d,D]of plan(w).days.entries())for(const it of D.items){if(!f(it))continue;const e=peek(w,d,it.k);for(let s=0;s<(it.t==="prep"?1:it.sets);s++){const q=e&&e.s&&e.s[s];n++;if(!q)return false;if(it.t==="prep"?!q.d:(strk(it,q)||!(it.t==="acc"?q.rp:q.w)))return false}}return n>0}
@@ -29,7 +29,7 @@ function rvBadges(wa,wb){const B=[],add=(i,t,x)=>B.push({i,t,x,leg:RV_LEG.has(t)
   const sq=main.filter(x=>x.it.lift==="sq"&&x.q.qw).map(x=>qwStats(x.q,x.it)).filter(q=>q&&isFinite(q.rs));if(sq.length>=2&&sq.every(q=>q.rs<=2))add("📏","Tiefe sitzt","Bewegungsweg der Kniebeuge schwankt ≤ 2 cm");
   let ln=0;for(let w=wa;w<=wb;w++)plan(w).days.forEach((_,d)=>{const e=peek(w,d,"_fb");if(e&&e.note&&e.note.trim())ln++});if(ln>=2)add("🧠","Nachdenker",`${ln} Learnings notiert`);
   const acc=rvAcc(wa,wb);if(acc.length>=5)add("🔧","Assistenz-Maschine",`${acc.length} Assistenzen gesteigert`);
-  let streak=0;for(let w=wb;w>=1&&rvWeekDone(w);w--)streak++;if(streak>=2)add("🔥","Serie",`${streak} Wochen am Stück durchgezogen`);
+  let streak=0;for(let w=wb;w>=1&&rvWeekDone(w);w--)streak++;if(streak>=2)add("🔥","Serie",`${streak} Wochen am Stück durchgezogen`);if(wa===wb&&streak>=4)add("🏚","Hausbesetzer",`${streak} Wochen am Stück keine Einheit ausgelassen – das Gym ist besetzt`);
   if(rvAllDone(wa,wb,isCore))add("🪨","Rumpf der Revolution","alle Core-Sätze erledigt");
   if(rvAllDone(wa,wb,it=>it.t==="prep"))add("🧹","Aufwärm-Brigade","jede Aufwärmübung abgehakt");
   /* legendär */

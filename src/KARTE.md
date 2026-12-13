@@ -51,7 +51,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `370_video-auswertung-hantelgeschwindigkeit-aus.js` | 24 KB (~7k Tokens) | Video-Auswertung: Hantelgeschwindigkeit aus Video (Rahmen wie Qwik) + Sticking Point |
 | `380_vbt-auswertung-uebungen-vergleichen.js` | 8 KB (~2k Tokens) | VBT-Auswertung: Übungen vergleichen, Entwicklung über alle Wochen |
 | `390_wochen-blockrueckblick.js` | 6 KB (~1k Tokens) | Wochen- & Blockrückblick (nur Steigerungen) |
-| `391_rueckblick-belohnung.js` | 7 KB (~2k Tokens) | Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings |
+| `391_rueckblick-belohnung.js` | 11 KB (~3k Tokens) | Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings |
 | `400_umfaenge-als-wachsende-figur.js` | 4 KB (~1k Tokens) | Umfänge als wachsende Figur (Zeitraffer) |
 | `410_gymbuddies-profil-freunde-battles.js` | 8 KB (~2k Tokens) | Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) |
 | `420_buddy-neuigkeiten-prs-ziele.js` | 13 KB (~4k Tokens) | Buddy-Neuigkeiten: PRs (echte Kilos), Ziele, Monster-Einheiten |
@@ -107,7 +107,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 
 - `050_quellen.js`: `SRC`
-- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `PCT`, `pct`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
+- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `pct`, `PCT`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
 - `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`
@@ -129,7 +129,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `220_render-einstellungen.js`: `renderSet`
 - `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
-- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
+- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`
@@ -144,7 +144,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `370_video-auswertung-hantelgeschwindigkeit-aus.js`: `VA`, `VA_ROM`, `vaClose`, `vaDetect`, `vaDraw`, `vaF2`, `vaFind`, `vaFindReps`, `vaGrab`, `vaGray`, `vaHead`, `vaLoad`, `vaNCC`, `vaOn`, `vaOpen`, `vaPix`, `vaPt`, `vaResFig`, `vaResHTML`, `vaRun`, `vaSave`, `vaSeek`, `vaShow`, `vaSignal`, `vaTgtTxt`, `vaTmpl`
 - `380_vbt-auswertung-uebungen-vergleichen.js`: `VA_COL`, `vaAll`, `vaEvalFill`, `vaEvalHTML`, `vaLin`
 - `390_wochen-blockrueckblick.js`: `RV_L`, `RV_SLOG_B`, `RV_SLOG_W`, `rvAcc`, `rvBanner`, `rvBlockOf`, `rvCount`, `rvDayDone`, `rvE1`, `rvGoals`, `rvHTML`, `rvInRange`, `rvOpen`, `rvSc`, `rvSets`, `rvSnapGoals`, `rvVbt`, `rvWeekDone`
-- `391_rueckblick-belohnung.js`: `RV_BDEF`, `RV_RANKS`, `rvBadges`, `rvHigh`, `rvPoints`, `rvRank`, `rvReward`, `rvTotal`, `rvWeekStats`
+- `391_rueckblick-belohnung.js`: `isCore`, `RV_BDEF`, `RV_LEG`, `RV_RANKS`, `rvAllDone`, `rvBadges`, `rvDayPRs`, `rvHigh`, `rvPoints`, `rvRank`, `rvReward`, `rvTotal`, `rvWeekStats`
 - `400_umfaenge-als-wachsende-figur.js`: `mzAt`, `mzCard`, `MZF`, `mzFirst`, `MZI`, `mzList`, `mzSet`, `mzSvg`
 - `410_gymbuddies-profil-freunde-battles.js`: `BD`, `BD_CAT`, `BD_CATD`, `BD_CYC`, `BD_PT`, `bdEnsureCode`, `bdFS`, `bdGuessDt`, `bdKw`, `bdKwAdd`, `bdKwLbl`, `bdKwStart`, `bdMyStats`, `bdOn`, `bdPeriodStats`, `bdRowsAll`, `bdRowsOf`, `bdWeekStats`
 - `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `BD_LIVEM`, `BD_LIVEP`, `bdAv`, `bdCatLbl`, `bdEval`, `bdEvalAll`, `bdEvalRange`, `bdFmt`, `bdG0`, `bdLastDay`, `bdLoad`, `bdMonths`, `bdNeed`, `bdNeedHTML`, `bdPerCalc`, `bdPerMine`, `bdPerOf`, `bdProf`, `bdRngCalc`, `bdRngKey`, `bdRngOf`, `bdScore`, `bdTally`, `bdVbtRow`, `bdVF`, `bdVS`, `bdW`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`

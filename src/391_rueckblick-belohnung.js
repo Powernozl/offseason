@@ -1,15 +1,17 @@
 /* ---------- Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings ---------- */
 const RV_RANKS=[[0,"Rekrut"],[150,"Schichtarbeiter"],[400,"Bestarbeiter"],[800,"Held der Arbeit"],[1400,"Stachanowist"],[2200,"Eiserner Genosse"],[3200,"Legende des Plans"]];
 const RV_BDEF=[["🏭","Plan erfüllt","alle Trainingstage einer Woche geschafft"],["🥇","Bestwert","neuer e1RM-Bestwert in Kniebeuge, Bank oder Kreuzheben"],["🎯","Plan-treu","mind. 80 % der Hauptsätze (mind. 6) innerhalb ±0,5 der Ziel-RPE"],["⚡","VBT-Fleiß","mind. 10 Sätze mit m/s"],["📷","Qwik-Analyst","mind. 3 Hauptsätze mit Qwik-Wiederholungsdaten"],["⏸","Pausen-Profi","bei allen Pausen-Übungen Ø höchstens 0,3 s neben dem Ziel"],["📏","Tiefe sitzt","Bewegungsweg der Kniebeuge in mind. 2 Sätzen um höchstens 2 cm schwankend"],["🧠","Nachdenker","an mind. 2 Tagen eigene Learnings notiert"],["🔧","Assistenz-Maschine","mind. 5 Assistenzübungen gesteigert"],["🔥","Serie","mind. 2 Wochen am Stück alle Tage durchgezogen"],
- ["🪨","Rumpf der Revolution","alle Sätze aller Core-Übungen der Woche erledigt"],["🧹","Aufwärm-Brigade","jede Aufwärmübung der Woche abgehakt"],
+ ["🪨","Rumpf der Revolution","alle Sätze aller Core-Übungen der Woche erledigt"],["🧹","Aufwärm-Brigade","jede Aufwärmübung der Woche wirklich gemacht (ausgelassene zählen nicht)"],
  /* legendär */
  ["☭","Rekord-Kombinat","5 Bestwerte in einer einzigen Einheit",1],["🛡","Orden des stählernen Rumpfes","alle Core-Sätze eines kompletten Blocks erledigt",1],["✖2","Hennecke-Norm","+100 % Bestwert bei einer Assistenz – wie Adolf Hennecke, der seine Norm 1948 um 387 % übertraf",1],
- ["🚩","Roter Oktober","Bestwert in Kniebeuge, Bank UND Kreuzheben in derselben Woche",1],["⚒","Stachanow-Woche","wirklich jeder geplante Satz der Woche erledigt – nichts gestrichen",1],["🏗","Fünfjahresplan in fünf Wochen","alle Trainingstage eines kompletten Blocks",1],
+ ["🚩","Roter Oktober","Bestwert in Kniebeuge, Bank UND Kreuzheben in derselben Woche",1],["⚒","Stachanow-Woche","wirklich jeder geplante Satz der Woche erledigt – kein Satz und keine Übung gestrichen (nach Alexei Stachanow, dem Bergmann, der 1935 in einer Schicht das 14-Fache der Norm förderte)",1],["🏗","Fünfjahresplan in fünf Wochen","alle Trainingstage eines kompletten Blocks",1],
  ["🧱","Eiserner Vorhang der RPE","jeder Hauptsatz der Woche (mind. 10) innerhalb ±0,5 der Ziel-RPE",1],["⏱","Genosse Stoppuhr","mind. 6 Pausen-Sätze, alle höchstens 0,1 s neben dem Ziel",1],["📐","Lineal des Politbüros","Kniebeuge-Weg in mind. 3 Sätzen um höchstens 1 cm schwankend",1],
  ["🏆","Planwirtschaftsmeister","3 Wochen am Stück „Plan-treu“",1],["⛓","Schwerindustrie","mind. 60 Tonnen in einer Woche bewegt",1]];
 const RV_LEG=new Set(RV_BDEF.filter(x=>x[3]).map(x=>x[1]));
 const isCore=it=>it.t==="acc"&&POOL[it.ex]&&/^core/.test(POOL[it.ex].cat);
-function rvAllDone(wa,wb,f){let n=0;for(let w=wa;w<=wb;w++)for(const[d,D]of plan(w).days.entries())for(const it of D.items){if(!f(it))continue;const e=peek(w,d,it.k);for(let s=0;s<(it.t==="prep"?1:it.sets);s++){const q=e&&e.s&&e.s[s];n++;if(!q)return false;if(it.t==="prep"?!q.d:!(strk(it,q)||(it.t==="acc"?q.rp:q.w)))return false}}return n>0}
+function rvAllDone(wa,wb,f){let n=0;for(let w=wa;w<=wb;w++)for(const[d,D]of plan(w).days.entries())for(const it of D.items){if(!f(it))continue;const e=peek(w,d,it.k);for(let s=0;s<(it.t==="prep"?1:it.sets);s++){const q=e&&e.s&&e.s[s];n++;if(!q)return false;if(it.t==="prep"?!q.d:(strk(it,q)||!(it.t==="acc"?q.rp:q.w)))return false}}return n>0}
+/* gestrichene Übungen (heute oder ab Woche) im Zeitraum? */
+function rvAnyOff(wa,wb){for(let w=wa;w<=wb;w++)if(plan(w).days.some(D=>D.off&&D.off.length))return true;return false}
 function rvDayPRs(wa,wb){let mx=0;const best={},byDay=new Map();for(const x of rvSets(1,wb).sort((a,b)=>(a.w*10+a.d)-(b.w*10+b.d))){const it=x.it;let k=null,v=NaN;if((it.t==="top"||it.t==="bo")&&RV_L.includes(it.lift)){k=it.lift;v=setE1(x.q,it.reps,it.rir,it.k)}else if(it.t==="acc"&&it.ex){k="x:"+it.ex;v=rvSc(x.q,secOnly(it))}if(!k||!isFinite(v))continue;
   const dk=x.w*10+x.d;if(!byDay.has(dk))byDay.set(dk,{w:x.w,v:{}});const D=byDay.get(dk);if(!(D.v[k]>=v))D.v[k]=v}
   for(const[,D]of byDay){let n=0;for(const k in D.v){if(best[k]!=null&&D.v[k]>best[k]+1e-6&&D.w>=wa&&D.w<=wb)n++}for(const k in D.v)if(!(best[k]>=D.v[k]))best[k]=D.v[k];mx=Math.max(mx,n)}return mx}
@@ -35,7 +37,7 @@ function rvBadges(wa,wb){const B=[],add=(i,t,x)=>B.push({i,t,x,leg:RV_LEG.has(t)
   const bk=rvBlockOf(wb),b0=(bk-1)*5+1,b1=bk*5;if(wb===b1&&rvAllDone(b0,b1,isCore))add("🛡","Orden des stählernen Rumpfes",`alle Core-Sätze in Block ${bk}`);
   const dbl=acc.find(r=>r.pc>=100);if(dbl)add("✖2","Hennecke-Norm",`${dbl.n}: +${Math.round(dbl.pc)} %`);
   if(pr.length===3)add("🚩","Roter Oktober","Bestwert in allen drei Lifts");
-  if(rvAllDone(wa,wb,it=>it.t!=="prep"))add("⚒","Stachanow-Woche","jeder geplante Satz erledigt");
+  if(!rvAnyOff(wa,wb)&&rvAllDone(wa,wb,it=>it.t!=="prep"))add("⚒","Stachanow-Woche","jeder geplante Satz erledigt");
   if(wb===b1){let ok=true;for(let w=b0;w<=b1;w++){const x=rvWeekStats(w);if(x.days<x.nd)ok=false}if(ok)add("🏗","Fünfjahresplan in fünf Wochen",`Block ${bk} komplett`)}
   if(rpeOk.length>=10&&inR.length===rpeOk.length)add("🧱","Eiserner Vorhang der RPE",`alle ${rpeOk.length} Hauptsätze in der Ziel-RPE`);
   const pzS=[];for(let w=wa;w<=wb;w++)plan(w).days.forEach((D,d)=>D.items.forEach(it=>{const T=pzTarget(it);if(!isFinite(T))return;const e=peek(w,d,it.k);(e&&e.s||[]).slice(0,it.sets).forEach(q=>{const R=pzReps(q);if(R.length)pzS.push(Math.abs(R.reduce((a,b)=>a+b,0)/R.length-T))})}));

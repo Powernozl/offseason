@@ -32,7 +32,7 @@ function renderPlan(){PIN_SEEN=new Set();
   const preIt=D.items.filter(x=>x.t==="prep"),preDone=preIt.filter(x=>{const q=peek(w,d,x.k);return q&&q.s&&q.s[0]&&q.s[0].d}).length,wk=w+"|"+d,wOpen=WARM.has(wk)?WARM.get(wk):preDone<preIt.length;
   let gridOpen=0;{const vk=w+"|"+d;FRESH=VIEWK!==vk;if(FRESH){VIEWK=vk;DAO=new Set()}}
   for(const it of D.items){
-    if(gridOpen&&it.t!=="prep"){h+=`</div>${doneW.length?`<details class="wdone"><summary>✓ ${doneW.length} erledigt · zurückholen</summary>${doneW.map(x=>`<button class="wback" data-unprep="${x.k}">↩ ${esc(x.n)}</button>`).join("")}</details>`:""}${preDone===preIt.length?`<p class="meta wall">Aufwärmen komplett ✓</p>`:""}</div>`;gridOpen=0}
+    if(gridOpen&&it.t!=="prep"){h+=`</div>${doneW.length?`<details class="wdone"><summary>✓ ${doneW.length} abgehakt/ausgelassen · zurückholen</summary>${doneW.map(x=>{const q=(peek(w,d,x.k)||{}).s;const sk=q&&q[0]&&q[0].x;return`<button class="wback${sk?" skip":""}" data-unprep="${x.k}">↩ ${sk?"<s>"+esc(x.n)+"</s> ausgelassen":esc(x.n)}</button>`}).join("")}</details>`:""}${preDone===preIt.length?`<p class="meta wall">Aufwärmen komplett ✓</p>`:""}</div>`;gridOpen=0}
     const e=ex(w,d,it.k);
     const prevN=lastNote(w,d,it.k);
     const painTag=it.pain?`<span class="ptag">angepasst: ${esc(it.pain)}</span>`:"";
@@ -40,10 +40,10 @@ function renderPlan(){PIN_SEEN=new Set();
     const noteBlock=`<details class="exnote"${e.note?" open":""}><summary>${e.note?"Deine Notiz":"Notiz zur Übung"}</summary><textarea data-note="${it.k}" placeholder="Technik-Gefühl, Video-Erkenntnis …">${esc(e.note)}</textarea><button class="lnk" data-pinnote="${it.k}">📌 über dieser Übung anheften (gilt für alle Wochen)</button></details>`;
     const setNote=(s,st,ph)=>st.n||st.open?`<div class="setnote"><textarea data-k="${it.k}" data-s="${s}" data-f="n" placeholder="${ph}">${esc(st.n)}</textarea></div>`:"";
     if(it.t==="prep"){
-      const chk=e.s[0]&&e.s[0].d;
+      const chk=e.s[0]&&(e.s[0].d||e.s[0].x);
       if(!gridOpen){gridOpen=1;doneW=[];h+=`<div class="warm"><div class="warmh"><b>Aufwärmen & Prehab</b><button class="lnk" data-goto="pre">anpassen</button></div><div class="warmin">`}
       if(chk){doneW.push(it);continue}
-      h+=`<div class="card${tagCls(it)}${chk?" ok":""}"><label class="prep"><input type="checkbox" data-prep="${it.k}"${chk?" checked":""}><span class="t">${tagChip(it)}<b>${TX("n:"+it.nk,it.n,it.n0)}</b><div class="meta">${esc(it.d)}</div></span></label>${vids(it)}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}</div>`;
+      h+=`<div class="card${tagCls(it)}${chk?" ok":""}"><div class="prepRow"><label class="prep"><input type="checkbox" data-prep="${it.k}"${chk?" checked":""}><span class="t">${tagChip(it)}<b>${TX("n:"+it.nk,it.n,it.n0)}</b><div class="meta">${esc(it.d)}</div></span></label><button class="prepX" data-prepx="${it.k}" aria-label="${esc(it.n)} auslassen" title="ausgelassen">✕</button></div>${vids(it)}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}</div>`;
       continue;
     }
     const pv=it.t==="acc"?prevAcc(w,d,it):prevSets(w,d,it.k);
@@ -98,7 +98,7 @@ function renderPlan(){PIN_SEEN=new Set();
   const cnt={sq:0,bp:0,dl:0,ham:0};
   P.days.forEach(dd=>dd.items.forEach(it=>{if(it.lift)cnt[it.lift]+=it.sets;if(it.k==="hack")cnt.sq+=it.sets;if(it.k==="incl")cnt.bp+=it.sets;if(it.k==="hip")cnt.dl+=it.sets*.5;if(/^curl/.test(it.k))cnt.ham+=it.sets}));
   h+=`<p class="vol">Wochenvolumen (Sätze): Kniebeuge <b>${fmt(cnt.sq)}</b> (inkl. Hackenschmidt) · Bank <b>${fmt(cnt.bp)}</b> (inkl. Schrägbank) · Kreuzheben <b>${fmt(cnt.dl)}</b> · Beinbeuger <b>${fmt(cnt.ham)}</b>. Letzter Block: 11 / 14 / 11.</p>`;
-  if(gridOpen)h+=`</div>${doneW.length?`<details class="wdone"><summary>✓ ${doneW.length} erledigt · zurückholen</summary>${doneW.map(x=>`<button class="wback" data-unprep="${x.k}">↩ ${esc(x.n)}</button>`).join("")}</details>`:""}${preDone===preIt.length?`<p class="meta wall">Aufwärmen komplett ✓</p>`:""}</div>`;
+  if(gridOpen)h+=`</div>${doneW.length?`<details class="wdone"><summary>✓ ${doneW.length} abgehakt/ausgelassen · zurückholen</summary>${doneW.map(x=>{const q=(peek(w,d,x.k)||{}).s;const sk=q&&q[0]&&q[0].x;return`<button class="wback${sk?" skip":""}" data-unprep="${x.k}">↩ ${sk?"<s>"+esc(x.n)+"</s> ausgelassen":esc(x.n)}</button>`}).join("")}</details>`:""}${preDone===preIt.length?`<p class="meta wall">Aufwärmen komplett ✓</p>`:""}</div>`;
   h+=fbHTML(w,d,D);
   h+=`<button class="lnk ordLnk" data-gotoord="1">↕ Reihenfolge der Assistenzen ändern</button>`;
   if(D.off&&D.off.length)h+=`<details class="card xoffc"><summary>✕ ${D.off.length} ${D.off.length===1?"Übung":"Übungen"} gestrichen · zurückholen</summary>${D.off.map(x=>`<div class="xoffr"><span>${esc(x.n)}<small class="meta"> · ${x.from?"ab Woche "+x.from:"nur heute"}</small></span><button class="lnk" data-xon="${x.k}|${x.from?"p":"d"}">↩ zurückholen</button></div>`).join("")}</details>`;

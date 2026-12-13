@@ -59,3 +59,6 @@ document.addEventListener("click",async e=>{
   if(e.target.id==="exp"){const code=JSON.stringify(await fullBackup());S.lastBak=today();queue("state");$("io").value=code;try{await navigator.clipboard.writeText(code);$("ioMsg").textContent="Kopiert."}catch(_){$("io").select();$("ioMsg").textContent="Code markiert – bitte manuell kopieren."}}
   if(e.target.id==="imp"){try{const o=JSON.parse($("io").value);if(!o.S||!o.W)throw 0;svMap(o);S={...DEF,...o.S};if(o.VBT){VBT={list:[],...o.VBT};queue("vbt")}if(o.BODY){BODY={log:[],meas:[],goal:{},...o.BODY};queue("body")}for(let w=1;w<=15;w++){W[w]=o.W[w]||{};queue("w"+w)}if(o.C)await restoreCycles(o.C);queue("state");$("ioMsg").textContent="Backup geladen.";render()}catch(_){$("ioMsg").textContent="Code nicht lesbar."}}});
 
+
+/* Aufwärmübung auslassen (zählt nicht als gemacht, verschwindet aber aus der Liste) */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-prepx]");if(!b)return;e.preventDefault();const E=ex(S.ui.w,S.ui.d,b.dataset.prepx);E.s[0]={d:false,x:true};queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)});

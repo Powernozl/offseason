@@ -71,7 +71,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `560_wettkaempfe-log-progression-3.js` | 1 KB (~0k Tokens) | Programmlogik |
 | `570_tabs-events.js` | 19 KB (~5k Tokens) | Tabs & Events |
 | `580_export-excel-und-pdf.js` | 38 KB (~11k Tokens) | Export: Excel (Aufbau wie RNG4) und PDF |
-| `590_export-excel-und-pdf-2.js` | 9 KB (~2k Tokens) | Programmlogik |
+| `590_export-excel-und-pdf-2.js` | 10 KB (~2k Tokens) | Programmlogik |
 | `600_start.js` | 1 KB (~0k Tokens) | Start |
 | `610_design-themen.css` | 18 KB (~5k Tokens) | Kreide & Eisen: roher Look; Brutalistisches Plakat / Xerox-Zine: Schwarz, Knochenweiß, ein Rot |
 | `620_design-themen-bild.css` | 19 KB (~5k Tokens) | Aussehen (CSS) |
@@ -129,7 +129,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `220_render-einstellungen.js`: `renderSet`
 - `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
-- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
+- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`
@@ -144,7 +144,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `370_video-auswertung-hantelgeschwindigkeit-aus.js`: `VA`, `VA_ROM`, `vaClose`, `vaDetect`, `vaDraw`, `vaF2`, `vaFind`, `vaFindReps`, `vaGrab`, `vaGray`, `vaHead`, `vaLoad`, `vaNCC`, `vaOn`, `vaOpen`, `vaPix`, `vaPt`, `vaResFig`, `vaResHTML`, `vaRun`, `vaSave`, `vaSeek`, `vaShow`, `vaSignal`, `vaTgtTxt`, `vaTmpl`
 - `380_vbt-auswertung-uebungen-vergleichen.js`: `VA_COL`, `vaAll`, `vaEvalFill`, `vaEvalHTML`, `vaLin`
 - `390_wochen-blockrueckblick.js`: `RV_L`, `RV_SLOG_B`, `RV_SLOG_W`, `rvAcc`, `rvBanner`, `rvBlockOf`, `rvCount`, `rvDayDone`, `rvE1`, `rvGoals`, `rvHTML`, `rvInRange`, `rvOpen`, `rvSc`, `rvSets`, `rvSnapGoals`, `rvVbt`, `rvWeekDone`
-- `391_rueckblick-belohnung.js`: `isCore`, `RV_BDEF`, `RV_LEG`, `RV_RANKS`, `rvAllDone`, `rvBadges`, `rvDayPRs`, `rvHigh`, `rvPoints`, `rvRank`, `rvReward`, `rvTotal`, `rvWeekStats`
+- `391_rueckblick-belohnung.js`: `isCore`, `RV_BDEF`, `RV_LEG`, `RV_RANKS`, `rvAllDone`, `rvAnyOff`, `rvBadges`, `rvDayPRs`, `rvHigh`, `rvPoints`, `rvRank`, `rvReward`, `rvTotal`, `rvWeekStats`
 - `400_umfaenge-als-wachsende-figur.js`: `mzAt`, `mzCard`, `MZF`, `mzFirst`, `MZI`, `mzList`, `mzSet`, `mzSvg`
 - `410_gymbuddies-profil-freunde-battles.js`: `BD`, `BD_CAT`, `BD_CATD`, `BD_CYC`, `BD_PT`, `bdEnsureCode`, `bdFS`, `bdGuessDt`, `bdKw`, `bdKwAdd`, `bdKwLbl`, `bdKwStart`, `bdMyStats`, `bdOn`, `bdPeriodStats`, `bdRowsAll`, `bdRowsOf`, `bdWeekStats`
 - `420_buddy-neuigkeiten-prs-ziele.js`: `BD_LIVE`, `BD_LIVEM`, `BD_LIVEP`, `bdAv`, `bdCatLbl`, `bdEval`, `bdEvalAll`, `bdEvalRange`, `bdFmt`, `bdG0`, `bdLastDay`, `bdLoad`, `bdMonths`, `bdNeed`, `bdNeedHTML`, `bdPerCalc`, `bdPerMine`, `bdPerOf`, `bdProf`, `bdRngCalc`, `bdRngKey`, `bdRngOf`, `bdScore`, `bdTally`, `bdVbtRow`, `bdVF`, `bdVS`, `bdW`, `EV_LN`, `evDayCheck`, `evDel`, `evFeed`, `evNotify`, `evSet`

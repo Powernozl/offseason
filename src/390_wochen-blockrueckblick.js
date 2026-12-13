@@ -25,6 +25,7 @@ function rvHTML(kind,n){const wk=kind==="w",wa=wk?n:(n-1)*5+1,wb=wk?n:n*5;const 
   const e1N=rvE1(wa,wb),e1P=rvE1(1,wa-1),acc=rvAcc(wa,wb),vb=rvVbt(wa,wb),cnt=rvCount(wa,wb),gl=rvGoals(key,prevKey,wa,wb);
   const sl=wk?RV_SLOG_W[n%RV_SLOG_W.length]:RV_SLOG_B[n%RV_SLOG_B.length];
   let h=`<div class="rvP ${wk?"rvW":"rvK"}"><img src="img/${wk?"poster_week":"poster_block"}.jpg" alt="" decoding="async"><i class="rvCy" aria-hidden="true">${wk?"НЕДЕЛЯ":"ПЯТИЛЕТКА"}</i><div class="rvT"><small>${wk?"Wochenrückblick":"Blockrückblick"}</small><b>${wk?"Woche "+n:"Block "+n}</b></div><b class="rvS">${esc(sl)}</b></div>`;
+  h+=rvReward(kind,n,wa,wb);
   const sec=(t,b)=>b?`<section class="rvSec"><h4>${t}</h4>${b}</section>`:"";
   const e1=RV_L.filter(l=>isFinite(e1N[l])&&isFinite(e1P[l])&&e1N[l]>e1P[l]+.01).map(l=>`<li><b>${esc(LN[l])}</b><span>${fmt(r05(e1N[l]))} kg <em>+${fmt(r05(e1N[l]-e1P[l]))} kg</em></span></li>`).join("");
   h+=sec("e1RM-Steigerung",e1?`<ul>${e1}</ul>`:"");

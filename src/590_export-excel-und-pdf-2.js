@@ -20,6 +20,14 @@ const RK_ALIAS={dbenchS:"dbench"},rackKey=it=>{const k=it.t==="top"||it.t==="bo"
 function rackBox(it){if(!isRack(it))return"";const R=((S.rack||{})[rackKey(it)])||{},pin=/Pin|Dead Bench|Dead-Bench/i.test(String(it.n||"")+" "+(it.mlv||""));
   return`<div class="rackh"><span>Rack</span><label>Ablage<input inputmode="decimal" data-rk="${esc(rackKey(it))}|j" value="${esc(R.j||"")}" placeholder="–" aria-label="Höhe der Ablage"></label><label>${pin?"Pins":"Safeties"}<input inputmode="decimal" data-rk="${esc(rackKey(it))}|s" value="${esc(R.s||"")}" placeholder="–" aria-label="Höhe der ${pin?"Pins":"Safeties"}"></label></div>`}
 document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.rk)return;const[k,f]=t.dataset.rk.split("|");S.rack=S.rack||{};S.rack[k]=S.rack[k]||{};S.rack[k][f]=t.value.trim();if(!S.rack[k].j&&!S.rack[k].s)delete S.rack[k];queue("state")});
+/* Weitere Geräte-Einstellungen pro Übung (z. B. Bank beim Skullcrusher) – gelten für alle Wochen */
+const SETUPF=[[/Skull/i,[["b","Bank"]]],[/Schrägbank|Incline/i,[["b","Bank"]]]];
+function setupBox(it){const n=String(it.n||"");const F=(SETUPF.find(x=>x[0].test(n))||[])[1];if(!F)return"";const k="su:"+(it.ex||it.k),R=(S.rack||{})[k]||{};
+  return`<div class="rackh"><span>Setup</span>${F.map(([f,l])=>`<label>${l}<input inputmode="decimal" data-rk="${esc(k)}|${f}" value="${esc(R[f]||"")}" placeholder="–" aria-label="${l}"></label>`).join("")}</div>`}
+/* Ab Wheel & Co.: Ausführung wählen (z. B. auf Knien / Full Body) – letzte Wahl wird übernommen */
+function holdMode(w,d,it,e){const P=POOL[it.ex];if(!P||!P.modes)return"";let m=e.mode;if(!m){const pv=prevAcc(w,d,it);m=pv&&pv.mode||P.modes[0]}
+  return`<div class="seg abm">${P.modes.map(x=>`<button class="btn${x===m?"":" sec"}" data-abm="${esc(it.k)}|${esc(x)}">${esc(x)}</button>`).join("")}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-abm]");if(!b)return;e.preventDefault();const[k,m]=b.dataset.abm.split("|");ex(S.ui.w,S.ui.d,k).mode=m;queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
 function cabUndo(it){return isCab0(it)&&!isCab(it)?`<button class="lnk" data-cabfix="${esc(cabKey(it))}" data-on="1">Höhenangabe am Kabelturm wieder anzeigen</button>`:""}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cabfix]");if(!b)return;e.preventDefault();S.cableH=S.cableH||{};const k=b.dataset.cabfix;if(b.dataset.on)delete S.cableH[k];else S.cableH[k]="-";queue("state");const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
 function restFor(it){if(it.t==="top")return 300;if(it.t!=="acc")return 180;const t=tagOf(it);if(t)return 60;const n=String(it.n||"");return /Seitheb|Bizeps/i.test(n)||(/Curl/i.test(n)&&!/Bein|Leg|Nordic/i.test(n))?60:120}

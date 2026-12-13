@@ -297,6 +297,11 @@ body.mdOn{overflow:hidden}
 .bdNeed{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13.5px}.bdNeed.last{border-color:var(--acc);background:var(--soft)}.bdNeed ul{margin:6px 0 0;padding-left:18px}.bdNeed li{margin:3px 0}
 .rackh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0 4px;font-size:13px;color:var(--mut)}.rackh>span{font-weight:700}.rackh label{display:flex;align-items:center;gap:5px}.rackh input{width:56px;padding:4px 6px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
 .qwB{display:block;margin:6px 0 2px;font-size:13px}.fbC textarea{width:100%;min-height:70px;margin-top:4px}.fbH{font-weight:700;margin:10px 0 2px;font-size:13.5px}.fbL{margin:2px 0;padding-left:18px;font-size:13px;line-height:1.45}.fbL li{margin:3px 0}.fbS{color:var(--acc)}.fbF{color:#8aa05a}.fbPrev{font-size:13px;margin:4px 0;padding:6px 10px;border-left:3px solid var(--acc);background:var(--soft)}
+.rvStat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.rvStat b{display:block;font:400 30px/1 var(--cond);color:#151210}.rvStat small{font-size:11.5px;color:#4a3f36}.rvStat em{color:#2f7d32;font-style:normal;font-weight:700}
+.rvXp h4{font-size:30px!important}.rvRk b{display:block;font-size:17px;color:#151210}.rvRk small{font-size:12.5px;color:#4a3f36}.rvBar{display:block;height:12px;border:2px solid #151210;margin-top:8px;background:#fff}.rvBar s{display:block;height:100%;background:#b8271c;text-decoration:none}
+.rvBd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.rvBg{border:2px solid #151210;background:#fff8e6;padding:8px;text-align:center;box-shadow:2px 2px 0 #151210}.rvBg span{display:block;font-size:26px}.rvBg b{display:block;font-size:14px;color:#151210}.rvBg small{font-size:11.5px;color:#4a3f36}
+.rvLn li{display:block!important}.rvLn li span{display:block;font-size:14px;margin-top:2px}
+.qwS{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px}.qwI{display:inline;font-size:12.5px;margin:2px 0}
 .pzW{grid-column:1/-1;display:block}.pzS{display:block;width:100%;font-size:13px;margin:2px 0 4px}.pzS>summary{cursor:pointer;padding:2px 0}.pzG{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pzG label{display:grid;gap:2px;text-align:center}.row .pzS input,.pzS input{width:54px!important;flex:0 0 54px;min-width:0;padding:3px 5px;font-size:13px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-align:center}.pzR{margin:4px 0;font-size:13px}
 .vpc{display:block;font-size:11px;opacity:.75;font-weight:500}.bdT td.inv,.knRows span.inv{opacity:.4;filter:grayscale(1)}
 .exTabs{grid-template-columns:repeat(5,minmax(0,1fr))}.exTabs button{font-size:12px;line-height:1.15;hyphens:manual;padding:4px 3px}
@@ -714,6 +719,7 @@ const POOL={
  dbFlat:{n:"KH-Bankdrücken flach",cat:"hpush",db:1,cue:"Tief runter, Schulterblätter bleiben stabil."},
  tri:{n:"Trizeps-Pushdown (Seil)",cat:"tri",cue:"Ellbogen fix, unten auseinanderziehen."},
  skull:{n:"Skullcrusher (SZ-Stange)",cat:"tri",src:"RNG4",cue:"Stange hinter die Stirn, Ellbogen bleiben eng."},
+ skullCab:{n:"Skullcrusher am Kabel (liegend)",cat:"tri",cue:"Bank vor den Kabelturm, Kabel von unten-hinten. Ellbogen bleiben eng, hinter den Kopf ablassen."},
  ohTri:{n:"Overhead-Trizepsstrecken am Kabel",cat:"tri",cue:"Unten tief dehnen, Rippen bleiben unten."},
  dbCurl:{n:"KH-Curls stehend",cat:"bi",db:1,src:"RNG4",cue:"Ellbogen bleiben am Körper."},
  bayes:{n:"Bayesian Curls (Kabel)",cat:"bi",src:"RNG4",cue:"Arm hinter dem Körper – Dehnung unten nutzen."},
@@ -736,7 +742,7 @@ const POOL={
  abd:{n:"Hüftabduktion (Maschine)",cat:"abd",cue:"Oberkörper leicht vor, außen kurz halten."},
  cableAbd:{n:"Hüftabduktion am Kabel",cat:"abd",cue:"Becken bleibt gerade, Bein leicht nach hinten."},
  rkc:{n:"RKC-Plank",cat:"coreExt",reps:["10–15 s","15–20 s","10–15 s"],prog:null,secOnly:1,cue:"Ellbogen Richtung Füße ziehen, Po und Beine maximal anspannen."},
- abw:{n:"Ab Wheel Rollout",cat:"coreExt",reps:["6–8","8–12","6–8"],cue:"Bracen wie beim Beugen, kein Hohlkreuz am Umkehrpunkt."},
+ abw:{n:"Ab Wheel Rollout",cat:"coreExt",reps:["6–8","8–12","6–8"],noKg:1,hold:1,modes:["auf Knien","Full Body"],cue:"Bracen wie beim Beugen, kein Hohlkreuz am Umkehrpunkt."},
  deadbug:{n:"Dead Bug",cat:"coreExt",reps:"6–8/Seite",prog:null,cue:"Lendenwirbelsäule bleibt am Boden, langsam ausatmen."},
  sideplank:{n:"Seitstütz mit Beinabspreizen",cat:"coreLat",reps:["8–10/Seite","10–12/Seite","8–10/Seite"],prog:null,noKg:1,cue:"Hüfte hoch, Körper eine Linie."},
  suitcase:{n:"Suitcase Carry",cat:"coreLat",reps:"20–30 m/Seite",cue:"Schwere KH einseitig, Oberkörper bleibt gerade."},
@@ -1236,11 +1242,11 @@ function lnOf(l){return isXL(l)?exName(l.slice(2)):LN[l]}
 function exMaxKg(id){let m=NaN;for(let x=1;x<=15;x++)plan(x).days.forEach((dd,y)=>dd.items.forEach(it=>{if(it.t!=="acc"||it.ex!==id)return;const e=peek(x,y,it.k);(e&&e.s||[]).forEach(q=>{const v=num(q&&q.w);if(isFinite(v)&&!(v<=m))m=v})}));return m}
 function accOpts(sel){const ids=[...new Set(slotsNow(S.ui.w).map(o=>o.it.ex).filter(x=>POOL[x]&&!POOL[x].secOnly&&POOL[x].prog!==null))];return ids.length?`<optgroup label="Hilfsübung">${ids.map(id=>`<option value="x:${id}"${sel==="x:"+id?" selected":""}>${esc(exName(id))}</option>`).join("")}</optgroup>`:""}
 function prevAcc(w,d,it){const pos=w*10+d;let best=null;for(const h of accHist()){if(h.ex!==it.ex)continue;if(h.slot!==it.slot&&h.reps!==String(it.reps))continue;const p=h.w*10+h.d;if(p>=pos||(best&&p<=best.p))continue;
-  const e=peek(h.w,h.d,h.k);if(e&&e.s&&e.s.some(x=>x&&(x.w||x.rp)))best={p,w:h.w,d:h.d,s:e.s}}return best}
+  const e=peek(h.w,h.d,h.k);if(e&&e.s&&e.s.some(x=>x&&(x.w||x.rp)))best={p,w:h.w,d:h.d,s:e.s,mode:e.mode}}return best}
 const pvLbl=pv=>"Woche "+pv.w+" · "+DAYN[pv.d].split(" ")[0];
 /* Doppelte Progression: obere Wdh-Zahl in allen Sätzen bei RPE ≤ 9 (bzw. ohne RPE-Angabe) → nächstes Mal mehr Gewicht */
 function dpUp(done,top){const all=done.length&&done.every(x=>num(x.rp)>=top),rs=done.map(x=>num(x.rpe)).filter(isFinite),mx=rs.length?Math.max(...rs):NaN;return{up:all&&!(mx>9),hard:all&&mx>9,mx:isFinite(mx)?mx:0}}
-function dpNow(w,d,it,e){if(it.prog!=="dp")return"";const top=num(String(it.reps).split("–").pop());if(!isFinite(top))return"";const st=(e.s||[]).slice(0,it.sets);if(st.length<it.sets)return"";const done=st.filter(x=>x&&x.w!==""&&x.w!==undefined&&x.rp);if(done.length<it.sets)return"";
+function dpNow(w,d,it,e){if(it.prog!=="dp"||noKg(it))return"";const top=num(String(it.reps).split("–").pop());if(!isFinite(top))return"";const st=(e.s||[]).slice(0,it.sets);if(st.length<it.sets)return"";const done=st.filter(x=>x&&x.w!==""&&x.w!==undefined&&x.rp);if(done.length<it.sets)return"";
   const q=dpUp(done,top),db=!!(POOL[it.ex]&&POOL[it.ex].db);if(q.up)return`<div class="dpNow up">↑ Ausgereizt: alle Sätze ${top} Wdh${q.mx?" bei RPE ≤ "+fmt(q.mx):""} – nächstes Mal ${db?"nächste Hantel (+2 kg)":"+2,5 kg"}</div>`;
   if(q.hard)return`<div class="dpNow">${top} Wdh geschafft, aber RPE ${fmt(q.mx)} – nächstes Mal Gewicht halten</div>`;return""}
 function dpInfo(w,d,it){const top=num(String(it.reps).split("–").pop()),low=String(it.reps).split("–")[0];
@@ -1400,15 +1406,17 @@ function renderPlan(){PIN_SEEN=new Set();
     const pv=it.t==="acc"?prevAcc(w,d,it):prevSets(w,d,it.k);
     if(it.t==="acc"){
       const so=secOnly(it);
-      let rows=`<div class="row acc hd"><span>#</span><span>${pv?"W"+pv.w:"vorher"}</span><span>${so?"":"kg"}</span><span>${so?"Sek":"Wdh"}</span><span>${so?"":"RPE"}</span><span></span><span></span></div>`;
+      const hold=!!(POOL[it.ex]&&POOL[it.ex].hold);
+      let rows=hold?`<div class="row acc hd"><span>#</span><span>${pv?"W"+pv.w:"vorher"}</span><span>Wdh</span><span>Pause</span><span>RPE</span><span></span><span></span></div>`:`<div class="row acc hd"><span>#</span><span>${pv?"W"+pv.w:"vorher"}</span><span>${so?"":"kg"}</span><span>${so?"Sek":"Wdh"}</span><span>${so?"":"RPE"}</span><span></span><span></span></div>`;
       {let mv=false;for(const q of e.s||[])if(q&&q.n&&String(q.n).trim()){const t=String(q.n).trim();if(!String(e.note||"").includes(t)){e.note=(e.note?e.note+"\n":"")+t}delete q.n;mv=true}if(mv)queue("w"+w)}
       for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const ps=pv&&pv.s[s];
+        if(hold){rows+=`<div class="row acc${st.rp||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}" data-row="${it.k}|${s}"><span class="lbl">${s+1}</span><span class="pvc">${ps&&ps.rp?`<b>${esc(ps.rp)}${ps.hp?" · "+esc(ps.hp)+" s":""}</b>${ps.rpe?`<small>@${esc(ps.rpe)}</small>`:""}`:"<small>–</small>"}</span><input inputmode="numeric" data-k="${it.k}" data-s="${s}" data-f="rp" value="${esc(st.rp)}" placeholder="${ps&&ps.rp?esc(ps.rp):"Wdh"}" aria-label="Satz ${s+1} Wiederholungen"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="hp" value="${esc(st.hp)}" placeholder="Pause" aria-label="Satz ${s+1} Pause unten in Sekunden"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="@${esc(String(it.rpeR).split("–").pop())}" aria-label="Satz ${s+1} RPE"><span></span><span></span><span class="bd wide"></span></div>`;continue}
         rows+=`<div class="row acc${st.rp||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}${accUp(st,ps)?" rup":""}" data-row="${it.k}|${s}" data-pw="${ps?esc(ps.w||""):""}" data-prp="${ps?esc(ps.rp||""):""}"><span class="lbl">${s+1}</span><span class="pvc">${pvCell(ps,so)}</span>${so||noKg(it)?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):(isBW(it)?"+kg":"kg")}" aria-label="Satz ${s+1} kg">`}<input inputmode="numeric" data-k="${it.k}" data-s="${s}" data-f="rp" value="${esc(st.rp)}" placeholder="${ps&&ps.rp?esc(ps.rp):(/ s/.test(String(it.reps))?"Sek":"Wdh")}" aria-label="Satz ${s+1} ${so?"Sekunden":"Wiederholungen"}">${so?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="@${esc(String(it.rpeR).split("–").pop())}" aria-label="Satz ${s+1} RPE">`}${!so&&ps&&(ps.w||ps.rpe)?`<button class="cp" data-cp="${it.k}|${s}" aria-label="Satz ${s+1} übernehmen: ${esc(ps.w||"")} kg @ ${esc(ps.rpe||"")}">↺</button>`:"<span></span>"}<span></span><span class="bd wide">${badgeAcc(it,w,d,st)}</span></div>`}
-      const dp=it.prog==="dp"?dpInfo(w,d,it):null;
+      const dp=it.prog==="dp"&&!noKg(it)?dpInfo(w,d,it):null;
       const doneA=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(q.rp||q.w)});
       const akey=w+"|"+d+"|"+it.k;if(FRESH&&doneA)DAO.add(akey);
       if(doneA&&DAO.has(akey)&&!OPENC.has(akey)){h+=doneCard(it,w,d,e,"acc");continue}
-      h+=`<div class="card acc2${tagCls(it)} gx g-${grpOf2(it)}">${doneA?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}<i class="bgfig bf-${figOf(it)}" aria-hidden="true"></i><i class="bgspray" aria-hidden="true">${SPRW[grpOf2(it)]||""}</i>${tapeChip(it)}${exEdBtn}${pinBlock(it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${esc(it.reps)}${so?"":` @ RPE ${esc(it.rpeR)}`}${dp&&dp.kg?` · <b class="today">heute ${esc(dp.kg)}</b>`:""}${pv?` · <span class="pvl">${esc(pvLbl(pv))}</span>`:""}</div>${stagNote(XI,it)}${cabBox(it)}${rackBox(it)}<div class="sets">${rows}</div>${dpNow(w,d,it,e)}
+      h+=`<div class="card acc2${tagCls(it)} gx g-${grpOf2(it)}">${doneA?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}<i class="bgfig bf-${figOf(it)}" aria-hidden="true"></i><i class="bgspray" aria-hidden="true">${SPRW[grpOf2(it)]||""}</i>${tapeChip(it)}${exEdBtn}${pinBlock(it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${esc(it.reps)}${so?"":` @ RPE ${esc(it.rpeR)}`}${dp&&dp.kg?` · <b class="today">heute ${esc(dp.kg)}</b>`:""}${pv?` · <span class="pvl">${esc(pvLbl(pv))}</span>`:""}</div>${stagNote(XI,it)}${cabBox(it)}${rackBox(it)}${setupBox(it)}${holdMode(w,d,it,e)}<div class="sets">${rows}</div>${dpNow(w,d,it,e)}
       <details class="more"><summary>Infos · Video · Tauschen · Notiz${e.note||lastNote(w,d,it.k)?" ✎":""}</summary>${carryNote(w,d,it)}${dp?`<div class="prev">${esc(dp.txt)}</div>`:""}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}${vids(it)}${mlSelHTML(it,d)}${recBox(it)}${pedBox(it)}${setsBox(it,e)}${cabUndo(it)}${swapBox(XI,it)}${it.extra?`<button class="lnk" data-xrm="${it.extra}">✕ aus dem Plan nehmen (ab dieser Woche)</button>`:`<div class="xsb"><button class="lnk" data-xoff="${it.k}|d">✕ heute streichen</button><button class="lnk" data-xoff="${it.k}|p">✕ ab dieser Woche aus dem Plan</button></div>`}${noteBlock}</details></div>`;
       continue;
     }
@@ -1432,7 +1440,7 @@ function renderPlan(){PIN_SEEN=new Set();
     let best=NaN;
     for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const v=setE1(st,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=best))best=v;const ps=pv&&pv.s[s];
       const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;
-      rows+=`<div class="row${st.w&&(st.rpe||st.mv)||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}" data-row="${it.k}|${s}"><span class="lbl">${s+1}</span><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):"kg"}" aria-label="Satz ${s+1} kg"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="${isFinite(pr)?"≈"+fmt(pr):"@"+rpe(it.rir)}" aria-label="Satz ${s+1} RPE"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="mv" value="${esc(st.mv)}" placeholder="${(()=>{const x=expMv(it,isFinite(num(st.rpe))?num(st.rpe):rpe(it.rir));return isFinite(x)?"~"+f2(x):"m/s"})()}" aria-label="Satz ${s+1} Geschwindigkeit letzte Wdh"><div class="e1">${isFinite(v)?fmt(r05(v)):"–"}<small>${isFinite(pr)&&!st.rpe?"VBT ≈ RPE "+fmt(pr):"kg"}</small></div><button class="nb${st.n?" has":""}" data-tn="${it.k}|${s}" aria-label="Satznotiz">✎</button>${isFinite(pzTarget(it))?`<span class="pzW">${pzIn(it,s,st,w,d)}</span>`:""}<span class="bd wide">${badgeMain(it,w,d,s,v)}${badgeMv(it,w,d,s,st)}${brakeBadge(it,w,d,s,st)}</span>${setNote(s,st,"Wie hat sich der Satz angefühlt? Spannung, Bar Path, Cue …")}</div>`}
+      rows+=`<div class="row${st.w&&(st.rpe||st.mv)||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}" data-row="${it.k}|${s}"><span class="lbl">${s+1}</span><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):"kg"}" aria-label="Satz ${s+1} kg"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="${isFinite(pr)?"≈"+fmt(pr):"@"+rpe(it.rir)}" aria-label="Satz ${s+1} RPE"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="mv" value="${esc(st.mv)}" placeholder="${(()=>{const x=expMv(it,isFinite(num(st.rpe))?num(st.rpe):rpe(it.rir));return isFinite(x)?"~"+f2(x):"m/s"})()}" aria-label="Satz ${s+1} Geschwindigkeit letzte Wdh"><div class="e1">${isFinite(v)?fmt(r05(v)):"–"}<small>${isFinite(pr)&&!st.rpe?"VBT ≈ RPE "+fmt(pr):"kg"}</small></div><button class="nb${st.n?" has":""}" data-tn="${it.k}|${s}" aria-label="Satznotiz">✎</button>${it.t==="top"||it.t==="bo"||it.t==="var"?`<span class="pzW">${isFinite(pzTarget(it))?pzIn(it,s,st,w,d):`<button class="lnk qwB qwI" data-qwocr="${w}|${d}|${it.k}|${s}">📷 Qwik-Screenshot</button>`}${qwBadge(st,it)}</span>`:""}<span class="bd wide">${badgeMain(it,w,d,s,v)}${badgeMv(it,w,d,s,st)}${brakeBadge(it,w,d,s,st)}</span>${setNote(s,st,"Wie hat sich der Satz angefühlt? Spannung, Bar Path, Cue …")}</div>`}
     if(it.t==="top"&&isFinite(best))todays[it.lift]=best;
     if(it.t==="bo"&&isFinite(best)){const c=best/(it.f||1);if(!(c<=todaysBo[it.lift]))todaysBo[it.lift]=c}
     const tcq=it.t==="top"&&!P.deload?cueFor(w,d).c:null;/* Top-Satz: Cue des Tages statt Wochentext */
@@ -1464,13 +1472,17 @@ function liveCalc(t){/* Zeile aktualisieren ohne Fokusverlust */
   row.querySelector(".bd").innerHTML=badgeMain(it,w,d,s,v)+badgeMv(it,w,d,s,st)+brakeBadge(it,w,d,s,st)}
 
 /* ---------- Tagesfeedback: was ist heute von den Erwartungen abgewichen + Learnings (automatisch und selbst eingetragen) ---------- */
+function fbHold(w,d,it){if(it.t!=="acc"||!(POOL[it.ex]&&POOL[it.ex].hold))return null;const e=peek(w,d,it.k);if(!e||!e.s)return null;const av=s=>{const L=(s||[]).map(q=>num(q&&q.hp)).filter(isFinite);return L.length?L.reduce((a,b)=>a+b,0)/L.length:NaN};
+  const a=av(e.s);if(!isFinite(a))return null;const pv=prevAcc(w,d,it),b=pv?av(pv.s):NaN;return{it,a,b,mode:e.mode,pmode:pv&&pv.mode}}
 function fbItem(w,d,it){if(!(it.t==="top"||it.t==="bo"||it.t==="var"))return null;const e=peek(w,d,it.k);if(!e||!e.s)return null;
   const L=e.s.slice(0,it.sets).filter(q=>q&&q.w&&!strk(it,q));if(!L.length)return null;
   const tgt=10-it.rir,R=L.map(q=>num(q.rpe)).filter(isFinite),rpe=R.length?R.reduce((a,b)=>a+b,0)/R.length:NaN;
   const E=L.map(q=>setE1(q,it.reps,it.rir,it.k)).filter(isFinite),e1=E.length?Math.max(...E):NaN,base=itemBase(w,d,it);
   const V=L.map(q=>{const mv=num(q.mv),xm=expMvLoad(w,d,it,num(q.w));return isFinite(mv)&&isFinite(xm)?(mv/xm-1)*100:NaN}).filter(isFinite),vd=V.length?V.reduce((a,b)=>a+b,0)/V.length:NaN;
   const T=pzTarget(it),P=isFinite(T)?pzAvg(e,it.sets):null;
-  return{it,n:L.length,plan:it.sets,tgt,rpe,dR:rpe-tgt,e1,base,dE:isFinite(e1)&&isFinite(base)&&base>0?(e1/base-1)*100:NaN,vd,pT:T,pA:P&&P.L.length?P.v:NaN}}
+  const Q=L.map(q=>qwStats(q,it)).filter(Boolean),vl=Q.length?Q.reduce((a,b)=>a+b.vl,0)/Q.length:NaN,rs=Q.length?Math.max(...Q.map(q=>isFinite(q.rs)?q.rs:0)):NaN,near=Q.filter(q=>q.near).length,
+    f1=L.map(q=>q.qw&&q.qw.v&&q.qw.v[0]).filter(x=>x>0),fd=f1.length>=2?(f1[0]-f1[f1.length-1])/f1[0]*100:NaN;
+  return{it,n:L.length,plan:it.sets,tgt,rpe,vl,rs,near,nq:Q.length,fd,dR:rpe-tgt,e1,base,dE:isFinite(e1)&&isFinite(base)&&base>0?(e1/base-1)*100:NaN,vd,pT:T,pA:P&&P.L.length?P.v:NaN}}
 function fbHTML(w,d,D){const F=D.items.map(it=>fbItem(w,d,it)).filter(Boolean);const prev=lastNote(w,d,"_fb"),e=peek(w,d,"_fb")||{};
   if(!F.length&&!e.note&&!prev)return"";const pts=[],lrn=[];
   for(const f of F){const n=esc(f.it.n),x=[];
@@ -1479,6 +1491,10 @@ function fbHTML(w,d,D){const F=D.items.map(it=>fbItem(w,d,it)).filter(Boolean);c
     if(isFinite(f.vd)&&Math.abs(f.vd)>=5)x.push(f.vd>0?`<span class="fbF">Ø ${fmt(Math.round(f.vd))} % schneller als erwartet</span>`:`<span class="fbS">Ø ${fmt(Math.round(-f.vd))} % langsamer als erwartet</span>`);
     if(isFinite(f.pA)&&Math.abs(f.pA-f.pT)>.5)x.push(`<span class="fbS">Pause Ø ${fmt(Math.round(f.pA*10)/10)} s statt ${fmt(f.pT)} s</span>`);
     if(f.n<f.plan)x.push(`<span class="fbS">${f.n} von ${f.plan} Sätzen</span>`);
+    if(isFinite(f.vl)&&(f.vl>=25||f.vl<=8))x.push(f.vl>=25?`<span class="fbS">Velocity Loss Ø ${fmt(Math.round(f.vl))} % – viel Ermüdung im Satz</span>`:`<span class="fbF">Velocity Loss Ø ${fmt(Math.round(f.vl))} % – kaum Ermüdung</span>`);
+    if(f.it.lift==="sq"&&isFinite(f.rs)&&f.rs>3)x.push(`<span class="fbS">Bewegungsweg schwankt um bis zu ${fmt(Math.round(f.rs))} cm – Tiefe uneinheitlich</span>`);
+    if(f.near)x.push(`<span class="fbS">${f.near}× letzte Wdh nah an der Grenzgeschwindigkeit</span>`);
+    if(isFinite(f.fd)&&f.fd>=10)x.push(`<span class="fbS">1. Wdh im letzten Satz ${fmt(Math.round(f.fd))} % langsamer als im ersten</span>`);
     if(x.length)pts.push(`<li><b>${n}:</b> ${x.join(" · ")}</li>`);
     /* automatische Learnings */
     if(isFinite(f.dR)&&f.dR>=1&&!(f.vd>=5))lrn.push(isFinite(f.dE)&&f.dE>=3?`${n}: mehr Gewicht als geplant – deshalb die höhere RPE, dein e1RM ist gestiegen. Trotzdem lieber in der Spanne bleiben, damit die RPE-Welle des Blocks aufgeht.`:`${n}: schwerer als geplant bei ähnlichem Gewicht – Tagesform. Nächstes Mal am unteren Ende der Spanne starten; Schlaf, Essen und Stress im Blick behalten.`);
@@ -1486,7 +1502,12 @@ function fbHTML(w,d,D){const F=D.items.map(it=>fbItem(w,d,it)).filter(Boolean);c
     if(isFinite(f.vd)&&f.vd>=8&&!(f.dR>=.75))lrn.push(`${n}: die Stange war schneller als erwartet – RPE eventuell zu hoch geschätzt (du unterschätzt deine RIR oft).`);
     if(isFinite(f.vd)&&f.vd<=-8&&!(f.dR>=.75))lrn.push(`${n}: langsamer als erwartet, die RPE fühlte sich aber normal an – auf Ermüdung achten oder RPE ehrlicher einschätzen.`);
     if(isFinite(f.pA)&&f.pA<f.pT-.5)lrn.push(`${n}: Pause zu kurz – das macht die Sätze leichter als geplant. Nächstes Mal bewusst ${fmt(f.pT)} s zählen.`);
+    if(isFinite(f.vl)&&f.vl>=25&&f.it.t!=="top")lrn.push(`${n}: hoher Velocity Loss – für Kraft reichen meist 10–20 %. Wenn das öfter vorkommt: Gewicht leicht runter oder weniger Wdh, dann bleibt mehr Qualität.`);
+    if(f.it.lift==="sq"&&isFinite(f.rs)&&f.rs>3)lrn.push(`${n}: Tiefe schwankt – mit Pins oder Box auf Wettkampftiefe gegensteuern (zu tief kostet dich Kilos).`);
+    if(f.near&&isFinite(f.dR)&&f.dR<.5)lrn.push(`${n}: die letzte Wdh war nah an deiner Grenzgeschwindigkeit, die RPE aber niedrig eingetragen – du hattest vermutlich weniger Reserve als gedacht.`);
+    if(isFinite(f.fd)&&f.fd>=10)lrn.push(`${n}: die Sätze wurden von Satz zu Satz langsamer – längere Satzpausen könnten helfen.`);
     if(isFinite(f.dE)&&f.dE>=5&&!(f.dR>=.75)&&f.it.t!=="var")lrn.push(`${n}: starker Tag – wenn es sich wiederholt, liegt dein echtes Niveau über der aktuellen Schätzung.`)}
+  for(const h of D.items.map(it=>fbHold(w,d,it)).filter(Boolean)){const x=[];if(isFinite(h.b)&&Math.abs(h.a-h.b)>=1)x.push(`<span class="${h.a<h.b?"fbS":"fbF"}">Pause unten Ø ${fmt(Math.round(h.a*10)/10)} s (letztes Mal ${fmt(Math.round(h.b*10)/10)} s)</span>`);if(h.pmode&&h.mode&&h.mode!==h.pmode)x.push(`<span class="fbF">${esc(h.pmode)} → ${esc(h.mode)}</span>`);if(x.length)pts.push(`<li><b>${esc(h.it.n)}:</b> ${x.join(" · ")}</li>`)}
   const ok=F.length&&!pts.length?`<p class="meta">Alles im Rahmen der Erwartung ✓</p>`:"";
   return`<details class="card fbC"${F.length?" open":""}><summary><h3>Tagesfeedback</h3><small>${F.length?`${F.length} Hauptübung${F.length>1?"en":""} ausgewertet`:"Learnings"}</small></summary>
    ${prev?`<p class="fbPrev"><b>Letztes Mal notiert (W${prev.w}):</b> ${esc(prev.t)}</p>`:""}
@@ -1517,23 +1538,36 @@ function qwParse(txt){const reps=[];let cur=null,main=null,sub=null,expSub=false
     const t=W.filter(numTok);if(t.length<3)continue;
     if(expSub&&sub&&cur){const di=sub.indexOf("DUR"),p=qwNum(t[di>=0?di:1],10);if(p>=0&&p<10)cur.pz.push(p);expSub=false;continue}
     if(main&&t.length>=main.length-1&&/^\d{1,2}$/.test(t[0])){const off=t.length-main.length,col=c=>{const i=main.indexOf(c);return i<0?null:t[i+(off>0?off:0)]};
-      const i=+t[0],v=qwNum(col("VEL"),3);if(!(i>=1&&i<=30))continue;cur={i,mv:v>0&&v<3?v:NaN,pz:[]};reps.push(cur);
+      const i=+t[0],v=qwNum(col("VEL"),3);if(!(i>=1&&i<=30))continue;cur={i,mv:v>0&&v<3?v:NaN,pz:[],pk:qwNum(col("PEAK"),5),dur:qwNum(col("DUR"),10),rom:qwNum(col("ROM"),150)};reps.push(cur);
       if(main.includes("PAUSE")&&t.length===main.length){const p=qwNum(col("PAUSE"),10);if(p>=0&&p<10)cur.pz.push(p)}continue}
     if(!main){if((t.length===5||t.length===6)&&/^\d{1,2}$/.test(t[0])){const i=+t[0],v=qwNum(t[1],3);if(i>=1&&i<=30&&v>0&&v<3){cur={i,mv:v,pz:[]};reps.push(cur);if(t.length===6){const p=qwNum(t[3],10);if(p>=0&&p<10)cur.pz.push(p)}continue}}
       if(t.length===4&&cur&&/^\d{1,2}$/.test(t[0])){const p=qwNum(t[1],10);if(p>=0&&p<10)cur.pz.push(p)}}}
-  return reps.map(r=>({i:r.i,mv:r.mv,pz:r.pz.length?Math.round(r.pz.reduce((a,b)=>a+b,0)*100)/100:NaN}))}
+  return reps.map(r=>({i:r.i,mv:r.mv,pk:r.pk,dur:r.dur,rom:r.rom,pz:r.pz.length?Math.round(r.pz.reduce((a,b)=>a+b,0)*100)/100:NaN}))}
 let QW_T=null;
 async function qwRun(file){const[w,d,k,s]=QW_T;let c=null;try{toast("Screenshot wird gelesen …","dauert beim ersten Mal etwas länger");c=await qwPrep(file);const W0=await tessWorker(),r=await W0.recognize(c),R=qwParse(r.data.text);
     if(!R.length){toast("Nichts erkannt","Bitte den Ausschnitt mit den Wiederholungen fotografieren bzw. scrollen");return}
     const it=plan(w).days[d].items.find(i=>i.k===k),E=ex(w,d,k),st=E.s[s]=E.s[s]||{};let n=0;
-    for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
+    const pzOn=isFinite(pzTarget(it));if(pzOn)for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
+    /* Wiederholungsdaten für die Auswertung (Velocity Loss, Bewegungsweg, Dauer) */
+    const r3=v=>isFinite(v)?Math.round(v*1000)/1000:null;R.sort((a,b)=>a.i-b.i);st.qw={v:R.map(x=>r3(x.mv)),pk:R.map(x=>r3(x.pk)),rom:R.map(x=>isFinite(x.rom)?Math.round(x.rom*10)/10:null),dur:R.map(x=>r3(x.dur)),pz:R.map(x=>r3(x.pz))};
     const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,setMv=isFinite(av)&&!st.mv;if(setMv)st.mv=String(av);
     if(!st.dt&&(n||setMv))st.dt=fISO(new Date());queue("w"+w);PZOPEN.add(w+"|"+d+"|"+k+"|"+s);const y=window.scrollY;renderPlan();window.scrollTo(0,y);
-    toast(`${n} Pause${n===1?"":"n"} übernommen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
+    toast(pzOn?`${n} Pause${n===1?"":"n"} übernommen`:`${R.length} Wdh ausgelesen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
   catch(err){toast("Auslesen fehlgeschlagen",String(err&&err.message||err))}
   finally{if(c){c.width=c.height=0}c=null;QW_T=null;const f=$("qwFile");if(f)f.value=""}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-qwocr]");if(!b)return;e.preventDefault();QW_T=b.dataset.qwocr.split("|").map((x,i)=>i===2?x:+x);
   let f=$("qwFile");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.id="qwFile";f.hidden=true;document.body.appendChild(f);f.addEventListener("change",()=>{const x=f.files&&f.files[0];if(x&&QW_T)qwRun(x)})}f.click()});
+
+/* ---------- Auswertung der Wiederholungsdaten ----------
+   Velocity Loss (VL): Abfall von der schnellsten der ersten beiden Wdh zur letzten Wdh – Maß für die Ermüdung im Satz.
+   MVT: ungefähre Geschwindigkeit der letzten möglichen Wdh (Minimum Velocity Threshold) – je näher, desto weniger Reserve. */
+/* Ø-Geschwindigkeit bei 1RM in Powerliftern (Helms et al. 2017): Kniebeuge 0,23 · Bank 0,10 · Kreuzheben 0,14 m/s */
+const QW_MVT={sq:.23,bp:.10,dl:.14};
+function qwStats(st,it){const Q=st&&st.qw;if(!Q||!Q.v)return null;const v=Q.v.filter(x=>x!=null);if(v.length<2)return null;
+  const top=Math.max(v[0],v[1]??v[0]),last=v[v.length-1],vl=(top-last)/top*100,rom=(Q.rom||[]).filter(x=>x!=null),rs=rom.length>1?Math.max(...rom)-Math.min(...rom):NaN,
+    mvt=QW_MVT[it.lift],near=isFinite(mvt)&&last<=mvt+.07;return{n:v.length,first:v[0],last,vl,rs,rm:rom.length?rom.reduce((a,b)=>a+b,0)/rom.length:NaN,near,mvt}}
+function qwBadge(st,it){const q=qwStats(st,it);if(!q)return"";const c=q.vl>=30?"slow":q.vl<=10?"fast":"eq";
+  return`<span class="qwS"><span class="vd ${c}" title="Velocity Loss: Abfall von der schnellsten zur letzten Wdh">VL ${fmt(Math.round(q.vl))} %</span>${isFinite(q.rs)?`<span class="vd ${q.rs>3&&it.lift==="sq"?"slow":"eq"}" title="Schwankung des Bewegungswegs">Weg ±${fmt(Math.round(q.rs/2*10)/10)} cm</span>`:""}<span class="vd ${q.near?"slow":"eq"}" title="Geschwindigkeit der letzten Wdh">letzte ${vaF2(q.last)} m/s${q.near?" · nah an der Grenze":""}</span></span>`}
 /* ---------- Render: Fortschritt ---------- */
 const WARM=new Map(),OPENC=new Set();let VIEWK="",DAO=new Set(),FRESH=false;
 function dayState(w,d){const it=plan(w).days[d].items.filter(x=>x.t!=="prep");let tot=0,f=0;for(const x of it){const e=peek(w,d,x.k);for(let s=0;s<x.sets;s++){tot++;const q=e&&e.s&&e.s[s];if(q&&(q.w||q.rp))f++}}return{started:f>0,done:tot>0&&f/tot>=.6}}
@@ -2676,6 +2710,7 @@ function rvHTML(kind,n){const wk=kind==="w",wa=wk?n:(n-1)*5+1,wb=wk?n:n*5;const 
   const e1N=rvE1(wa,wb),e1P=rvE1(1,wa-1),acc=rvAcc(wa,wb),vb=rvVbt(wa,wb),cnt=rvCount(wa,wb),gl=rvGoals(key,prevKey,wa,wb);
   const sl=wk?RV_SLOG_W[n%RV_SLOG_W.length]:RV_SLOG_B[n%RV_SLOG_B.length];
   let h=`<div class="rvP ${wk?"rvW":"rvK"}"><img src="img/${wk?"poster_week":"poster_block"}.jpg" alt="" decoding="async"><i class="rvCy" aria-hidden="true">${wk?"НЕДЕЛЯ":"ПЯТИЛЕТКА"}</i><div class="rvT"><small>${wk?"Wochenrückblick":"Blockrückblick"}</small><b>${wk?"Woche "+n:"Block "+n}</b></div><b class="rvS">${esc(sl)}</b></div>`;
+  h+=rvReward(kind,n,wa,wb);
   const sec=(t,b)=>b?`<section class="rvSec"><h4>${t}</h4>${b}</section>`:"";
   const e1=RV_L.filter(l=>isFinite(e1N[l])&&isFinite(e1P[l])&&e1N[l]>e1P[l]+.01).map(l=>`<li><b>${esc(LN[l])}</b><span>${fmt(r05(e1N[l]))} kg <em>+${fmt(r05(e1N[l]-e1P[l]))} kg</em></span></li>`).join("");
   h+=sec("e1RM-Steigerung",e1?`<ul>${e1}</ul>`:"");
@@ -2694,6 +2729,41 @@ function rvOpen(kind,n){let m=$("rvM");if(!m){m=document.createElement("div");m.
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rv]");if(b){const[k,n]=b.dataset.rv.split("|");rvOpen(k,+n);return}
   if(e.target.id==="rvX"||e.target.id==="rvM"){$("rvM").hidden=true;document.documentElement.style.overflow=""}});
 
+/* ---------- Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings ---------- */
+const RV_RANKS=[[0,"Rekrut"],[150,"Schichtarbeiter"],[400,"Bestarbeiter"],[800,"Held der Arbeit"],[1400,"Stachanowist"],[2200,"Eiserner Genosse"],[3200,"Legende des Plans"]];
+function rvWeekStats(w){const P=plan(w);let days=0,sets=0,reps=0,ton=0;P.days.forEach((D,d)=>{if(rvDayDone(w,d))days++;for(const it of D.items){if(it.t==="prep")continue;const e=peek(w,d,it.k);if(!e||!e.s)continue;
+  e.s.slice(0,it.sets).forEach(q=>{if(!q||strk(it,q))return;const kg=num(q.w),r=it.t==="acc"?num(q.rp):(num(q.rp)||num(String(it.reps)));if(!(q.w||q.rp))return;sets++;if(isFinite(r))reps+=r;if(isFinite(kg)&&isFinite(r))ton+=kg*r})}});return{days,nd:P.days.length,sets,reps,ton}}
+function rvBadges(wa,wb){const B=[],add=(i,t,x)=>B.push({i,t,x});const sets=rvSets(wa,wb);
+  const st=[...Array(wb-wa+1)].map((_,i)=>rvWeekStats(wa+i));if(st.every(s=>s.days>=s.nd))add("🏭","Plan erfüllt","alle Trainingstage geschafft");
+  const e1N=rvE1(wa,wb),e1P=rvE1(1,wa-1),pr=RV_L.filter(l=>isFinite(e1N[l])&&isFinite(e1P[l])&&e1N[l]>e1P[l]+.01);if(pr.length)add("🥇","Bestwert",pr.map(l=>LN[l]).join(", "));
+  const main=sets.filter(x=>x.it.t==="top"||x.it.t==="bo"||x.it.t==="var"),rpeOk=main.filter(x=>isFinite(num(x.q.rpe))),inR=rpeOk.filter(x=>Math.abs(num(x.q.rpe)-(10-x.it.rir))<=.5);
+  if(rpeOk.length>=6&&inR.length/rpeOk.length>=.8)add("🎯","Plan-treu",`${Math.round(inR.length/rpeOk.length*100)} % der Sätze in der Ziel-RPE`);
+  const mv=sets.filter(x=>isFinite(num(x.q.mv))).length;if(mv>=10)add("⚡","VBT-Fleiß",`${mv} Sätze mit m/s`);
+  const qw=main.filter(x=>x.q.qw).length;if(qw>=3)add("📷","Qwik-Analyst",`${qw} Sätze mit Wdh-Daten`);
+  const pzI=[];for(let w=wa;w<=wb;w++)plan(w).days.forEach((D,d)=>D.items.forEach(it=>{const T=pzTarget(it);if(!isFinite(T))return;const A=pzAvg(peek(w,d,it.k),it.sets);if(A&&A.L.length)pzI.push(Math.abs(A.v-T))}));
+  if(pzI.length&&pzI.every(x=>x<=.3))add("⏸","Pausen-Profi","Pausenziel bei jeder Übung getroffen");
+  const sq=main.filter(x=>x.it.lift==="sq"&&x.q.qw).map(x=>qwStats(x.q,x.it)).filter(q=>q&&isFinite(q.rs));if(sq.length>=2&&sq.every(q=>q.rs<=2))add("📏","Tiefe sitzt","Bewegungsweg der Kniebeuge schwankt ≤ 2 cm");
+  let ln=0;for(let w=wa;w<=wb;w++)plan(w).days.forEach((_,d)=>{const e=peek(w,d,"_fb");if(e&&e.note&&e.note.trim())ln++});if(ln>=2)add("🧠","Nachdenker",`${ln} Learnings notiert`);
+  const acc=rvAcc(wa,wb);if(acc.length>=5)add("🔧","Assistenz-Maschine",`${acc.length} Assistenzen gesteigert`);
+  let streak=0;for(let w=wb;w>=1&&rvWeekDone(w);w--)streak++;if(streak>=2)add("🔥","Serie",`${streak} Wochen am Stück durchgezogen`);
+  return B}
+function rvPoints(wa,wb){let p=0;for(let w=wa;w<=wb;w++){const s=rvWeekStats(w);p+=s.sets+s.days*10}const e1N=rvE1(wa,wb),e1P=rvE1(1,wa-1);p+=RV_L.filter(l=>isFinite(e1N[l])&&isFinite(e1P[l])&&e1N[l]>e1P[l]+.01).length*25;p+=rvAcc(wa,wb).length*3;p+=rvVbt(wa,wb).length*10;p+=rvBadges(wa,wb).length*15;return p}
+function rvTotal(upto){let t=0;for(let w=1;w<=upto;w++)t+=rvPoints(w,w);return t}
+function rvRank(t){let i=0;RV_RANKS.forEach((r,j)=>{if(t>=r[0])i=j});const cur=RV_RANKS[i],nx=RV_RANKS[i+1];return{n:cur[1],i,next:nx,pc:nx?(t-cur[0])/(nx[0]-cur[0])*100:100}}
+function rvHigh(wa,wb){const H={};for(const x of rvSets(wa,wb)){const it=x.it;if(!(it.t==="top"||it.t==="bo")||!RV_L.includes(it.lift))continue;const kg=num(x.q.w);if(!isFinite(kg))continue;const r=num(x.q.rp)||num(String(it.reps))||1,o=H[it.lift]=H[it.lift]||{};
+  if(!o.kg||kg>o.kg||(kg===o.kg&&r>o.r)){o.kg=kg;o.r=r}const mv=num(x.q.mv);if(isFinite(mv)&&(!o.mv||mv>o.mv)){o.mv=mv;o.mkg=kg}}return H}
+function rvReward(kind,n,wa,wb){const wk=kind==="w";const cur=[...Array(wb-wa+1)].map((_,i)=>rvWeekStats(wa+i)).reduce((a,s)=>({days:a.days+s.days,nd:a.nd+s.nd,sets:a.sets+s.sets,reps:a.reps+s.reps,ton:a.ton+s.ton}),{days:0,nd:0,sets:0,reps:0,ton:0});
+  const len=wb-wa+1,prev=wa>1?[...Array(len)].map((_,i)=>wa-len+i).filter(x=>x>=1).map(rvWeekStats).reduce((a,s)=>({sets:a.sets+s.sets,ton:a.ton+s.ton}),{sets:0,ton:0}):null;
+  const dl=(a,b)=>b>0?Math.round((a/b-1)*100):null,dT=prev?dl(cur.ton,prev.ton):null;
+  const pts=rvPoints(wa,wb),tot=rvTotal(wb),rk=rvRank(tot),rk0=rvRank(tot-pts),up=rk.i>rk0.i,B=rvBadges(wa,wb),H=rvHigh(wa,wb);
+  let h=`<section class="rvSec rvHero"><div class="rvStat"><div><b>${cur.days}/${cur.nd}</b><small>Einheiten</small></div><div><b>${cur.sets}</b><small>Sätze</small></div><div><b>${fmt(Math.round(cur.reps))}</b><small>Wdh</small></div><div><b>${fmt(Math.round(cur.ton/100)/10)} t</b><small>bewegt${dT!=null?` <em>${dT>=0?"+":""}${dT} %</em>`:""}</small></div></div></section>`;
+  h+=`<section class="rvSec rvXp"><h4>+${pts} Punkte</h4><div class="rvRk"><b>${up?"⬆ Aufstieg: ":""}${esc(rk.n)}</b><small>${fmt(tot)} Punkte gesamt${rk.next?` · noch ${fmt(rk.next[0]-tot)} bis „${esc(rk.next[1])}“`:" · höchster Rang"}</small></div><i class="rvBar"><s style="width:${Math.max(3,Math.min(100,rk.pc))}%"></s></i></section>`;
+  if(B.length)h+=`<section class="rvSec"><h4>Abzeichen</h4><div class="rvBd">${B.map(b=>`<div class="rvBg"><span>${b.i}</span><b>${esc(b.t)}</b><small>${esc(b.x)}</small></div>`).join("")}</div></section>`;
+  const hl=RV_L.filter(l=>H[l]).map(l=>{const o=H[l];return`<li><b>${esc(LN[l])}</b><span>${fmt(o.kg)} kg × ${fmt(o.r)}${o.mv?` <small>· schnellster Satz ${vaF2(o.mv)} m/s bei ${fmt(o.mkg)} kg</small>`:""}</span></li>`}).join("");
+  if(hl)h+=`<section class="rvSec"><h4>Highlights</h4><ul>${hl}</ul></section>`;
+  const L=[];for(let w=wa;w<=wb;w++)plan(w).days.forEach((D,d)=>{const e=peek(w,d,"_fb");if(e&&e.note&&e.note.trim())L.push(`<li><b>${wk?"":"W"+w+" "}${esc(D.s||DAYN[d])}</b><span>${esc(e.note.trim())}</span></li>`)});
+  if(L.length)h+=`<section class="rvSec rvLn"><h4>Deine Learnings</h4><ul>${L.join("")}</ul></section>`;
+  return h}
 /* ---------- Umfänge als wachsende Figur (Zeitraffer) ---------- */
 const MZF=[["brust","Brust",88],["arm","Oberarm",104],["taille","Taille",142],["huefte","Hüfte",166],["bein","Oberschenkel",206]];
 function mzList(){return(BODY.meas||[]).slice().sort((a,b)=>a.d<b.d?-1:1)}
@@ -4163,6 +4233,14 @@ const RK_ALIAS={dbenchS:"dbench"},rackKey=it=>{const k=it.t==="top"||it.t==="bo"
 function rackBox(it){if(!isRack(it))return"";const R=((S.rack||{})[rackKey(it)])||{},pin=/Pin|Dead Bench|Dead-Bench/i.test(String(it.n||"")+" "+(it.mlv||""));
   return`<div class="rackh"><span>Rack</span><label>Ablage<input inputmode="decimal" data-rk="${esc(rackKey(it))}|j" value="${esc(R.j||"")}" placeholder="–" aria-label="Höhe der Ablage"></label><label>${pin?"Pins":"Safeties"}<input inputmode="decimal" data-rk="${esc(rackKey(it))}|s" value="${esc(R.s||"")}" placeholder="–" aria-label="Höhe der ${pin?"Pins":"Safeties"}"></label></div>`}
 document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.rk)return;const[k,f]=t.dataset.rk.split("|");S.rack=S.rack||{};S.rack[k]=S.rack[k]||{};S.rack[k][f]=t.value.trim();if(!S.rack[k].j&&!S.rack[k].s)delete S.rack[k];queue("state")});
+/* Weitere Geräte-Einstellungen pro Übung (z. B. Bank beim Skullcrusher) – gelten für alle Wochen */
+const SETUPF=[[/Skull/i,[["b","Bank"]]],[/Schrägbank|Incline/i,[["b","Bank"]]]];
+function setupBox(it){const n=String(it.n||"");const F=(SETUPF.find(x=>x[0].test(n))||[])[1];if(!F)return"";const k="su:"+(it.ex||it.k),R=(S.rack||{})[k]||{};
+  return`<div class="rackh"><span>Setup</span>${F.map(([f,l])=>`<label>${l}<input inputmode="decimal" data-rk="${esc(k)}|${f}" value="${esc(R[f]||"")}" placeholder="–" aria-label="${l}"></label>`).join("")}</div>`}
+/* Ab Wheel & Co.: Ausführung wählen (z. B. auf Knien / Full Body) – letzte Wahl wird übernommen */
+function holdMode(w,d,it,e){const P=POOL[it.ex];if(!P||!P.modes)return"";let m=e.mode;if(!m){const pv=prevAcc(w,d,it);m=pv&&pv.mode||P.modes[0]}
+  return`<div class="seg abm">${P.modes.map(x=>`<button class="btn${x===m?"":" sec"}" data-abm="${esc(it.k)}|${esc(x)}">${esc(x)}</button>`).join("")}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-abm]");if(!b)return;e.preventDefault();const[k,m]=b.dataset.abm.split("|");ex(S.ui.w,S.ui.d,k).mode=m;queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
 function cabUndo(it){return isCab0(it)&&!isCab(it)?`<button class="lnk" data-cabfix="${esc(cabKey(it))}" data-on="1">Höhenangabe am Kabelturm wieder anzeigen</button>`:""}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cabfix]");if(!b)return;e.preventDefault();S.cableH=S.cableH||{};const k=b.dataset.cabfix;if(b.dataset.on)delete S.cableH[k];else S.cableH[k]="-";queue("state");const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
 function restFor(it){if(it.t==="top")return 300;if(it.t!=="acc")return 180;const t=tagOf(it);if(t)return 60;const n=String(it.n||"");return /Seitheb|Bizeps/i.test(n)||(/Curl/i.test(n)&&!/Bein|Leg|Nordic/i.test(n))?60:120}
@@ -4199,7 +4277,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261213-183124";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261213-195015";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

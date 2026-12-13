@@ -22,20 +22,33 @@ function qwParse(txt){const reps=[];let cur=null,main=null,sub=null,expSub=false
     const t=W.filter(numTok);if(t.length<3)continue;
     if(expSub&&sub&&cur){const di=sub.indexOf("DUR"),p=qwNum(t[di>=0?di:1],10);if(p>=0&&p<10)cur.pz.push(p);expSub=false;continue}
     if(main&&t.length>=main.length-1&&/^\d{1,2}$/.test(t[0])){const off=t.length-main.length,col=c=>{const i=main.indexOf(c);return i<0?null:t[i+(off>0?off:0)]};
-      const i=+t[0],v=qwNum(col("VEL"),3);if(!(i>=1&&i<=30))continue;cur={i,mv:v>0&&v<3?v:NaN,pz:[]};reps.push(cur);
+      const i=+t[0],v=qwNum(col("VEL"),3);if(!(i>=1&&i<=30))continue;cur={i,mv:v>0&&v<3?v:NaN,pz:[],pk:qwNum(col("PEAK"),5),dur:qwNum(col("DUR"),10),rom:qwNum(col("ROM"),150)};reps.push(cur);
       if(main.includes("PAUSE")&&t.length===main.length){const p=qwNum(col("PAUSE"),10);if(p>=0&&p<10)cur.pz.push(p)}continue}
     if(!main){if((t.length===5||t.length===6)&&/^\d{1,2}$/.test(t[0])){const i=+t[0],v=qwNum(t[1],3);if(i>=1&&i<=30&&v>0&&v<3){cur={i,mv:v,pz:[]};reps.push(cur);if(t.length===6){const p=qwNum(t[3],10);if(p>=0&&p<10)cur.pz.push(p)}continue}}
       if(t.length===4&&cur&&/^\d{1,2}$/.test(t[0])){const p=qwNum(t[1],10);if(p>=0&&p<10)cur.pz.push(p)}}}
-  return reps.map(r=>({i:r.i,mv:r.mv,pz:r.pz.length?Math.round(r.pz.reduce((a,b)=>a+b,0)*100)/100:NaN}))}
+  return reps.map(r=>({i:r.i,mv:r.mv,pk:r.pk,dur:r.dur,rom:r.rom,pz:r.pz.length?Math.round(r.pz.reduce((a,b)=>a+b,0)*100)/100:NaN}))}
 let QW_T=null;
 async function qwRun(file){const[w,d,k,s]=QW_T;let c=null;try{toast("Screenshot wird gelesen …","dauert beim ersten Mal etwas länger");c=await qwPrep(file);const W0=await tessWorker(),r=await W0.recognize(c),R=qwParse(r.data.text);
     if(!R.length){toast("Nichts erkannt","Bitte den Ausschnitt mit den Wiederholungen fotografieren bzw. scrollen");return}
     const it=plan(w).days[d].items.find(i=>i.k===k),E=ex(w,d,k),st=E.s[s]=E.s[s]||{};let n=0;
-    for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
+    const pzOn=isFinite(pzTarget(it));if(pzOn)for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
+    /* Wiederholungsdaten für die Auswertung (Velocity Loss, Bewegungsweg, Dauer) */
+    const r3=v=>isFinite(v)?Math.round(v*1000)/1000:null;R.sort((a,b)=>a.i-b.i);st.qw={v:R.map(x=>r3(x.mv)),pk:R.map(x=>r3(x.pk)),rom:R.map(x=>isFinite(x.rom)?Math.round(x.rom*10)/10:null),dur:R.map(x=>r3(x.dur)),pz:R.map(x=>r3(x.pz))};
     const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,setMv=isFinite(av)&&!st.mv;if(setMv)st.mv=String(av);
     if(!st.dt&&(n||setMv))st.dt=fISO(new Date());queue("w"+w);PZOPEN.add(w+"|"+d+"|"+k+"|"+s);const y=window.scrollY;renderPlan();window.scrollTo(0,y);
-    toast(`${n} Pause${n===1?"":"n"} übernommen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
+    toast(pzOn?`${n} Pause${n===1?"":"n"} übernommen`:`${R.length} Wdh ausgelesen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
   catch(err){toast("Auslesen fehlgeschlagen",String(err&&err.message||err))}
   finally{if(c){c.width=c.height=0}c=null;QW_T=null;const f=$("qwFile");if(f)f.value=""}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-qwocr]");if(!b)return;e.preventDefault();QW_T=b.dataset.qwocr.split("|").map((x,i)=>i===2?x:+x);
   let f=$("qwFile");if(!f){f=document.createElement("input");f.type="file";f.accept="image/*";f.id="qwFile";f.hidden=true;document.body.appendChild(f);f.addEventListener("change",()=>{const x=f.files&&f.files[0];if(x&&QW_T)qwRun(x)})}f.click()});
+
+/* ---------- Auswertung der Wiederholungsdaten ----------
+   Velocity Loss (VL): Abfall von der schnellsten der ersten beiden Wdh zur letzten Wdh – Maß für die Ermüdung im Satz.
+   MVT: ungefähre Geschwindigkeit der letzten möglichen Wdh (Minimum Velocity Threshold) – je näher, desto weniger Reserve. */
+/* Ø-Geschwindigkeit bei 1RM in Powerliftern (Helms et al. 2017): Kniebeuge 0,23 · Bank 0,10 · Kreuzheben 0,14 m/s */
+const QW_MVT={sq:.23,bp:.10,dl:.14};
+function qwStats(st,it){const Q=st&&st.qw;if(!Q||!Q.v)return null;const v=Q.v.filter(x=>x!=null);if(v.length<2)return null;
+  const top=Math.max(v[0],v[1]??v[0]),last=v[v.length-1],vl=(top-last)/top*100,rom=(Q.rom||[]).filter(x=>x!=null),rs=rom.length>1?Math.max(...rom)-Math.min(...rom):NaN,
+    mvt=QW_MVT[it.lift],near=isFinite(mvt)&&last<=mvt+.07;return{n:v.length,first:v[0],last,vl,rs,rm:rom.length?rom.reduce((a,b)=>a+b,0)/rom.length:NaN,near,mvt}}
+function qwBadge(st,it){const q=qwStats(st,it);if(!q)return"";const c=q.vl>=30?"slow":q.vl<=10?"fast":"eq";
+  return`<span class="qwS"><span class="vd ${c}" title="Velocity Loss: Abfall von der schnellsten zur letzten Wdh">VL ${fmt(Math.round(q.vl))} %</span>${isFinite(q.rs)?`<span class="vd ${q.rs>3&&it.lift==="sq"?"slow":"eq"}" title="Schwankung des Bewegungswegs">Weg ±${fmt(Math.round(q.rs/2*10)/10)} cm</span>`:""}<span class="vd ${q.near?"slow":"eq"}" title="Geschwindigkeit der letzten Wdh">letzte ${vaF2(q.last)} m/s${q.near?" · nah an der Grenze":""}</span></span>`}

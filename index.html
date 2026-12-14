@@ -1382,7 +1382,7 @@ function swapBox(I,it){if(!it.slot||!POOL[it.ex0])return"";const cat=POOL[it.ex0
   return`<details class="swap"><summary>⇄ Übung wechseln <small>(${esc(CAT[cat])})</small></summary><div class="opts">${opts.map(k=>{const st=exStat(I,k),cur=k===it.ex;
     const info=cur?"aktuell":st.maxed?"ausgereizt (Woche "+st.maxed+")":st.n?"zuletzt Woche "+st.last.w+(st.stag?" · stagniert":""):"noch nie gemacht";
     return`<button data-swap="${it.slot}|${k}" ${cur?'aria-pressed="true"':""}><b>${esc(POOL[k].n)}</b><small>${esc(info)}</small></button>`}).join("")}</div><p class="meta">Gilt ab dieser Woche. Frühere Wochen bleiben, wie sie waren.</p></details>`}
-function renderPlan(){PIN_SEEN=new Set();
+function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
   const w=S.ui.w,P=plan(w);if(S.ui.d>=P.days.length)S.ui.d=0;const d=S.ui.d,B=isIn()?INBLOCK[w===15?4:P.b]:BLOCK[P.b];
   $("wSel").value=w;
   $("blockinfo").innerHTML=(!iaOwner()&&curPlan()==="off5"&&(BODY.sex==="w"||/svea/i.test((S.prof||{}).name||""))?`<div class="svHint"><b>Ist das dein Plan?</b> Gerade läuft Noahs Plan (schweres Heben an Tag 3). <button class="btn" data-svswitch="1">Auf Sveas Plan umstellen</button></div>`:"")+`<h2>${esc(P.deload?"Woche "+w+" · Deload":"Woche "+w+" · "+B.n.split("· ")[1])}</h2><p>${esc(P.deload?"Erholen: weniger Sätze, RPE niedriger. Top-Single locker (RPE 6). Danach Block-Check.":B.d)}</p>`;
@@ -1440,7 +1440,7 @@ function renderPlan(){PIN_SEEN=new Set();
     if(TFI&&!P.deload&&S.set.tf!==false){todaysBo["_"+it.lift]=1;const bf=TPo&&it.t==="bo",wp=bf?"b"+TFB:TFP,rk=bf?r25(TFB/100*target):r25(TFP/100*orm(P.b,it.lift)),R0=readiness(w,d,TFI,wp);if(R0.shift)target+=R0.shift;
       wuH=`<div class="wu"><span>Tagesform-Check: letzter Aufwärmsatz <b>${isFinite(rk)?fmt(rk)+" kg":TFP+" %"}</b>${isFinite(rk)?(bf?" ("+TFB+" % vom 1. Satz)":" ("+TFP+" % 1RM)"):""} × 1 · m/s</span><button class="lnk tfx" data-tfoff="1" aria-label="Tagesform-Check ausblenden">✕ ausblenden</button><input inputmode="decimal" data-wu="${TFI.k}" data-wp="${wp}" value="${esc((peek(w,d,TFI.k)||{}).wu??"")}" placeholder="m/s" aria-label="Tagesform m/s">${isFinite(R0.mv)?(R0.n<3?`<small>noch ${3-R0.n} Messung${3-R0.n>1?"en":""} bis zur Auswertung</small>`:`<small class="${R0.pc>=5?"tf-up":R0.pc<=-5?"tf-dn":""}">${R0.pc>=0?"+":"−"}${fmt(Math.abs(R0.pc))} % ggü. deinem Schnitt${R0.shift?` → Spanne ${R0.shift>0?"+":"−"}${fmt(Math.abs(R0.shift))} kg`:" → Spanne bleibt"}</small>`):""}</div>`}
     const g=vgroup(it.k.replace(/Alt$/,""));
-    let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span>m/s</span><span style="text-align:right">e1RM</span><span></span></div>`;
+    let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span title="Geschwindigkeit der letzten Wdh – sie zeigt, wie nah du am Versagen warst">m/s letzte</span><span style="text-align:right">e1RM</span><span></span></div>`;
     let best=NaN;
     for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const v=setE1(st,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=best))best=v;const ps=pv&&pv.s[s];
       const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;
@@ -1575,9 +1575,10 @@ async function qwRun(file){const[w,d,k,s]=QW_T;let c=null;try{toast("Screenshot 
     const pzOn=isFinite(pzTarget(it));if(pzOn)for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
     /* Wiederholungsdaten für die Auswertung (Velocity Loss, Bewegungsweg, Dauer) */
     const r3=v=>isFinite(v)?Math.round(v*1000)/1000:null;R.sort((a,b)=>a.i-b.i);st.qw={v:R.map(x=>r3(x.mv)),pk:R.map(x=>r3(x.pk)),rom:R.map(x=>isFinite(x.rom)?Math.round(x.rom*10)/10:null),dur:R.map(x=>r3(x.dur)),pz:R.map(x=>r3(x.pz))};
-    const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,setMv=isFinite(av);if(setMv)st.mv=String(av).replace(".",",");
+    /* Ausgewertet wird die LETZTE Wdh (Nähe zum Versagen → füttert die RPE), der Durchschnitt wird nur angezeigt */
+    const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,lv=mv.length?mv[mv.length-1]:NaN,setMv=isFinite(lv);if(setMv)st.mv=String(lv).replace(".",",");
     if(!st.dt&&(n||setMv))st.dt=fISO(new Date());queue("w"+w);PZOPEN.add(w+"|"+d+"|"+k+"|"+s);const y=window.scrollY;renderPlan();window.scrollTo(0,y);
-    toast(pzOn?`${n} Pause${n===1?"":"n"} übernommen`:`${R.length} Wdh ausgelesen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
+    toast(pzOn?`${n} Pause${n===1?"":"n"} übernommen`:`${R.length} Wdh ausgelesen`,`${setMv?"letzte Wdh "+vaF2(lv)+" m/s eingetragen (Ø "+vaF2(av)+") · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
   catch(err){toast("Auslesen fehlgeschlagen",String(err&&err.message||err))}
   finally{if(c){c.width=c.height=0}c=null;QW_T=null;const f=$("qwFile");if(f)f.value=""}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-qwocr]");if(!b)return;e.preventDefault();QW_T=b.dataset.qwocr.split("|").map((x,i)=>i===2?x:+x);
@@ -1590,9 +1591,14 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const QW_MVT={sq:.23,bp:.10,dl:.14};
 function qwStats(st,it){const Q=st&&st.qw;if(!Q||!Q.v)return null;const v=Q.v.filter(x=>x!=null);if(v.length<2)return null;
   const top=Math.max(v[0],v[1]??v[0]),last=v[v.length-1],vl=(top-last)/top*100,rom=(Q.rom||[]).filter(x=>x!=null),rs=rom.length>1?Math.max(...rom)-Math.min(...rom):NaN,
-    mvt=QW_MVT[it.lift],near=isFinite(mvt)&&last<=mvt+.07;return{n:v.length,first:v[0],last,vl,rs,rm:rom.length?rom.reduce((a,b)=>a+b,0)/rom.length:NaN,near,mvt}}
+    mvt=QW_MVT[it.lift],near=isFinite(mvt)&&last<=mvt+.07;return{n:v.length,first:v[0],last,avg:v.reduce((a,b)=>a+b,0)/v.length,vl,rs,rm:rom.length?rom.reduce((a,b)=>a+b,0)/rom.length:NaN,near,mvt}}
 function qwBadge(st,it){const q=qwStats(st,it);if(!q)return"";const c=q.vl>=30?"slow":q.vl<=10?"fast":"eq";
-  return`<span class="qwS"><span class="vd ${c}" title="Velocity Loss: Abfall von der schnellsten zur letzten Wdh">VL ${fmt(Math.round(q.vl))} %</span>${isFinite(q.rs)?`<span class="vd ${q.rs>3&&it.lift==="sq"?"slow":"eq"}" title="Schwankung des Bewegungswegs">Weg ±${fmt(Math.round(q.rs/2*10)/10)} cm</span>`:""}<span class="vd ${q.near?"slow":"eq"}" title="Geschwindigkeit der letzten Wdh">letzte ${vaF2(q.last)} m/s${q.near?" · nah an der Grenze":""}</span></span>`}
+  return`<span class="qwS"><span class="vd ${c}" title="Velocity Loss: Abfall von der schnellsten zur letzten Wdh">VL ${fmt(Math.round(q.vl))} %</span>${isFinite(q.rs)?`<span class="vd ${q.rs>3&&it.lift==="sq"?"slow":"eq"}" title="Schwankung des Bewegungswegs">Weg ±${fmt(Math.round(q.rs/2*10)/10)} cm</span>`:""}<span class="vd ${q.near?"slow":"eq"}" title="Geschwindigkeit der letzten Wdh">letzte ${vaF2(q.last)} m/s${q.near?" · nah an der Grenze":""}</span><span class="vd eq" title="Durchschnitt aller Wdh – nur zur Info">Ø ${vaF2(q.avg)} m/s</span></span>`}
+
+/* Einmalig: Sätze, die schon per Qwik eingelesen wurden, auf die letzte Wdh umstellen (vorher wurde der Ø eingetragen) */
+function qwLastFix(){if(S.qwLast1)return;S.qwLast1=1;for(const w in W){const Wk=W[w];if(!Wk||typeof Wk!=="object")continue;let ch=false;
+  for(const key in Wk){const e=Wk[key];if(!e||!Array.isArray(e.s))continue;for(const st of e.s){const v=st&&st.qw&&st.qw.v?st.qw.v.filter(x=>x!=null):[];if(v.length){const lv=String(v[v.length-1]).replace(".",",");if(st.mv!==lv){st.mv=lv;ch=true}}}}
+  if(ch)queue("w"+w)}queue("state")}
 /* ---------- Render: Fortschritt ---------- */
 const WARM=new Map(),OPENC=new Set();let VIEWK="",DAO=new Set(),FRESH=false;
 function dayState(w,d){const it=plan(w).days[d].items.filter(x=>x.t!=="prep");let tot=0,f=0;for(const x of it){const e=peek(w,d,x.k);for(let s=0;s<x.sets;s++){tot++;const q=e&&e.s&&e.s[s];if(q&&(q.w||q.rp))f++}}return{started:f>0,done:tot>0&&f/tot>=.6}}
@@ -2858,7 +2864,7 @@ const BD={friends:[],reqs:[],battles:[],wk:{},load:0,busy:false,ch:null,open:nul
 const bdOn=()=>!!(window.FSR&&window.FBUID);
 const bdFS=()=>window.FSR,bdMe=()=>window.FBUID;
 const BD_CAT={pct:"Steigerung in %",vbt:"VBT-Duell",sets:"Meiste Sätze",dots:"Dots-Zuwachs",prs:"Meiste PRs",goal:"Ziel-Fortschritt"};
-const BD_CATD={pct:"e1RM bzw. bester Satz einer Übung gegenüber dem bisherigen Bestwert",vbt:"Woche: schnellster Satz ab 70 % des aktuellen e1RM (schneller, aber bei weniger % = ½ Punkt). Monat/Ende: Ø m/s in denselben %-Bereichen",sets:"alle eingetragenen Sätze der Woche",dots:"Dots-Plus durch neue Bestwerte (e1RM) im Zeitraum gegenüber den Bestwerten davor",prs:"Übungen mit neuem Bestwert",goal:"Zuwachs im Schnitt aller Ziele (Prozentpunkte)"};
+const BD_CATD={pct:"e1RM bzw. bester Satz einer Übung gegenüber dem bisherigen Bestwert",vbt:"gewertet wird die Geschwindigkeit der letzten Wdh. Woche: schnellster Satz ab 70 % des aktuellen e1RM (schneller, aber bei weniger % = ½ Punkt). Monat/Ende: Ø dieser Werte in denselben %-Bereichen",sets:"alle eingetragenen Sätze der Woche",dots:"Dots-Plus durch neue Bestwerte (e1RM) im Zeitraum gegenüber den Bestwerten davor",prs:"Übungen mit neuem Bestwert",goal:"Zuwachs im Schnitt aller Ziele (Prozentpunkte)"};
 /* Kalenderwoche */
 function bdKw(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear(),w=Math.ceil(((t-new Date(Date.UTC(y,0,1)))/864e5+1)/7);return y+"-W"+String(w).padStart(2,"0")}
 function bdKwStart(kw){const[y,w]=kw.split("-W").map(Number);const j=new Date(y,0,4),m=wkMon(j);return addDays(m,(w-1)*7)}
@@ -4344,7 +4350,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="impF"||!e.target.files[
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261214-102629";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261214-130558";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

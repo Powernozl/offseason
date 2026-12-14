@@ -21,7 +21,7 @@ function swapBox(I,it){if(!it.slot||!POOL[it.ex0])return"";const cat=POOL[it.ex0
   return`<details class="swap"><summary>⇄ Übung wechseln <small>(${esc(CAT[cat])})</small></summary><div class="opts">${opts.map(k=>{const st=exStat(I,k),cur=k===it.ex;
     const info=cur?"aktuell":st.maxed?"ausgereizt (Woche "+st.maxed+")":st.n?"zuletzt Woche "+st.last.w+(st.stag?" · stagniert":""):"noch nie gemacht";
     return`<button data-swap="${it.slot}|${k}" ${cur?'aria-pressed="true"':""}><b>${esc(POOL[k].n)}</b><small>${esc(info)}</small></button>`}).join("")}</div><p class="meta">Gilt ab dieser Woche. Frühere Wochen bleiben, wie sie waren.</p></details>`}
-function renderPlan(){PIN_SEEN=new Set();
+function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
   const w=S.ui.w,P=plan(w);if(S.ui.d>=P.days.length)S.ui.d=0;const d=S.ui.d,B=isIn()?INBLOCK[w===15?4:P.b]:BLOCK[P.b];
   $("wSel").value=w;
   $("blockinfo").innerHTML=(!iaOwner()&&curPlan()==="off5"&&(BODY.sex==="w"||/svea/i.test((S.prof||{}).name||""))?`<div class="svHint"><b>Ist das dein Plan?</b> Gerade läuft Noahs Plan (schweres Heben an Tag 3). <button class="btn" data-svswitch="1">Auf Sveas Plan umstellen</button></div>`:"")+`<h2>${esc(P.deload?"Woche "+w+" · Deload":"Woche "+w+" · "+B.n.split("· ")[1])}</h2><p>${esc(P.deload?"Erholen: weniger Sätze, RPE niedriger. Top-Single locker (RPE 6). Danach Block-Check.":B.d)}</p>`;
@@ -79,7 +79,7 @@ function renderPlan(){PIN_SEEN=new Set();
     if(TFI&&!P.deload&&S.set.tf!==false){todaysBo["_"+it.lift]=1;const bf=TPo&&it.t==="bo",wp=bf?"b"+TFB:TFP,rk=bf?r25(TFB/100*target):r25(TFP/100*orm(P.b,it.lift)),R0=readiness(w,d,TFI,wp);if(R0.shift)target+=R0.shift;
       wuH=`<div class="wu"><span>Tagesform-Check: letzter Aufwärmsatz <b>${isFinite(rk)?fmt(rk)+" kg":TFP+" %"}</b>${isFinite(rk)?(bf?" ("+TFB+" % vom 1. Satz)":" ("+TFP+" % 1RM)"):""} × 1 · m/s</span><button class="lnk tfx" data-tfoff="1" aria-label="Tagesform-Check ausblenden">✕ ausblenden</button><input inputmode="decimal" data-wu="${TFI.k}" data-wp="${wp}" value="${esc((peek(w,d,TFI.k)||{}).wu??"")}" placeholder="m/s" aria-label="Tagesform m/s">${isFinite(R0.mv)?(R0.n<3?`<small>noch ${3-R0.n} Messung${3-R0.n>1?"en":""} bis zur Auswertung</small>`:`<small class="${R0.pc>=5?"tf-up":R0.pc<=-5?"tf-dn":""}">${R0.pc>=0?"+":"−"}${fmt(Math.abs(R0.pc))} % ggü. deinem Schnitt${R0.shift?` → Spanne ${R0.shift>0?"+":"−"}${fmt(Math.abs(R0.shift))} kg`:" → Spanne bleibt"}</small>`):""}</div>`}
     const g=vgroup(it.k.replace(/Alt$/,""));
-    let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span>m/s</span><span style="text-align:right">e1RM</span><span></span></div>`;
+    let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span title="Geschwindigkeit der letzten Wdh – sie zeigt, wie nah du am Versagen warst">m/s letzte</span><span style="text-align:right">e1RM</span><span></span></div>`;
     let best=NaN;
     for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const v=setE1(st,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=best))best=v;const ps=pv&&pv.s[s];
       const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;

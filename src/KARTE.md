@@ -28,7 +28,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `170_verlauf-prs.js` | 14 KB (~4k Tokens) | Verlauf / PRs |
 | `180_render-training.js` | 21 KB (~6k Tokens) | Render: Training |
 | `185_tagesfeedback.js` | 6 KB (~1k Tokens) | Tagesfeedback: was ist heute von den Erwartungen abgewichen + Learnings (automatisch und selbst eingetragen) |
-| `186_qwik-screenshot.js` | 9 KB (~2k Tokens) | Programmlogik |
+| `186_qwik-screenshot.js` | 10 KB (~3k Tokens) | Programmlogik |
 | `190_render-fortschritt.js` | 6 KB (~1k Tokens) | Render: Fortschritt |
 | `200_render-vbt.js` | 10 KB (~3k Tokens) | Render: VBT |
 | `210_render-block-check.js` | 2 KB (~0k Tokens) | Render: Block-Check |
@@ -122,14 +122,14 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `170_verlauf-prs.js`: `badgeAcc`, `badgeMain`, `badgeMv`, `bestE1Before`, `brakeBadge`, `expMv`, `expMvLoad`, `f2`, `invPctN`, `itemBase`, `lastTopE1`, `mvNeed`, `pedBox`, `plates`, `prevSets`, `pzAvg`, `pzBox`, `pzHist`, `pzIn`, `PZOPEN`, `pzReps`, `pzTarget`, `readiness`, `setsBox`, `wuHist`
 - `180_render-training.js`: `auHint`, `liveCalc`, `painBar`, `renderPlan`, `stagNote`, `swapBox`
 - `185_tagesfeedback.js`: `fbHold`, `fbHTML`, `fbItem`
-- `186_qwik-screenshot.js`: `QW_COLS`, `QW_MVT`, `QW_T`, `qwBadge`, `qwNum`, `qwParse`, `qwParseBoxes`, `qwPrep`, `qwRead`, `qwRun`, `qwStats`, `TESS`, `TESS_W`, `tessLoad`, `tessWorker`
+- `186_qwik-screenshot.js`: `QW_COLS`, `QW_MVT`, `QW_T`, `qwBadge`, `qwLastFix`, `qwNum`, `qwParse`, `qwParseBoxes`, `qwPrep`, `qwRead`, `qwRun`, `qwStats`, `TESS`, `TESS_W`, `tessLoad`, `tessWorker`
 - `190_render-fortschritt.js`: `applyEdit`, `applyTitle`, `chartRO`, `dayState`, `doneCard`, `EDIT`, `goToday`, `renderProg`, `TX`, `WARM`
 - `200_render-vbt.js`: `QW`, `renderVBT`
 - `210_render-block-check.js`: `QS`, `renderCheck`
 - `220_render-einstellungen.js`: `renderSet`
-- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `RGIDX`, `rgIdx`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
+- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
-- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
+- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`

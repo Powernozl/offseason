@@ -3,7 +3,7 @@ const BD={friends:[],reqs:[],battles:[],wk:{},load:0,busy:false,ch:null,open:nul
 const bdOn=()=>!!(window.FSR&&window.FBUID);
 const bdFS=()=>window.FSR,bdMe=()=>window.FBUID;
 const BD_CAT={pct:"Steigerung in %",vbt:"VBT-Duell",sets:"Meiste Sätze",dots:"Dots-Zuwachs",prs:"Meiste PRs",goal:"Ziel-Fortschritt"};
-const BD_CATD={pct:"e1RM bzw. bester Satz einer Übung gegenüber dem bisherigen Bestwert",vbt:"Woche: schnellster Satz ab 70 % des aktuellen e1RM (schneller, aber bei weniger % = ½ Punkt). Monat/Ende: Ø m/s in denselben %-Bereichen",sets:"alle eingetragenen Sätze der Woche",dots:"Dots-Plus durch neue Bestwerte (e1RM) im Zeitraum gegenüber den Bestwerten davor",prs:"Übungen mit neuem Bestwert",goal:"Zuwachs im Schnitt aller Ziele (Prozentpunkte)"};
+const BD_CATD={pct:"e1RM bzw. bester Satz einer Übung gegenüber dem bisherigen Bestwert",vbt:"gewertet wird die Geschwindigkeit der letzten Wdh. Woche: schnellster Satz ab 70 % des aktuellen e1RM (schneller, aber bei weniger % = ½ Punkt). Monat/Ende: Ø dieser Werte in denselben %-Bereichen",sets:"alle eingetragenen Sätze der Woche",dots:"Dots-Plus durch neue Bestwerte (e1RM) im Zeitraum gegenüber den Bestwerten davor",prs:"Übungen mit neuem Bestwert",goal:"Zuwachs im Schnitt aller Ziele (Prozentpunkte)"};
 /* Kalenderwoche */
 function bdKw(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=t.getUTCFullYear(),w=Math.ceil(((t-new Date(Date.UTC(y,0,1)))/864e5+1)/7);return y+"-W"+String(w).padStart(2,"0")}
 function bdKwStart(kw){const[y,w]=kw.split("-W").map(Number);const j=new Date(y,0,4),m=wkMon(j);return addDays(m,(w-1)*7)}

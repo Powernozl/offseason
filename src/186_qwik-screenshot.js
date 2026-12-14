@@ -55,9 +55,10 @@ async function qwRun(file){const[w,d,k,s]=QW_T;let c=null;try{toast("Screenshot 
     const pzOn=isFinite(pzTarget(it));if(pzOn)for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
     /* Wiederholungsdaten für die Auswertung (Velocity Loss, Bewegungsweg, Dauer) */
     const r3=v=>isFinite(v)?Math.round(v*1000)/1000:null;R.sort((a,b)=>a.i-b.i);st.qw={v:R.map(x=>r3(x.mv)),pk:R.map(x=>r3(x.pk)),rom:R.map(x=>isFinite(x.rom)?Math.round(x.rom*10)/10:null),dur:R.map(x=>r3(x.dur)),pz:R.map(x=>r3(x.pz))};
-    const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,setMv=isFinite(av);if(setMv)st.mv=String(av).replace(".",",");
+    /* Ausgewertet wird die LETZTE Wdh (Nähe zum Versagen → füttert die RPE), der Durchschnitt wird nur angezeigt */
+    const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,lv=mv.length?mv[mv.length-1]:NaN,setMv=isFinite(lv);if(setMv)st.mv=String(lv).replace(".",",");
     if(!st.dt&&(n||setMv))st.dt=fISO(new Date());queue("w"+w);PZOPEN.add(w+"|"+d+"|"+k+"|"+s);const y=window.scrollY;renderPlan();window.scrollTo(0,y);
-    toast(pzOn?`${n} Pause${n===1?"":"n"} übernommen`:`${R.length} Wdh ausgelesen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
+    toast(pzOn?`${n} Pause${n===1?"":"n"} übernommen`:`${R.length} Wdh ausgelesen`,`${setMv?"letzte Wdh "+vaF2(lv)+" m/s eingetragen (Ø "+vaF2(av)+") · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
   catch(err){toast("Auslesen fehlgeschlagen",String(err&&err.message||err))}
   finally{if(c){c.width=c.height=0}c=null;QW_T=null;const f=$("qwFile");if(f)f.value=""}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-qwocr]");if(!b)return;e.preventDefault();QW_T=b.dataset.qwocr.split("|").map((x,i)=>i===2?x:+x);
@@ -70,6 +71,11 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const QW_MVT={sq:.23,bp:.10,dl:.14};
 function qwStats(st,it){const Q=st&&st.qw;if(!Q||!Q.v)return null;const v=Q.v.filter(x=>x!=null);if(v.length<2)return null;
   const top=Math.max(v[0],v[1]??v[0]),last=v[v.length-1],vl=(top-last)/top*100,rom=(Q.rom||[]).filter(x=>x!=null),rs=rom.length>1?Math.max(...rom)-Math.min(...rom):NaN,
-    mvt=QW_MVT[it.lift],near=isFinite(mvt)&&last<=mvt+.07;return{n:v.length,first:v[0],last,vl,rs,rm:rom.length?rom.reduce((a,b)=>a+b,0)/rom.length:NaN,near,mvt}}
+    mvt=QW_MVT[it.lift],near=isFinite(mvt)&&last<=mvt+.07;return{n:v.length,first:v[0],last,avg:v.reduce((a,b)=>a+b,0)/v.length,vl,rs,rm:rom.length?rom.reduce((a,b)=>a+b,0)/rom.length:NaN,near,mvt}}
 function qwBadge(st,it){const q=qwStats(st,it);if(!q)return"";const c=q.vl>=30?"slow":q.vl<=10?"fast":"eq";
-  return`<span class="qwS"><span class="vd ${c}" title="Velocity Loss: Abfall von der schnellsten zur letzten Wdh">VL ${fmt(Math.round(q.vl))} %</span>${isFinite(q.rs)?`<span class="vd ${q.rs>3&&it.lift==="sq"?"slow":"eq"}" title="Schwankung des Bewegungswegs">Weg ±${fmt(Math.round(q.rs/2*10)/10)} cm</span>`:""}<span class="vd ${q.near?"slow":"eq"}" title="Geschwindigkeit der letzten Wdh">letzte ${vaF2(q.last)} m/s${q.near?" · nah an der Grenze":""}</span></span>`}
+  return`<span class="qwS"><span class="vd ${c}" title="Velocity Loss: Abfall von der schnellsten zur letzten Wdh">VL ${fmt(Math.round(q.vl))} %</span>${isFinite(q.rs)?`<span class="vd ${q.rs>3&&it.lift==="sq"?"slow":"eq"}" title="Schwankung des Bewegungswegs">Weg ±${fmt(Math.round(q.rs/2*10)/10)} cm</span>`:""}<span class="vd ${q.near?"slow":"eq"}" title="Geschwindigkeit der letzten Wdh">letzte ${vaF2(q.last)} m/s${q.near?" · nah an der Grenze":""}</span><span class="vd eq" title="Durchschnitt aller Wdh – nur zur Info">Ø ${vaF2(q.avg)} m/s</span></span>`}
+
+/* Einmalig: Sätze, die schon per Qwik eingelesen wurden, auf die letzte Wdh umstellen (vorher wurde der Ø eingetragen) */
+function qwLastFix(){if(S.qwLast1)return;S.qwLast1=1;for(const w in W){const Wk=W[w];if(!Wk||typeof Wk!=="object")continue;let ch=false;
+  for(const key in Wk){const e=Wk[key];if(!e||!Array.isArray(e.s))continue;for(const st of e.s){const v=st&&st.qw&&st.qw.v?st.qw.v.filter(x=>x!=null):[];if(v.length){const lv=String(v[v.length-1]).replace(".",",");if(st.mv!==lv){st.mv=lv;ch=true}}}}
+  if(ch)queue("w"+w)}queue("state")}

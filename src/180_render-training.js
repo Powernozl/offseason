@@ -28,7 +28,7 @@ function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
   $("days").innerHTML=P.days.map((dd,ix)=>{const done=dd.items.some(it=>{const e=peek(w,ix,it.k);return e&&e.s&&e.s.some(s=>s&&(s.w||s.d))});return`<button data-day="${ix}" aria-pressed="${ix===d}" class="${done?"done":""}"><b>${dd.s.replace("Tag ","T")}</b><span>${esc(dd.sh||dd.n)}</span></button>`}).join("");
   const D=P.days[d];
   const todays={},todaysBo={};
-  ACH=null;let h=auHint()+dayHead(w,d,D)+painBar(w,d)+cueBox(w,d),preHead=0,doneW=[];const XI=exIndex();
+  ACH=null;let h=auHint()+guestCard()+dayHead(w,d,D)+painBar(w,d)+cueBox(w,d),preHead=0,doneW=[];const XI=exIndex();
   const preIt=D.items.filter(x=>x.t==="prep"),preDone=preIt.filter(x=>{const q=peek(w,d,x.k);return q&&q.s&&q.s[0]&&q.s[0].d}).length,wk=w+"|"+d,wOpen=WARM.has(wk)?WARM.get(wk):preDone<preIt.length;
   let gridOpen=0;{const vk=w+"|"+d;FRESH=VIEWK!==vk;if(FRESH){VIEWK=vk;DAO=new Set()}}
   for(const it of D.items){
@@ -79,7 +79,7 @@ function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
     if(TFI&&!P.deload&&S.set.tf!==false){todaysBo["_"+it.lift]=1;const bf=TPo&&it.t==="bo",wp=bf?"b"+TFB:TFP,rk=bf?r25(TFB/100*target):r25(TFP/100*orm(P.b,it.lift)),R0=readiness(w,d,TFI,wp);if(R0.shift)target+=R0.shift;
       wuH=`<div class="wu"><span>Tagesform-Check: letzter Aufwärmsatz <b>${isFinite(rk)?fmt(rk)+" kg":TFP+" %"}</b>${isFinite(rk)?(bf?" ("+TFB+" % vom 1. Satz)":" ("+TFP+" % 1RM)"):""} × 1 · m/s</span><button class="lnk tfx" data-tfoff="1" aria-label="Tagesform-Check ausblenden">✕ ausblenden</button><input inputmode="decimal" data-wu="${TFI.k}" data-wp="${wp}" value="${esc((peek(w,d,TFI.k)||{}).wu??"")}" placeholder="m/s" aria-label="Tagesform m/s">${isFinite(R0.mv)?(R0.n<3?`<small>noch ${3-R0.n} Messung${3-R0.n>1?"en":""} bis zur Auswertung</small>`:`<small class="${R0.pc>=5?"tf-up":R0.pc<=-5?"tf-dn":""}">${R0.pc>=0?"+":"−"}${fmt(Math.abs(R0.pc))} % ggü. deinem Schnitt${R0.shift?` → Spanne ${R0.shift>0?"+":"−"}${fmt(Math.abs(R0.shift))} kg`:" → Spanne bleibt"}</small>`):""}</div>`}
     const g=vgroup(it.k.replace(/Alt$/,""));
-    let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span title="Geschwindigkeit der letzten Wdh – sie zeigt, wie nah du am Versagen warst">m/s letzte</span><span style="text-align:right">e1RM</span><span></span></div>`;
+    let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span class="mvh" title="Geschwindigkeit der letzten Wdh – sie zeigt, wie nah du am Versagen warst">m/s letzte</span><span style="text-align:right">e1RM</span><span></span></div>`;
     let best=NaN;
     for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const v=setE1(st,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=best))best=v;const ps=pv&&pv.s[s];
       const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;

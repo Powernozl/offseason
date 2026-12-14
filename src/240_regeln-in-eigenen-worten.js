@@ -92,7 +92,8 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.rgq!==undefined){S.ui.rgq=t.dataset.rgq;const i=$("rgQ");if(i)i.value=t.dataset.rgq;rgRefresh();return}
   S.ui.rgc=t.dataset.rgc;queue("state");document.querySelectorAll("[data-rgc]").forEach(b=>b.classList.toggle("on",b===t));rgRefresh()});
 
-function renderKnow(){const kv=S.ui.knv||"rg",sub=`<div class="exTabs knTabs"><button class="${kv==="rg"?"on":""}" data-knv="rg">Regeln</button><button class="${kv==="src"?"on":""}" data-knv="src">Quellen</button></div>`;
+function renderKnow(){const kv=S.ui.knv||"rg",sub=`<div class="exTabs knTabs"><button class="${kv==="rg"?"on":""}" data-knv="rg">Regeln</button><button class="${kv==="src"?"on":""}" data-knv="src">Quellen</button><button class="${kv==="an"?"on":""}" data-knv="an">Anleitung</button></div>`;
+  if(kv==="an"){$("v-know").innerHTML=sub+guideHTML();return}
   if(kv==="rg"){$("v-know").innerHTML=sub+rgView();return}
   const L=k=>SRC[k].u?`<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a>`:esc(SRC[k].t),used=new Set();
   let h=`<h2>Quellen</h2><p class="meta">Nach Thema sortiert – jeweils mit dem, wofür die Quelle in der App steckt. Ausführliche Erklärungen stehen im Chat.</p>`;

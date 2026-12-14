@@ -292,6 +292,8 @@ body.mdOn{overflow:hidden}
 .rvXp h4{font-size:30px!important}.rvRk b{display:block;font-size:17px;color:#151210}.rvRk small{font-size:12.5px;color:#4a3f36}.rvBar{display:block;height:12px;border:2px solid #151210;margin-top:8px;background:#fff}.rvBar s{display:block;height:100%;background:#b8271c;text-decoration:none}
 .rvBd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.rvBg{border:2px solid #151210;background:#fff8e6;padding:8px;text-align:center;box-shadow:2px 2px 0 #151210}.rvBg span{display:block;font-size:26px}.rvBg b{display:block;font-size:14px;color:#151210}.rvBg small{font-size:11.5px;color:#4a3f36}
 .prepRow{display:flex;align-items:stretch;gap:6px}.prepRow .prep{flex:1;min-width:0}.prepX{flex:0 0 auto;min-width:40px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mut);font-size:16px;cursor:pointer}.wback.skip{opacity:.75}
+.novbt .row:has(input[data-f=mv]),.novbt .row.hd:has(.mvh){grid-template-columns:1.2em 4.6em 3.3em minmax(0,1fr) 40px}.novbt input[data-f=mv],.novbt .mvh,.novbt .qwB,.novbt .qwS,.novbt .vaBtn,.novbt .mvNeed,.novbt .wu,.novbt #tabs button[data-tab=vbt]{display:none!important}
+.anS{border-top:1px solid var(--line);padding:8px 0}.anS>summary{cursor:pointer;font-weight:700;font-size:16px;padding:4px 0}.anS[open]>summary{color:var(--acc)}
 .rvBg{min-width:0}.rvBg b,.rvBg small{overflow-wrap:anywhere;hyphens:auto}
 .rvBg.leg{background:linear-gradient(135deg,#fff3c4,#f2c94c);border-color:#8a6d00;box-shadow:2px 2px 0 #8a6d00,0 0 10px rgba(242,201,76,.7)}.rvBg.leg b{color:#7a1d12}
 .rvBg.off{opacity:.38;filter:grayscale(1)}.rvAll>summary{cursor:pointer;list-style:none}.rvAll>summary h4{margin:0}.rvRl{list-style:none;margin:10px 0 0;padding:0}.rvRl li{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dashed rgba(21,18,16,.25);color:#4a3f36}.rvRl li.on b{color:#b8271c}.rvRl li.done{opacity:.7}
@@ -1378,7 +1380,7 @@ function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
   $("days").innerHTML=P.days.map((dd,ix)=>{const done=dd.items.some(it=>{const e=peek(w,ix,it.k);return e&&e.s&&e.s.some(s=>s&&(s.w||s.d))});return`<button data-day="${ix}" aria-pressed="${ix===d}" class="${done?"done":""}"><b>${dd.s.replace("Tag ","T")}</b><span>${esc(dd.sh||dd.n)}</span></button>`}).join("");
   const D=P.days[d];
   const todays={},todaysBo={};
-  ACH=null;let h=auHint()+dayHead(w,d,D)+painBar(w,d)+cueBox(w,d),preHead=0,doneW=[];const XI=exIndex();
+  ACH=null;let h=auHint()+guestCard()+dayHead(w,d,D)+painBar(w,d)+cueBox(w,d),preHead=0,doneW=[];const XI=exIndex();
   const preIt=D.items.filter(x=>x.t==="prep"),preDone=preIt.filter(x=>{const q=peek(w,d,x.k);return q&&q.s&&q.s[0]&&q.s[0].d}).length,wk=w+"|"+d,wOpen=WARM.has(wk)?WARM.get(wk):preDone<preIt.length;
   let gridOpen=0;{const vk=w+"|"+d;FRESH=VIEWK!==vk;if(FRESH){VIEWK=vk;DAO=new Set()}}
   for(const it of D.items){
@@ -1429,7 +1431,7 @@ function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
     if(TFI&&!P.deload&&S.set.tf!==false){todaysBo["_"+it.lift]=1;const bf=TPo&&it.t==="bo",wp=bf?"b"+TFB:TFP,rk=bf?r25(TFB/100*target):r25(TFP/100*orm(P.b,it.lift)),R0=readiness(w,d,TFI,wp);if(R0.shift)target+=R0.shift;
       wuH=`<div class="wu"><span>Tagesform-Check: letzter Aufwärmsatz <b>${isFinite(rk)?fmt(rk)+" kg":TFP+" %"}</b>${isFinite(rk)?(bf?" ("+TFB+" % vom 1. Satz)":" ("+TFP+" % 1RM)"):""} × 1 · m/s</span><button class="lnk tfx" data-tfoff="1" aria-label="Tagesform-Check ausblenden">✕ ausblenden</button><input inputmode="decimal" data-wu="${TFI.k}" data-wp="${wp}" value="${esc((peek(w,d,TFI.k)||{}).wu??"")}" placeholder="m/s" aria-label="Tagesform m/s">${isFinite(R0.mv)?(R0.n<3?`<small>noch ${3-R0.n} Messung${3-R0.n>1?"en":""} bis zur Auswertung</small>`:`<small class="${R0.pc>=5?"tf-up":R0.pc<=-5?"tf-dn":""}">${R0.pc>=0?"+":"−"}${fmt(Math.abs(R0.pc))} % ggü. deinem Schnitt${R0.shift?` → Spanne ${R0.shift>0?"+":"−"}${fmt(Math.abs(R0.shift))} kg`:" → Spanne bleibt"}</small>`):""}</div>`}
     const g=vgroup(it.k.replace(/Alt$/,""));
-    let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span title="Geschwindigkeit der letzten Wdh – sie zeigt, wie nah du am Versagen warst">m/s letzte</span><span style="text-align:right">e1RM</span><span></span></div>`;
+    let rows=`<div class="row hd"><span>#</span><span>kg</span><span>RPE</span><span class="mvh" title="Geschwindigkeit der letzten Wdh – sie zeigt, wie nah du am Versagen warst">m/s letzte</span><span style="text-align:right">e1RM</span><span></span></div>`;
     let best=NaN;
     for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const v=setE1(st,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=best))best=v;const ps=pv&&pv.s[s];
       const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;
@@ -1735,11 +1737,13 @@ function renderSet(){
   let h=`<div class="card"><h3>Start-1RM (Block 1)</h3><p class="meta">Daraus rechnet die App Top-Singles und Startgewichte. Konservativ ansetzen – neue Sleeves.</p>`;
   for(const l of ["sq","bp","dl"])h+=`<div class="fld"><label for="s1${l}">${esc(LIFT[l].n)}</label><input id="s1${l}" inputmode="decimal" data-orm="1|${l}" value="${esc(o[l])}"></div>`;
   h+=`<div class="fld"><label for="bw">Körpergewicht (kg)</label><input id="bw" inputmode="decimal" data-bw="1" value="${esc(S.set.bw)}"></div></div>`;
-  h+=iaOwner()?`<div class="card"><h3>Analyse</h3><p class="meta">Der Tab „Analyse“ ist auf diesem Konto freigeschaltet.</p><button class="btn" data-ialock="1">Wieder ausblenden</button></div>`:`<div class="card"><h3>Analyse freischalten</h3><p class="meta">Persönlicher Bereich – nur mit Code.</p><div class="fld"><label for="iaCode">Code</label><input id="iaCode" autocomplete="off"></div><button class="btn" data-iaunlock="1">Freischalten</button></div>`;
+  h+=S.guest&&!iaOwner()?"":iaOwner()?`<div class="card"><h3>Analyse</h3><p class="meta">Der Tab „Analyse“ ist auf diesem Konto freigeschaltet.</p><button class="btn" data-ialock="1">Wieder ausblenden</button></div>`:`<div class="card"><h3>Analyse freischalten</h3><p class="meta">Persönlicher Bereich – nur mit Code.</p><div class="fld"><label for="iaCode">Code</label><input id="iaCode" autocomplete="off"></div><button class="btn" data-iaunlock="1">Freischalten</button></div>`;
   h+=`<div class="card"><h3>Volumen Block 1</h3>`;
   for(const l of ["sq","bp","dl"]){const v=S.set.vol[1][l]||0;h+=`<div class="fld"><label for="sv${l}">${esc(LIFT[l].n)}</label><select id="sv${l}" data-vol="1|${l}"><option value="-1"${v===-1?" selected":""}>Niedrig (−1 Satz)</option><option value="0"${v===0?" selected":""}>Mittel</option><option value="1"${v===1?" selected":""}>Höher (+1 Satz)</option></select></div>`}
   h+=`</div><div class="card"><h3>Extras</h3><div class="fld"><label for="tmr">Pausentimer (still, ohne Ton)</label><select id="tmr" data-tmr="1"><option value="1"${S.set.timer!==false?" selected":""}>an</option><option value="0"${S.set.timer===false?" selected":""}>aus</option></select></div>`;
   h+=`<div class="fld"><label for="tfc">Tagesform-Check (letzten Aufwärmsatz filmen)</label><select id="tfc" data-tfc="1"><option value="1"${S.set.tf!==false?" selected":""}>an</option><option value="0"${S.set.tf===false?" selected":""}>aus</option></select></div>`;
+  h+=`<div class="fld"><label for="vbtc">VBT (m/s pro Satz, Qwik, Video)</label><select id="vbtc" data-vbtc="1"><option value="1"${vbtOn()?" selected":""}>an</option><option value="0"${!vbtOn()?" selected":""}>aus</option></select></div>`;
+  h+=`<p class="meta"><button class="lnk" data-ango="1">📖 Anleitung zur App</button></p>`;
   h+=`</div><div class="card"><h3>Speicher &amp; Backup</h3><p class="meta">${mode==="db"?"Deine Einträge werden in deinem Claude-Konto gespeichert und sind am Handy und iPad gleich. Nur du siehst sie.":"Speicherung im Konto gerade nicht verfügbar (z. B. nicht angemeldet). Einträge liegen nur in diesem Browser."}</p>
   <p class="meta"><b>Backup-Datei</b> enthält alles: alle Pläne und Zyklen, Sätze, VBT, Körperdaten, Wettkämpfe, Einstellungen. Am besten einmal im Monat speichern (z. B. in Google Drive). ${S.lastBak?`Letztes Backup: <b>${esc(fDate(pDate(S.lastBak)))}</b>.`:"Noch kein Backup gespeichert."} ${PERSIST===true?"· Gerätespeicher ist als dauerhaft markiert ✓":""}</p>
   <div class="seg"><button class="btn" id="expF">Backup-Datei speichern</button><button class="btn sec" data-export="xlsx">Excel-Export</button><button class="btn sec" data-export="pdf">PDF-Export</button></div>
@@ -1844,7 +1848,8 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.rgq!==undefined){S.ui.rgq=t.dataset.rgq;const i=$("rgQ");if(i)i.value=t.dataset.rgq;rgRefresh();return}
   S.ui.rgc=t.dataset.rgc;queue("state");document.querySelectorAll("[data-rgc]").forEach(b=>b.classList.toggle("on",b===t));rgRefresh()});
 
-function renderKnow(){const kv=S.ui.knv||"rg",sub=`<div class="exTabs knTabs"><button class="${kv==="rg"?"on":""}" data-knv="rg">Regeln</button><button class="${kv==="src"?"on":""}" data-knv="src">Quellen</button></div>`;
+function renderKnow(){const kv=S.ui.knv||"rg",sub=`<div class="exTabs knTabs"><button class="${kv==="rg"?"on":""}" data-knv="rg">Regeln</button><button class="${kv==="src"?"on":""}" data-knv="src">Quellen</button><button class="${kv==="an"?"on":""}" data-knv="an">Anleitung</button></div>`;
+  if(kv==="an"){$("v-know").innerHTML=sub+guideHTML();return}
   if(kv==="rg"){$("v-know").innerHTML=sub+rgView();return}
   const L=k=>SRC[k].u?`<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a>`:esc(SRC[k].t),used=new Set();
   let h=`<h2>Quellen</h2><p class="meta">Nach Thema sortiert – jeweils mit dem, wofür die Quelle in der App steckt. Ausführliche Erklärungen stehen im Chat.</p>`;
@@ -3930,7 +3935,7 @@ const IA_B=[["Erster Wettkampf 2022",1,"sq",0.99,1.8,9.0,33.0,3.0,10.5,11.5,4.5,
 const IA_P=["Erster Wettkampf 2022", "RnG Sommer 2023", "Offseason 23/24", "Winter 23/24", "3-Tage 2024", "RnG Hypertrophie Sommer 24", "Offseason 24/25", "Offseason 25/26", "Offseason 2026", "Wettkampfvorbereitung 2026"];
 const IA_E=[[0,1,179.2,133.5,221.0],[0,2,185.0,135.6,234.3],[0,3,182.4,133.3,222.2],[0,4,185.4,132.3,227.9],[0,5,187.9,137.8,225.4],[0,6,185.2,135.6,231.7],[0,7,191.2,138.2,227.9],[0,8,194.1,136.8,237.5],[0,9,190.6,144.8,242.6],[0,10,null,null,240.4],[0,11,197.0,143.3,231.5],[0,12,196.6,143.3,242.6],[0,13,198.5,141.4,238.6],[0,14,200.7,146.6,230.0],[0,15,193.7,142.5,null],[1,1,188.1,137.4,237.9],[1,2,191.2,141.2,244.2],[1,3,194.1,139.0,238.9],[1,4,209.1,null,null],[1,5,197.2,135.6,241.7],[1,6,205.9,139.0,239.3],[1,7,205.1,140.1,249.1],[1,8,207.4,141.0,null],[1,9,220.2,143.8,252.2],[1,10,208.6,null,235.3],[1,11,null,145.7,242.6],[1,12,218.6,145.7,null],[1,13,216.9,141.4,245.1],[1,14,219.9,null,null],[2,1,199.9,137.4,239.8],[2,2,196.9,139.0,242.8],[2,3,200.4,140.1,245.5],[2,4,206.6,143.3,258.4],[2,5,189.4,139.6,254.6],[2,6,200.4,136.8,250.5],[2,7,197.1,137.8,250.5],[2,8,null,146.4,240.4],[2,9,null,null,249.1],[2,10,null,141.2,null],[2,11,null,143.2,null],[2,13,null,141.4,237.5],[3,1,209.6,143.4,235.3],[4,1,210.0,null,null],[4,2,209.9,140.1,235.4],[4,3,212.9,145.6,246.6],[4,4,231.7,143.4,null],[4,5,212.9,141.8,241.7],[4,6,222.2,141.8,246.6],[4,7,211.8,143.4,null],[4,8,215.1,146.4,239.3],[4,9,216.9,143.8,257.8],[4,11,216.5,143.4,246.6],[4,12,220.2,144.8,245.1],[4,13,220.5,144.8,246.6],[4,14,227.8,153.5,256.5],[4,15,231.7,145.7,null],[5,1,230.0,143.4,255.9],[5,2,229.7,150.6,258.4],[5,3,229.0,153.8,260.8],[5,4,242.7,null,null],[5,5,230.0,144.8,257.1],[5,6,229.0,145.7,null],[5,7,237.9,148.8,null],[6,1,209.6,131.4,235.1],[6,2,null,137.4,239.8],[6,3,216.3,141.2,245.5],[6,4,223.1,145.7,267.2],[6,5,null,null,250.0],[6,6,null,144.8,271.3],[6,7,null,143.3,269.3],[6,8,null,148.8,271.3],[6,9,null,151.8,266.5],[6,11,183.7,141.0,250.9],[6,12,212.9,151.8,260.7],[6,13,215.1,151.8,266.5],[6,14,224.2,null,272.3],[7,1,230.0,155.3,null],[7,2,239.8,155.3,null],[7,5,230.0,null,null],[7,6,239.0,null,null],[8,1,203.1,156.4,254.9],[8,2,null,161.3,256.9],[8,3,242.7,162.6,262.8],[8,4,249.1,164.7,270.6],[8,6,null,162.2,266.5],[8,7,245.0,157.0,259.1],[8,8,246.6,159.9,263.5],[8,9,253.6,163.0,279.2],[9,1,236.2,156.4,null],[9,3,242.6,159.9,279.9],[9,4,250.5,165.2,283.6],[9,5,243.6,162.2,270.6],[9,7,246.6,162.6,280.3],[9,8,253.6,159.8,277.0],[9,9,260.3,165.2,282.7],[9,10,249.1,159.5,278.1],[9,11,254.9,null,null],[9,12,253.6,159.9,280.3],[9,13,255.7,165.2,282.4],[9,14,255.8,168.8,277.5]];
 const IA_V=[["sq","Tempo-Pause-Kniebeuge (Highbar)",3,0.27,1.26,151,212,40,81,87],["sq","Highbar-Pause-Kniebeuge",3,0.46,1.26,160,231,44,85,94],["bp","Larsen-Bankdrücken (eng)",4,0.4,0.54,120,156,30,88,94],["bp","Tempo-Bankdrücken (Wettkampfgriff)",4,0.47,0.41,128,154,20,92,92],["dl","Pause-Kreuzheben (Wettkampfstil)",4,0.65,0.38,203,262,29,91,91],["sq","Pause-Kniebeuge (Wettkampfstil)",3,0.51,0.12,174,197,13,89,92],["sq","Highbar-Kniebeuge",1,0.64,0.03,168,181,8,86,86],["bp","Tempo-Bankdrücken eng",3,0.65,0.58,131,144,9,94,91],["bp","Enges Bankdrücken",2,0.07,0.31,131,141,8,95,96],["dl","Pause-Kreuzheben konventionell",2,0.54,0.38,222,219,-1,90,84],["sq","SSB-Pause-Kniebeuge",1,0.97,0.41,185,213,15,89,89],["sq","Tempo-Kniebeuge (3-1-0)",1,0.35,0.52,226,235,4,91,91]];
-let IAD=null;const iaVis=()=>iaOwner()||(typeof isSv==="function"&&isSv());
+let IAD=null;const iaVis=()=>iaOwner()||!!S.guest||(typeof isSv==="function"&&isSv());
 function iaJonah(){return `<div class="card"><h3>Jonah Windig: Produktive Intensität</h3><p class="meta">Zusammenfassung in eigenen Worten · <a href="https://www.youtube.com/watch?v=fwNfG3SkDKs" target="_blank" rel="noopener">Video ansehen</a></p>
    <ul class="ialist"><li><b>Zwei Wege zu mehr Kraft:</b> Muskelaufbau und neuronale Anpassung (Technik, Ansteuerung). Die Grundübungen sind vor allem für Letzteres da – Hypertrophie holst du dir besser über Assistenzübungen.</li>
    <li><b>Ermüdung kostet Technik:</b> Lernen der Bewegung leidet unter Ermüdung und Nähe zum Versagen. Grundübungen deshalb nicht als Hypertrophie-Werkzeug missbrauchen.</li>
@@ -4255,7 +4260,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ial]");i
 
 function show(t){tab=t;for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.tab===t);for(const s of ["plan","bw","saison","ex","prog","vbt","check","know","set","bud","ana"])$("v-"+s).hidden=s!==t;render()}
 function migFace(){if(curPlan()!=="off5t"||(S.mig&&S.mig.face)||!W[1])return;const a=W[1]["0-face2"],b=W[1]["1-face"];const reps=e=>{const v=((e&&e.s)||[]).map(q=>num(q&&q.rp)).filter(isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:NaN};const ra=reps(a),rb=reps(b);if(!isFinite(ra)||!isFinite(rb))return;S.mig=S.mig||{};S.mig.face=1;if(ra<rb){W[1]["0-face2"]=b;W[1]["1-face"]=a;queue("w1")}queue("state")}
-function render(){cexApply();if(typeof iaTabVis==="function")iaTabVis();try{migFace()}catch(_){}clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="ana"){renderAna();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
+function render(){cexApply();try{vbtCls()}catch(_){}if(typeof iaTabVis==="function")iaTabVis();try{migFace()}catch(_){}clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="ana"){renderAna();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
 
 function wkOpts(){const v=$("wSel").value;$("wSel").innerHTML=Array.from({length:15},(_,i)=>{const w=i+1,I=wkInfo(w);return`<option value="${w}">Woche ${w} · ${I.taper?"Taper & Wettkampf":"Block "+I.b+(I.deload?" · Deload":"")}</option>`}).join("");if(v)$("wSel").value=v}
 wkOpts();
@@ -4334,8 +4339,88 @@ document.addEventListener("click",async e=>{
 
 /* Aufwärmübung auslassen (zählt nicht als gemacht, verschwindet aber aus der Liste) */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-prepx]");if(!b)return;e.preventDefault();const E=ex(S.ui.w,S.ui.d,b.dataset.prepx);E.s[0]={d:false,x:true};queue("w"+S.ui.w);const y=window.scrollY;renderPlan();window.scrollTo(0,y)});
+/* ---------- Neue Nutzer: Start-Link, VBT ausschalten, Anleitung ----------
+   Start-Link: …/offseason/?start=in4 → auf einem leeren Gerät wird direkt RNG4 · 4 Tage angelegt, VBT aus. */
+const GUEST_PLANS={in4:"RNG4 · 4 Tage",in5:"RNG4 · 5 Tage"};
+function guestPending(){let p=null;try{const q=new URLSearchParams(location.search).get("start");if(q&&GUEST_PLANS[q]){localStorage.setItem("osl:start",q);history.replaceState(null,"",location.pathname+location.hash)}p=localStorage.getItem("osl:start")}catch(_){}return p&&GUEST_PLANS[p]?p:null}
+function guestFresh(){if(S.owner||S.guest)return false;if(Array.isArray(S.cycles)&&S.cycles.some(c=>c.plan&&c.plan!=="off5"))return false;
+  for(let w=1;w<=15;w++)if(W[w]&&Object.keys(W[w]).some(k=>/^\d-/.test(k)))return false;return true}
+function guestInit(){const p=guestPending();if(!p)return;if(!guestFresh()){try{localStorage.removeItem("osl:start")}catch(_){}return}
+  const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()-((t.getDay()+6)%7));/* Montag dieser Woche */
+  const st=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  S.cycles=[{id:1,plan:p,start:st,name:GUEST_PLANS[p]}];S.cur=1;S.set.vbt=false;S.set.tf=false;S.guest=1;S.auHint=1;S.ui={...(S.ui||{}),w:1,d:0};
+  try{localStorage.removeItem("osl:start")}catch(_){}queue("state")}
+const vbtOn=()=>S.set.vbt!==false;
+function vbtCls(){document.body.classList.toggle("novbt",!vbtOn())}
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.vbtc){S.set.vbt=t.value==="1";if(!vbtOn())S.set.tf=false;queue("state");vbtCls();render()}});
+
+/* Begrüßung im Trainings-Tab (nur neue Nutzer, bis weggeklickt) */
+function guestCard(){if(!S.guest||S.guestSeen)return"";
+  return`<div class="card auHint"><button class="lnk" data-gstx="1" aria-label="Begrüßung schließen" style="float:right">✕</button><h3>Willkommen 👋</h3>
+  <p>Dein Plan ist <b>RNG4 · 4 Tage</b>. Bevor du loslegst:</p>
+  <ol class="ialist"><li><b>Setup</b> → deine <b>1RM</b> für Kniebeuge, Bank und Kreuzheben eintragen. Daraus rechnet die App alle Gewichte.</li>
+  <li><b>Mission</b> → Plan-Start prüfen (steht auf dem Montag dieser Woche).</li>
+  <li>Übungen nach deinem Geschmack tauschen – wie das geht, steht in der Anleitung.</li></ol>
+  <div class="seg"><button class="btn" data-gstgo="1">Anleitung lesen</button><button class="btn sec" data-gstset="1">Zum Setup</button></div></div>`}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-gstx],[data-gstgo],[data-gstset],[data-ango]");if(!t)return;
+  if(t.dataset.gstx){S.guestSeen=1;queue("state");renderPlan();return}
+  if(t.dataset.gstgo||t.dataset.ango){S.ui.knv="an";show("know");window.scrollTo(0,0);return}
+  if(t.dataset.gstset){show("set");window.scrollTo(0,0)}});
+
+/* Anleitung (Tab „Regeln“ → „Anleitung“) */
+function guideHTML(){const S2=(t,b,open)=>`<details class="anS"${open?" open":""}><summary>${t}</summary><div>${b}</div></details>`;
+  let h=`<div class="card anG"><h3>So funktioniert die App</h3><p class="meta">Tippe auf ein Thema. Alles, was du einträgst, wird sofort gespeichert – mit Konto auch auf all deinen Geräten.</p>`;
+  h+=S2("1 · Erste Schritte",`<ul class="ialist">
+    <li><b>App aufs Handy:</b> Link im Browser öffnen → iPhone: Teilen → „Zum Home-Bildschirm“ · Android: ⋮ → „App installieren“.</li>
+    <li><b>Konto:</b> Beim ersten Öffnen mit E-Mail + Passwort „Neues Konto erstellen“. Dann sind Handy und Tablet gleich und nichts geht verloren, wenn das Handy kaputtgeht. Nur du siehst deine Daten.</li>
+    <li><b>Setup:</b> 1RM für Kniebeuge, Bank, Kreuzheben und dein Körpergewicht eintragen. Lieber etwas konservativ.</li>
+    <li><b>Mission:</b> Startdatum des Plans prüfen bzw. ändern. Hier legst du später auch neue Pläne an (z. B. In-Season 5 Tage).</li></ul>`,1);
+  h+=S2("2 · Ein Trainingstag",`<ul class="ialist">
+    <li>Oben Woche und Tag wählen. Die App zeigt zu jeder Übung Sätze, Wdh, Ziel-RPE und eine <b>Gewichtsspanne</b> aus deinem 1RM.</li>
+    <li>Pro Satz <b>kg</b> und <b>RPE</b> eintragen. Daraus rechnet die App deinen <b>e1RM</b> und passt die nächsten Gewichte an. Grauer Text im Feld = Vorschlag bzw. letzter Wert.</li>
+    <li><b>✎ neben dem Satz:</b> Notiz zum Satz („Knie nach innen“, „zu tief“ …).</li>
+    <li><b>Assistenzübungen:</b> Gewicht, Wdh und RPE eintragen. Die App schlägt beim nächsten Mal mehr Gewicht vor, wenn du am oberen Ende der Wdh-Spanne warst.</li>
+    <li>Fertige Übungen klappen sich ein (✓). Antippen klappt sie wieder auf.</li>
+    <li><b>Rack:</b> Bei Kniebeuge/Bank kannst du Ablage- und Safety-Höhe speichern, damit du sie nächstes Mal nicht suchen musst.</li>
+    <li>Nach der letzten Übung gibt’s eine <b>Tagesauswertung</b> mit Feld für eigene Learnings.</li></ul>`);
+  h+=S2("3 · Aufwärmen",`<ul class="ialist">
+    <li>Oben am Tag stehen die Aufwärm-/Prehab-Übungen (übernommen aus Noahs Plan – tausch sie gern aus). <b>Abhaken</b> = gemacht, <b>✕</b> = heute ausgelassen.</li>
+    <li>Hinzufügen, löschen oder verschieben: „anpassen“ neben „Aufwärmen &amp; Prehab“ oder Tab <b>Übungen → Aufwärmen</b>. Gilt pro Trainingstag.</li></ul>`);
+  h+=S2("4 · Übungen ändern",`<ul class="ialist">
+    <li><b>Assistenz tauschen:</b> an der Übung „Infos · Video · Tauschen · Notiz“ → <b>⇄ Übung wechseln</b> → neue Übung antippen. Gilt ab dann im Plan.</li>
+    <li><b>Hauptübungen (Kniebeuge/Bank/Kreuzheben und Varianten):</b> Tab <b>Übungen → Hauptübungen</b>. Dort Variante wählen (z. B. Pause-Kniebeuge statt Highbar), Sätze/Wdh/RPE vorgeben, mit ↑↓ sortieren, Varianten aus der Bibliothek hinzufügen oder löschen. Unten stehen Empfehlungen, welche Variante wofür gut ist.</li>
+    <li><b>Eigene Übung anlegen:</b> Tab <b>Übungen → Übungspool</b> → im passenden Bereich „eigene Übung“.</li>
+    <li><b>Reihenfolge</b> der Assistenzen: Tab <b>Übungen → Reihenfolge</b>.</li>
+    <li><b>Namen und Texte</b> (Übungsnamen, Cues, Hinweise): oben <b>✎ Bearbeiten</b> → Text antippen und ändern. Nochmal ✎ zum Beenden.</li></ul>`);
+  h+=S2("5 · Sätze, Wdh und RPE anpassen",`<ul class="ialist">
+    <li>An der Übung „Video · Sätze · Streichen“ (Hauptübungen) bzw. „Infos …“ (Assistenz) aufklappen → <b>Plan anpassen</b>.</li>
+    <li><b>＋ 1 Satz / − 1 Satz:</b> nur heute, für den Rest des Blocks oder den Rest des Plans.</li>
+    <li>Wdh oder RPE ändern → „ab dieser Woche speichern“. Frühere Wochen bleiben, wie sie waren.</li>
+    <li><b>Übung streichen:</b> „heute streichen“ (z. B. Gerät besetzt) oder „ab dieser Woche aus dem Plan“.</li>
+    <li><b>Schmerzen oder müde?</b> Oben am Tag <b>„Belastung anpassen“</b> – leicht oder deutlich. Die App nimmt RPE und Sätze bis Blockende zurück und schlägt schonendere Übungen vor.</li></ul>`);
+  h+=S2("6 · Fortschritt sehen",`<ul class="ialist">
+    <li><b>Verlauf:</b> e1RM-Kurven und PRs pro Übung.</li>
+    <li><b>Block-Check:</b> nach jedem Block (am Ende der Deload-Woche) die Feedback-Fragen ausfüllen, dann neue 1RM und Volumen für den nächsten Block übernehmen – wie die Feedback-Bögen in RNG4.</li>
+    <li><b>Wochenrückblick:</b> Sobald alle Tage einer Woche erledigt sind, erscheint „📜 Wochenrückblick einsehen“ – mit Punkten, Rängen und Abzeichen. Nach jedem Block zusätzlich ein Blockrückblick.</li>
+    <li><b>Gewicht:</b> Körpergewicht und Maße eintragen.</li>
+    <li><b>Mission:</b> Ziele, Wettkampf, Rekorde deiner Klasse und deine Pläne.</li></ul>`);
+  h+=S2("7 · Alte Pläne hochladen (Analyse)",`<ol class="ialist">
+    <li>Deine alten Pläne als <b>Excel-Datei</b> aufs Handy/Tablet holen (z. B. aus Google Drive). Sie müssen im RNG-Format sein, also mit Blättern „Woche 1“, „Woche 2“ …</li>
+    <li>Tab <b>Analyse</b> → <b>„Excel-Pläne hinzufügen“</b> → Dateien wählen (mehrere auf einmal geht).</li>
+    <li>Die App liest jede Datei durch und zeigt, wie viele Sätze sie gefunden hat. Mit ▲▼ <b>von alt nach neu</b> sortieren, Namen bei Bedarf ändern.</li>
+    <li>Danach rechnet sie aus: e1RM-Verlauf über alle Pläne, welche Blöcke dich stärker gemacht haben, bei welcher Satzzahl und Intensität – und welche Varianten am meisten gebracht haben.</li>
+    <li>Wichtig: In den Excel-Dateien müssen <b>Gewicht und Ist-RPE/RIR</b> eingetragen sein, sonst kann nichts gerechnet werden. Neue Trainingstage aus der App fließen automatisch mit ein.</li></ol>`);
+  h+=S2("8 · Buddies",`<ul class="ialist">
+    <li>Tab <b>Buddies</b>: Profil anlegen, Freunde über ihren Code hinzufügen (geht nur in der installierten App mit Konto), gegenseitig PRs sehen und wöchentliche Duelle (Sätze, PRs, Dots …).</li></ul>`);
+  h+=S2("9 · VBT (Geschwindigkeit)",`<ul class="ialist">
+    <li>Ist bei dir <b>${vbtOn()?"eingeschaltet":"ausgeschaltet"}</b>. Ein-/ausschalten: <b>Setup → Extras → VBT</b>.</li>
+    <li>Eingeschaltet bekommt jeder Satz ein Feld für die m/s der letzten Wdh (z. B. aus der Qwik-App oder per Video), dazu der Tab „VBT“.</li></ul>`);
+  h+=S2("10 · Backup & Export",`<ul class="ialist">
+    <li>Setup → <b>Speicher &amp; Backup</b>: Backup-Datei speichern (einmal im Monat, z. B. in Google Drive), Excel- oder PDF-Export.</li></ul>`);
+  return h+`</div>`}
 /* ---------- Start ---------- */
 const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=lsLoad("vbt");if(lsV)VBT={list:[],...lsV};const lsS=lsLoad("state");if(lsS)S={...DEF,...lsS,set:{...DEF.set,...lsS.set}};for(let w=1;w<=15;w++){const v=lsLoad(wkey(S.cur,w));if(v)W[w]=v}
+try{guestInit()}catch(_){}
 render();status("Lokal geladen …");
 (async()=>{
   try{

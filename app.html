@@ -1536,14 +1536,35 @@ function qwParse(txt){const reps=[];let cur=null,main=null,sub=null,expSub=false
     if(!main){if((t.length===5||t.length===6)&&/^\d{1,2}$/.test(t[0])){const i=+t[0],v=qwNum(t[1],3);if(i>=1&&i<=30&&v>0&&v<3){cur={i,mv:v,pz:[]};reps.push(cur);if(t.length===6){const p=qwNum(t[3],10);if(p>=0&&p<10)cur.pz.push(p)}continue}}
       if(t.length===4&&cur&&/^\d{1,2}$/.test(t[0])){const p=qwNum(t[1],10);if(p>=0&&p<10)cur.pz.push(p)}}}
   return reps.map(r=>({i:r.i,mv:r.mv,pk:r.pk,dur:r.dur,rom:r.rom,pz:r.pz.length?Math.round(r.pz.reduce((a,b)=>a+b,0)*100)/100:NaN}))}
+/* Zweiter Weg über Wortpositionen: Qwik zeichnet dicke Tabellenlinien (z. B. Kniebeuge-Layout „REP VEL PEAK DUR ROM“),
+   an denen die zeilenweise Erkennung scheitert. Dann werden alle Wörter einzeln mit Position erkannt,
+   Zeilen über die Höhe gebildet und jede Zahl der Spalte zugeordnet, deren Überschrift genau darüber steht. */
+function qwParseBoxes(ws){const yc=w=>(w.y0+w.y1)/2,xc=w=>(w.x0+w.x1)/2,hs=ws.map(w=>w.y1-w.y0).sort((a,b)=>a-b),h=hs[hs.length>>1]||40;
+  const rows=[];for(const w of ws.slice().sort((a,b)=>yc(a)-yc(b))){const r=rows[rows.length-1];if(r&&Math.abs(yc(w)-r.y)<h*.6)r.w.push(w);else rows.push({y:yc(w),w:[w]})}
+  const tok=x=>String(x).toUpperCase().replace(/[^A-Z]/g,""),isNum=x=>/^\d+([.,]\d*)?$/.test(String(x).replace(/[^\d.,]/g,""))&&/\d/.test(x);
+  const reps=[];let hd=null,cur=null,n=0;
+  for(const r of rows){const H=r.w.filter(w=>QW_COLS.includes(tok(w.text))).sort((a,b)=>a.x0-b.x0);
+    if(H.length>=3){hd={sub:tok(H[0].text)==="PAUSE",c:H.map(w=>({k:tok(w.text),x:xc(w)}))};continue}
+    if(!hd)continue;const N=r.w.filter(w=>isNum(w.text));if(N.length<2)continue;const v={};
+    for(const w of N){let b=null,bd=1e9;for(const c of hd.c){const d=Math.abs(c.x-xc(w));if(d<bd){bd=d;b=c}}if(b&&v[b.k]==null)v[b.k]=String(w.text).replace(/[^\d.,]/g,"").replace(/,$/,"")}
+    if(hd.sub){if(cur&&v.DUR!=null){const p=qwNum(v.DUR,10);if(p>=0&&p<10)cur.pz.push(p)}continue}
+    const mv=qwNum(v.VEL,3);if(!(mv>0&&mv<3))continue;n++;const ri=v.REP!=null&&/^\d{1,2}$/.test(v.REP)?+v.REP:n;
+    cur={i:ri>=1&&ri<=30?ri:n,mv,pz:[],pk:qwNum(v.PEAK,5),dur:qwNum(v.DUR,10),rom:qwNum(v.ROM,150)};if(v.PAUSE!=null){const p=qwNum(v.PAUSE,10);if(p>=0&&p<10)cur.pz.push(p)}reps.push(cur)}
+  return reps.map(r=>({i:r.i,mv:r.mv,pk:r.pk,dur:r.dur,rom:r.rom,pz:r.pz.length?Math.round(r.pz.reduce((a,b)=>a+b,0)*100)/100:NaN}))}
+async function qwRead(c){const W0=await tessWorker();await W0.setParameters({tessedit_pageseg_mode:"6"});let R=qwParse((await W0.recognize(c)).data.text);
+  if(R.filter(x=>isFinite(x.mv)).length>=2)return R;
+  await W0.setParameters({tessedit_pageseg_mode:"11"});try{const r=await W0.recognize(c,{},{text:true,blocks:true}),ws=[];
+    for(const bl of r.data.blocks||[])for(const pa of bl.paragraphs||[])for(const l of pa.lines||[])for(const w of l.words||[])ws.push({text:w.text,x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1});
+    const R2=qwParseBoxes(ws);if(R2.length>R.filter(x=>isFinite(x.mv)).length)R=R2}finally{await W0.setParameters({tessedit_pageseg_mode:"6"})}
+  return R}
 let QW_T=null;
-async function qwRun(file){const[w,d,k,s]=QW_T;let c=null;try{toast("Screenshot wird gelesen …","dauert beim ersten Mal etwas länger");c=await qwPrep(file);const W0=await tessWorker(),r=await W0.recognize(c),R=qwParse(r.data.text);
+async function qwRun(file){const[w,d,k,s]=QW_T;let c=null;try{toast("Screenshot wird gelesen …","dauert beim ersten Mal etwas länger");c=await qwPrep(file);const R=await qwRead(c);
     if(!R.length){toast("Nichts erkannt","Bitte den Ausschnitt mit den Wiederholungen fotografieren bzw. scrollen");return}
     const it=plan(w).days[d].items.find(i=>i.k===k),E=ex(w,d,k),st=E.s[s]=E.s[s]||{};let n=0;
     const pzOn=isFinite(pzTarget(it));if(pzOn)for(const x of R){if(isFinite(x.pz)){st["pz"+(x.i-1)]=String(x.pz).replace(".",",");n++}}
     /* Wiederholungsdaten für die Auswertung (Velocity Loss, Bewegungsweg, Dauer) */
     const r3=v=>isFinite(v)?Math.round(v*1000)/1000:null;R.sort((a,b)=>a.i-b.i);st.qw={v:R.map(x=>r3(x.mv)),pk:R.map(x=>r3(x.pk)),rom:R.map(x=>isFinite(x.rom)?Math.round(x.rom*10)/10:null),dur:R.map(x=>r3(x.dur)),pz:R.map(x=>r3(x.pz))};
-    const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,setMv=isFinite(av)&&!st.mv;if(setMv)st.mv=String(av);
+    const mv=R.map(x=>x.mv).filter(isFinite),av=mv.length?Math.round(mv.reduce((a,b)=>a+b,0)/mv.length*1000)/1000:NaN,setMv=isFinite(av);if(setMv)st.mv=String(av).replace(".",",");
     if(!st.dt&&(n||setMv))st.dt=fISO(new Date());queue("w"+w);PZOPEN.add(w+"|"+d+"|"+k+"|"+s);const y=window.scrollY;renderPlan();window.scrollTo(0,y);
     toast(pzOn?`${n} Pause${n===1?"":"n"} übernommen`:`${R.length} Wdh ausgelesen`,`${setMv?"Ø m/s "+fmt(av)+" eingetragen · ":""}bitte kurz prüfen – alle Werte bleiben änderbar`)}
   catch(err){toast("Auslesen fehlgeschlagen",String(err&&err.message||err))}

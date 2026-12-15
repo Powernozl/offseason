@@ -15,9 +15,11 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `050_quellen.js` | 3 KB (~1k Tokens) | Quellen |
 | `060_mathe-vom-1rm.js` | 4 KB (~1k Tokens) | Mathe (RTS-Tabelle, Wdh + (10−RPE) → % vom 1RM) |
 | `070_uebungspool.js` | 9 KB (~2k Tokens) | Übungspool (nach Bewegungen) |
-| `080_aufwaermen-prehab.js` | 6 KB (~1k Tokens) | Aufwärmen & Prehab |
+| `080_aufwaermen-prehab.js` | 7 KB (~2k Tokens) | Aufwärmen & Prehab |
 | `090_plan.js` | 14 KB (~4k Tokens) | Plan |
 | `092_hauptuebungen-varianten.js` | 20 KB (~6k Tokens) | Hauptübungen: Varianten-Bibliothek (Pascal: RNG4, RNG klassisch, RnG Hypertrophie, 3-Tage) + Empfehlungen |
+| `096_vena-testplan.js` | 6 KB (~1k Tokens) | Programmlogik |
+| `097_plan-wechsel.js` | 2 KB (~0k Tokens) | Plan-Wechsel per Knopf (Kopfzeile „⇄ Plan“) |
 | `100_belastung-anpassen-sofort-fuer.js` | 4 KB (~1k Tokens) | Belastung anpassen: sofort für den Rest des Blocks |
 | `110_cue-des-tages.js` | 4 KB (~1k Tokens) | Cue des Tages |
 | `120_zustand.js` | 0 KB (~0k Tokens) | Zustand |
@@ -26,7 +28,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `150_render-training.js` | 8 KB (~2k Tokens) | Render: Training |
 | `160_vbt.js` | 3 KB (~0k Tokens) | VBT |
 | `170_verlauf-prs.js` | 14 KB (~4k Tokens) | Verlauf / PRs |
-| `180_render-training.js` | 21 KB (~6k Tokens) | Render: Training |
+| `180_render-training.js` | 22 KB (~6k Tokens) | Render: Training |
 | `185_tagesfeedback.js` | 6 KB (~1k Tokens) | Tagesfeedback: was ist heute von den Erwartungen abgewichen + Learnings (automatisch und selbst eingetragen) |
 | `186_qwik-screenshot.js` | 10 KB (~3k Tokens) | Programmlogik |
 | `190_render-fortschritt.js` | 6 KB (~1k Tokens) | Render: Fortschritt |
@@ -39,7 +41,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `252_render-hauptuebungen.js` | 8 KB (~2k Tokens) | Render: Hauptübungen (Varianten wählen, Sätze/Wdh/RPE, Reihenfolge, Bibliothek mit Empfehlungen) |
 | `260_render-uebungen-daten-ins.js` | 43 KB (~12k Tokens) | Programmlogik |
 | `270_in-season-deine-belegung.js` | 1 KB (~0k Tokens) | In-Season: deine Belegung von Pascals Platzhaltern |
-| `280_plaene-zyklen.js` | 3 KB (~1k Tokens) | Pläne & Zyklen |
+| `280_plaene-zyklen.js` | 4 KB (~1k Tokens) | Pläne & Zyklen |
 | `290_plaene-zyklen-daten-svs.js` | 22 KB (~6k Tokens) | Programmlogik |
 | `300_plaene-zyklen-2.js` | 10 KB (~3k Tokens) | Programmlogik |
 | `310_saison-ziele-wettkampf-plaene.js` | 13 KB (~3k Tokens) | Saison: Ziele, Wettkampf, Pläne, Archiv, Export |
@@ -71,7 +73,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `560_wettkaempfe-log-progression-3.js` | 1 KB (~0k Tokens) | Programmlogik |
 | `570_tabs-events.js` | 19 KB (~5k Tokens) | Tabs & Events |
 | `580_export-excel-und-pdf.js` | 38 KB (~11k Tokens) | Export: Excel (Aufbau wie RNG4) und PDF |
-| `590_export-excel-und-pdf-2.js` | 10 KB (~2k Tokens) | Programmlogik |
+| `590_export-excel-und-pdf-2.js` | 10 KB (~3k Tokens) | Programmlogik |
 | `595_gast-start-und-anleitung.js` | 8 KB (~2k Tokens) | Programmlogik |
 | `600_start.js` | 1 KB (~0k Tokens) | Start |
 | `610_design-themen.css` | 18 KB (~5k Tokens) | Kreide & Eisen: roher Look; Brutalistisches Plakat / Xerox-Zine: Schwarz, Knochenweiß, ein Rot |
@@ -108,11 +110,13 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 
 - `050_quellen.js`: `SRC`
-- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `pct`, `PCT`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
+- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `PCT`, `pct`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
-- `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
+- `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `DEFPRE_VE`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`
 - `092_hauptuebungen-varianten.js`: `ACCREC`, `accRecHTML`, `MLALIAS`, `mlName`, `MLREC`, `MLSLOTN`, `MLSRC`, `mlSuf`, `MLV`, `MLV_SLOT`, `mlvCur`, `mlvHook`, `mlvItem`, `mlvOrder`, `mlvSet`, `recBox`, `recHTML`
+- `096_vena-testplan.js`: `pctInv`, `VE_PH`, `veDays`, `veRir`
+- `097_plan-wechsel.js`: `planBtnTxt`, `planPop`, `planPopHTML`
 - `100_belastung-anpassen-sofort-fuer.js`: `activePains`, `applyPain`, `hipScope`, `PAIN`, `PAIN_N`, `PAIN_SV`, `painAt`, `painList`, `setPain`, `TOPCUE`
 - `110_cue-des-tages.js`: `cueBox`, `CUEDAY`, `cueFor`, `CUEL`, `cueRank`, `CUES`, `TAG`, `tagChip`, `tagCls`, `tagOf`, `TOPSRC`
 - `120_zustand.js`: `db`, `DEF`, `orm`, `S`, `W`
@@ -128,7 +132,7 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `200_render-vbt.js`: `QW`, `renderVBT`
 - `210_render-block-check.js`: `QS`, `renderCheck`
 - `220_render-einstellungen.js`: `renderSet`
-- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
+- `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `RGIDX`, `rgIdx`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
 - `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`

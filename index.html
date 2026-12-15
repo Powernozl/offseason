@@ -303,6 +303,7 @@ body.mdOn{overflow:hidden}
 .prepRow{display:flex;align-items:stretch;gap:6px}.prepRow .prep{flex:1;min-width:0}.prepX{flex:0 0 auto;min-width:40px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mut);font-size:16px;cursor:pointer}.wback.skip{opacity:.75}
 .novbt .row:has(input[data-f=mv]),.novbt .row.hd:has(.mvh){grid-template-columns:1.2em 4.6em 3.3em minmax(0,1fr) 40px}.novbt input[data-f=mv],.novbt .mvh,.novbt .qwB,.novbt .qwS,.novbt .vaBtn,.novbt .mvNeed,.novbt .wu,.novbt #tabs button[data-tab=vbt]{display:none!important}
 .anS{border-top:1px solid var(--line);padding:8px 0}.anS>summary{cursor:pointer;font-weight:700;font-size:16px;padding:4px 0}.anS[open]>summary{color:var(--acc)}
+.hdBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.planPop{position:fixed;z-index:60;top:72px;left:50%;transform:translateX(-50%);width:min(92vw,380px);max-height:75vh;overflow:auto;background:var(--card,#141414);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.5);padding:14px}.ppHd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ppL{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.ppI{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}.ppI small{opacity:.7}.ppI.on{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
 .rvBg{min-width:0}.rvBg b,.rvBg small{overflow-wrap:anywhere;hyphens:auto}
 .rvBg.leg{background:linear-gradient(135deg,#fff3c4,#f2c94c);border-color:#8a6d00;box-shadow:2px 2px 0 #8a6d00,0 0 10px rgba(242,201,76,.7)}.rvBg.leg b{color:#7a1d12}
 .rvBg.off{opacity:.38;filter:grayscale(1)}.rvAll>summary{cursor:pointer;list-style:none}.rvAll>summary h4{margin:0}.rvRl{list-style:none;margin:10px 0 0;padding:0}.rvRl li{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dashed rgba(21,18,16,.25);color:#4a3f36}.rvRl li.on b{color:#b8271c}.rvRl li.done{opacity:.7}
@@ -328,7 +329,7 @@ body{padding-top:env(safe-area-inset-top)}.login{position:fixed;inset:0;z-index:
 main{padding:14px max(4vw,12px) 80px}
 </style>
 <header class="top"><div class="wrap">
-  <div class="brand"><div style="display:flex;align-items:center;gap:8px"><h1 id="ttl">Off-Season Log</h1></div><button id="editBtn" class="editbtn" aria-pressed="false">✎ Bearbeiten</button><div class="status" id="status">Lädt …</div></div>
+  <div class="brand"><div style="display:flex;align-items:center;gap:8px"><h1 id="ttl">Off-Season Log</h1></div><div class="hdBtns"><button id="planBtn" class="editbtn" aria-haspopup="dialog">⇄ Plan</button><button id="editBtn" class="editbtn" aria-pressed="false">✎ Bearbeiten</button></div><div class="status" id="status">Lädt …</div></div>
   <nav class="tabs" role="tablist" id="tabs">
     <button data-tab="plan" aria-selected="true">Training</button>
     <button data-tab="saison">Mission</button>
@@ -724,6 +725,7 @@ const POOL={
  fly:{n:"Butterfly / Kabel-Flys",cat:"hpush",src:"RNG4",cue:"Weit öffnen, ohne die Schulter nach vorn rollen zu lassen."},
  dbFlat:{n:"KH-Bankdrücken flach",cat:"hpush",db:1,cue:"Tief runter, Schulterblätter bleiben stabil."},
  tri:{n:"Trizeps-Pushdown (Seil)",cat:"tri",cue:"Ellbogen fix, unten auseinanderziehen."},
+ triOne:{n:"Trizeps-Pushdown einarmig (Kabel)",cat:"tri",cue:"Ellbogen fix am Körper, unten ganz strecken – Vena: täglich 1 Satz bis zum Versagen."},
  skull:{n:"Skullcrusher (SZ-Stange)",cat:"tri",src:"RNG4",cue:"Stange hinter die Stirn, Ellbogen bleiben eng."},
  skullCab:{n:"Skullcrusher am Kabel (liegend)",cat:"tri",cue:"Bank vor den Kabelturm, Kabel von unten-hinten. Ellbogen bleiben eng, hinter den Kopf ablassen."},
  ohTri:{n:"Overhead-Trizepsstrecken am Kabel",cat:"tri",cue:"Unten tief dehnen, Rippen bleiben unten."},
@@ -777,13 +779,16 @@ const PRE={
  kbArm:{g:"Schulterstabilität unter Last plus Rotation der Brustwirbelsäule (RNG4).",n:"Kettlebell Armbar",d:"1×8 pro Seite",reg:"sh",src:"RNG4",cue:"Blick zur Kugel, Arm senkrecht, langsam drehen."},
  thorExt:{g:"Brustwirbelsäule strecken – hilft beim Arch und bei der Stangenposition.",n:"BWS-Extension auf der Faszienrolle",d:"2×8",reg:"sh",cue:"Hände hinter den Kopf, über die Rolle nach hinten strecken."},
  postExp:{g:"In den Rücken atmen – Rumpfspannung vorbereiten (RNG4).",n:"Posterior Expansion (Atmung)",d:"2×5 Atemzüge",reg:"trunk",src:"RNG4",cue:"In den Rücken atmen, lange ausatmen."},
+ crossBody:{g:"Hintere Schulterkapsel dehnen – mehr Innenrotation rechts (McClure: wirksamer als der Sleeper Stretch).",n:"Cross-Body-Stretch (rechte Schulter)",d:"3×30 s",reg:"sh",src:"Studie",cue:"Arm auf Schulterhöhe quer vor den Körper ziehen, Schulterblatt unten und hinten lassen. Ziehen hinten ja, Schmerz vorne nein."},
+ lock3:{g:"Hintere Schulter aktiv in Innenrotation ansteuern, bevor du drückst (Aaron Horschig, Squat University).",n:"Lock 3 (Bauchlage, Innenrotation)",d:"2×10",reg:"sh",src:"Squat University",cue:"Bauchlage, Arme seitlich am Körper, Handflächen nach oben. Hände Richtung Decke heben, ohne dass die Schultern nach vorn kippen."},
  deadbugW:{g:"Rumpfspannung aktivieren, ohne den Rücken zu ermüden.",n:"Dead Bug (Aufwärmen)",d:"2×6 pro Seite",reg:"trunk",cue:"Langsam, Rücken bleibt am Boden."}
 };
+const DEFPRE_VE=[["crossBody","lock3","hipExt","hipAir","legIso"],["crossBody","lock3","floorSlide","erBand"],["crossBody","hipExt","hipAir"],["crossBody","lock3","hipExt","legIso"],["crossBody","lock3","hipExt"]];
 const DEFPRE_SV=[["shrimp"],["kbArm","postExp"],["soleus","quadCross","kbArm","postExp"],["kbArm","shrimp"],["soleus","quadCross","gluteSt"]];
 const DEFPRE=[["hipExt","hipAir","legIso"],["bandIR","floorSlide","hipExt","hipAir","erBand","scapPU"],["bandIR","floorSlide","hipExt","hipAir"],["bandIR","floorSlide","hipExt","hipAir","legIso"],["hipExt","hipAir"]];
 function preList(w,d){const L=((S.pre||{})[preKey(w,d)])||[];let ids=defPre(w,d);for(const e of L)if(e.w<=w)ids=e.ids;return ids.filter(i=>PRE[i])}
 function setPre(d,ids){const w=S.ui.w,K=preKey(w,d);S.pre=S.pre||{};const L=(S.pre[K]||[]).filter(e=>e.w<w);L.push({w,ids});S.pre[K]=L;queue("state")}
-const swKey=slot=>curPlan()==="off5t"?"off5t:"+slot:slot;
+const swKey=slot=>curPlan()==="off5t"||curPlan()==="vena"?curPlan()+":"+slot:slot;
 function curEx(w,slot){const L=((S.swap||{})[swKey(slot)])||[];let ex=null;for(const e of L)if(e.w<=w)ex=e.ex;return ex}
 function setSwap(slot,ex){const w=S.ui.w,K=swKey(slot);S.swap=S.swap||{};const L=(S.swap[K]||[]).filter(e=>e.w<w);L.push({w,ex});S.swap[K]=L;queue("state")}
 const isBW=it=>!!(POOL[it.ex]&&POOL[it.ex].bw);
@@ -863,7 +868,7 @@ function plan(w){
   A("antiRot","Anti-Rotation Plank/Holds",2,"10/Seite","8","Hüfte bleibt parallel zum Boden.",[],{prog:null})]}
  ];
  LIFT.dl.n="Kreuzheben (Competition)";BLOCK[1].d=isSv()?"Pause-Squats, Leg Drive, saubere Technik.":"Pause-Squats, Leg Drive, neue Sleeves.";PAIN=isSv()?PAIN_SV:PAIN_N;
- const days=isIn()?inDays(w,PREP):isSv()?svDays(w,PREP):[
+ const days=curPlan()==="vena"?veDays(w,PREP):isIn()?inDays(w,PREP):isSv()?svDays(w,PREP):[
  {n:"Schweres Beugen",sh:"Beugen",s:"Tag 1",items:[
   ...PREP(0),
   ...(TP?[BO("sq",B.sqBo,b===3?4:B.boReps),TOPL("sq")]:[TOP("sq"),BO("sq",B.sqBo,B.boReps)]),
@@ -921,7 +926,7 @@ function plan(w){
  const vol=(S.set.vol[b]||{});
  for(const e of (S.extra||[])){if(!POOL[e.ex]||e.w>w||(e.to&&w>e.to)||(e.plan||"off5")!==curPlan()||!days[e.d])continue;const p=POOL[e.ex],core=/^core/.test(p.cat);
    const it={k:"x"+e.id,t:"acc",n:p.n,sets:core?2:3,reps:p.reps||["10–12","12–15","8–10"],rpeR:"8–9",cue:p.cue||"",prog:("prog" in p)?p.prog:"dp",ex0:e.ex,extra:e.id};
-   const L=days[e.d].items,ci=L.findIndex(x=>x.t==="acc"&&TAG[x.k]==="core");if(!core&&ci>=0)L.splice(ci,0,it);else L.push(it)}
+   const L=days[e.d].items,ci=L.findIndex(x=>x.t==="acc"&&TAG[x.k.replace(/^v\d_/,"")]==="core");if(!core&&ci>=0)L.splice(ci,0,it);else L.push(it)}
  mlvHook(days,w,b,vaRir);
  for(const d of days){d.items=d.items.map(it=>{
    const x={...it};
@@ -929,7 +934,7 @@ function plan(w){
      if(x.ex!==x.ex0){const p=POOL[x.ex];x.k=x.slot+"~"+x.ex;x.n=p.n;x.cue=p.cue||"";if(p.reps)x.reps=p.reps;else if(POOL[x.ex0]&&POOL[x.ex0].reps)x.reps=["8–10","10–12","8–10"];x.prog=("prog" in p)?p.prog:"dp"}}
    x.reps=pickR(x.reps,b);
    if(x.flex)x.sets=Math.max(1,x.sets+(vol[x.flex]||0));
-   if(deload&&!isIn()&&!isSv()){
+   if(deload&&!isIn()&&!isSv()&&curPlan()!=="vena"){
      if(x.t==="bo"){x.sets=2}
      if(x.t==="var"){x.sets=Math.max(1,x.sets-1)}
      if(x.t==="acc"){x.sets=Math.max(1,x.sets-1);x.rpeR="6–7"}
@@ -1070,6 +1075,111 @@ function accRecHTML(k){const P0=POOL[k];if(!P0)return"";const L=[];if(CATG[P0.ca
  if(P0.src==="RNG4")L.push("Stammt aus Pascals RNG4 – dort meist 2–3 Sätze mit 1–2 RIR.");
  return`<ul class="recL">${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
 function recBox(it){const h=recHTML(it);return h?`<details class="recB"><summary>💡 Empfehlungen</summary>${h}</details>`:""}
+/* ---------- Vena-Testplan (Matt Vena / Camden Wilson) ----------
+   SBD = Technik + Kraft: Doppel weit weg vom Versagen, Faustformel 80 % − 2 % pro Wdh, aufgebaut über Sätze statt Wdh.
+   Volumen für Muskelaufbau = Assistenzen: 1 (selten 2) harte Sätze pro Übung, jeder Muskel des Tages, Rücken & Beine in fast jeder Einheit.
+   Bank öfter, aber leicht – Satzzahl wegen der rechten Schulter bewusst unter Venas 6×7. */
+const VE_PH=[null,{n:"Phase 1 · Technik-Volumen",d:"Doppel bei ~70 %, jede Woche ein Satz mehr. Max Intent, jede Wdh gleich sauber."},
+  {n:"Phase 2 · Aufbau",d:"Doppel bei ~73 %, jede 2. Woche ein Kniebeuge-Single um 80 % nach den Doppeln."},
+  {n:"Phase 3 · Annäherung",d:"Doppel bei ~76 % (Venas Faustformel), wöchentliches Single 82–86 % für das Gefühl schwerer Gewichte."}];
+/* % vom 1RM → RIR, damit die ganze App (Spanne, e1RM, Feedback) mit denselben Zahlen rechnet */
+function pctInv(p){let lo=1,hi=40;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(pct(m)>p)lo=m;else hi=m}return(lo+hi)/2}
+const veRir=(p,reps)=>Math.max(0,Math.round((pctInv(p)-reps)*10)/10);
+function veDays(w,PREP){const{b,i,deload}=wkInfo(w),ph=Math.min(3,Math.max(1,b));
+  const SETS=deload?3:[4,5,6,6][i]??4,SETS2=deload?2:Math.max(3,SETS-1);
+  const dl=deload?-.05:0;
+  const M=(k,lift,n,pc,sets,reps,cue,o={})=>{const p=Math.round((pc+dl)*1000)/1000;return{k,t:"var",lift,n,f:o.f||1,pc:p,sets,reps,rir:veRir(p,reps),cue,src:[],flex:o.flex===undefined?lift:o.flex,ve:1}};
+  const A=(d,id,sets,reps,rpeR,cue,o={})=>{const p=POOL[id]||{};const core=o.core;return{k:"v"+d+"_"+id,t:"acc",n:p.n||id,sets:deload?1:sets,reps,rpeR:deload?"7–8":rpeR,cue:cue||p.cue||"",prog:core||o.prog===null?null:"dp",ex0:id,flex:o.flex}};
+  const F="1 Satz bis zum Versagen (stabile Maschine – sicher ans Limit). ";
+  const sqP=[.70,.73,.76][ph-1],bpP=[.70,.73,.76][ph-1],dlP=[.68,.72,.75][ph-1];
+  const sqSingle=!deload&&(ph===3||(ph===2&&i%2===1)),sqSp=ph===3?[.82,.84,.86,.86][i]:.80;
+  const MAXI="Max Intent: jede Wdh so schnell wie möglich, jede gleich sauber. Wird die letzte Wdh langsamer (m/s fällt), ist es keine Technikarbeit mehr – dann Satz beenden.";
+  return[
+  {n:"Kniebeuge schwer · Bank",sh:"Beugen",s:"Tag 1",items:[...PREP(0),
+    M("veSq","sq","Kniebeuge – Doppel",sqP,SETS,2,MAXI+" Sätze statt Wdh: jede Woche ein Satz mehr."),
+    ...(sqSingle?[M("veSqS","sq","Kniebeuge – Single nach den Doppeln",sqSp,1,1,"Nach den Doppeln, nicht davor. Ziel: Gefühl für schwere Gewichte und Versuchswahl – kein Maximalversuch.",{flex:null})]:[]),
+    ...(deload?[]:[M("veBpO","bp","Bank – Overwarm-Single (+~10 kg)",bpP+.06,1,1,"Ein Single etwa 10 kg über den Arbeitssätzen als letzter Aufwärmsatz – danach fühlen sich die Doppel leicht an (Vena).",{flex:null})]),
+    M("veBp","bp","Bankdrücken – Doppel",bpP,SETS,2,"Kontrolle an der Brust, Leg Drive. "+MAXI),
+    A(0,"legext",2,"12–15","10",F+"Bei 2 Sätzen: gleiches Gewicht."),
+    A(0,"curl",1,"10–12","10",F),
+    A(0,"add",1,"10–12","9"),
+    A(0,"chestPress",1,"8–12","10",F+"Vena: täglicher Brust-Satz – Erholung in ~1 Tag."),
+    A(0,"triOne",1,"10–15","10",F),
+    A(0,"row",1,"8–10","8–9","1 harter Satz statt 3 – Rudern bewusst knapp wegen der rechten Schulter."),
+    A(0,"latMid",1,"8–12","9"),
+    A(0,"latRaise",2,"12–15","10",F),
+    A(0,"rkc",1,"10–15 s","8","",{core:1})]},
+  {n:"Bank lang pausiert · Rücken · Rad Z2",sh:"Bank",s:"Tag 2",items:[...PREP(1),
+    M("veBpL","bp","Bank – lange Pause (3 s)",bpP,deload?2:[4,5,5,5][i],2,"3 s ruhig an der Brust, Spannung halten, dann explosiv. Schult die Kontrolle an der Brust (Vena).",{f:.9}),
+    A(1,"wpu",3,"4–6","8–9","Schwerer Klimmzug-Tag: 1–2 Wdh Reserve."),
+    A(1,"triOne",1,"10–15","10",F),
+    A(1,"latRaise",1,"12–15","10",F),
+    A(1,"face",1,"15–20","9"),
+    A(1,"dbCurl",1,"10–12","10",F),
+    A(1,"er",1,"12–15","8"),
+    A(1,"pallof",1,"10/Seite","8","",{core:1})]},
+  {n:"Kreuzheben · Bank-Volumen",sh:"Heben",s:"Tag 3",items:[...PREP(2),
+    ...(deload?[]:[M("veDlP","dl","Sumo – Primer-Single mit Pause unter dem Knie",dlP-.05,1,1,"Letzter Aufwärmsatz, leichter als die Arbeitssätze: Startposition finden, Pause kurz unter dem Knie. Danach den Wedge wieder aggressiv (Vena).",{flex:null})]),
+    M("veDl","dl","Kreuzheben (Sumo) – Doppel",dlP,SETS,2,"Aggressiver Wedge, Hüfte nicht zu früh hoch. "+MAXI),
+    M("veBp3","bp","Bankdrücken – Dreier",bpP-.02,deload?2:[3,4,4,4][i],3,"Leichtes Volumen: 3 saubere Wdh, gleiche Geschwindigkeit."),
+    A(2,"tbar",1,"8–10","8–9"),
+    A(2,"curl",2,"10–12","10",F),
+    A(2,"abd",1,"12–15","9"),
+    A(2,"hip",1,"8–10","8–9"),
+    A(2,"legext",1,"12–15","10",F),
+    A(2,"add",1,"10–12","9"),
+    A(2,"chestPress",1,"8–12","10",F),
+    A(2,"triOne",1,"10–15","10",F),
+    A(2,"bayes",1,"10–12","10",F),
+    A(2,"sideplank",1,"8–10/Seite","8","",{core:1})]},
+  {n:"Kniebeuge leicht · Spoto",sh:"Beugen 2",s:"Tag 4",items:[...PREP(3),
+    M("veSq2","sq","Kniebeuge – Doppel (Zweittag)",sqP-.04,SETS2,2,"Ein Satz weniger und ~4 % leichter als Tag 1 (wie Camden Wilson). Gern mit 2 s Pause, wenn die Tiefe Thema ist. "+MAXI),
+    M("veSpoto","bp","Spoto Press",bpP,deload?2:[4,5,5,5][i],2,"Stange 2–3 cm über der Brust anhalten, Spannung halten, dann drücken (Vena: Kontrolle nahe der Brust).",{f:.9}),
+    A(3,"legPress",2,"8–12","8–9","Statt Hackenschmidt (Hüfte). 1–2 Wdh Reserve, voller Bewegungsumfang."),
+    A(3,"legext",1,"12–15","10",F),
+    A(3,"add",1,"10–12","9"),
+    A(3,"abd",1,"12–15","9"),
+    A(3,"curl",1,"10–12","10",F),
+    A(3,"wpu",2,"8–10","8–9","Klimmzug-Volumen: 1–2 Wdh Reserve."),
+    A(3,"chestPress",1,"8–12","10",F),
+    A(3,"triOne",1,"10–15","10",F),
+    A(3,"latRaise",2,"12–15","10",F),
+    A(3,"revFly",1,"15–20","10",F),
+    A(3,"abw",1,"6–10","8","",{core:1})]},
+  {n:"Hinge · Tempo-Bank · Rad Z2",sh:"Hinge",s:"Tag 5",items:[...PREP(4),
+    A(4,"sldl",3,"5","6–7","Hinge-Übung statt Snatch Grip (Vena): Knie fast gestreckt, Hüfte weit nach hinten, Stange am Bein. Weit weg vom Versagen.",{flex:"dl",prog:null}),
+    M("veBpT","bp","Tempo-Bank (3-1-0)",bpP-.02,deload?2:[3,4,4,4][i],3,"3 s ablassen, 1 s Pause, explosiv hoch.",{f:.88}),
+    A(4,"hip",2,"8–10","8–9","Oben 1 s halten."),
+    A(4,"curl",1,"10–12","10",F),
+    A(4,"add",1,"10–12","9"),
+    A(4,"legext",1,"12–15","10",F),
+    A(4,"cableRow",1,"8–10","8–9"),
+    A(4,"latMid",1,"8–12","9"),
+    A(4,"dbCurl",1,"10–12","10",F),
+    A(4,"latRaise",1,"12–15","10",F),
+    A(4,"copen",1,"15–20 s/Seite","8","",{core:1})]}]}
+/* ---------- Plan-Wechsel per Knopf (Kopfzeile „⇄ Plan“) ---------- */
+function planPopHTML(){const C=(S.cycles&&S.cycles.length?S.cycles:[{id:1,plan:"off5",name:"Off-Season"}]),cur=S.cur||1;
+  let h=`<div class="ppHd"><b>Plan wechseln</b><button class="lnk" data-ppx="1" aria-label="Schließen">✕</button></div><div class="ppL">`;
+  for(const c of C){const on=c.id===cur,st=pDate(c.start);
+    h+=`<button class="ppI${on?" on":""}" data-pswitch="${c.id}"${on?' aria-current="true"':""}><b>${on?"✓ ":""}${esc(c.name||(PT[c.plan]||{}).n||"Plan")}</b><small>${esc((PT[c.plan]||{}).n||c.plan)}${st?" · ab "+st.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"}):""}</small></button>`}
+  h+=`</div>`;
+  if(iaOwner()&&!C.some(c=>c.plan==="vena"))h+=`<button class="btn" data-pnew="vena">＋ Vena-Testplan anlegen</button><p class="meta">Neuer Plan parallel zu deinem jetzigen – der alte bleibt unverändert und ist hier jederzeit wieder auswählbar.</p>`;
+  h+=`<p class="meta"><button class="lnk" data-ppmis="1">Pläne verwalten (Mission)</button></p>`;
+  return h}
+function planPop(open){let m=$("planPop");if(!m){m=document.createElement("div");m.id="planPop";m.className="planPop";m.setAttribute("role","dialog");m.setAttribute("aria-label","Plan wechseln");document.body.appendChild(m)}
+  if(!open){m.hidden=true;return}m.innerHTML=planPopHTML();m.hidden=false;const f=m.querySelector(".ppI.on")||m.querySelector("button");f&&f.focus()}
+function planBtnTxt(){const b=$("planBtn");if(!b)return;const c=curCyc();b.textContent="⇄ "+(c.plan==="vena"?"Vena":c.plan==="off5t"?"Testplan":c.plan==="sv5"?"Plan":(PT[c.plan]||{}).n?((PT[c.plan].n.split(" · ")[0])):"Plan")}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("#planBtn,[data-pswitch],[data-pnew],[data-ppx],[data-ppmis]");
+  if(!t){const m=$("planPop");if(m&&!m.hidden&&!e.target.closest("#planPop"))planPop(false);return}
+  if(t.id==="planBtn"){const m=$("planPop");planPop(!m||m.hidden);return}
+  if(t.dataset.ppx){planPop(false);return}
+  if(t.dataset.ppmis){planPop(false);show("saison");window.scrollTo(0,0);return}
+  if(t.dataset.pswitch){const id=+t.dataset.pswitch;planPop(false);if(id!==(S.cur||1)){await switchCycle(id);toast("Plan gewechselt",curCyc().name||"")}return}
+  if(t.dataset.pnew==="vena"){planPop(false);S.cycles=S.cycles&&S.cycles.length?S.cycles:[{id:1,plan:"off5",name:"Off-Season"}];
+    const d=new Date();d.setHours(0,0,0,0);const off=(8-d.getDay())%7;d.setDate(d.getDate()+(d.getDay()===1?0:off));/* nächster Montag (heute, falls Montag) */
+    const id=Math.max(...S.cycles.map(x=>x.id))+1;S.cycles.push({id,plan:"vena",start:fISO(d),name:"Vena-Test"});await switchCycle(id);toast("Vena-Testplan angelegt","Start "+fDate(d)+" – änderbar unter Mission")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("planPop");if(m&&!m.hidden){planPop(false);const b=$("planBtn");b&&b.focus()}}});
 /* ---------- Belastung anpassen: sofort für den Rest des Blocks ---------- */
 const PAIN_N={
  hip:{n:"Hüfte",lifts:["sq","dl"],acc:["hip","add","copen","hack","abd","abd2"],swap:{sqP:{n:"Box-Squat auf Parallelhöhe (2 s auf der Box)",f:.75},copen:{n:"Seitstütz (ohne Bein-Hebel)"}}},
@@ -1115,7 +1225,7 @@ const CUES={
  dl:[{id:"dl0",t:"Den Boden wegdrücken",by:"Avi Silverberg · dein Cue"},{id:"dl1",t:"Den Boden auseinanderdrücken",by:"Julia Anto"},{id:"dl2",t:"Füße verwurzeln",by:"elitefts"},{id:"dl3",t:"In die Stange keilen und alles zusammendrücken",by:"elitefts"},{id:"dl4",t:"Slack aus der Stange ziehen",by:"Avi Silverberg"},{id:"dl5",t:"Geduldig vom Boden",by:"Avi Silverberg"},{id:"dl6",t:"Leiste nah an die Stange",by:"Stefi Cohen"},{id:"dl7",t:"Hüfte und Brust gleichzeitig hoch",by:"Stefi Cohen"}]
 };
 const TAG={hfCurl:"core",antiExt:"core",antiLat:"core",antiRot:"core",cableCrunch:"core",iFace:"pre",iFace2:"pre",iAbd:"pre",iAntiExt:"core",iAntiLat:"core",iAntiRot:"core",iCore:"core",er:"pre",face:"pre",face2:"pre",abd:"pre",abd2:"pre",rkc:"core",pallof:"core",copen:"core",abw:"core",sideplank:"core"};
-const tagOf=it=>it.tag||TAG[(it.slot||it.k).replace(/Alt$/,"")]||(it.extra&&POOL[it.ex]&&/^core/.test(POOL[it.ex].cat)?"core":"");
+const tagOf=it=>it.tag||TAG[(it.slot||it.k).replace(/Alt$/,"").replace(/^v\d_/,"")]||(it.extra&&POOL[it.ex]&&/^core/.test(POOL[it.ex].cat)?"core":"");
 const tagCls=it=>{const t=tagOf(it);return t?` mini ${t}`:""};
 const tagChip=it=>{const t=tagOf(it);return t?`<span class="chip">${t==="pre"?"Prehab":"Core"}</span>`:""};
 const CUEDAY=["sq","bp","bp","sq","dl"];
@@ -1385,7 +1495,7 @@ function swapBox(I,it){if(!it.slot||!POOL[it.ex0])return"";const cat=POOL[it.ex0
     const info=cur?"aktuell":st.maxed?"ausgereizt (Woche "+st.maxed+")":st.n?"zuletzt Woche "+st.last.w+(st.stag?" · stagniert":""):"noch nie gemacht";
     return`<button data-swap="${it.slot}|${k}" ${cur?'aria-pressed="true"':""}><b>${esc(POOL[k].n)}</b><small>${esc(info)}</small></button>`}).join("")}</div><p class="meta">Gilt ab dieser Woche. Frühere Wochen bleiben, wie sie waren.</p></details>`}
 function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
-  const w=S.ui.w,P=plan(w);if(S.ui.d>=P.days.length)S.ui.d=0;const d=S.ui.d,B=isIn()?INBLOCK[w===15?4:P.b]:BLOCK[P.b];
+  const w=S.ui.w,P=plan(w);if(S.ui.d>=P.days.length)S.ui.d=0;const d=S.ui.d,B=curPlan()==="vena"?(P.deload?{n:"Deload",d:"3 leichte Sätze, Assistenzen nur 1 Satz bei RPE 7–8."}:VE_PH[P.b]):isIn()?INBLOCK[w===15?4:P.b]:BLOCK[P.b];
   $("wSel").value=w;
   $("blockinfo").innerHTML=(!iaOwner()&&curPlan()==="off5"&&(BODY.sex==="w"||/svea/i.test((S.prof||{}).name||""))?`<div class="svHint"><b>Ist das dein Plan?</b> Gerade läuft Noahs Plan (schweres Heben an Tag 3). <button class="btn" data-svswitch="1">Auf Sveas Plan umstellen</button></div>`:"")+`<h2>${esc(P.deload?"Woche "+w+" · Deload":"Woche "+w+" · "+B.n.split("· ")[1])}</h2><p>${esc(P.deload?"Erholen: weniger Sätze, RPE niedriger. Top-Single locker (RPE 6). Danach Block-Check.":B.d)}</p>`;
   $("days").innerHTML=P.days.map((dd,ix)=>{const done=dd.items.some(it=>{const e=peek(w,ix,it.k);return e&&e.s&&e.s.some(s=>s&&(s.w||s.d))});return`<button data-day="${ix}" aria-pressed="${ix===d}" class="${done?"done":""}"><b>${dd.s.replace("Tag ","T")}</b><span>${esc(dd.sh||dd.n)}</span></button>`}).join("");
@@ -1446,7 +1556,7 @@ function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
     let best=NaN;
     for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const v=setE1(st,it.reps,it.rir,it.k);if(isFinite(v)&&!(v<=best))best=v;const ps=pv&&pv.s[s];
       const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;
-      rows+=`<div class="row${st.w&&(st.rpe||st.mv)||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}" data-row="${it.k}|${s}"><span class="lbl">${s+1}</span><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):"kg"}" aria-label="Satz ${s+1} kg"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="${isFinite(pr)?"≈"+fmt(pr):"@"+rpe(it.rir)}" aria-label="Satz ${s+1} RPE"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="mv" value="${esc(st.mv)}" placeholder="${(()=>{const x=expMv(it,isFinite(num(st.rpe))?num(st.rpe):rpe(it.rir));return isFinite(x)?"~"+f2(x):"m/s"})()}" aria-label="Satz ${s+1} Geschwindigkeit letzte Wdh"><div class="e1">${isFinite(v)?fmt(r05(v)):"–"}<small>${isFinite(pr)&&!st.rpe?"VBT ≈ RPE "+fmt(pr):"kg"}</small></div><button class="nb${st.n?" has":""}" data-tn="${it.k}|${s}" aria-label="Satznotiz">✎</button>${it.t==="top"||it.t==="bo"||it.t==="var"?`<span class="pzW">${isFinite(pzTarget(it))?pzIn(it,s,st,w,d):`<button class="lnk qwB qwI" data-qwocr="${w}|${d}|${it.k}|${s}">📷 Qwik-Screenshot</button>`}${qwBadge(st,it)}</span>`:""}<span class="bd wide">${badgeMain(it,w,d,s,v)}${badgeMv(it,w,d,s,st)}${brakeBadge(it,w,d,s,st)}</span>${setNote(s,st,"Wie hat sich der Satz angefühlt? Spannung, Bar Path, Cue …")}</div>`}
+      rows+=`<div class="row${st.w&&(st.rpe||st.mv)||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}" data-row="${it.k}|${s}"><span class="lbl">${s+1}</span><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):"kg"}" aria-label="Satz ${s+1} kg"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="${isFinite(pr)?"≈"+fmt(pr):it.pc?"RPE":"@"+rpe(it.rir)}" aria-label="Satz ${s+1} RPE"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="mv" value="${esc(st.mv)}" placeholder="${(()=>{const x=expMv(it,isFinite(num(st.rpe))?num(st.rpe):rpe(it.rir));return isFinite(x)?"~"+f2(x):"m/s"})()}" aria-label="Satz ${s+1} Geschwindigkeit letzte Wdh"><div class="e1">${isFinite(v)?fmt(r05(v)):"–"}<small>${isFinite(pr)&&!st.rpe?"VBT ≈ RPE "+fmt(pr):"kg"}</small></div><button class="nb${st.n?" has":""}" data-tn="${it.k}|${s}" aria-label="Satznotiz">✎</button>${it.t==="top"||it.t==="bo"||it.t==="var"?`<span class="pzW">${isFinite(pzTarget(it))?pzIn(it,s,st,w,d):`<button class="lnk qwB qwI" data-qwocr="${w}|${d}|${it.k}|${s}">📷 Qwik-Screenshot</button>`}${qwBadge(st,it)}</span>`:""}<span class="bd wide">${badgeMain(it,w,d,s,v)}${badgeMv(it,w,d,s,st)}${brakeBadge(it,w,d,s,st)}</span>${setNote(s,st,"Wie hat sich der Satz angefühlt? Spannung, Bar Path, Cue …")}</div>`}
     if(it.t==="top"&&isFinite(best))todays[it.lift]=best;
     if(it.t==="bo"&&isFinite(best)){const c=best/(it.f||1);if(!(c<=todaysBo[it.lift]))todaysBo[it.lift]=c}
     const tcq=it.t==="top"&&!P.deload?cueFor(w,d).c:null;/* Top-Satz: Cue des Tages statt Wochentext */
@@ -1456,7 +1566,7 @@ function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
     const pvTxt=pv?`<div class="prev">Woche ${pv.w}: <b>${pv.s.filter(s=>s&&s.w).map(s=>esc(s.w+" kg"+(s.rpe?" @"+s.rpe:"")+(s.mv?" · "+s.mv+" m/s":""))).join(" · ")}</b></div>`:"";
     const doneM=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(strk(it,q)||(q.w&&(q.rpe||q.mv)))});const ckey=w+"|"+d+"|"+it.k;if(FRESH&&doneM)DAO.add(ckey);
     if(doneM&&DAO.has(ckey)&&!OPENC.has(ckey)){h+=doneCard(it,w,d,e,"main");continue}
-    h+=`<div class="card main${it.t==="top"?" topc":""}" style="--lc:${LIFT[it.lift].c}">${exEdBtn}${pinBlock(it)}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${doneM?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}${painTag}<div class="meta">${it.sets} × ${it.reps} @ RPE ${rpe(it.rir)} · ${esc(baseTxt)}</div>${cue||EDIT?`<div class="cue">${TX(ck,cue,c0)}</div>`:""}${wuH}${targetBox(target)}${rackBox(it)}${pvTxt}${g?`<button class="lnk vaBtn" data-va="${w}|${d}|${it.k}|${g}">🎥 Satz-Video auswerten</button>`:""}${pzBox(w,d,it,e)}<div class="sets">${rows}</div>${isFinite(pzTarget(it))?`<div class="pzEnd">${pzBox(w,d,it,e,1)}</div>`:""}${(S.set.vbt!==false&&(e.s||[]).some(q=>q&&q.mv))?mvNeed(it):""}<details class="more"${e.note?" open":""}><summary>Video · Sätze · Streichen${e.note?" · Notiz":""}</summary>${vids(it)}${mlSelHTML(it,d)}${recBox(it)}${pedBox(it)}${it.t!=="top"?setsBox(it,e):""}<div class="xsb"><button class="lnk" data-xoff="${it.k}|d">✕ heute streichen</button><button class="lnk" data-xoff="${it.k}|p">✕ ab dieser Woche aus dem Plan</button></div>${noteBlock}</details></div>`;
+    h+=`<div class="card main${it.t==="top"?" topc":""}" style="--lc:${LIFT[it.lift].c}">${exEdBtn}${pinBlock(it)}${carryNote(w,d,it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${doneM?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}${painTag}<div class="meta">${it.sets} × ${it.reps} @ ${it.pc?Math.round(it.pc*100)+" %"+(it.f&&it.f!==1?" (der Variante)":"")+" · ~"+Math.round(it.rir)+" Wdh Reserve":"RPE "+rpe(it.rir)} · ${esc(baseTxt)}</div>${cue||EDIT?`<div class="cue">${TX(ck,cue,c0)}</div>`:""}${wuH}${targetBox(target)}${rackBox(it)}${pvTxt}${g?`<button class="lnk vaBtn" data-va="${w}|${d}|${it.k}|${g}">🎥 Satz-Video auswerten</button>`:""}${pzBox(w,d,it,e)}<div class="sets">${rows}</div>${isFinite(pzTarget(it))?`<div class="pzEnd">${pzBox(w,d,it,e,1)}</div>`:""}${(S.set.vbt!==false&&(e.s||[]).some(q=>q&&q.mv))?mvNeed(it):""}<details class="more"${e.note?" open":""}><summary>Video · Sätze · Streichen${e.note?" · Notiz":""}</summary>${vids(it)}${mlSelHTML(it,d)}${recBox(it)}${pedBox(it)}${it.t!=="top"?setsBox(it,e):""}<div class="xsb"><button class="lnk" data-xoff="${it.k}|d">✕ heute streichen</button><button class="lnk" data-xoff="${it.k}|p">✕ ab dieser Woche aus dem Plan</button></div>${noteBlock}</details></div>`;
   }
   const cnt={sq:0,bp:0,dl:0,ham:0};
   P.days.forEach(dd=>dd.items.forEach(it=>{if(it.lift)cnt[it.lift]+=it.sets;if(it.k==="hack")cnt.sq+=it.sets;if(it.k==="incl")cnt.bp+=it.sets;if(it.k==="hip")cnt.dl+=it.sets*.5;if(/^curl/.test(it.k))cnt.ham+=it.sets}));
@@ -2000,14 +2110,14 @@ function defPreIn(pt,w,d){const D=DEFPRE;if(w===15)return[D[3],D[2],D[0]][d]||[]
 const IN_VG={sqT:"sqP",bpT:"dbench",dlT:"sumoP",bpV:"bpP"};
 const BIG_GOAL={lift:"bp",mult:2,n:"Bank: doppeltes Körpergewicht"};
 /* ---------- Pläne & Zyklen ---------- */
-const PT={off5:{n:"Off-Season · 5 Tage"},off5t:{n:"Off-Season · Testplan (Learnings)"},sv5:{n:"Off-Season · Svea"},in5:{n:"In-Season · 5 Tage"},in4:{n:"In-Season · 4 Tage"}};
+const PT={off5:{n:"Off-Season · 5 Tage"},off5t:{n:"Off-Season · Testplan (Learnings)"},sv5:{n:"Off-Season · Svea"},in5:{n:"In-Season · 5 Tage"},in4:{n:"In-Season · 4 Tage"},vena:{n:"Vena-Test · 5 Tage"}};
 /* Backup aus Sveas App: ihren Plan zuordnen */
 function svMap(o){const keys=Object.values(o.W||{}).flatMap(x=>Object.keys(x||{}));const sv=o.src==="sv"||keys.some(k=>/^\d-(pinBp|pinSq|dlP|larsen|pendlay|legextSlow|antiExt|eccCurl)(~|$)/.test(k));if(!sv)return false;
   const S0=o.S;if(!Array.isArray(S0.cycles)||!S0.cycles.length)S0.cycles=[{id:S0.cur||1,plan:"sv5",name:"Off-Season"}];else S0.cycles.forEach(c=>{if(!c.plan||c.plan==="off5")c.plan="sv5"});
   (S0.extra||[]).forEach(e=>{if(!e.plan||e.plan==="off5")e.plan="sv5"});o.BODY=o.BODY||{};if(!o.BODY.sex)o.BODY.sex="w";S0.set=S0.set||{};S0.set.orm=S0.set.orm||{};const o1=S0.set.orm[1]=S0.set.orm[1]||{};for(const[l,v]of[["sq",142.5],["bp",77.5],["dl",172.5]])if(!(+o1[l]>0))o1[l]=v;return true}
 const curCyc=()=>{const C=S.cycles||[];return C.find(c=>c.id===(S.cur||1))||{id:1,plan:"off5",name:"Off-Season"}};
 const curPlan=()=>curCyc().plan||"off5";
-const isOffP=p=>p==="off5"||p==="off5t"||p==="sv5";const isSv=()=>curPlan()==="sv5";
+const isOffP=p=>p==="off5"||p==="off5t"||p==="sv5"||p==="vena";const isSv=()=>curPlan()==="sv5";
 const isIn=()=>!isOffP(curPlan());
 const INBLOCK={1:{n:"Block 1 · Volumen",d:"Volumen sammeln, Technik-Varianten, Singles locker."},2:{n:"Block 2 · Intensivierung",d:"Singles werden schwerer, Volumen bleibt."},3:{n:"Block 3 · Peaking",d:"Singles bis RPE 9+, Volumen sinkt – Wettkampfgefühl aufbauen."},4:{n:"Taper · Wettkampfwoche",d:"Wenig Volumen, frisch werden – am Ende wartet der Wettkampf."}};
 const wkey=(c,w)=>(c||1)===1?"w"+w:"c"+c+"w"+w;
@@ -2069,8 +2179,8 @@ function inName(lifts,roles){const V={sq:"Beugen",bp:"Drücken",dl:"Heben"},T={s
   const by=r=>lifts.filter(l=>roles[l]===r),C=by("comp"),Te=by("tech"),Vo=by("volv"),P=[];
   if(C.length)P.push("Schweres "+C.map(l=>V[l]).join(" & "));if(Te.length)P.push(Te.length>1?Te.map(l=>T[l]+"-").join(" & ").replace(/-$/,"")+"-Technik":T[Te[0]]+"-Technik");if(Vo.length)P.push(Vo.map(l=>T[l]).join("/")+"-Volumen");
   const f=lifts[0];return{n:P.join(" · "),sh:V[f]+(lifts.length>1?" +":"")}}
-function preKey(w,d){return curPlan()==="off5"||curPlan()==="sv5"?d:curPlan()==="off5t"?"off5t:"+d:curPlan()+":"+(w===15?"t":"")+d}
-function defPre(w,d){return isSv()?(DEFPRE_SV[d]||[]):isOffP(curPlan())?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
+function preKey(w,d){return curPlan()==="off5"||curPlan()==="sv5"?d:curPlan()==="off5t"||curPlan()==="vena"?curPlan()+":"+d:curPlan()+":"+(w===15?"t":"")+d}
+function defPre(w,d){return curPlan()==="vena"?(DEFPRE_VE[d]||[]):isSv()?(DEFPRE_SV[d]||[]):isOffP(curPlan())?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
 let CLC={};
 function cueLiftOf(w,d){const k=curPlan()+w+"|"+d;if(k in CLC)return CLC[k];const D=plan(w).days[d];const it=D&&(D.items.find(x=>x.t==="top")||D.items.find(x=>x.lift));return CLC[k]=it?it.lift:null}
 /* Konflikt (anderes Gerät hat zwischendurch gespeichert): lokal eingetippte Werte nicht verwerfen, sondern in den Server-Stand übernehmen */
@@ -4271,7 +4381,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ial]");i
 
 function show(t){tab=t;for(const b of document.querySelectorAll("#tabs button"))b.setAttribute("aria-selected",b.dataset.tab===t);for(const s of ["plan","bw","saison","ex","prog","vbt","check","know","set","bud","ana"])$("v-"+s).hidden=s!==t;render()}
 function migFace(){if(curPlan()!=="off5t"||(S.mig&&S.mig.face)||!W[1])return;const a=W[1]["0-face2"],b=W[1]["1-face"];const reps=e=>{const v=((e&&e.s)||[]).map(q=>num(q&&q.rp)).filter(isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:NaN};const ra=reps(a),rb=reps(b);if(!isFinite(ra)||!isFinite(rb))return;S.mig=S.mig||{};S.mig.face=1;if(ra<rb){W[1]["0-face2"]=b;W[1]["1-face"]=a;queue("w1")}queue("state")}
-function render(){cexApply();try{vbtCls()}catch(_){}if(typeof iaTabVis==="function")iaTabVis();try{migFace()}catch(_){}clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="ana"){renderAna();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
+function render(){cexApply();try{vbtCls();planBtnTxt()}catch(_){}if(typeof iaTabVis==="function")iaTabVis();try{migFace()}catch(_){}clearTimeout(window.__lrT);window.__lrT=setTimeout(lrCheck,700);applyTitle();CLC={};wkOpts();DAYN=plan(S.ui.w).days.map((x,i)=>"T"+(i+1)+" "+x.n);tabDue();if(tab==="saison"){renderSaison();if(GPEND){const v=GPEND;GPEND=null;gTab();setTimeout(()=>goalFx(v),350)}return}if(tab==="bw"){renderBW();return}if(tab==="bud"){renderBud();return}if(tab==="ana"){renderAna();return}if(tab==="plan")renderPlan();else if(tab==="prog")renderProg();else if(tab==="vbt")renderVBT();else if(tab==="check")renderCheck();else if(tab==="know")renderKnow();else if(tab==="ex")renderEx();else renderSet()}
 
 function wkOpts(){const v=$("wSel").value;$("wSel").innerHTML=Array.from({length:15},(_,i)=>{const w=i+1,I=wkInfo(w);return`<option value="${w}">Woche ${w} · ${I.taper?"Taper & Wettkampf":"Block "+I.b+(I.deload?" · Deload":"")}</option>`}).join("");if(v)$("wSel").value=v}
 wkOpts();
@@ -4304,7 +4414,7 @@ const isCab=it=>isCab0(it)&&((S.cableH||{})[cabKey(it)])!=="-";
 function cabBox(it){if(!isCab(it))return"";const v=((S.cableH||{})[cabKey(it)])||"";return`<label class="cabh${v?"":" need"}"><span>${v?"Kabelturm-Höhe":"Höhe am Kabelturm eingeben"}</span><input inputmode="decimal" data-cabh="${esc(cabKey(it))}" value="${esc(v)}" placeholder="z. B. 12" aria-label="Höhe am Kabelturm"><button class="lnk cabx" data-cabfix="${esc(cabKey(it))}" title="Gerät hat nur eine Höhe">nur eine Höhe – ausblenden</button></label>`}
 /* Rack-Einstellungen (Ablage/J-Hooks und Safeties/Pins) – pro Übung gemerkt, gelten für alle Wochen */
 const isRack=it=>{if(it.t==="prep")return false;if(it.t!=="acc")return it.lift==="sq"||it.lift==="bp";const n=String(it.n||"");return /Kniebeuge|Squat|Bankdrücken|Bench/i.test(n)&&!/Kurzhantel|\bKH\b|Maschine|Hack|Beinpresse|Smith|Belt|Sissy|Split|Bulgar|Goblet|Leg/i.test(n)};
-const RK_ALIAS={dbenchS:"dbench"},rackKey=it=>{const k=it.t==="top"||it.t==="bo"?it.lift+"Comp":it.mlv||it.ex||(it.slot0||it.k).replace(/\d+$/,"");return RK_ALIAS[k]||k};
+const RK_ALIAS={dbenchS:"dbench",veSq:"sqComp",veSq2:"sqComp",veSqS:"sqComp",veBp:"bpComp",veBpO:"bpComp",veBp3:"bpComp"},rackKey=it=>{const k=it.t==="top"||it.t==="bo"?it.lift+"Comp":it.mlv||it.ex||(it.slot0||it.k).replace(/\d+$/,"");return RK_ALIAS[k]||k};
 function rackBox(it){if(!isRack(it))return"";const R=((S.rack||{})[rackKey(it)])||{},pin=/Pin|Dead Bench|Dead-Bench/i.test(String(it.n||"")+" "+(it.mlv||""));
   return`<div class="rackh"><span>Rack</span><label>Ablage<input inputmode="decimal" data-rk="${esc(rackKey(it))}|j" value="${esc(R.j||"")}" placeholder="–" aria-label="Höhe der Ablage"></label><label>${pin?"Pins":"Safeties"}<input inputmode="decimal" data-rk="${esc(rackKey(it))}|s" value="${esc(R.s||"")}" placeholder="–" aria-label="Höhe der ${pin?"Pins":"Safeties"}"></label></div>`}
 document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.rk)return;const[k,f]=t.dataset.rk.split("|");S.rack=S.rack||{};S.rack[k]=S.rack[k]||{};S.rack[k][f]=t.value.trim();if(!S.rack[k].j&&!S.rack[k].s)delete S.rack[k];queue("state")});
@@ -4435,7 +4545,7 @@ const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=l
 try{guestInit()}catch(_){}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261214-151255";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261215-100604";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}

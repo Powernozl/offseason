@@ -19,13 +19,16 @@ const PRE={
  kbArm:{g:"Schulterstabilität unter Last plus Rotation der Brustwirbelsäule (RNG4).",n:"Kettlebell Armbar",d:"1×8 pro Seite",reg:"sh",src:"RNG4",cue:"Blick zur Kugel, Arm senkrecht, langsam drehen."},
  thorExt:{g:"Brustwirbelsäule strecken – hilft beim Arch und bei der Stangenposition.",n:"BWS-Extension auf der Faszienrolle",d:"2×8",reg:"sh",cue:"Hände hinter den Kopf, über die Rolle nach hinten strecken."},
  postExp:{g:"In den Rücken atmen – Rumpfspannung vorbereiten (RNG4).",n:"Posterior Expansion (Atmung)",d:"2×5 Atemzüge",reg:"trunk",src:"RNG4",cue:"In den Rücken atmen, lange ausatmen."},
+ crossBody:{g:"Hintere Schulterkapsel dehnen – mehr Innenrotation rechts (McClure: wirksamer als der Sleeper Stretch).",n:"Cross-Body-Stretch (rechte Schulter)",d:"3×30 s",reg:"sh",src:"Studie",cue:"Arm auf Schulterhöhe quer vor den Körper ziehen, Schulterblatt unten und hinten lassen. Ziehen hinten ja, Schmerz vorne nein."},
+ lock3:{g:"Hintere Schulter aktiv in Innenrotation ansteuern, bevor du drückst (Aaron Horschig, Squat University).",n:"Lock 3 (Bauchlage, Innenrotation)",d:"2×10",reg:"sh",src:"Squat University",cue:"Bauchlage, Arme seitlich am Körper, Handflächen nach oben. Hände Richtung Decke heben, ohne dass die Schultern nach vorn kippen."},
  deadbugW:{g:"Rumpfspannung aktivieren, ohne den Rücken zu ermüden.",n:"Dead Bug (Aufwärmen)",d:"2×6 pro Seite",reg:"trunk",cue:"Langsam, Rücken bleibt am Boden."}
 };
+const DEFPRE_VE=[["crossBody","lock3","hipExt","hipAir","legIso"],["crossBody","lock3","floorSlide","erBand"],["crossBody","hipExt","hipAir"],["crossBody","lock3","hipExt","legIso"],["crossBody","lock3","hipExt"]];
 const DEFPRE_SV=[["shrimp"],["kbArm","postExp"],["soleus","quadCross","kbArm","postExp"],["kbArm","shrimp"],["soleus","quadCross","gluteSt"]];
 const DEFPRE=[["hipExt","hipAir","legIso"],["bandIR","floorSlide","hipExt","hipAir","erBand","scapPU"],["bandIR","floorSlide","hipExt","hipAir"],["bandIR","floorSlide","hipExt","hipAir","legIso"],["hipExt","hipAir"]];
 function preList(w,d){const L=((S.pre||{})[preKey(w,d)])||[];let ids=defPre(w,d);for(const e of L)if(e.w<=w)ids=e.ids;return ids.filter(i=>PRE[i])}
 function setPre(d,ids){const w=S.ui.w,K=preKey(w,d);S.pre=S.pre||{};const L=(S.pre[K]||[]).filter(e=>e.w<w);L.push({w,ids});S.pre[K]=L;queue("state")}
-const swKey=slot=>curPlan()==="off5t"?"off5t:"+slot:slot;
+const swKey=slot=>curPlan()==="off5t"||curPlan()==="vena"?curPlan()+":"+slot:slot;
 function curEx(w,slot){const L=((S.swap||{})[swKey(slot)])||[];let ex=null;for(const e of L)if(e.w<=w)ex=e.ex;return ex}
 function setSwap(slot,ex){const w=S.ui.w,K=swKey(slot);S.swap=S.swap||{};const L=(S.swap[K]||[]).filter(e=>e.w<w);L.push({w,ex});S.swap[K]=L;queue("state")}
 const isBW=it=>!!(POOL[it.ex]&&POOL[it.ex].bw);

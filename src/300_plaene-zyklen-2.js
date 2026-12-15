@@ -38,8 +38,8 @@ function inName(lifts,roles){const V={sq:"Beugen",bp:"Drücken",dl:"Heben"},T={s
   const by=r=>lifts.filter(l=>roles[l]===r),C=by("comp"),Te=by("tech"),Vo=by("volv"),P=[];
   if(C.length)P.push("Schweres "+C.map(l=>V[l]).join(" & "));if(Te.length)P.push(Te.length>1?Te.map(l=>T[l]+"-").join(" & ").replace(/-$/,"")+"-Technik":T[Te[0]]+"-Technik");if(Vo.length)P.push(Vo.map(l=>T[l]).join("/")+"-Volumen");
   const f=lifts[0];return{n:P.join(" · "),sh:V[f]+(lifts.length>1?" +":"")}}
-function preKey(w,d){return curPlan()==="off5"||curPlan()==="sv5"?d:curPlan()==="off5t"?"off5t:"+d:curPlan()+":"+(w===15?"t":"")+d}
-function defPre(w,d){return isSv()?(DEFPRE_SV[d]||[]):isOffP(curPlan())?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
+function preKey(w,d){return curPlan()==="off5"||curPlan()==="sv5"?d:curPlan()==="off5t"||curPlan()==="vena"?curPlan()+":"+d:curPlan()+":"+(w===15?"t":"")+d}
+function defPre(w,d){return curPlan()==="vena"?(DEFPRE_VE[d]||[]):isSv()?(DEFPRE_SV[d]||[]):isOffP(curPlan())?(DEFPRE[[0,1,4,3,2][d]]||[]):defPreIn(curPlan(),w,d)}
 let CLC={};
 function cueLiftOf(w,d){const k=curPlan()+w+"|"+d;if(k in CLC)return CLC[k];const D=plan(w).days[d];const it=D&&(D.items.find(x=>x.t==="top")||D.items.find(x=>x.lift));return CLC[k]=it?it.lift:null}
 /* Konflikt (anderes Gerät hat zwischendurch gespeichert): lokal eingetippte Werte nicht verwerfen, sondern in den Server-Stand übernehmen */

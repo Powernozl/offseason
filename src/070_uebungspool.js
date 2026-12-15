@@ -41,6 +41,7 @@ const POOL={
  fly:{n:"Butterfly / Kabel-Flys",cat:"hpush",src:"RNG4",cue:"Weit öffnen, ohne die Schulter nach vorn rollen zu lassen."},
  dbFlat:{n:"KH-Bankdrücken flach",cat:"hpush",db:1,cue:"Tief runter, Schulterblätter bleiben stabil."},
  tri:{n:"Trizeps-Pushdown (Seil)",cat:"tri",cue:"Ellbogen fix, unten auseinanderziehen."},
+ triOne:{n:"Trizeps-Pushdown einarmig (Kabel)",cat:"tri",cue:"Ellbogen fix am Körper, unten ganz strecken – Vena: täglich 1 Satz bis zum Versagen."},
  skull:{n:"Skullcrusher (SZ-Stange)",cat:"tri",src:"RNG4",cue:"Stange hinter die Stirn, Ellbogen bleiben eng."},
  skullCab:{n:"Skullcrusher am Kabel (liegend)",cat:"tri",cue:"Bank vor den Kabelturm, Kabel von unten-hinten. Ellbogen bleiben eng, hinter den Kopf ablassen."},
  ohTri:{n:"Overhead-Trizepsstrecken am Kabel",cat:"tri",cue:"Unten tief dehnen, Rippen bleiben unten."},

@@ -59,7 +59,7 @@ function plan(w){
   A("antiRot","Anti-Rotation Plank/Holds",2,"10/Seite","8","Hüfte bleibt parallel zum Boden.",[],{prog:null})]}
  ];
  LIFT.dl.n="Kreuzheben (Competition)";BLOCK[1].d=isSv()?"Pause-Squats, Leg Drive, saubere Technik.":"Pause-Squats, Leg Drive, neue Sleeves.";PAIN=isSv()?PAIN_SV:PAIN_N;
- const days=isIn()?inDays(w,PREP):isSv()?svDays(w,PREP):[
+ const days=curPlan()==="vena"?veDays(w,PREP):isIn()?inDays(w,PREP):isSv()?svDays(w,PREP):[
  {n:"Schweres Beugen",sh:"Beugen",s:"Tag 1",items:[
   ...PREP(0),
   ...(TP?[BO("sq",B.sqBo,b===3?4:B.boReps),TOPL("sq")]:[TOP("sq"),BO("sq",B.sqBo,B.boReps)]),
@@ -117,7 +117,7 @@ function plan(w){
  const vol=(S.set.vol[b]||{});
  for(const e of (S.extra||[])){if(!POOL[e.ex]||e.w>w||(e.to&&w>e.to)||(e.plan||"off5")!==curPlan()||!days[e.d])continue;const p=POOL[e.ex],core=/^core/.test(p.cat);
    const it={k:"x"+e.id,t:"acc",n:p.n,sets:core?2:3,reps:p.reps||["10–12","12–15","8–10"],rpeR:"8–9",cue:p.cue||"",prog:("prog" in p)?p.prog:"dp",ex0:e.ex,extra:e.id};
-   const L=days[e.d].items,ci=L.findIndex(x=>x.t==="acc"&&TAG[x.k]==="core");if(!core&&ci>=0)L.splice(ci,0,it);else L.push(it)}
+   const L=days[e.d].items,ci=L.findIndex(x=>x.t==="acc"&&TAG[x.k.replace(/^v\d_/,"")]==="core");if(!core&&ci>=0)L.splice(ci,0,it);else L.push(it)}
  mlvHook(days,w,b,vaRir);
  for(const d of days){d.items=d.items.map(it=>{
    const x={...it};
@@ -125,7 +125,7 @@ function plan(w){
      if(x.ex!==x.ex0){const p=POOL[x.ex];x.k=x.slot+"~"+x.ex;x.n=p.n;x.cue=p.cue||"";if(p.reps)x.reps=p.reps;else if(POOL[x.ex0]&&POOL[x.ex0].reps)x.reps=["8–10","10–12","8–10"];x.prog=("prog" in p)?p.prog:"dp"}}
    x.reps=pickR(x.reps,b);
    if(x.flex)x.sets=Math.max(1,x.sets+(vol[x.flex]||0));
-   if(deload&&!isIn()&&!isSv()){
+   if(deload&&!isIn()&&!isSv()&&curPlan()!=="vena"){
      if(x.t==="bo"){x.sets=2}
      if(x.t==="var"){x.sets=Math.max(1,x.sets-1)}
      if(x.t==="acc"){x.sets=Math.max(1,x.sets-1);x.rpeR="6–7"}

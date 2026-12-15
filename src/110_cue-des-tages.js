@@ -5,7 +5,7 @@ const CUES={
  dl:[{id:"dl0",t:"Den Boden wegdrücken",by:"Avi Silverberg · dein Cue"},{id:"dl1",t:"Den Boden auseinanderdrücken",by:"Julia Anto"},{id:"dl2",t:"Füße verwurzeln",by:"elitefts"},{id:"dl3",t:"In die Stange keilen und alles zusammendrücken",by:"elitefts"},{id:"dl4",t:"Slack aus der Stange ziehen",by:"Avi Silverberg"},{id:"dl5",t:"Geduldig vom Boden",by:"Avi Silverberg"},{id:"dl6",t:"Leiste nah an die Stange",by:"Stefi Cohen"},{id:"dl7",t:"Hüfte und Brust gleichzeitig hoch",by:"Stefi Cohen"}]
 };
 const TAG={hfCurl:"core",antiExt:"core",antiLat:"core",antiRot:"core",cableCrunch:"core",iFace:"pre",iFace2:"pre",iAbd:"pre",iAntiExt:"core",iAntiLat:"core",iAntiRot:"core",iCore:"core",er:"pre",face:"pre",face2:"pre",abd:"pre",abd2:"pre",rkc:"core",pallof:"core",copen:"core",abw:"core",sideplank:"core"};
-const tagOf=it=>it.tag||TAG[(it.slot||it.k).replace(/Alt$/,"")]||(it.extra&&POOL[it.ex]&&/^core/.test(POOL[it.ex].cat)?"core":"");
+const tagOf=it=>it.tag||TAG[(it.slot||it.k).replace(/Alt$/,"").replace(/^v\d_/,"")]||(it.extra&&POOL[it.ex]&&/^core/.test(POOL[it.ex].cat)?"core":"");
 const tagCls=it=>{const t=tagOf(it);return t?` mini ${t}`:""};
 const tagChip=it=>{const t=tagOf(it);return t?`<span class="chip">${t==="pre"?"Prehab":"Core"}</span>`:""};
 const CUEDAY=["sq","bp","bp","sq","dl"];

@@ -58,3 +58,7 @@ let BD_PT=null;function bdPublish(now){if(!bdOn()||!S.prof||!S.prof.name||(S.pro
 async function bdEnsureCode(){if(!bdOn())return;S.prof=S.prof||{};const fs=bdFS(),me=bdMe();if(S.prof.code){try{const d=await fs.doc("codes/"+S.prof.code).get();if(d.exists&&d.data().uid===me)return}catch(_){} }
   const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(let i=0;i<6;i++){let c="";for(let j=0;j<6;j++)c+=A[Math.floor(Math.random()*A.length)];try{const d=await fs.doc("codes/"+c).get();if(d.exists)continue;await fs.doc("codes/"+c).set({uid:me});S.prof.code=c;queue("state");return}catch(e){console.warn(e);return}}}
 
+
+/* Duell-Werte aktuell halten: beim Öffnen und beim Zurückkehren in die App neu melden (nicht nur nach einer Eingabe) */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&window.FBUID)try{bdPublish()}catch(_){}});
+setTimeout(function bdBoot(n){if(window.FBUID){try{bdPublish()}catch(_){}}else if((n||0)<12)setTimeout(()=>bdBoot((n||0)+1),5000)},6000);

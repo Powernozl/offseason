@@ -55,13 +55,13 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `390_wochen-blockrueckblick.js` | 6 KB (~1k Tokens) | Wochen- & Blockrückblick (nur Steigerungen) |
 | `391_rueckblick-belohnung.js` | 12 KB (~3k Tokens) | Wochen-/Blockrückblick: Bilanz, Punkte & Rang, Abzeichen, Highlights, Learnings |
 | `400_umfaenge-als-wachsende-figur.js` | 4 KB (~1k Tokens) | Umfänge als wachsende Figur (Zeitraffer) |
-| `410_gymbuddies-profil-freunde-battles.js` | 8 KB (~2k Tokens) | Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) |
+| `410_gymbuddies-profil-freunde-battles.js` | 9 KB (~2k Tokens) | Gymbuddies: Profil, Freunde, Battles (Firebase, nur in der installierten App) |
 | `420_buddy-neuigkeiten-prs-ziele.js` | 13 KB (~4k Tokens) | Buddy-Neuigkeiten: PRs (echte Kilos), Ziele, Monster-Einheiten |
 | `430_ritter-plakate.js` | 12 KB (~3k Tokens) | Ritter-Plakate |
 | `440_wettkampftag-cockpit.js` | 22 KB (~6k Tokens) | Wettkampftag-Cockpit (Heber & Betreuer) |
 | `450_angeheftete-uebungsnotizen.js` | 1 KB (~0k Tokens) | Angeheftete Übungsnotizen |
 | `460_wochenvolumen-pro-muskelgruppe.js` | 10 KB (~3k Tokens) | Wochenvolumen pro Muskelgruppe (fraktional: Hauptmuskel 1, Mithelfer 0,5) |
-| `470_rangliste-aus-openipf-meilensteine.js` | 31 KB (~9k Tokens) | Rangliste aus OpenIPF (in „DM-Norm & Rangliste“) + Meilensteine |
+| `470_rangliste-aus-openipf-meilensteine.js` | 32 KB (~9k Tokens) | Rangliste aus OpenIPF (in „DM-Norm & Rangliste“) + Meilensteine |
 | `480_koerpergewicht.js` | 14 KB (~4k Tokens) | Körpergewicht |
 | `490_gruppen-farben.js` | 0 KB (~0k Tokens) | Gruppen-Farben |
 | `500_tagesform-block-check-hinweis.js` | 5 KB (~1k Tokens) | Tagesform, Block-Check-Hinweis, Quellen |

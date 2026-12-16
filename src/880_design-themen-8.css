@@ -16,6 +16,7 @@
 .vgb .target{margin:0;flex:1;min-width:0}.vgb .target b.num{white-space:nowrap;font-size:clamp(30px,9vw,44px)!important}
 .ppCard .ppL{margin-top:8px}
 .dayFin{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border:1px dashed var(--line)}.dayFin span{color:var(--mut);font-size:14px}
+.bdT thead th{vertical-align:bottom;padding-bottom:8px;border-bottom:1px solid var(--line)}.bdT .bdWho{text-align:center;font-weight:400}.bdT .bdWho b{display:block;font-size:15px;margin-top:4px}.bdT .bdWho small{display:block;font-size:11px;color:var(--mut)}.bdT .bdWho.me b{color:var(--acc)}.bdT .bdWho img,.bdT .bdWho .bdAv{margin:0 auto}
 </style>
 </body>
 </html>

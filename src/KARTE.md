@@ -47,7 +47,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `310_saison-ziele-wettkampf-plaene.js` | 13 KB (~3k Tokens) | Saison: Ziele, Wettkampf, Pläne, Archiv, Export |
 | `320_rangliste-geklettert-effekt-bild.js` | 22 KB (~6k Tokens) | Rangliste geklettert: Effekt + Bild wie bei geknackten Zielen |
 | `330_pr-momente.js` | 6 KB (~1k Tokens) | PR-Momente |
-| `340_tageskopf-tagesabschluss.js` | 4 KB (~1k Tokens) | Tageskopf & Tagesabschluss |
+| `340_tageskopf-tagesabschluss.js` | 5 KB (~1k Tokens) | Tageskopf & Tagesabschluss |
 | `350_tiefe-messer.js` | 12 KB (~3k Tokens) | Tiefe-Messer (IPF/BVDK-Regel Kniebeuge) |
 | `360_automatische-erkennung.js` | 12 KB (~3k Tokens) | Automatische Erkennung (MediaPipe Pose Landmarker, Dateien liegen im Artifact unter mp/) |
 | `370_video-auswertung-hantelgeschwindigkeit-aus.js` | 24 KB (~7k Tokens) | Video-Auswertung: Hantelgeschwindigkeit aus Video (Rahmen wie Qwik) + Sticking Point |
@@ -103,7 +103,7 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `850_design-themen-bild.css` | 21 KB (~6k Tokens) | Aussehen (CSS) |
 | `860_design-themen-7.css` | 23 KB (~6k Tokens) | Aussehen (CSS) |
 | `870_design-themen-daten.css` | 15 KB (~4k Tokens) | Aussehen (CSS) |
-| `880_design-themen-8.css` | 7 KB (~2k Tokens) | Aussehen (CSS) |
+| `880_design-themen-8.css` | 8 KB (~2k Tokens) | Aussehen (CSS) |
 
 ## Funktionen → Datei
 

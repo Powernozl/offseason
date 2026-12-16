@@ -9,6 +9,12 @@ function accHist(){if(ACH)return ACH;const H=[];for(let x=1;x<=15;x++)plan(x).da
 const secOnly=it=>!!(POOL[it.ex]&&POOL[it.ex].secOnly);
 const noKg=it=>!!(POOL[it.ex]&&POOL[it.ex].noKg);
 function pvCell(ps,so){if(!ps||!(ps.w||ps.rp))return`<small>–</small>`;return`<b>${so?esc(ps.rp||"?")+" s":(ps.w?esc(ps.w):"")+(ps.w&&ps.rp?"×":"")+esc(ps.rp||"")}</b>${!so&&ps.rpe?`<small>@${esc(ps.rpe)}</small>`:""}`}
+/* gleiches Gewicht, gleiche Wdh, aber niedrigere RPE als letztes Mal → minimal hervorheben (stärker, ohne PR) */
+function accStr(st,ps){if(!st||!ps)return false;const kg=num(st.w),pk=num(ps.w),r=num(st.rp),pr=num(ps.rp),e=num(st.rpe),pe=num(ps.rpe);
+  return isFinite(r)&&isFinite(pr)&&r===pr&&isFinite(e)&&isFinite(pe)&&e<pe&&((isFinite(kg)&&isFinite(pk)&&kg===pk)||(!isFinite(kg)&&!isFinite(pk)))}
+function e1PR(it,w,d,s,v){if(!isFinite(v))return false;const b=bestE1Before(it,w,d,s);return isFinite(b)&&v>b+0.01}
+function dayAllDone(w,d,D){const L=D.items.filter(i=>i.t!=="prep"&&i.t!=="att");if(!L.length)return false;
+  return L.every(it=>{const e=peek(w,d,it.k);if(!e||!e.s)return false;return[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(strk(it,q)||(it.t==="acc"?!!q.rp:!!(q.w&&(q.rpe||q.mv))))})})}
 function accUp(st,ps){if(!st||!ps)return false;const kg=num(st.w),pk=num(ps.w),r=num(st.rp),pr=num(ps.rp);
   if(isFinite(kg)&&isFinite(pk)){if(kg>pk)return isFinite(r)||true;return kg===pk&&isFinite(r)&&isFinite(pr)&&r>pr}
   if(!isFinite(kg)&&!isFinite(pk))return isFinite(r)&&isFinite(pr)&&r>pr;return false}

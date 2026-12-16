@@ -1,7 +1,7 @@
 /* ---------- Render: Einstellungen ---------- */
 function renderSet(){
   const o=S.set.orm[1];
-  let h=`<div class="card"><h3>Start-1RM (Block 1)</h3><p class="meta">Daraus rechnet die App Top-Singles und Startgewichte. Konservativ ansetzen – neue Sleeves.</p>`;
+  let h=`<div class="card ppCard">${planPopHTML(1)}</div>`+`<div class="card"><h3>Start-1RM (Block 1)</h3><p class="meta">Daraus rechnet die App Top-Singles und Startgewichte. Konservativ ansetzen – neue Sleeves.</p>`;
   for(const l of ["sq","bp","dl"])h+=`<div class="fld"><label for="s1${l}">${esc(LIFT[l].n)}</label><input id="s1${l}" inputmode="decimal" data-orm="1|${l}" value="${esc(o[l])}"></div>`;
   h+=`<div class="fld"><label for="bw">Körpergewicht (kg)</label><input id="bw" inputmode="decimal" data-bw="1" value="${esc(S.set.bw)}"></div></div>`;
   h+=S.guest&&!iaOwner()?"":iaOwner()?`<div class="card"><h3>Analyse</h3><p class="meta">Der Tab „Analyse“ ist auf diesem Konto freigeschaltet.</p><button class="btn" data-ialock="1">Wieder ausblenden</button></div>`:`<div class="card"><h3>Analyse freischalten</h3><p class="meta">Persönlicher Bereich – nur mit Code.</p><div class="fld"><label for="iaCode">Code</label><input id="iaCode" autocomplete="off"></div><button class="btn" data-iaunlock="1">Freischalten</button></div>`;

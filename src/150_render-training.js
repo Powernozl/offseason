@@ -15,6 +15,12 @@ function accStr(st,ps){if(!st||!ps)return false;const kg=num(st.w),pk=num(ps.w),
 function e1PR(it,w,d,s,v){if(!isFinite(v))return false;const b=bestE1Before(it,w,d,s);return isFinite(b)&&v>b+0.01}
 function dayAllDone(w,d,D){if((peek(w,d,"_day")||{}).fin)return true;const L=D.items.filter(i=>i.t!=="prep"&&i.t!=="att");if(!L.length)return false;
   return L.every(it=>{const e=peek(w,d,it.k);if(!e||!e.s)return false;return[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(strk(it,q)||(it.t==="acc"?!!q.rp:!!(q.w&&(q.rpe||q.mv))))})})}
+/* Assistenz-PR: schwerer als je zuvor, ODER bei ≥ diesem Gewicht mehr Wdh als je zuvor, ODER gleiches Gewicht + gleiche Wdh bei niedrigerer RPE als je zuvor */
+let AXS=null;function accSetsBefore(ex,w,d){if(!AXS||AXS._h!==ACH){AXS={_h:accHist()};}const key=ex;if(!AXS[key]){const L=[];for(const h of accHist()){if(h.ex!==ex)continue;const e=peek(h.w,h.d,h.k);if(!e||!e.s)continue;for(const q of e.s)if(q&&q.rp&&!q.x)L.push({p:h.w*10+h.d,kg:num(q.w),rp:num(q.rp),rpe:num(q.rpe)})}AXS[key]=L}const pos=w*10+d;return AXS[key].filter(x=>x.p<pos)}
+function accPR(it,w,d,st){if(!st||!st.rp||strk(it,st)||!it.ex)return false;const H=accSetsBefore(it.ex,w,d);if(!H.length)return false;const kg=num(st.w),r=num(st.rp),e=num(st.rpe),K=isFinite(kg)?kg:0;
+  const ks=H.map(x=>isFinite(x.kg)?x.kg:0),mk=Math.max(...ks);if(K>mk+1e-6)return true;
+  const ge=H.filter(x=>(isFinite(x.kg)?x.kg:0)>=K-1e-6),mr=ge.length?Math.max(...ge.map(x=>x.rp||0)):-1;if(isFinite(r)&&r>mr)return true;
+  const same=H.filter(x=>Math.abs((isFinite(x.kg)?x.kg:0)-K)<1e-6&&x.rp===r&&isFinite(x.rpe));return isFinite(e)&&same.length>0&&r>=mr&&e<Math.min(...same.map(x=>x.rpe))-1e-9}
 function accUp(st,ps){if(!st||!ps)return false;const kg=num(st.w),pk=num(ps.w),r=num(st.rp),pr=num(ps.rp);
   if(isFinite(kg)&&isFinite(pk)){if(kg>pk)return isFinite(r)||true;return kg===pk&&isFinite(r)&&isFinite(pr)&&r>pr}
   if(!isFinite(kg)&&!isFinite(pk))return isFinite(r)&&isFinite(pr)&&r>pr;return false}
@@ -55,15 +61,21 @@ function prevAcc(w,d,it){const pos=w*10+d;let best=null;for(const h of accHist()
   const e=peek(h.w,h.d,h.k);if(e&&e.s&&e.s.some(x=>x&&(x.w||x.rp)))best={p,w:h.w,d:h.d,s:e.s,mode:e.mode}}return best}
 const pvLbl=pv=>"Woche "+pv.w+" · "+DAYN[pv.d].split(" ")[0];
 /* Doppelte Progression: obere Wdh-Zahl in allen Sätzen bei RPE ≤ 9 (bzw. ohne RPE-Angabe) → nächstes Mal mehr Gewicht */
-function dpUp(done,top){const all=done.length&&done.every(x=>num(x.rp)>=top),rs=done.map(x=>num(x.rpe)).filter(isFinite),mx=rs.length?Math.max(...rs):NaN;return{up:all&&!(mx>9),hard:all&&mx>9,mx:isFinite(mx)?mx:0}}
+/* Steigern, wenn über die ganze Übung (alle Sätze zusammen) die Ziel-Wdh erreicht oder übertroffen sind UND die RPE im Schnitt die Ziel-RPE nicht übersteigt */
+const rpeHi=it=>{const m=String((it&&it.rpeR)||"").match(/[\d.,]+/g);const v=m?num(m[m.length-1]):NaN;return isFinite(v)?v:9};
+function dpUp(done,top,it){const n=done.length,tot=done.reduce((a,x)=>a+(num(x.rp)||0),0),all=n&&tot>=n*top,rs=done.map(x=>num(x.rpe)).filter(isFinite),av=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:NaN,lim=rpeHi(it);
+  return{up:all&&!(av>lim+1e-9),hard:all&&av>lim+1e-9,mx:isFinite(av)?Math.round(av*10)/10:0,lim}}
+/* nächste Gewichtsstufe: Maschine mit gespeichertem Stapel → nächste Platte, Kurzhantel +2, sonst +2,5 */
+function nextKg(it,kg){const M=maxxOf(it.ex);if(M){const L=maxxPlates(M),n=L.find(x=>x>kg+1e-6);return n!=null?n:kg}return POOL[it.ex]&&POOL[it.ex].db?kg+2:kg+2.5}
+const stepTxt=(it,kg)=>{const M=maxxOf(it.ex);if(M&&isFinite(kg)){const n=nextKg(it,kg);return n>kg?"nächste Platte ("+fmt(n)+" kg)":"Stapel ausgereizt – Wdh steigern"}return POOL[it.ex]&&POOL[it.ex].db?"nächste Hantel (+2 kg)":"+2,5 kg"};
 function dpNow(w,d,it,e){if(it.prog!=="dp"||noKg(it))return"";const top=num(String(it.reps).split("–").pop());if(!isFinite(top))return"";const st=(e.s||[]).slice(0,it.sets);if(st.length<it.sets)return"";const done=st.filter(x=>x&&x.w!==""&&x.w!==undefined&&x.rp);if(done.length<it.sets)return"";
-  const q=dpUp(done,top),db=!!(POOL[it.ex]&&POOL[it.ex].db);if(q.up)return`<div class="dpNow up">↑ Ausgereizt: alle Sätze ${top} Wdh${q.mx?" bei RPE ≤ "+fmt(q.mx):""} – nächstes Mal ${db?"nächste Hantel (+2 kg)":"+2,5 kg"}</div>`;
-  if(q.hard)return`<div class="dpNow">${top} Wdh geschafft, aber RPE ${fmt(q.mx)} – nächstes Mal Gewicht halten</div>`;return""}
+  const q=dpUp(done,top,it),kg=Math.max(...done.map(x=>num(x.w)).filter(isFinite));if(q.up)return`<div class="dpNow up">↑ Ziel erreicht: ${done.length}×${top} Wdh${q.mx?" bei Ø RPE "+fmt(q.mx)+" (Ziel ≤ "+fmt(q.lim)+")":""} – nächstes Mal ${stepTxt(it,kg)}</div>`;
+  if(q.hard)return`<div class="dpNow">Wdh geschafft, aber Ø RPE ${fmt(q.mx)} über Ziel ${fmt(q.lim)} – nächstes Mal Gewicht halten</div>`;return""}
 function dpInfo(w,d,it){const top=num(String(it.reps).split("–").pop()),low=String(it.reps).split("–")[0];
-  const pu=isBW(it),db=!!(POOL[it.ex]&&POOL[it.ex].db),step=db?"nächste Hantel (+2 kg)":"+2,5 kg";const pv=prevAcc(w,d,it);
+  const pu=isBW(it),step=stepTxt(it,NaN);const pv=prevAcc(w,d,it);
   if(pv){const done=pv.s.filter(x=>x&&x.w!==""&&x.w!==undefined);const ks=done.map(x=>num(x.w)).filter(isFinite);
-    if(ks.length){const kg=Math.max(...ks),q=dpUp(done,top),next=q.up?(db?kg+2:kg+2.5):kg;
-      return{kg:(pu&&next>=0?"+":"")+fmt(next)+" kg",up:q.up,txt:pvLbl(pv)+": "+(q.up?"alle Sätze "+top+" Wdh"+(q.mx?" bei max. RPE "+fmt(q.mx):"")+" → "+step:q.hard?"alle Sätze "+top+" Wdh, aber RPE "+fmt(q.mx)+" → Gewicht halten, bis es bei RPE 9 oder leichter geht":"noch nicht alle Sätze "+top+" Wdh → Gewicht halten, Wdh steigern")}}}
+    if(ks.length){const kg=Math.max(...ks),q=dpUp(done,top,it),next=q.up?nextKg(it,kg):kg;
+      return{kg:(pu&&next>=0?"+":"")+fmt(next)+" kg",up:q.up,txt:pvLbl(pv)+": "+(q.up?done.length+"×"+top+" Wdh"+(q.mx?" bei Ø RPE "+fmt(q.mx):"")+" → "+stepTxt(it,kg):q.hard?"Wdh geschafft, aber Ø RPE "+fmt(q.mx)+" über Ziel "+fmt(q.lim)+" → Gewicht halten":"Ziel "+done.length+"×"+top+" Wdh noch nicht erreicht → Gewicht halten, Wdh steigern")}}}
   return{kg:null,txt:"Start: "+(pu?"Zusatzgewicht":"Gewicht")+" für "+low+" saubere Wdh @ RPE "+it.rpeR+" wählen. Alle Sätze "+top+" Wdh → "+step}}
 const vids=it=>{const L=VID[it.v||it.k]||VID[vidKey(it.k)];return L?`<div class="vids">${L.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">▶ ${esc(x.l)}</a>`).join("")}</div>`:""};
 function targetBox(target){if(!isFinite(target))return"";const r=r25(target);return`<div class="target"><span>Spanne</span><b class="num">${fmt(r-2.5)}–${fmt(r+2.5)} kg</b><span>Ziel ~${fmt(r)} kg</span></div>`}

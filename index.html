@@ -1327,6 +1327,12 @@ function accStr(st,ps){if(!st||!ps)return false;const kg=num(st.w),pk=num(ps.w),
 function e1PR(it,w,d,s,v){if(!isFinite(v))return false;const b=bestE1Before(it,w,d,s);return isFinite(b)&&v>b+0.01}
 function dayAllDone(w,d,D){if((peek(w,d,"_day")||{}).fin)return true;const L=D.items.filter(i=>i.t!=="prep"&&i.t!=="att");if(!L.length)return false;
   return L.every(it=>{const e=peek(w,d,it.k);if(!e||!e.s)return false;return[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(strk(it,q)||(it.t==="acc"?!!q.rp:!!(q.w&&(q.rpe||q.mv))))})})}
+/* Assistenz-PR: schwerer als je zuvor, ODER bei ≥ diesem Gewicht mehr Wdh als je zuvor, ODER gleiches Gewicht + gleiche Wdh bei niedrigerer RPE als je zuvor */
+let AXS=null;function accSetsBefore(ex,w,d){if(!AXS||AXS._h!==ACH){AXS={_h:accHist()};}const key=ex;if(!AXS[key]){const L=[];for(const h of accHist()){if(h.ex!==ex)continue;const e=peek(h.w,h.d,h.k);if(!e||!e.s)continue;for(const q of e.s)if(q&&q.rp&&!q.x)L.push({p:h.w*10+h.d,kg:num(q.w),rp:num(q.rp),rpe:num(q.rpe)})}AXS[key]=L}const pos=w*10+d;return AXS[key].filter(x=>x.p<pos)}
+function accPR(it,w,d,st){if(!st||!st.rp||strk(it,st)||!it.ex)return false;const H=accSetsBefore(it.ex,w,d);if(!H.length)return false;const kg=num(st.w),r=num(st.rp),e=num(st.rpe),K=isFinite(kg)?kg:0;
+  const ks=H.map(x=>isFinite(x.kg)?x.kg:0),mk=Math.max(...ks);if(K>mk+1e-6)return true;
+  const ge=H.filter(x=>(isFinite(x.kg)?x.kg:0)>=K-1e-6),mr=ge.length?Math.max(...ge.map(x=>x.rp||0)):-1;if(isFinite(r)&&r>mr)return true;
+  const same=H.filter(x=>Math.abs((isFinite(x.kg)?x.kg:0)-K)<1e-6&&x.rp===r&&isFinite(x.rpe));return isFinite(e)&&same.length>0&&r>=mr&&e<Math.min(...same.map(x=>x.rpe))-1e-9}
 function accUp(st,ps){if(!st||!ps)return false;const kg=num(st.w),pk=num(ps.w),r=num(st.rp),pr=num(ps.rp);
   if(isFinite(kg)&&isFinite(pk)){if(kg>pk)return isFinite(r)||true;return kg===pk&&isFinite(r)&&isFinite(pr)&&r>pr}
   if(!isFinite(kg)&&!isFinite(pk))return isFinite(r)&&isFinite(pr)&&r>pr;return false}
@@ -1367,15 +1373,21 @@ function prevAcc(w,d,it){const pos=w*10+d;let best=null;for(const h of accHist()
   const e=peek(h.w,h.d,h.k);if(e&&e.s&&e.s.some(x=>x&&(x.w||x.rp)))best={p,w:h.w,d:h.d,s:e.s,mode:e.mode}}return best}
 const pvLbl=pv=>"Woche "+pv.w+" · "+DAYN[pv.d].split(" ")[0];
 /* Doppelte Progression: obere Wdh-Zahl in allen Sätzen bei RPE ≤ 9 (bzw. ohne RPE-Angabe) → nächstes Mal mehr Gewicht */
-function dpUp(done,top){const all=done.length&&done.every(x=>num(x.rp)>=top),rs=done.map(x=>num(x.rpe)).filter(isFinite),mx=rs.length?Math.max(...rs):NaN;return{up:all&&!(mx>9),hard:all&&mx>9,mx:isFinite(mx)?mx:0}}
+/* Steigern, wenn über die ganze Übung (alle Sätze zusammen) die Ziel-Wdh erreicht oder übertroffen sind UND die RPE im Schnitt die Ziel-RPE nicht übersteigt */
+const rpeHi=it=>{const m=String((it&&it.rpeR)||"").match(/[\d.,]+/g);const v=m?num(m[m.length-1]):NaN;return isFinite(v)?v:9};
+function dpUp(done,top,it){const n=done.length,tot=done.reduce((a,x)=>a+(num(x.rp)||0),0),all=n&&tot>=n*top,rs=done.map(x=>num(x.rpe)).filter(isFinite),av=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:NaN,lim=rpeHi(it);
+  return{up:all&&!(av>lim+1e-9),hard:all&&av>lim+1e-9,mx:isFinite(av)?Math.round(av*10)/10:0,lim}}
+/* nächste Gewichtsstufe: Maschine mit gespeichertem Stapel → nächste Platte, Kurzhantel +2, sonst +2,5 */
+function nextKg(it,kg){const M=maxxOf(it.ex);if(M){const L=maxxPlates(M),n=L.find(x=>x>kg+1e-6);return n!=null?n:kg}return POOL[it.ex]&&POOL[it.ex].db?kg+2:kg+2.5}
+const stepTxt=(it,kg)=>{const M=maxxOf(it.ex);if(M&&isFinite(kg)){const n=nextKg(it,kg);return n>kg?"nächste Platte ("+fmt(n)+" kg)":"Stapel ausgereizt – Wdh steigern"}return POOL[it.ex]&&POOL[it.ex].db?"nächste Hantel (+2 kg)":"+2,5 kg"};
 function dpNow(w,d,it,e){if(it.prog!=="dp"||noKg(it))return"";const top=num(String(it.reps).split("–").pop());if(!isFinite(top))return"";const st=(e.s||[]).slice(0,it.sets);if(st.length<it.sets)return"";const done=st.filter(x=>x&&x.w!==""&&x.w!==undefined&&x.rp);if(done.length<it.sets)return"";
-  const q=dpUp(done,top),db=!!(POOL[it.ex]&&POOL[it.ex].db);if(q.up)return`<div class="dpNow up">↑ Ausgereizt: alle Sätze ${top} Wdh${q.mx?" bei RPE ≤ "+fmt(q.mx):""} – nächstes Mal ${db?"nächste Hantel (+2 kg)":"+2,5 kg"}</div>`;
-  if(q.hard)return`<div class="dpNow">${top} Wdh geschafft, aber RPE ${fmt(q.mx)} – nächstes Mal Gewicht halten</div>`;return""}
+  const q=dpUp(done,top,it),kg=Math.max(...done.map(x=>num(x.w)).filter(isFinite));if(q.up)return`<div class="dpNow up">↑ Ziel erreicht: ${done.length}×${top} Wdh${q.mx?" bei Ø RPE "+fmt(q.mx)+" (Ziel ≤ "+fmt(q.lim)+")":""} – nächstes Mal ${stepTxt(it,kg)}</div>`;
+  if(q.hard)return`<div class="dpNow">Wdh geschafft, aber Ø RPE ${fmt(q.mx)} über Ziel ${fmt(q.lim)} – nächstes Mal Gewicht halten</div>`;return""}
 function dpInfo(w,d,it){const top=num(String(it.reps).split("–").pop()),low=String(it.reps).split("–")[0];
-  const pu=isBW(it),db=!!(POOL[it.ex]&&POOL[it.ex].db),step=db?"nächste Hantel (+2 kg)":"+2,5 kg";const pv=prevAcc(w,d,it);
+  const pu=isBW(it),step=stepTxt(it,NaN);const pv=prevAcc(w,d,it);
   if(pv){const done=pv.s.filter(x=>x&&x.w!==""&&x.w!==undefined);const ks=done.map(x=>num(x.w)).filter(isFinite);
-    if(ks.length){const kg=Math.max(...ks),q=dpUp(done,top),next=q.up?(db?kg+2:kg+2.5):kg;
-      return{kg:(pu&&next>=0?"+":"")+fmt(next)+" kg",up:q.up,txt:pvLbl(pv)+": "+(q.up?"alle Sätze "+top+" Wdh"+(q.mx?" bei max. RPE "+fmt(q.mx):"")+" → "+step:q.hard?"alle Sätze "+top+" Wdh, aber RPE "+fmt(q.mx)+" → Gewicht halten, bis es bei RPE 9 oder leichter geht":"noch nicht alle Sätze "+top+" Wdh → Gewicht halten, Wdh steigern")}}}
+    if(ks.length){const kg=Math.max(...ks),q=dpUp(done,top,it),next=q.up?nextKg(it,kg):kg;
+      return{kg:(pu&&next>=0?"+":"")+fmt(next)+" kg",up:q.up,txt:pvLbl(pv)+": "+(q.up?done.length+"×"+top+" Wdh"+(q.mx?" bei Ø RPE "+fmt(q.mx):"")+" → "+stepTxt(it,kg):q.hard?"Wdh geschafft, aber Ø RPE "+fmt(q.mx)+" über Ziel "+fmt(q.lim)+" → Gewicht halten":"Ziel "+done.length+"×"+top+" Wdh noch nicht erreicht → Gewicht halten, Wdh steigern")}}}
   return{kg:null,txt:"Start: "+(pu?"Zusatzgewicht":"Gewicht")+" für "+low+" saubere Wdh @ RPE "+it.rpeR+" wählen. Alle Sätze "+top+" Wdh → "+step}}
 const vids=it=>{const L=VID[it.v||it.k]||VID[vidKey(it.k)];return L?`<div class="vids">${L.map(x=>`<a href="${x.u}" target="_blank" rel="noopener">▶ ${esc(x.l)}</a>`).join("")}</div>`:""};
 function targetBox(target){if(!isFinite(target))return"";const r=r25(target);return`<div class="target"><span>Spanne</span><b class="num">${fmt(r-2.5)}–${fmt(r+2.5)} kg</b><span>Ziel ~${fmt(r)} kg</span></div>`}
@@ -1533,13 +1545,13 @@ function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
       {let mv=false;for(const q of e.s||[])if(q&&q.n&&String(q.n).trim()){const t=String(q.n).trim();if(!String(e.note||"").includes(t)){e.note=(e.note?e.note+"\n":"")+t}delete q.n;mv=true}if(mv)queue("w"+w)}
       for(let s=0;s<it.sets;s++){const st=e.s[s]||{};const ps=pv&&pv.s[s];
         if(hold){rows+=`<div class="row acc${st.rp||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}" data-row="${it.k}|${s}"><span class="lbl">${s+1}</span><span class="pvc">${ps&&ps.rp?`<b>${esc(ps.rp)}${ps.hp?" · "+esc(ps.hp)+" s":""}</b>${ps.rpe?`<small>@${esc(ps.rpe)}</small>`:""}`:"<small>–</small>"}</span><input inputmode="numeric" data-k="${it.k}" data-s="${s}" data-f="rp" value="${esc(st.rp)}" placeholder="${ps&&ps.rp?esc(ps.rp):"Wdh"}" aria-label="Satz ${s+1} Wiederholungen"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="hp" value="${esc(st.hp)}" placeholder="Pause" aria-label="Satz ${s+1} Pause unten in Sekunden"><input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="@${esc(String(it.rpeR).split("–").pop())}" aria-label="Satz ${s+1} RPE"><span></span><span></span><span class="bd wide"></span></div>`;continue}
-        rows+=`<div class="row acc${st.rp||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}${accUp(st,ps)?" rup":accStr(st,ps)?" rstr":""}" data-row="${it.k}|${s}" data-pw="${ps?esc(ps.w||""):""}" data-prp="${ps?esc(ps.rp||""):""}" data-prpe="${ps?esc(ps.rpe||""):""}"><span class="lbl">${s+1}</span><span class="pvc">${pvCell(ps,so)}</span>${so||noKg(it)?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):(isBW(it)?"+kg":"kg")}" aria-label="Satz ${s+1} kg">`}<input inputmode="numeric" data-k="${it.k}" data-s="${s}" data-f="rp" value="${esc(st.rp)}" placeholder="${ps&&ps.rp?esc(ps.rp):(/ s/.test(String(it.reps))?"Sek":"Wdh")}" aria-label="Satz ${s+1} ${so?"Sekunden":"Wiederholungen"}">${so?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="@${esc(String(it.rpeR).split("–").pop())}" aria-label="Satz ${s+1} RPE">`}${!so&&ps&&(ps.w||ps.rpe)?`<button class="cp" data-cp="${it.k}|${s}" aria-label="Satz ${s+1} übernehmen: ${esc(ps.w||"")} kg @ ${esc(ps.rpe||"")}">↺</button>`:"<span></span>"}<span></span><span class="bd wide">${badgeAcc(it,w,d,st)}</span></div>`}
+        rows+=`<div class="row acc${st.rp||strk(it,st)?" filled":""}${strk(it,st)?" struck":""}${accPR(it,w,d,st)?" rup":""}" data-row="${it.k}|${s}" data-pw="${ps?esc(ps.w||""):""}" data-prp="${ps?esc(ps.rp||""):""}" data-prpe="${ps?esc(ps.rpe||""):""}"><span class="lbl">${s+1}</span><span class="pvc">${pvCell(ps,so)}</span>${so||noKg(it)?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="w" value="${esc(st.w)}" placeholder="${ps&&ps.w?esc(ps.w):(isBW(it)?"+kg":"kg")}" aria-label="Satz ${s+1} kg">`}<input inputmode="numeric" data-k="${it.k}" data-s="${s}" data-f="rp" value="${esc(st.rp)}" placeholder="${ps&&ps.rp?esc(ps.rp):(/ s/.test(String(it.reps))?"Sek":"Wdh")}" aria-label="Satz ${s+1} ${so?"Sekunden":"Wiederholungen"}">${so?"<span></span>":`<input inputmode="decimal" data-k="${it.k}" data-s="${s}" data-f="rpe" value="${esc(st.rpe)}" placeholder="@${esc(String(it.rpeR).split("–").pop())}" aria-label="Satz ${s+1} RPE">`}${!so&&ps&&(ps.w||ps.rpe)?`<button class="cp" data-cp="${it.k}|${s}" aria-label="Satz ${s+1} übernehmen: ${esc(ps.w||"")} kg @ ${esc(ps.rpe||"")}">↺</button>`:"<span></span>"}<span></span><span class="bd wide">${badgeAcc(it,w,d,st)}</span></div>`}
       const dp=it.prog==="dp"&&!noKg(it)?dpInfo(w,d,it):null;
       const doneA=it.sets>0&&[...Array(it.sets).keys()].every(s=>{const q=e.s[s];return q&&(q.rp||q.w)});
       const akey=w+"|"+d+"|"+it.k;if(FRESH&&doneA)DAO.add(akey);
       if(doneA&&DAO.has(akey)&&!OPENC.has(akey)){h+=doneCard(it,w,d,e,"acc");continue}
-      h+=`<div class="card acc2${tagCls(it)} gx g-${grpOf2(it)}">${doneA?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}<i class="bgfig bf-${figOf(it)}" aria-hidden="true"></i><i class="bgspray" aria-hidden="true">${SPRW[grpOf2(it)]||""}</i>${tapeChip(it)}${exEdBtn}${pinBlock(it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${esc(it.reps)}${so?"":` @ RPE ${esc(it.rpeR)}`}${dp&&dp.kg?` · <b class="today">heute ${esc(dp.kg)}</b>`:""}${pv?` · <span class="pvl">${esc(pvLbl(pv))}</span>`:""}</div>${stagNote(XI,it)}${cabBox(it)}${rackBox(it)}${setupBox(it)}${holdMode(w,d,it,e)}<div class="sets">${rows}</div>${dpNow(w,d,it,e)}
-      <details class="more"><summary>Infos · Video · Tauschen · Notiz${e.note||lastNote(w,d,it.k)?" ✎":""}</summary>${carryNote(w,d,it)}${dp?`<div class="prev">${esc(dp.txt)}</div>`:""}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}${vids(it)}${mlSelHTML(it,d)}${recBox(it)}${pedBox(it)}${setsBox(it,e)}${cabUndo(it)}${swapBox(XI,it)}${it.extra?`<button class="lnk" data-xrm="${it.extra}">✕ aus dem Plan nehmen (ab dieser Woche)</button>`:`<div class="xsb"><button class="lnk" data-xoff="${it.k}|d">✕ heute streichen</button><button class="lnk" data-xoff="${it.k}|p">✕ ab dieser Woche aus dem Plan</button></div>`}${noteBlock}</details></div>`;
+      h+=`<div class="card acc2${tagCls(it)} gx g-${grpOf2(it)}">${doneA?`<button class="lnk fold" data-fold="${it.k}">✓ einklappen</button>`:""}<i class="bgfig bf-${figOf(it)}" aria-hidden="true"></i><i class="bgspray" aria-hidden="true">${SPRW[grpOf2(it)]||""}</i>${tapeChip(it)}${exEdBtn}${pinBlock(it)}<h3>${it.pain?esc(it.n):TX("n:"+it.nk,it.n,it.n0)}</h3>${painTag}<div class="meta">${it.sets} × ${esc(it.reps)}${so?"":` @ RPE ${esc(it.rpeR)}`}${dp&&dp.kg?` · <b class="today">heute ${esc(dp.kg)}</b>`:""}${pv?` · <span class="pvl">${esc(pvLbl(pv))}</span>`:""}</div>${stagNote(XI,it)}${cabBox(it)}${rackBox(it)}${setupBox(it)}${holdMode(w,d,it,e)}<div class="sets">${rows}</div>${dpNow(w,d,it,e)}${maxxHTML(w,d,it)}
+      <details class="more"><summary>Infos · Video · Tauschen · Notiz${e.note||lastNote(w,d,it.k)?" ✎":""}</summary>${carryNote(w,d,it)}${dp?`<div class="prev">${esc(dp.txt)}</div>`:""}${it.cue||EDIT?`<div class="cue">${TX("c:"+it.nk,it.cue||"",it.c0||"")}</div>`:""}${vids(it)}${maxxLink(it)}${mlSelHTML(it,d)}${recBox(it)}${pedBox(it)}${setsBox(it,e)}${cabUndo(it)}${swapBox(XI,it)}${it.extra?`<button class="lnk" data-xrm="${it.extra}">✕ aus dem Plan nehmen (ab dieser Woche)</button>`:`<div class="xsb"><button class="lnk" data-xoff="${it.k}|d">✕ heute streichen</button><button class="lnk" data-xoff="${it.k}|p">✕ ab dieser Woche aus dem Plan</button></div>`}${noteBlock}</details></div>`;
       continue;
     }
     if(it.t==="att"){const ref=(()=>{const l=lastTopE1(w+1,it.lift);return isFinite(l)?l:orm(3,it.lift)})();let rows=`<div class="row att hd"><span>#</span><span>Vorschlag</span><span>kg</span><span>gültig</span></div>`;
@@ -1586,7 +1598,7 @@ function renderPlan(){PIN_SEEN=new Set();try{qwLastFix()}catch(_){}
 function liveCalc(t){/* Zeile aktualisieren ohne Fokusverlust */
   const row=t.closest("[data-row]");if(!row)return;const[k,sx]=row.dataset.row.split("|");const s=+sx,w=S.ui.w,d=S.ui.d;
   const it=plan(w).days[d].items.find(i=>i.k===k);if(!it||it.t==="att")return;const st=ex(w,d,k).s[s]||{};row.classList.toggle("filled",strk(it,st)||(it.t==="acc"?!!st.rp:!!(st.w&&(st.rpe||st.mv))));row.classList.toggle("struck",strk(it,st));
-  if(it.t==="acc"){row.querySelector(".bd").innerHTML=badgeAcc(it,w,d,st);{const P0={w:row.dataset.pw,rp:row.dataset.prp,rpe:row.dataset.prpe},u=accUp(st,P0);row.classList.toggle("rup",u);row.classList.toggle("rstr",!u&&accStr(st,P0))}return}
+  if(it.t==="acc"){row.querySelector(".bd").innerHTML=badgeAcc(it,w,d,st);AXS=null;row.classList.toggle("rup",accPR(it,w,d,st));return}
   const v=setE1(st,it.reps,it.rir,it.k);const g=vgroup(k.replace(/Alt$/,""));const pr=g?vbtPredict(g,num(st.mv),it.reps):NaN;
   const E1=row.querySelector(".e1");E1.classList.toggle("prE",e1PR(it,w,d,s,v));E1.innerHTML=(isFinite(v)?fmt(r05(v)):"–")+`<small>${isFinite(pr)&&!st.rpe?"VBT ≈ RPE "+fmt(pr):"kg"}</small>`;
   const ri=row.querySelector('input[data-f="rpe"]');if(ri)ri.placeholder=isFinite(pr)?"≈"+fmt(pr):it.pc?"RPE":"@"+rpe(it.rir);
@@ -1717,6 +1729,46 @@ function qwBadge(st,it){const q=qwStats(st,it);if(!q)return"";const c=q.vl>=30?"
 function qwLastFix(){if(S.qwLast1)return;S.qwLast1=1;for(const w in W){const Wk=W[w];if(!Wk||typeof Wk!=="object")continue;let ch=false;
   for(const key in Wk){const e=Wk[key];if(!e||!Array.isArray(e.s))continue;for(const st of e.s){const v=st&&st.qw&&st.qw.v?st.qw.v.filter(x=>x!=null):[];if(v.length){const lv=String(v[v.length-1]).replace(".",",");if(st.mv!==lv){st.mv=lv;ch=true}}}}
   if(ch)queue("w"+w)}queue("state")}
+/* ---------- …-maxxing: Maschinen-Gewichtsstapel ausreizen ----------
+   Foto vom Stapel → Texterkennung (Tesseract, wie beim Qwik-Import, Bild bleibt nur im Speicher) → Platten-Liste.
+   Die Grafik füllt sich mit jeder neuen Platte, die du bewegt hast. */
+const maxxOf=ex=>{const M=S.maxx&&ex&&S.maxx[ex];return M&&isFinite(M.a)&&isFinite(M.s)&&isFinite(M.b)&&M.s>0&&M.b>=M.a?M:null};
+function maxxPlates(M){const L=[];for(let x=M.a;x<=M.b+1e-6&&L.length<80;x+=M.s)L.push(Math.round(x*100)/100);return L}
+function maxxBest(it){const M=maxxOf(it.ex);let b=M&&isFinite(M.best)?M.best:0;for(const h of accHist()){if(h.ex!==it.ex)continue;const e=peek(h.w,h.d,h.k);if(!e||!e.s)continue;for(const q of e.s)if(q&&q.rp&&!q.x){const k=num(q.w);if(isFinite(k)&&k>b)b=k}}return b}
+let MX_ED=null;
+const mxName=it=>String(it.n||"").replace(/\s*\(.*?\)\s*/g," ").trim().split(/\s+/).slice(0,2).join(" ");
+function maxxHTML(w,d,it){if(it.t!=="acc"||!it.ex||noKg(it))return"";const M=maxxOf(it.ex);let h="";
+  if(M){const L=maxxPlates(M),best=maxxBest(it),n=L.filter(x=>x<=best+1e-6).length,nx=L.find(x=>x>best+1e-6),fresh=isFinite(M.seen)&&best>M.seen+1e-6;
+    if(best>(M.seen||0)+1e-6||best>(M.best||0)+1e-6){const old=M.seen;M.best=Math.max(M.best||0,best);M.seen=best;queue("state");if(isFinite(old)&&L.some(x=>x>old+1e-6&&x<=best+1e-6))setTimeout(()=>toast("🔥 Neue Platte gemaxxt",fmt(best)+" kg · "+mxName(it)),300)}
+    h+=`<div class="mxB${fresh?" new":""}${!nx?" done":""}" role="img" aria-label="${esc(mxName(it))}-maxxing: ${n} von ${L.length} Platten, Bestwert ${fmt(best)} kg"><div class="mxH"><b>${esc(mxName(it))}-maxxing</b><span>${n}/${L.length} Platten · ${fmt(best||0)} / ${fmt(M.b)} kg</span></div><div class="mxS">${L.map(x=>`<i class="${x<=best+1e-6?"on":x===nx?"nx":""}" title="${fmt(x)} kg"></i>`).join("")}</div><div class="mxF"><span>${fmt(M.a)}</span><span>${nx!=null?"nächste Platte: <b>"+fmt(nx)+" kg</b>":"<b>Stapel gemaxxt 🏆</b>"}</span><span>${fmt(M.b)}</span></div></div>`}
+  if(MX_ED===it.ex){const m=M||S.maxxTmp&&S.maxxTmp[it.ex]||{};h+=`<div class="mxEd"><p class="meta">Foto vom Gewichtsstapel: die App liest die Zahlen der Platten (das Bild wird nicht gespeichert). Oder Werte selbst eintragen.</p>
+    <label class="btn sec mxCam">📷 Stapel fotografieren<input type="file" accept="image/*" data-mxfile="${esc(it.ex)}" hidden></label>
+    <div class="mxIn"><label>leichteste Platte<input inputmode="decimal" data-mxf="a" value="${m.a??""}"></label><label>Schritt<input inputmode="decimal" data-mxf="s" value="${m.s??""}"></label><label>schwerste<input inputmode="decimal" data-mxf="b" value="${m.b??""}"></label></div>
+    <div class="seg"><button class="btn" data-mxsave="${esc(it.ex)}">Speichern</button>${M?`<button class="btn sec" data-mxdel="${esc(it.ex)}">Entfernen</button>`:""}<button class="btn sec" data-mxx="1">Abbrechen</button></div></div>`}
+  return h}
+const maxxLink=it=>it.t==="acc"&&it.ex&&!noKg(it)&&!(POOL[it.ex]&&POOL[it.ex].db)?`<button class="lnk" data-mxopen="${esc(it.ex)}">🏋️ ${maxxOf(it.ex)?"Stapel bearbeiten":"Maschine maxxen (Gewichtsstapel)"}</button>`:"";
+/* Zahlenfolge im Foto finden: mehrere Drehwinkel probieren, die längste arithmetische Folge gewinnt */
+function mxFit(nums){const U=[...new Set(nums.filter(x=>x>=1&&x<=400))].sort((a,b)=>a-b);let B={c:0};
+  for(let s=1;s<=25;s++)for(const a of U){const m=U.filter(n=>n>=a&&(n-a)%s===0);if(m.length>B.c||(m.length===B.c&&s>B.s))B={c:m.length,s,a:m[0],b:m[m.length-1]}}return B}
+async function maxxScan(file,ex){toast("Stapel wird gelesen …","dauert ein paar Sekunden");let bm;try{bm=await createImageBitmap(file)}catch(_){toast("Foto konnte nicht geöffnet werden","");return}
+  const sc=Math.min(1,1600/Math.max(bm.width,bm.height)),w=bm.width*sc,h=bm.height*sc,D=Math.ceil(Math.hypot(w,h));let best={c:0};
+  try{const W0=await tessWorker();await W0.setParameters({tessedit_pageseg_mode:"11"});
+    for(const ang of [0,-30,30,-15,15,-45,45]){const c=document.createElement("canvas");c.width=D;c.height=D;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,D,D);x.filter="grayscale(1)";x.translate(D/2,D/2);x.rotate(ang*Math.PI/180);x.drawImage(bm,-w/2,-h/2,w,h);
+      const r=await W0.recognize(c),N=(r.data.text.match(/\d{1,3}/g)||[]).map(Number),f=mxFit(N);if(f.c>best.c)best=f;if(best.c>=10)break}
+    await W0.setParameters({tessedit_pageseg_mode:"6"})}catch(err){toast("Texterkennung nicht verfügbar","Werte bitte selbst eintragen")}
+  bm.close&&bm.close();
+  if(best.c>=4){S.maxxTmp=S.maxxTmp||{};S.maxxTmp[ex]={a:best.a,s:best.s,b:best.b};toast(`${best.c} Platten erkannt`,`${fmt(best.a)}–${fmt(best.b)} kg in ${fmt(best.s)}er-Schritten – schwerste Platte prüfen`)}
+  else toast("Zahlen nicht sicher erkannt","Foto gerader und näher aufnehmen oder Werte eintragen");
+  const y=window.scrollY;renderPlan();window.scrollTo(0,y)}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-mxopen],[data-mxsave],[data-mxdel],[data-mxx]");if(!t)return;const y=window.scrollY;
+  if(t.dataset.mxopen){MX_ED=MX_ED===t.dataset.mxopen?null:t.dataset.mxopen}
+  else if(t.dataset.mxx){MX_ED=null}
+  else if(t.dataset.mxdel){if(S.maxx)delete S.maxx[t.dataset.mxdel];MX_ED=null;queue("state")}
+  else if(t.dataset.mxsave){const box=t.closest(".mxEd"),v=k=>num((box.querySelector(`[data-mxf="${k}"]`)||{}).value);const a=v("a"),s=v("s"),b=v("b");
+    if(!(isFinite(a)&&isFinite(s)&&isFinite(b)&&s>0&&b>=a)){toast("Bitte leichteste Platte, Schritt und schwerste Platte eintragen","");return}
+    S.maxx=S.maxx||{};const old=S.maxx[t.dataset.mxsave]||{};S.maxx[t.dataset.mxsave]={...old,a,s,b};if(S.maxxTmp)delete S.maxxTmp[t.dataset.mxsave];MX_ED=null;queue("state");toast("Stapel gespeichert",Math.floor((b-a)/s+1)+" Platten")}
+  renderPlan();window.scrollTo(0,y)});
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.mxfile&&t.files&&t.files[0]){maxxScan(t.files[0],t.dataset.mxfile);t.value=""}});
 /* ---------- Render: Fortschritt ---------- */
 const WARM=new Map(),OPENC=new Set();let VIEWK="",DAO=new Set(),FRESH=false;
 function dayState(w,d){const it=plan(w).days[d].items.filter(x=>x.t!=="prep");let tot=0,f=0;for(const x of it){const e=peek(w,d,x.k);for(let s=0;s<x.sets;s++){tot++;const q=e&&e.s&&e.s[s];if(q&&(q.w||q.rp))f++}}return{started:f>0,done:tot>0&&f/tot>=.6}}
@@ -2446,7 +2498,8 @@ async function prSave(){if(!PRCUR)return;const P=PRCUR,W=1080,H=1350,c=document.
 /* ---------- Tageskopf & Tagesabschluss ---------- */
 function dayStats(w,d,D){let tot=0,done=0,ton=0,prs=0,fast=NaN;for(const it of D.items){if(it.t==="prep")continue;const e=peek(w,d,it.k);for(let s=0;s<it.sets;s++){tot++;const q=e&&e.s&&e.s[s];if(!q)continue;const ok=strk(it,q)||(it.t==="acc"?!!q.rp:!!q.w);if(ok)done++;if(strk(it,q))continue;
   const kg=num(q.w),reps=it.t==="acc"?num(q.rp):it.reps;if(isFinite(kg)&&isFinite(reps))ton+=kg*reps;const mv=num(q.mv);if(isFinite(mv)&&!(mv<=fast))fast=mv;
-  if(it.t==="top"||it.t==="bo"||it.t==="var"){const v=setE1(q,it.reps,it.rir,it.k),b=bestE1Before(it,w,d,s);if(isFinite(v)&&isFinite(b)&&v>b+.01)prs++}}}return{tot,done,ton,prs,fast}}
+  if(it.t==="top"||it.t==="bo"||it.t==="var"){const v=setE1(q,it.reps,it.rir,it.k),b=bestE1Before(it,w,d,s);if(isFinite(v)&&isFinite(b)&&v>b+.01)prs++}
+  else if(it.t==="acc"&&it.ex&&isFinite(kg)&&q.rp){const H=accSetsBefore(it.ex,w,d);if(H.length&&kg>Math.max(...H.map(x=>isFinite(x.kg)?x.kg:0))+1e-6&&!(e.s.slice(0,s).some(z=>z&&num(z.w)>=kg)))prs++}}}return{tot,done,ton,prs,fast}}
 /* Endkarte: Poster, kyrillische Wörter im Hintergrund, Spruch im Edding-Stil */
 const ANA=`<svg class="anA" viewBox="0 0 40 40" aria-label="A"><circle cx="20" cy="21" r="16.5" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M8.5 37 20 3.5 31.5 37M4.5 26h31" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SLOG=["Powerlifting to the People","Swoletariat",`M${ANA}SSE statt Klasse`,"Proletarier aller Länder, hebt schwer!","Workers of the World, Deadlift!","Seize the Means of Progression","Alle Macht den Scheiben","Kein Gott, kein Staat – nur Kreatin-Monohydrat","Swole Solidarity","Kreide statt Krone"];
@@ -2900,7 +2953,7 @@ const isCore=it=>it.t==="acc"&&POOL[it.ex]&&/^core/.test(POOL[it.ex].cat);
 function rvAllDone(wa,wb,f){let n=0;for(let w=wa;w<=wb;w++)for(const[d,D]of plan(w).days.entries())for(const it of D.items){if(!f(it))continue;const e=peek(w,d,it.k);for(let s=0;s<(it.t==="prep"?1:it.sets);s++){const q=e&&e.s&&e.s[s];n++;if(!q)return false;if(it.t==="prep"?!q.d:(strk(it,q)||!(it.t==="acc"?q.rp:q.w)))return false}}return n>0}
 /* gestrichene Übungen (heute oder ab Woche) im Zeitraum? */
 function rvAnyOff(wa,wb){for(let w=wa;w<=wb;w++)if(plan(w).days.some(D=>D.off&&D.off.length))return true;return false}
-function rvDayPRs(wa,wb){let mx=0;const best={},byDay=new Map();for(const x of rvSets(1,wb).sort((a,b)=>(a.w*10+a.d)-(b.w*10+b.d))){const it=x.it;let k=null,v=NaN;if((it.t==="top"||it.t==="bo")&&RV_L.includes(it.lift)){k=it.lift;v=setE1(x.q,it.reps,it.rir,it.k)}else if(it.t==="acc"&&it.ex){k="x:"+it.ex;v=rvSc(x.q,secOnly(it))}if(!k||!isFinite(v))continue;
+function rvDayPRs(wa,wb){let mx=0;const best={},byDay=new Map();for(const x of rvSets(1,wb).sort((a,b)=>(a.w*10+a.d)-(b.w*10+b.d))){const it=x.it;let k=null,v=NaN;if((it.t==="top"||it.t==="bo")&&RV_L.includes(it.lift)){k=it.lift;v=setE1(x.q,it.reps,it.rir,it.k)}else if(it.t==="acc"&&it.ex){k="x:"+it.ex;v=secOnly(it)?rvSc(x.q,true):num(x.q.w)}if(!k||!isFinite(v))continue;
   const dk=x.w*10+x.d;if(!byDay.has(dk))byDay.set(dk,{w:x.w,v:{}});const D=byDay.get(dk);if(!(D.v[k]>=v))D.v[k]=v}
   for(const[,D]of byDay){let n=0;for(const k in D.v){if(best[k]!=null&&D.v[k]>best[k]+1e-6&&D.w>=wa&&D.w<=wb)n++}for(const k in D.v)if(!(best[k]>=D.v[k]))best[k]=D.v[k];mx=Math.max(mx,n)}return mx}
 function rvWeekStats(w){const P=plan(w);let days=0,sets=0,reps=0,ton=0;P.days.forEach((D,d)=>{if(rvDayDone(w,d))days++;for(const it of D.items){if(it.t==="prep")continue;const e=peek(w,d,it.k);if(!e||!e.s)continue;
@@ -4560,7 +4613,7 @@ const lsB=lsLoad("body");if(lsB)BODY={log:[],meas:[],goal:{},...lsB};const lsV=l
 try{guestInit()}catch(_){}
 render();status("Lokal geladen …");
 /* ---------- Konto & Synchronisierung (Firebase) ---------- */
-const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261216-192119";let ACCT=null,AUTH=null;
+const FBCFG={"apiKey":"AIzaSyD-vW5x50_XQIjdfuL8LQgGiPxreLKfxOA","authDomain":"offseason-d7bf8.firebaseapp.com","projectId":"offseason-d7bf8","storageBucket":"offseason-d7bf8.firebasestorage.app","messagingSenderId":"168818156317","appId":"1:168818156317:web:5e541725be996481d077f4"},APPV="20261216-214508";let ACCT=null,AUTH=null;
 function fsWrap(fs){return{doc:p=>{const r=fs.doc(p);return{
   get:async()=>{const x=await r.get();const d=x.exists?x.data():null;return{exists:!!d,data:()=>d&&typeof d.j==="string"?JSON.parse(d.j):d}},
   set:async v=>r.set({j:JSON.stringify(v),t:Date.now()})}}}}
@@ -5007,6 +5060,23 @@ details.card>summary:has(>h3):has(>small)::after{grid-column:2;grid-row:1/span 2
 .ppCard .ppL{margin-top:8px}
 .dayFin{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border:1px dashed var(--line)}.dayFin span{color:var(--mut);font-size:14px}
 .bdT thead th{vertical-align:bottom;padding-bottom:8px;border-bottom:1px solid var(--line)}.bdT .bdWho{text-align:center;font-weight:400}.bdT .bdWho b{display:block;font-size:15px;margin-top:4px}.bdT .bdWho small{display:block;font-size:11px;color:var(--mut)}.bdT .bdWho.me b{color:var(--acc)}.bdT .bdWho img,.bdT .bdWho .bdAv{margin:0 auto}
+/* Assistenzen: ausgefüllt = neutral grau, PR (Gewicht, Wdh oder RPE) = grün */
+.row.acc.filled input{background:color-mix(in srgb,var(--ink) 5%,var(--card))!important;border-color:var(--line)!important}
+.row.acc.filled .lbl{border-color:var(--line)!important;color:var(--mut)!important}
+.row.acc.rup input{background:color-mix(in srgb,var(--ok) 12%,var(--card))!important;border-color:color-mix(in srgb,var(--ok) 55%,var(--line))!important}
+.row.acc.rup .lbl{border-color:var(--ok)!important;color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 15%,transparent)}
+/* …-maxxing */
+.mxB{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);background:color-mix(in srgb,var(--ok) 4%,var(--card))}
+.mxH{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.mxH b{font-family:var(--fd,inherit);text-transform:uppercase;letter-spacing:.06em;font-size:15px}.mxH span{font-size:12px;color:var(--mut)}
+.mxS{display:flex;gap:2px;margin:8px 0 4px;height:22px}.mxS i{flex:1;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:1px}
+.mxS i.on{background:var(--ok);box-shadow:0 0 6px color-mix(in srgb,var(--ok) 50%,transparent)}
+.mxS i.nx{background:transparent;outline:2px solid var(--ok);outline-offset:-2px;animation:mxP 1.6s ease-in-out infinite}
+@keyframes mxP{50%{opacity:.35}}
+.mxB.new .mxS i.on:last-of-type,.mxB.new{animation:mxN 1.2s ease-out 2}@keyframes mxN{0%{box-shadow:0 0 0 0 var(--ok)}100%{box-shadow:0 0 0 10px transparent}}
+.mxB.done .mxS i.on{background:#e3b23c}
+.mxF{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}.mxF b{color:var(--ink)}
+.mxEd{margin:10px 0;padding:10px;border:1px dashed var(--line)}.mxIn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.mxIn label{font-size:11px;color:var(--mut);display:flex;flex-direction:column;gap:4px}.mxIn input{width:100%}.mxCam{display:inline-block;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.mxS i.nx,.mxB.new{animation:none}}
 </style>
 </body>
 </html>

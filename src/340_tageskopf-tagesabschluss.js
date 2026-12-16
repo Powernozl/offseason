@@ -1,7 +1,8 @@
 /* ---------- Tageskopf & Tagesabschluss ---------- */
 function dayStats(w,d,D){let tot=0,done=0,ton=0,prs=0,fast=NaN;for(const it of D.items){if(it.t==="prep")continue;const e=peek(w,d,it.k);for(let s=0;s<it.sets;s++){tot++;const q=e&&e.s&&e.s[s];if(!q)continue;const ok=strk(it,q)||(it.t==="acc"?!!q.rp:!!q.w);if(ok)done++;if(strk(it,q))continue;
   const kg=num(q.w),reps=it.t==="acc"?num(q.rp):it.reps;if(isFinite(kg)&&isFinite(reps))ton+=kg*reps;const mv=num(q.mv);if(isFinite(mv)&&!(mv<=fast))fast=mv;
-  if(it.t==="top"||it.t==="bo"||it.t==="var"){const v=setE1(q,it.reps,it.rir,it.k),b=bestE1Before(it,w,d,s);if(isFinite(v)&&isFinite(b)&&v>b+.01)prs++}}}return{tot,done,ton,prs,fast}}
+  if(it.t==="top"||it.t==="bo"||it.t==="var"){const v=setE1(q,it.reps,it.rir,it.k),b=bestE1Before(it,w,d,s);if(isFinite(v)&&isFinite(b)&&v>b+.01)prs++}
+  else if(it.t==="acc"&&it.ex&&isFinite(kg)&&q.rp){const H=accSetsBefore(it.ex,w,d);if(H.length&&kg>Math.max(...H.map(x=>isFinite(x.kg)?x.kg:0))+1e-6&&!(e.s.slice(0,s).some(z=>z&&num(z.w)>=kg)))prs++}}}return{tot,done,ton,prs,fast}}
 /* Endkarte: Poster, kyrillische Wörter im Hintergrund, Spruch im Edding-Stil */
 const ANA=`<svg class="anA" viewBox="0 0 40 40" aria-label="A"><circle cx="20" cy="21" r="16.5" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M8.5 37 20 3.5 31.5 37M4.5 26h31" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SLOG=["Powerlifting to the People","Swoletariat",`M${ANA}SSE statt Klasse`,"Proletarier aller Länder, hebt schwer!","Workers of the World, Deadlift!","Seize the Means of Progression","Alle Macht den Scheiben","Kein Gott, kein Staat – nur Kreatin-Monohydrat","Swole Solidarity","Kreide statt Krone"];

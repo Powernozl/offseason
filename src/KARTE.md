@@ -25,12 +25,13 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `120_zustand.js` | 0 KB (~0k Tokens) | Zustand |
 | `130_speichern.js` | 4 KB (~1k Tokens) | Speichern |
 | `140_log-helfer.js` | 1 KB (~0k Tokens) | Log-Helfer |
-| `150_render-training.js` | 9 KB (~2k Tokens) | Render: Training |
+| `150_render-training.js` | 11 KB (~3k Tokens) | Render: Training |
 | `160_vbt.js` | 3 KB (~0k Tokens) | VBT |
 | `170_verlauf-prs.js` | 14 KB (~4k Tokens) | Verlauf / PRs |
 | `180_render-training.js` | 22 KB (~6k Tokens) | Render: Training |
 | `185_tagesfeedback.js` | 6 KB (~1k Tokens) | Tagesfeedback: was ist heute von den Erwartungen abgewichen + Learnings (automatisch und selbst eingetragen) |
 | `186_qwik-screenshot.js` | 10 KB (~3k Tokens) | Programmlogik |
+| `187_maxxing.js` | 5 KB (~1k Tokens) | Programmlogik |
 | `190_render-fortschritt.js` | 6 KB (~1k Tokens) | Render: Fortschritt |
 | `200_render-vbt.js` | 10 KB (~3k Tokens) | Render: VBT |
 | `210_render-block-check.js` | 2 KB (~0k Tokens) | Render: Block-Check |
@@ -103,14 +104,14 @@ Für eine Änderung brauchst du meist nur **einen** Teil. Suche hier nach dem St
 | `850_design-themen-bild.css` | 21 KB (~6k Tokens) | Aussehen (CSS) |
 | `860_design-themen-7.css` | 23 KB (~6k Tokens) | Aussehen (CSS) |
 | `870_design-themen-daten.css` | 15 KB (~4k Tokens) | Aussehen (CSS) |
-| `880_design-themen-8.css` | 8 KB (~2k Tokens) | Aussehen (CSS) |
+| `880_design-themen-8.css` | 10 KB (~3k Tokens) | Aussehen (CSS) |
 
 ## Funktionen → Datei
 
 Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 
 - `050_quellen.js`: `SRC`
-- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `PCT`, `pct`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
+- `060_mathe-vom-1rm.js`: `BLOCK`, `esc`, `fmt`, `LIFT`, `num`, `pct`, `PCT`, `pickR`, `r05`, `r25`, `rpe`, `strk`, `VID`, `wkInfo`
 - `070_uebungspool.js`: `CAT`, `CATG`, `POOL`
 - `080_aufwaermen-prehab.js`: `curEx`, `DEFPRE`, `DEFPRE_SV`, `DEFPRE_VE`, `exIndex`, `exStat`, `isBW`, `PRE`, `preList`, `REG`, `setPre`, `setSwap`, `slotsNow`, `swKey`, `vidKey`
 - `090_plan.js`: `plan`
@@ -122,19 +123,20 @@ Wenn Claude eine Funktion nennt, findest du hier die Datei dazu.
 - `120_zustand.js`: `db`, `DEF`, `orm`, `S`, `W`
 - `130_speichern.js`: `bakSave`, `BASE`, `docOf`, `flush`, `loadRemote`, `LSFAIL`, `lsLoad`, `newer`, `queue`, `remT`, `RICHK`, `richness`, `skOf`, `status`, `timers`
 - `140_log-helfer.js`: `ex`, `exE1`, `lastAcc`, `lastNote`, `lastVarE1`, `peek`, `setE1`, `topE1`
-- `150_render-training.js`: `$`, `accHist`, `accOpts`, `accStr`, `accUp`, `ACH`, `carryNote`, `dayAllDone`, `dayGains`, `DGN`, `dpInfo`, `dpNow`, `dpUp`, `e1PR`, `exMaxKg`, `exName`, `isXL`, `lnOf`, `noKg`, `prevAcc`, `pvCell`, `pvLbl`, `secOnly`, `srcLinks`, `targetBox`, `vids`
+- `150_render-training.js`: `$`, `accHist`, `accOpts`, `accPR`, `accStr`, `accUp`, `ACH`, `AXS`, `carryNote`, `dayAllDone`, `dayGains`, `DGN`, `dpInfo`, `dpNow`, `dpUp`, `e1PR`, `exMaxKg`, `exName`, `isXL`, `lnOf`, `nextKg`, `noKg`, `prevAcc`, `pvCell`, `pvLbl`, `rpeHi`, `secOnly`, `srcLinks`, `stepTxt`, `targetBox`, `vids`
 - `160_vbt.js`: `VBT`, `vbtFor`, `vbtModel0`, `vbtPick`, `vbtPoints`, `vbtPredict`, `VG`, `vgroup`, `VMC`, `VNAME`
 - `170_verlauf-prs.js`: `badgeAcc`, `badgeMain`, `badgeMv`, `bestE1Before`, `brakeBadge`, `expMv`, `expMvLoad`, `f2`, `invPctN`, `itemBase`, `lastTopE1`, `mvNeed`, `pedBox`, `plates`, `prevSets`, `pzAvg`, `pzBox`, `pzHist`, `pzIn`, `PZOPEN`, `pzReps`, `pzTarget`, `readiness`, `setsBox`, `wuHist`
 - `180_render-training.js`: `auHint`, `liveCalc`, `painBar`, `renderPlan`, `stagNote`, `swapBox`
 - `185_tagesfeedback.js`: `fbHold`, `fbHTML`, `fbItem`
 - `186_qwik-screenshot.js`: `QW_COLS`, `QW_MVT`, `QW_T`, `qwBadge`, `qwLastFix`, `qwNum`, `qwParse`, `qwParseBoxes`, `qwPrep`, `qwRead`, `qwRun`, `qwStats`, `TESS`, `TESS_W`, `tessLoad`, `tessWorker`
+- `187_maxxing.js`: `maxxBest`, `maxxHTML`, `maxxLink`, `maxxOf`, `maxxPlates`, `maxxScan`, `MX_ED`, `mxFit`, `mxName`
 - `190_render-fortschritt.js`: `applyEdit`, `applyTitle`, `chartRO`, `dayState`, `doneCard`, `EDIT`, `goToday`, `renderProg`, `TX`, `WARM`
 - `200_render-vbt.js`: `QW`, `renderVBT`
 - `210_render-block-check.js`: `QS`, `renderCheck`
 - `220_render-einstellungen.js`: `renderSet`
 - `240_regeln-in-eigenen-worten.js`: `renderKnow`, `RG`, `RGC`, `rgHi`, `rgIdx`, `RGIDX`, `RGK`, `rgList`, `rgN`, `RGQ`, `rgRefresh`, `rgSearch`, `RGSYN`, `rgView`
 - `250_render-uebungen.js`: `DAYN`, `exPlanDo`, `renderEx`
-- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `mlLog`, `MLLOG`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
+- `252_render-hauptuebungen.js`: `mainHTML`, `MLCATN`, `MLLOG`, `mlLog`, `mlLogs`, `mlOrigName`, `mlRe`, `mlRPE`, `mlSelHTML`, `mlxAdd`
 - `260_render-uebungen-daten-ins.js`: `INS`
 - `270_in-season-deine-belegung.js`: `BIG_GOAL`, `defPreIn`, `IN_EX`, `IN_EXTRA`, `IN_V`, `IN_VG`
 - `280_plaene-zyklen.js`: `curCyc`, `curPlan`, `IN_FLEX`, `INACC`, `INBLOCK`, `INMAIN`, `isIn`, `isOffP`, `mainItems`, `PT`, `repsTxt`, `rpeTxt`, `svMap`, `wkey`
